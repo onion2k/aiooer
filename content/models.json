@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-08",
+  "checked": "2026-11-22",
   "about": [
     "A directory of the models a reader of this guide is most likely to meet: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does.",
     "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. This field moves fast: of the models here, several were retired during 2026, so check the date above and follow the source before relying on anything."
@@ -18,7 +18,7 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1M tokens, up to 128K output",
       "price": "$10 / $50 per million tokens",
       "cutoff": "June 2026",
@@ -117,7 +117,7 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1.05M tokens, up to 128K output",
       "price": "$2 / $10 per million tokens up to 272K, $4 / $15 above",
       "cutoff": "April 2026",
@@ -1122,7 +1122,7 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1.05M tokens, up to 128K output",
       "price": "$10 / $50 per million tokens",
       "cutoff": "April 2026",
@@ -1396,7 +1396,7 @@
         "tools",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "256K tokens",
       "price": "Not published",
       "cutoff": "December 2025",
@@ -1413,7 +1413,7 @@
         "images",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "Not applicable",
       "price": "Not published",
       "cutoff": "Not published",
@@ -1462,7 +1462,7 @@
         "code",
         "tools"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "256K tokens",
       "price": "Not published",
       "cutoff": "Not published",
@@ -1583,7 +1583,7 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1.05M tokens",
       "price": "$2 / $10 per million tokens up to 272K, $4 / $15 above",
       "cutoff": "April 2026",
@@ -1711,6 +1711,167 @@
       "licence": "MIT",
       "notes": "A post-training update to V4.1 Flash, served under the same API name. DeepSeek reports gains on all eleven benchmarks it lists, faster task completion and shorter outputs. Its Terminal-Bench score was measured with a different harness from the earlier one, so the two are not directly comparable.",
       "source": "https://www.llmreference.com/model/deepseek-v4.1-flash-1017"
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1M tokens, up to 128K output",
+      "price": "$8 / $40 per million tokens",
+      "cutoff": "June 2026",
+      "notes": "The top of Anthropic's range, released on 9 November 2026 as the successor to Fable 5.1 at a fifth less per token. It is built for demanding reasoning and long-horizon agentic work: agent sessions that run for hours, and research carried through to a finished document. Its thinking is adaptive and always on. Anthropic's advice is to start with Opus 5.5 and move here only when that model at higher effort still falls short. Claude Mythos 5.2 is the same model with the same specifications and price, offered only to organisations Anthropic has verified.",
+      "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$8 / $40 per million tokens up to 272K, $16 / $60 above",
+      "cutoff": "May 2026",
+      "notes": "OpenAI's flagship for complex professional work, released on 17 November 2026 as the successor to GPT-6 Astra, nearly two months after OpenAI withdrew an earlier update to strengthen its safeguards. OpenAI reports gains over GPT-6 Astra while using fewer output tokens; one independent index found its coding-agent score flat against its predecessor, and early reviewers said it sometimes stopped too soon on real builds. The price, window and cutoff here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$2 / $10 per million tokens up to 272K, $4 / $15 above",
+      "cutoff": "June 2026",
+      "notes": "OpenAI's everyday tier below GPT-6.2 Astra, released alongside it on 17 November 2026 as the successor to GPT-6.1 Sol at the same price. OpenAI reports an improvement over GPT-6.1 Sol on its own evaluations; one independent index scored it higher overall but three points lower than its predecessor on coding-agent work. The price, window and cutoff here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+    },
+    {
+      "name": "GPT-Live-1.1",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "audio"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "$0.05 per minute of active voice, $0.02 per minute on standby",
+      "cutoff": "Not published",
+      "notes": "A speech to speech model for live voice sessions, which reached OpenAI's API around 19 November 2026 after powering voice in ChatGPT. Against GPT-Live-1 it is reported to transcribe speech more accurately and to hold an accent and a voice more steadily across languages. Sessions are billed by duration, with the model and tool use behind them billed separately, and a cheaper standby rate can be switched on for sessions that sit idle. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
+    },
+    {
+      "name": "MAI-Code-2",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "About 2.8T total, 77B active",
+      "released": "2026-11",
+      "does": [
+        "code",
+        "tools",
+        "reasoning"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$1 / $5 per million tokens from 17 May 2027, with a lower introductory rate until then",
+      "cutoff": "August 2026",
+      "notes": "Microsoft's larger coding model, announced at Ignite on 17 November 2026 and generally available in GitHub Copilot. Microsoft claims 98% of GPT-6.1 Sol's performance at 40% of the cost, a figure that rests on an introductory price. Its model card gives two different counts of active parameters, 77 billion in the body and 80 billion in the summary. Figures here come from third-party summaries of that card, as Microsoft's site could not be fetched.",
+      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=2"
+    },
+    {
+      "name": "MAI-Code-2-Flash",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "398B total, 12B active",
+      "released": "2026-11",
+      "does": [
+        "code",
+        "tools"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "$0.05 / $0.25 per million tokens until 17 May 2027, then $0.10 / $0.50",
+      "cutoff": "Not published",
+      "notes": "The small, fast sibling of MAI-Code-2 and the successor to MAI-Code-1.1-Flash, announced at Ignite on 17 November 2026. It is generally available in GitHub Copilot and in a limited preview in Microsoft Foundry. Figures here come from third-party summaries of the model card it shares with MAI-Code-2, as Microsoft's site could not be fetched.",
+      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=2"
+    },
+    {
+      "name": "MAI-Cyber-2-Flash",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "code",
+        "tools"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "$0.10 / $0.50 per million tokens, as a list price",
+      "cutoff": "Not published",
+      "notes": "A security-specialised model that finds and helps to patch vulnerabilities in code, announced at Ignite on 17 November 2026 as the successor to MAI-Cyber-1-Flash. Developers cannot call it directly: it runs only inside Microsoft's security products, such as its MDASH scanning platform, for verified defenders. Microsoft claims quality comparable to GPT-6 Astra at under 2% of the cost of a task. Figures here are Microsoft's own, taken from secondary coverage.",
+      "source": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"
+    },
+    {
+      "name": "MAI-Image-2.7",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "images",
+        "vision"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "About $35 per 1,000 images, or about $10 for the Flash version",
+      "cutoff": "Not published",
+      "notes": "Microsoft's model for generating images and editing ones you already have, announced at Ignite on 17 November 2026 as the successor to MAI-Image-2.6, in preview in Microsoft Foundry and through partner platforms. Microsoft says it ranks first for image editing on Artificial Analysis. A cheaper, faster Flash version serves high-throughput work. Figures here come from secondary coverage.",
+      "source": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"
+    },
+    {
+      "name": "MAI-Realtime-1",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "audio"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "From $0.01 per minute of audio",
+      "cutoff": "Not published",
+      "notes": "Microsoft's first speech to speech model, for low-latency voice agents, announced at Ignite on 17 November 2026. It hears and answers in one model instead of chaining transcription, a language model and speech synthesis. It is in a limited preview through Microsoft Foundry and MAI Labs, not yet open to everyone. Figures here are Microsoft's own, taken from secondary coverage.",
+      "source": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"
     }
   ]
 }
