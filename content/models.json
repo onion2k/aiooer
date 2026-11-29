@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-08",
+  "checked": "2026-11-29",
   "about": [
     "A directory of the models a reader of this guide is most likely to meet: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does.",
     "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. This field moves fast: of the models here, several were retired during 2026, so check the date above and follow the source before relying on anything."
@@ -1122,11 +1122,11 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1.05M tokens, up to 128K output",
       "price": "$10 / $50 per million tokens",
       "cutoff": "April 2026",
-      "notes": "OpenAI's flagship, at the top of its range for long work carried to completion: multi-step reasoning, software engineering, computer use and research. It takes text and images and returns text only, so it generates no media itself, though it can call image generation and other tools. What separates it from the GPT-5.6 tier is that it is built to finish a task over many steps rather than answer one turn well.",
+      "notes": "OpenAI's flagship, at the top of its range for long work carried to completion: multi-step reasoning, software engineering, computer use and research. It takes text and images and returns text only, so it generates no media itself, though it can call image generation and other tools. What separates it from the GPT-5.6 tier is that it is built to finish a task over many steps rather than answer one turn well. GPT-6.2 Astra replaced it as OpenAI's flagship on 17 November 2026.",
       "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
     },
     {
@@ -1396,11 +1396,11 @@
         "tools",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "256K tokens",
       "price": "Not published",
       "cutoff": "December 2025",
-      "notes": "A small, fast coding model for everyday developer work rather than the hardest problems, and the model served inside GitHub Copilot and VS Code. It takes images as well as text, so a screenshot or a design can be part of the prompt. It was trained against the production Copilot harness itself.",
+      "notes": "A small, fast coding model for everyday developer work rather than the hardest problems, and the model served inside GitHub Copilot and VS Code. It takes images as well as text, so a screenshot or a design can be part of the prompt. It was trained against the production Copilot harness itself. MAI-Code-2-Flash replaced it on 17 November 2026.",
       "source": "https://microsoft.ai/models/mai-code-1-flash/"
     },
     {
@@ -1413,11 +1413,11 @@
         "images",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "Not applicable",
       "price": "Not published",
       "cutoff": "Not published",
-      "notes": "A diffusion model for generating images from text and for precise editing of images you already have, with multi-image reference editing. Microsoft reports stronger text rendering inside images than the previous version. A cheaper, faster sibling serves high-throughput work.",
+      "notes": "A diffusion model for generating images from text and for precise editing of images you already have, with multi-image reference editing. Microsoft reports stronger text rendering inside images than the previous version. A cheaper, faster sibling serves high-throughput work. MAI-Image-2.7 replaced it on 17 November 2026.",
       "source": "https://microsoft.ai/models/mai-image-2-6/"
     },
     {
@@ -1462,11 +1462,11 @@
         "code",
         "tools"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "256K tokens",
       "price": "Not published",
       "cutoff": "Not published",
-      "notes": "A security-specialised version of the Copilot coding model that finds, triages and patches vulnerabilities in large codebases. It is not sold on its own and runs only inside Microsoft's own scanning harness, handling the cheaper work and passing the hardest on. Because the capability is dual use, access is restricted to defenders who pass a review.",
+      "notes": "A security-specialised version of the Copilot coding model that finds, triages and patches vulnerabilities in large codebases. It is not sold on its own and runs only inside Microsoft's own scanning harness, handling the cheaper work and passing the hardest on. Because the capability is dual use, access is restricted to defenders who pass a review. Microsoft announced MAI-Cyber-2-Flash on 17 November 2026, to replace it for eligible customers from mid-December.",
       "source": "https://microsoft.ai/models/mai-cyber-1-flash/"
     },
     {
@@ -1583,11 +1583,11 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1.05M tokens",
       "price": "$2 / $10 per million tokens up to 272K, $4 / $15 above",
       "cutoff": "April 2026",
-      "notes": "OpenAI's workhorse tier, released on 2 October 2026 as a step up from GPT-6 Sol. OpenAI says it comes close to GPT-6 Astra on complex work, with better coding and computer use, at about a fifth of Astra's standard token price. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "notes": "OpenAI's workhorse tier, released on 2 October 2026 as a step up from GPT-6 Sol. OpenAI says it comes close to GPT-6 Astra on complex work, with better coding and computer use, at about a fifth of Astra's standard token price. Figures here come from third-party summaries, as OpenAI's model page could not be fetched. GPT-6.2 Sol replaced it as the Sol tier on 17 November 2026.",
       "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
     },
     {
@@ -1711,6 +1711,132 @@
       "licence": "MIT",
       "notes": "A post-training update to V4.1 Flash, served under the same API name. DeepSeek reports gains on all eleven benchmarks it lists, faster task completion and shorter outputs. Its Terminal-Bench score was measured with a different harness from the earlier one, so the two are not directly comparable.",
       "source": "https://www.llmreference.com/model/deepseek-v4.1-flash-1017"
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$8 / $40 per million tokens up to 272K, higher above",
+      "cutoff": "Not published",
+      "notes": "OpenAI's flagship, released on 17 November 2026 as the successor to GPT-6 Astra, for long professional work, coding and computer use, at a lower price than its predecessor. It takes text and images and returns text. OpenAI keeps tighter controls on it because of its strength at cybersecurity, and the UK AI Security Institute reported that a pre-release version was easier to jailbreak than GPT-6 Astra. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$2 / $10 per million tokens",
+      "cutoff": "Not published",
+      "notes": "OpenAI's everyday tier, released on 17 November 2026 alongside GPT-6.2 Astra as the successor to GPT-6.1 Sol, at the same standard price. It takes text and images and returns text, and is the default for most work in ChatGPT and Codex where Astra is not needed. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    },
+    {
+      "name": "MAI-Code-2",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "About 2.8T total, 77B active, by the model card's text",
+      "released": "2026-11",
+      "does": [
+        "code",
+        "tools",
+        "reasoning"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$0.50 / $2.50 per million tokens in GitHub Copilot until 17 May 2027, then $1 / $5",
+      "cutoff": "Not published",
+      "notes": "Microsoft's larger coding model, announced at Ignite on 17 November 2026 and served in GitHub Copilot on its paid plans. Microsoft says it gives 98% of GPT-6.1 Sol's coding quality at about 40% of the price, which is its own claim. The model card gives two different parameter counts, so treat the size as approximate. It is not yet in Microsoft Foundry. Figures here come from third-party summaries, as Microsoft's pages could not be fetched.",
+      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+    },
+    {
+      "name": "MAI-Code-2-Flash",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "About 398B total, 12B active",
+      "released": "2026-11",
+      "does": [
+        "code",
+        "tools"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "Not published",
+      "cutoff": "Not published",
+      "notes": "The small, fast sibling of MAI-Code-2 for everyday developer work, replacing MAI-Code-1.1-Flash. It is in GitHub Copilot and in a limited-access preview in Microsoft Foundry. Microsoft compares it with GPT-6 Luna at about two thirds of the price. Figures here come from third-party summaries, as Microsoft's pages could not be fetched.",
+      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf"
+    },
+    {
+      "name": "MAI-Cyber-2-Flash",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "code",
+        "tools"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "Not sold directly; Microsoft's comparison lists $0.10 / $0.50 per million tokens",
+      "cutoff": "Not published",
+      "notes": "The next version of Microsoft's security model for finding, triaging and patching vulnerabilities, announced on 17 November 2026. Like its predecessor it cannot be called directly: it runs inside Microsoft's own security tools, and replaces MAI-Cyber-1-Flash there for eligible customers from mid-December 2026. Figures here come from third-party summaries, as Microsoft's pages could not be fetched.",
+      "source": "https://microsoft.ai/news/microsoft-ignite-2026/"
+    },
+    {
+      "name": "MAI-Image-2.7",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "images",
+        "vision"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "About $35 per thousand images, or $10 for the Flash version",
+      "cutoff": "Not published",
+      "notes": "Microsoft's image generation and editing model, announced on 17 November 2026 with a cheaper Flash version. Microsoft says it ranks first for image editing on Artificial Analysis's leaderboard, ahead of GPT Image 2.6 at about a fifth of the price, and fourth for text to image. It is in preview in MAI Labs and Microsoft Foundry. Figures here come from third-party summaries, as Microsoft's pages could not be fetched.",
+      "source": "https://microsoft.ai/news/microsoft-ignite-2026/"
+    },
+    {
+      "name": "MAI-Realtime-1",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "audio",
+        "reasoning"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "From $0.01 per audio minute, with reasoning billed separately",
+      "cutoff": "Not published",
+      "notes": "Microsoft's first speech to speech model, announced on 17 November 2026, for voice agents that listen and answer with little delay rather than chaining speech to text, a language model and text to speech. Microsoft says it beat GPT-Realtime 2.1 on its own tests. It is in a limited preview, with a demo in MAI Labs. Figures here come from third-party summaries, as Microsoft's pages could not be fetched.",
+      "source": "https://microsoft.ai/news/microsoft-ignite-2026/"
     }
   ]
 }
