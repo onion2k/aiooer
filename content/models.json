@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-08",
+  "checked": "2026-12-06",
   "about": [
     "A directory of the models a reader of this guide is most likely to meet: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does.",
     "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. This field moves fast: of the models here, several were retired during 2026, so check the date above and follow the source before relying on anything."
@@ -1711,6 +1711,22 @@
       "licence": "MIT",
       "notes": "A post-training update to V4.1 Flash, served under the same API name. DeepSeek reports gains on all eleven benchmarks it lists, faster task completion and shorter outputs. Its Terminal-Bench score was measured with a different harness from the earlier one, so the two are not directly comparable.",
       "source": "https://www.llmreference.com/model/deepseek-v4.1-flash-1017"
+    },
+    {
+      "name": "MAI-Transcribe-2.5",
+      "provider": "Microsoft",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "audio"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "$0.10 an hour of audio",
+      "cutoff": "Not published",
+      "notes": "A faster successor to MAI-Transcribe-2 for recorded audio, in public preview, so its behaviour, limits and terms may change before it is generally available. It covers sixty-five languages and takes up to ten thousand keywords to bias towards, and Microsoft says it transcribes an hour of audio in under six seconds and makes a third as many speaker errors in busy meetings. Live transcription is a separate streaming model. The figures are Microsoft's own, read here from search summaries because its page could not be fetched.",
+      "source": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
     }
   ]
 }
