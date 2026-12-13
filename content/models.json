@@ -6,6 +6,26 @@
   ],
   "models": [
     {
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1M tokens, up to 128K output",
+      "price": "$8 / $40 per million tokens",
+      "cutoff": "June 2026",
+      "notes": "The top of Anthropic's range, released on 9 November 2026 as the successor to Fable 5.1 and a fifth cheaper than it. It is for demanding reasoning and agent sessions that run for hours; Anthropic's own advice is to start with Opus 5.5 and move here only when that model at higher effort still falls short. Thinking is adaptive and always on, forced tool use is refused, and a request that edits earlier turns of a conversation now fails rather than quietly losing the model's reasoning. Claude Mythos 5.2 is the same model without some safeguards, offered only to organisations Anthropic has verified.",
+      "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+    },
+    {
       "name": "Claude Fable 5.1",
       "provider": "Anthropic",
       "access": "hosted",
@@ -1534,6 +1554,23 @@
       "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
     },
     {
+      "name": "GPT Image 2.6",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "images",
+        "vision"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "$5 per million text-input tokens, $8 per million image-input tokens, $30 per million image-output tokens",
+      "cutoff": "Not published",
+      "notes": "OpenAI's image generation and editing model, released on 4 November 2026 as ChatGPT Images 2.6 in ChatGPT, Codex and the API, at the prices of GPT Image 2.5. It is faster than that model, makes animated GIFs, and lets someone using ChatGPT save reference images to use again. The API keeps the two variants: Flare for fast, everyday generation, and Sunburst for slower, more precise work. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
+    },
+    {
       "name": "GPT Image 2.5",
       "provider": "OpenAI",
       "access": "hosted",
@@ -1543,7 +1580,7 @@
         "images",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "400K tokens",
       "price": "$5 per million text-input tokens, $8 per million image-input tokens, $30 per million image-output tokens",
       "cutoff": "Not published",
@@ -1611,6 +1648,26 @@
       "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
     },
     {
+      "name": "GPT-6 Cyber",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$20 / $100 per million tokens",
+      "cutoff": "Not published",
+      "notes": "OpenAI's security model, released on 5 November 2026 for finding and validating vulnerabilities and developing fixes within an authorised scope. It is not generally available: it is offered through the API and Codex only to vetted customers of Daybreak, OpenAI's trusted-access programme for cyber work, at twice the price of GPT-6 Astra. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-cyber"
+    },
+    {
       "name": "MiMo-V2.6-Flash",
       "provider": "Xiaomi",
       "access": "open",
@@ -1674,6 +1731,25 @@
       "cutoff": "Not published",
       "notes": "Meta's first closed frontier model, aimed at agent work. It is offered through Meta's Model API and its Muse Code product, and carries memory across conversations and a habit of asking before consequential actions. A larger sibling, Muse Wonder Full, is limited to Muse Code subscribers and is not in the API. The benchmark claims so far are Meta's own.",
       "source": "https://letsdatascience.com/news/meta-launches-muse-wonder-and-muse-wonder-full-for-agentic-t-41113cca"
+    },
+    {
+      "name": "Muse Ember",
+      "provider": "Meta",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-11",
+      "does": [
+        "chat",
+        "tools",
+        "vision",
+        "audio"
+      ],
+      "status": "current",
+      "context": "1M tokens",
+      "price": "$0.10 / $0.50 per million tokens up to 200K, higher above",
+      "cutoff": "Not published",
+      "notes": "Meta's smallest and cheapest model, released on 9 November 2026 through its Model API and Muse Code. It is built for the repeated work inside an agent, such as tool calls, routing and reading documents, and is meant to sit under Muse Wonder, which plans while this one carries out. It reads text, images, audio and video and answers in text. Meta has released no weights and no parameter count, and the benchmark claims so far are its own. Figures here come from third-party summaries, as Meta's announcement could not be fetched.",
+      "source": "https://research.meta.ai/blog/muse-ember"
     },
     {
       "name": "Grok Voice 3.0",
