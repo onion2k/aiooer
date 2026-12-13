@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "about": [
     "A directory of the models a reader of this guide is most likely to meet: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does.",
     "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. This field moves fast: of the models here, several were retired during 2026, so check the date above and follow the source before relying on anything."
@@ -1744,11 +1744,11 @@
         "vision",
         "audio"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1M tokens",
       "price": "$0.10 / $0.50 per million tokens up to 200K, higher above",
       "cutoff": "Not published",
-      "notes": "Meta's smallest and cheapest model, released on 9 November 2026 through its Model API and Muse Code. It is built for the repeated work inside an agent, such as tool calls, routing and reading documents, and is meant to sit under Muse Wonder, which plans while this one carries out. It reads text, images, audio and video and answers in text. Meta has released no weights and no parameter count, and the benchmark claims so far are its own. Figures here come from third-party summaries, as Meta's announcement could not be fetched.",
+      "notes": "Meta's smallest and cheapest model, released on 9 November 2026 through its Model API and Muse Code. It is built for the repeated work inside an agent, such as tool calls, routing and reading documents, and is meant to sit under Muse Wonder, which plans while this one carries out. It reads text, images, audio and video and answers in text. Meta has released no weights and no parameter count, and the benchmark claims so far are its own. Figures here come from third-party summaries, as Meta's announcement could not be fetched. Muse Ember 1.1 replaced it on 8 December 2026.",
       "source": "https://research.meta.ai/blog/muse-ember"
     },
     {
@@ -1789,26 +1789,6 @@
       "source": "https://www.llmreference.com/model/deepseek-v4.1-flash-1017"
     },
     {
-      "name": "Claude Fable 5.2",
-      "provider": "Anthropic",
-      "access": "hosted",
-      "size": "Not published",
-      "released": "2026-11",
-      "does": [
-        "chat",
-        "reasoning",
-        "tools",
-        "code",
-        "vision"
-      ],
-      "status": "current",
-      "context": "1M tokens, up to 128K output",
-      "price": "$8 / $40 per million tokens",
-      "cutoff": "June 2026",
-      "notes": "The top of Anthropic's range, released on 9 November 2026 as the successor to Fable 5.1 at a fifth less per token. It is built for demanding reasoning and long-horizon agentic work: agent sessions that run for hours, and research carried through to a finished document. Its thinking is adaptive and always on. Anthropic's advice is to start with Opus 5.5 and move here only when that model at higher effort still falls short. Claude Mythos 5.2 is the same model with the same specifications and price, offered only to organisations Anthropic has verified.",
-      "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
-    },
-    {
       "name": "GPT-6.2 Astra",
       "provider": "OpenAI",
       "access": "hosted",
@@ -1821,11 +1801,11 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1.05M tokens, up to 128K output",
       "price": "$8 / $40 per million tokens up to 272K, $16 / $60 above",
       "cutoff": "May 2026",
-      "notes": "OpenAI's flagship for complex professional work, released on 17 November 2026 as the successor to GPT-6 Astra, nearly two months after OpenAI withdrew an earlier update to strengthen its safeguards. OpenAI reports gains over GPT-6 Astra while using fewer output tokens; one independent index found its coding-agent score flat against its predecessor, and early reviewers said it sometimes stopped too soon on real builds. The price, window and cutoff here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "notes": "OpenAI's flagship for complex professional work, released on 17 November 2026 as the successor to GPT-6 Astra, nearly two months after OpenAI withdrew an earlier update to strengthen its safeguards. OpenAI reports gains over GPT-6 Astra while using fewer output tokens; one independent index found its coding-agent score flat against its predecessor, and early reviewers said it sometimes stopped too soon on real builds. The price, window and cutoff here come from third-party summaries, as OpenAI's model page could not be fetched. GPT-6.3 Astra replaced it as OpenAI's flagship on 11 December 2026.",
       "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
     },
     {
@@ -1964,6 +1944,49 @@
       "cutoff": "Not published",
       "notes": "A faster successor to MAI-Transcribe-2 for recorded audio, in public preview, so its behaviour, limits and terms may change before it is generally available. It covers sixty-five languages and takes up to ten thousand keywords to bias towards, and Microsoft says it transcribes an hour of audio in under six seconds and makes a third as many speaker errors in busy meetings. Live transcription is a separate streaming model. The figures are Microsoft's own, read here from search summaries because its page could not be fetched.",
       "source": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision",
+        "audio",
+        "video"
+      ],
+      "status": "current",
+      "context": "1.05M tokens, up to 128K output",
+      "price": "$8 / $40 per million tokens up to 272K, $16 / $60 above",
+      "cutoff": "May 2026",
+      "notes": "OpenAI's flagship from 11 December 2026, which OpenAI presents as a turn towards more general models after GPT-6.2. It is the first in the line to take audio and video in natively, and adds a persistent mode in Codex and the Responses API that lets it work on one problem for up to 24 hours. Prices are unchanged from GPT-6.2 Astra. Figures here come from third-party summaries, as OpenAI's model page could not be fetched, and the performance claims so far are OpenAI's own.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    },
+    {
+      "name": "Muse Ember 1.1",
+      "provider": "Meta",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision",
+        "audio"
+      ],
+      "status": "current",
+      "context": "1M tokens, up to 512K output",
+      "price": "$0.07 / $0.35 per million tokens",
+      "cutoff": "Not published",
+      "notes": "Meta's small, cheap model for high-volume agent work, released on 8 December 2026 as the successor to Muse Ember. It reads text, images, video, documents and audio and answers in text, with tool calling and structured output. It is offered through Meta's Model API, Muse Code and several gateways, with no weights to download. Price and figures come from third-party listings, not from Meta.",
+      "source": "https://www.llmreference.com/model/muse-ember-1.1"
     }
   ]
 }
