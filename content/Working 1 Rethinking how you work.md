@@ -12,6 +12,14 @@ Consider a game that would take several evenings to write. Before giving up the 
 
 If an AI can produce a playable version in an hour, the decision changes. You can try several ideas, discard most of them and spend the evenings on the one you kept playing after the trial was over.
 
+### How to use this module
+
+Suppose a visitor to a games site cannot find a game played yesterday. You could direct an assistant through adding a search box, adjusting the layout and writing a test. All three changes could be successful and the visitor could still be stuck. They remember a picture. The search box needs a title.
+
+Give an agent the problem, access to the site and a way to try its work. It can investigate what visitors see, suggest a way forward, build a local version and try the journey for itself. You still have to settle what the site may remember about a visitor and judge whether somebody who has forgotten the name can now find the game.
+
+[The checklist](file/c03b8f42-9e1a) follows five stages. Establish a shared understanding, agree the approach, enable the agent to work independently, exercise judgement and preserve what matters. A short job can go through all five in one conversation. On a longer job a discovery during testing may take you back to the original question.
+
 ### What part 1 gives you
 
 There are three decisions here. Should you try the idea? What would constitute a fair trial? Having got an answer, should you spend any more time on it? They used to be much the same decision for a small piece of software. It often took most of the work of building it to find out whether you wanted it. Separating them changes which projects are worth starting and how many deserve finishing.
@@ -43,8 +51,8 @@ For a single move the third approach is attractive. If the image browser already
 
 A request to "review these pictures" invites the model to pass judgement on them. Sometimes the most valuable thing an agent can do is put the evidence in a form in which a person can exercise much better judgement in the same time. Try the following in a project with local sample data.
 
-```prompt
-Read the code that displays the game cards. Find out how the pictures are cropped at the two common card sizes. Describe the simplest way to compare the whole collection at both sizes on this machine.
+```brief
+Produce a local view in which a reviewer can compare every game picture at the two sizes used by the site. Use the actual cropping rules. Choose the simplest way to do it and check the result against the site.
 
 This is for a single review. Leave the originals and the live site alone. Each picture needs to be traceable to its file. Account for every entry, including the ones whose pictures fail to load.
 ```
@@ -130,7 +138,7 @@ The equivalent decision comes up in business software. An AI can produce a convi
 
 ### A brief for an experiment
 
-```prompt
+```brief
 The decision is whether to keep wind as something the player has to infer. Build one bend with a repeatable change of wind. Include a way to show its direction explicitly without changing the physics. Make it possible to restart at once.
 
 Demonstrate a run that gets round the bend and one that misses it. Leave scoring, menus and further levels until after the trial. Say which conclusions require somebody to play it.
@@ -179,7 +187,7 @@ Time already spent has gone whichever choice you make. A nearly finished game ca
 
 Pick an unfinished project. Before opening the editor, complete the sentence "Someone using this for the first time should be able to ...".
 
-Ask the AI to attempt that task with only the information available to a newcomer. Have it identify the first obstacle, fix it and start again. When it reports success, try the task yourself. If the newcomer can now complete it, decide whether the work is ready to share. Keep any new ambitions for a separate decision.
+Give the agent that sentence, a working copy and the means to try the job. Leave it free to find and remove obstacles until it can demonstrate the whole journey. Reserve the decision to share the result. When it comes back, try the journey yourself. Did it solve the original problem? Which decisions, if any, needed you?
 
 ### Deep dive (optional): what to keep from a failed experiment
 

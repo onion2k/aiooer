@@ -123,12 +123,12 @@ There are three different sorts of information here. The purpose helps the agent
 
 Resist the temptation to put a copy of the full controls table in the instructions as well as the design note and the tests. When the meaning of Touch changes somebody has to find all three copies. One short example may be worth the risk of repetition if it prevents a frequent error. Prefer a link for the rest.
 
-### A maintenance request
+### Making the handover part of the job
 
-```prompt
+```brief
 Review the decisions made in this conversation. Which would change the work of a competent person starting a different task in this project next week?
 
-Propose a small update to the project instructions. For each addition explain what recurring mistake it would prevent. Flag contradictions with existing guidance. Put temporary progress in the handover and behaviour that can be checked automatically in a test. Show the proposed changes before editing shared instructions.
+Leave the project ready for the next contributor. Keep durable decisions in the project guidance, temporary progress in the handover and repeatable checks in the tests. Update the guidance where the team has authorised you to maintain it. Flag contradictions and refer changes to shared policy to the owner.
 ```
 
 A useful answer can be "none". If the only discovery was that a record was wrong and the record has been corrected, the project already contains the result. If the discovery was that a record can be wrong in a way the importer ought to reject every time, improve the importer. A line in a Markdown file asking every future agent to remember to check the record manually is a poor substitute.
@@ -200,12 +200,12 @@ Cost, elapsed time and the use of your own attention can move in different direc
 
 ### A brief for the coordinating model
 
-```prompt
-Keep responsibility for the plan, the interpretation of the controls and the final review. Use smaller subagents for independent investigations if that will help. Start with the agreed cases before dividing the catalogue.
+```brief
+Establish which games a visitor can finish using touch alone. You own the investigation, the accuracy of the catalogue and the final browser check. Use smaller agents for independent investigations if useful.
 
-Give each agent a distinct set of game identifiers. For each game return the control requirement, where it was observed and any uncertainty. Flag a conflict rather than guessing. Leave the shared catalogue unchanged during the investigation.
+Every game needs an identifiable source for its controls or an explicit unknown. Preserve the distinction between a choice of devices and a requirement for both. Work locally and keep the published catalogue untouched.
 
-Reconcile the returned identifiers with the original list. Resolve conflicting interpretations once, apply the decisions consistently, then demonstrate the result in the browser. Report which games could not be tried.
+Deliver a reconciled local catalogue, a demonstration of the visitor journey and any unresolved cases. Bring back conflicting evidence if it would change the rule that decides which games qualify.
 ```
 
 There is a reason to give the coordinating agent the only edit of the shared list in this example. It is very easy to combine two sets of observations. It takes more care to combine three simultaneous changes to the order and structure of one file. When the work is on independent components, the balance can go the other way. Give each agent a separate working copy, agree the interface first and test the combination. Two components that pass their own checks can still disagree about what a missing value means.
@@ -222,31 +222,39 @@ Run a modest comparison before making a standing policy. Give each arrangement t
 
 ## 5. A project from first conversation to handover
 
-**In plain terms.** Use the stages of the work to decide what to ask next. When the important uncertainty changes, change the way you work with the agent. **Who should read it:** anyone who wants to try the approach on a whole project.
+**In plain terms.** Give the agent a result it can work towards and the means to find out whether it is getting there. Spend your attention on the decisions that need you. **Who should read it:** anyone using [the checklist](file/c03b8f42-9e1a) on a whole project.
 
-### The first hour of the showcase
+### Establish shared understanding
 
-Begin with the complaint from [part 2](file/c03b8f42-9e12). A returning visitor remembers a picture and cannot find the game. Ask the AI to look up how the site orders the games, how pictures are cropped and which information is available about controls. Keep the discussion open until you know which visitor you mean. If the site serves a shared tablet, record the decision about history.
+A returning visitor remembers the picture of a game played yesterday and has forgotten the name. The site already has a search box. A perfectly executed improvement to search could leave the visitor stranded.
 
-Ask for alternatives before showing the one you favour. Choose two that disagree about something important. A gallery and a search box assume different things about what the visitor remembers. Two galleries with different corner treatments tell you very little about that question. Use the same six records in each. Keep the pictures awkward and the titles real enough to recognise.
+The agent can inspect the catalogue, the pictures and the way people get back to the list. A conversation with the site owner establishes that several people share the tablet. They should be able to recognise games without the site keeping a record of what somebody else played. That decision rules out an automatic history. It leaves the design open.
 
-Now stop discussing. Open the two examples on the intended device. Find a remembered game, then find a new one you can play. If neither design helps with the second task, try adding the controls to the cards before commissioning a full filtering system. Record which result led you to the change.
+### Agree the approach
 
-### Once the direction is agreed
+Suppose the agent proposes a gallery and a way of seeing the controls before opening a game. The owner is unsure whether the pictures will be distinctive enough. An early comparison of the same six games at tablet size is worth seeing. The owner can decide whether recognition is promising before the agent applies the design to the entire collection.
 
-Set the goal and give the agent room to improve the result. Ask it to exercise the awkward journey all the way through a game and back to the list. Keep a fixed example of what should be visible after returning. Make a separate decision about what the site should do if a game has no record of its controls.
+Agree what a finished visit looks like. Someone who has saved nothing can recognise a game from its picture, establish whether they can play it, play a round and return to the same place. Existing links must keep working. The agent can change the local site, choose a layout and improve the wording. The owner keeps the decisions about retaining information and publishing.
 
-If the check fails repeatedly, look at what the last attempt established. A third repair is worthwhile if the second located the first wrong result. If each attempt simply puts more information on an already crowded card, try a different design on a copy. The question has changed from how to fix a fault to how much the visitor needs to see at once.
+### Enable autonomous execution
 
-### Before handing it over
+Give the agent the working catalogue, local preview, browser and existing checks. From this point it owns the implementation and verification. It can compare crops with the originals, use smaller agents to investigate individual games and check the combined result itself. The visitor's journey supplies the test of how the pieces fit together.
 
-Ask for a demonstration of the journey that prompted the work. Have someone who does not know the design try it. Ask a colleague where to change the definition of a touch game. Have the agent record why the site avoids inferring controls from screen width, remove temporary comparison controls and run the checks again. Make the decision to publish separately.
+On the first attempt, returning from River restores the Touch label but shows the full catalogue. The agent has enough evidence to reproduce that failure, repair it and check the return journey again. A report followed by a wait for permission to try each repair would add very little. [Part 6](file/c03b8f42-9e16) follows the investigation in detail.
 
-The most useful question at the end is easily overlooked. Can a visitor now get back to a game whose name they have forgotten? A month spent adding excellent filters might leave that complaint entirely unanswered.
+### Exercise judgement
+
+Now the agent discovers that one game starts by touch but requires arrow keys after the first level. The game's instructions describe it as touch enabled. If the agreed promise is that a visitor can finish a round, the agent already has the answer. It should exclude that game from Touch and explain the discrepancy. If the owner has also promised to reproduce the supplied descriptions exactly, the agent has uncovered a conflict. Bring that example back with a recommendation. Work on unaffected games can continue.
+
+Try the result with someone who remembers the picture. The agent can show that the file is present and the link works. The visitor can tell you that the new crop removes the red boat, the one thing they remember. Give that observation to the agent and leave it to choose and check a better crop. The owner judges the new result against the reason for commissioning the work.
+
+### Preserve what matters
+
+The useful legacy is a test of the return journey, the reason for avoiding a shared history and the rule for admitting a game to Touch. The agent can leave those in the project while removing experimental layouts and running the final checks. A colleague should be able to add the next game without reconstructing the discussion. The owner can then decide whether to publish.
 
 ### Try it yourself
 
-At the end of a piece of work, ask the AI to update the project instructions with what a future session will need. Review the change. When you next change topic, ask the new conversation to read the project and explain one important decision, where the relevant code lives and how it would verify a change. See what you have to explain again. That's a good candidate for the next edit.
+Delegate one job that usually needs several rounds of instructions. Agree the outcome, boundaries and evidence together. At the end, look at every point where the work came back to you. Which needed your judgement? Which could the agent have resolved with a fact, a tool or a check it lacked? Make one of those available before the next job.
 
 ### Where to go next
 

@@ -138,7 +138,7 @@ A model that agrees too readily with the position suggested by the user is often
 
 Try an exchange that obliges both proposals to meet the same test.
 
-```prompt
+```brief
 Compare search with a gallery for two visitors. One knows the exact title. The other remembers only a red boat in a river. Describe the steps each would take with each design. Identify the case where your preferred design does worst. Leave the files as they are.
 ```
 
@@ -161,6 +161,12 @@ There is a practical consequence for long discussions. When the reason matters, 
 ## 4. Know when to move on
 
 **In plain terms.** End the conversation with a decision about the next step. Leave room for the work itself to answer some questions. **Who should read it:** anyone who's spent a long time discussing a detail that would be easy to try.
+
+### Decide what still needs a conversation
+
+The useful test of shared understanding is whether the agent can handle a case you did not discuss. In the tablet example a visitor removes a title from the saved list. Should it disappear from the gallery too? If the agent understands that the gallery lets anyone rediscover a game, it has enough information to keep the title there. If it proposes deleting the game, go back to what the two lists mean.
+
+Now imagine the agent discovers a way to recognise visitors across devices. The team explicitly limited the work to a shared tablet. That decision remains yours. Give the agent room to settle the first question and a reason to bring the second one back. This is how a conversation saves interruptions later.
 
 ### Read the conversation back as a short brief
 
@@ -192,9 +198,9 @@ A good reason to end a discussion is that the next disagreement can be settled m
 
 ### Try it yourself
 
-Give the AI an idea in two sentences. Ask it to read whatever already exists, without editing it, and ask you one question at a time. After three answers, ask for a short account of what you've agreed, what it has inferred and what you can only settle by trying it.
+Describe a recent complaint in two sentences. Give the agent access to the current work and leave it to establish the facts. Discuss the choice that would make the greatest difference to the result. Let it challenge the proposed solution.
 
-Compare that account with your original two sentences. Correct one inference. Pick one uncertainty to leave open and ask for a plan that lets you see the effect of that choice early. [Part 3](file/c03b8f42-9e13) takes it from there.
+Ask the agent to describe the outcome, a case it can resolve independently and a decision it would bring back. If its account surprises you, look for the missing fact or disagreement. When you can both recognise success, [part 3](file/c03b8f42-9e13) shows how to agree the approach.
 
 ## Say it two ways
 

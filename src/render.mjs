@@ -1,7 +1,7 @@
 // Draws a part's blocks as HTML: paragraphs, lists, tables, code, and the
 // course's own devices. Each device gets one fixed markup shape here, so the
 // stylesheet and the accessibility checks can rely on it everywhere it
-// appears. The deep dives are the one interactive part; their open state is
+// appears. The open state of deep dives is
 // wired to the page's logic through {{dd.<key>}} holes.
 
 import { renderInline, plainText, esc, smartPlain, unescapeEntities } from './inline.mjs';
@@ -109,14 +109,26 @@ const CODE_LABELS = {
   python: 'Python code',
   json: 'JSON',
   prompt: 'Prompt',
+  brief: 'Brief',
   file: 'File',
   names: 'Model names',
 };
 // A prompt, and a file of instructions such as AGENTS.md, are prose: they wrap
 // like prose, so no one scrolls sideways to read a sentence.
-const PROSE = new Set(['prompt', 'file']);
+const PROSE = new Set(['prompt', 'brief', 'file']);
+
+// An assignment's first line names the outcome. Only the brief is copied.
+function renderAssignment(text) {
+  const [title, ...paragraphs] = text.trim().split(/\n\n+/);
+  if (!title || !paragraphs.length) throw new Error('An assignment needs a title and a brief');
+  return `<details class="assignment"><summary>${esc(title)}</summary>
+    <div class="assignment-body"><div class="brief">${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <button type="button" class="btn-line" hidden>Copy brief<span class="sr-only"> for ${esc(title)}</span></button> <span role="status"></span></div>
+  </details>`;
+}
 
 function renderCode(block) {
+  if (block.lang === 'assignment') return renderAssignment(block.text);
   if (block.lang && !CODE_LABELS[block.lang]) throw new Error(`No label for a code block in "${block.lang}"`);
   const body = block.lang === 'python' ? highlightPython(block.text) : esc(block.text);
   const label = block.lang ? CODE_LABELS[block.lang] : 'Formula';

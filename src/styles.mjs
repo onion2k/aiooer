@@ -299,6 +299,12 @@ ${swatches()}
 .prose-list > .task{list-style:none;padding-left:0}
 .task label{display:flex;gap:0.65em;cursor:pointer}
 .task input{flex:none;width:44px;height:44px;margin:0;cursor:pointer;accent-color:var(--link)}
+.assignment{max-width:var(--measure);margin:0 0 var(--para);border:var(--bw) solid var(--edge)}
+.assignment summary{cursor:pointer;min-height:44px;padding:0.7em;color:var(--link);font-weight:700}
+.assignment summary:hover{text-decoration:underline}
+.assignment:not([open]) .assignment-body{display:none}
+.assignment-body{background:var(--sunk);padding:1em}
+.assignment-body .btn-line[hidden]{display:none}
 .article strong{font-weight:800}
 /* A code span is kept whole and its spaces kept, since a leading space can
    be the point. A long one with no spaces, which the renderer marks, may

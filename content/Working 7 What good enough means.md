@@ -63,9 +63,13 @@ A short life doesn't guarantee a cheap mistake. A script that deletes the only c
 
 **In plain terms.** Give the AI enough information to judge which work is worth doing. A one-off job can be quite rough around the edges. The parts that protect other people's work may need to be exact from the beginning. **Who should read it:** anyone asking an assistant for software.
 
+### What the agent owns at the end
+
+A brief is useful when the agent can tell how far to take the work. In the first job the result is a trustworthy list. In the second it is a demonstration that lets somebody decide whether the proposed process works. In the third it is a change another engineer can operate and maintain. Read each brief as an alternative starting point. You could finish the first job without ever having a reason to commission the other two.
+
 ### A personal investigation
 
-```prompt
+```brief
 On this local copy, list games whose preview picture you cannot find. Print the game, the path checked and the reason. Leave the collection alone. Check the totals against the number of catalogue entries. This is for a single review today.
 ```
 
@@ -75,7 +79,7 @@ There is a cheaper alternative still. The agent may be able to use an existing c
 
 ### A prototype for a team
 
-```prompt
+```brief
 Use the sample catalogue to show the people who maintain the site how a review of missing pictures might work. Give them examples of a missing file, an unreadable one and a working one. Let them try correcting a reference in a temporary copy and repeating the check. Do not connect the prototype to publishing.
 ```
 
@@ -85,7 +89,7 @@ The danger comes at the demonstration. Someone asks to use the prototype on the 
 
 ### A maintained service
 
-```prompt
+```brief
 Add the agreed picture checks to the existing publishing process. Follow the project's conventions for reporting failures. Keep a distinction between a missing picture and an incomplete check. Show what happens if the entire picture store becomes unavailable halfway through.
 
 Give the team a way to inspect the proposed change before it affects the live catalogue. Demonstrate a failed run, a repeat run and restoration of the previous good catalogue using test data. Record who needs to act on the report. Leave deployment to the release owner.
@@ -208,9 +212,9 @@ If the answer is no, decide what to improve first. Adding a test, making a decis
 
 ### Try it yourself
 
-Find something you built for yourself that someone else now uses. Ask the AI to write down what it assumes about your machine, your data and the things you do by hand when it fails. Circle the assumptions the other person can't reasonably be expected to know.
+Find something you built for yourself that someone else now uses. Agree what that person should be able to do unaided. Give the agent the task of preparing a handover, including a trial from a clean starting point, a way to recognise failure and the minimum instructions needed to recover.
 
-Pick one. Turn it into a check, an explanation or a change to the software. Ask the other person to use it without you there. Where did they need you?
+Let the other person try it without you there. Where did they need you? Decide whether the missing knowledge belongs in a check, in the software or in a short explanation. Have the agent close that gap and repeat the trial.
 
 ### Deep dive (optional): what to review now
 

@@ -77,8 +77,8 @@ Planning can also expose a dependency that is invisible in a list of files. The 
 
 There are costs. A highly detailed plan takes time to inspect. It can make an early guess look like an agreed requirement. The model may follow an obsolete instruction faithfully even after finding a better route. Ask it to label the points at which new evidence would change the plan.
 
-```prompt
-Give a short plan for the catalogue change. For each step say what it will establish and which later work depends on it. Identify the first thing a visitor can try. List any decision that would be expensive to reverse. Stop before making changes.
+```brief
+Investigate how a visitor using touch alone could find a game they can finish. Recommend a plan that lets someone try the important choice early. Explain any assumption that would make you change course. Leave implementation until the direction is agreed.
 ```
 
 If the answer is a dozen implementation steps, ask which three you need to decide anything about. Let the agent keep its own working list for the rest.
@@ -160,15 +160,21 @@ Agree the answer to a very small case by hand. Here is a catalogue in its origin
 
 A simple test for the presence of the word "touch" fails on Bridge. The example has identified a distinction the brief did not express. The team may decide it never intends to list games requiring two devices. If so, make that an explicit condition on the data and have the catalogue reject such an entry with an explanation.
 
-```prompt
-Work on the local version. Use the five agreed examples. With Touch selected the titles should be River and Harbour, in that order. Clearing it should restore all five in their original order. Repeat the sequence twice, then try it with the keyboard.
+```brief
+Make the local catalogue reliable for visitors using touch alone. With Touch selected, River and Harbour should appear in that order, including after returning from a game. Clearing the filter should restore all five titles. The same journeys must work from the keyboard.
 
 You may change the catalogue display and its tests. Keep the example answers fixed. Leave the game code, published data and deployment alone. If the data cannot express the distinction between River and Bridge, show the problem before changing the format.
 
-Report the failing case, the change and the checks run. Stop if the same failure survives two different attempts and explain what each attempt ruled out.
+Choose the implementation and keep testing and correcting it until you can demonstrate both journeys. Report any gap in the checks. If two different attempts leave the same failure, explain what each ruled out and where you need a decision.
 ```
 
 There is a reason for specifying two different attempts. Repeating the same command after a delayed service starts can be sensible. Repeating it after a wrong answer on fixed data usually adds no information. The limit is an example for a small job. Use elapsed time, cost or the need for a decision where those are better measures.
+
+### What agreement gives the agent permission to change
+
+A plan to label each card may assume the control information fits beside the title. On a narrow screen the agent discovers the label obscures the picture. If the goal is to keep both visible, it can move the label, try the result and keep the better arrangement. Waiting for permission to move it would put you back in charge of the layout a line at a time.
+
+The same investigation might establish that the only way to label half the catalogue is to guess. That alters the promise to visitors. The agent should show an affected game, explain the choice and recommend what to do with the uncertain cases. Meanwhile it can finish the work on the known ones. Agree which decisions are settled, which choices belong to the agent and which findings would reopen the plan.
 
 ### Read the sequence of attempts
 
@@ -188,7 +194,7 @@ Keep some examples out of the working conversation. At the end try an entry with
 
 ### Try it yourself
 
-Write down your preferred solution privately. Ask for a plan with an early demonstration and a final check. Introduce your solution and ask the AI to compare both against the same examples. Agree what it can change. Ask it to stop if it needs to change the goal, loses access to the check or makes two attempts with no improvement.
+Keep your preferred solution to one side while the agent proposes a plan. Compare the two on the same awkward example. Agree what the agent can change and give it the whole job, including verification. When it returns, identify a decision it made differently from you. Did that difference affect the result?
 
 ### Deep dive (optional): when the slope points the wrong way
 

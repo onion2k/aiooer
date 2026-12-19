@@ -62,21 +62,21 @@ function partHero(part) {
 }
 
 function partArticle(part, parts) {
-  const content = part.sections
+  // Leave Reset beside the last checklist item, before any reference material.
+  const lastTask = part.sections.findLast((s) =>
+    s.blocks.some((b) => b.type === 'list' && b.items.some((i) => i.task)),
+  );
+  const reset = '<form id="task-list"><button type="reset" class="btn-line">Reset checklist</button></form>';
+  return part.sections
     .map(
       (s) =>
         `<section class="sec sec-${s.kind}">${sectionHeading(s)}${renderBlocks(s.blocks, {
           parts,
           sectionKind: s.kind,
           headingId: s.id,
-        })}</section>`,
+        })}${s === lastTask ? reset : ''}</section>`,
     )
     .join('');
-  const hasTasks = part.sections.some((s) => s.blocks.some((b) => b.type === 'list' && b.items.some((i) => i.task)));
-  // Keep sections directly inside the article for the contents navigation.
-  return hasTasks
-    ? `${content}<form id="task-list"><button type="reset" class="btn-line">Reset checklist</button></form>`
-    : content;
 }
 
 // The part's number, set huge in the three left columns above the contents,

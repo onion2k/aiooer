@@ -236,6 +236,30 @@
   window.addEventListener('resize', followSoon);
   follow();
 
+  // Native disclosures keep the examples readable without script or clipboard access.
+  document.querySelectorAll('.assignment').forEach(function (example) {
+    example.addEventListener('toggle', followSoon);
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var button = example.querySelector('button');
+    var status = example.querySelector('[role="status"]');
+    button.hidden = false;
+    button.addEventListener('click', async function () {
+      status.textContent = '';
+      try {
+        var paragraphs = Array.from(example.querySelectorAll('.brief p'), function (p) {
+          return p.textContent;
+        });
+        await navigator.clipboard.writeText(paragraphs.join('\n\n'));
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Select the brief and copy it manually.';
+      }
+    });
+    example.addEventListener('toggle', function () {
+      status.textContent = '';
+    });
+  });
+
   // ---- The model directory's search and filters. The table is whole in the
   // HTML, so this only hides rows: a reader without JavaScript still has every
   // model, and a reader with it gets a way through them. The count is a live

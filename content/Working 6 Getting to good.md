@@ -40,10 +40,10 @@ Mix the three in a single instruction and you can get an unnecessarily large cha
 
 A useful report starts a little earlier than the moment at which the fault became visible. "The filter is wrong" is difficult to act on. A picture of the wrong list helps. A short sequence from a known starting point is better. Include a case that works if you have one. The difference between the two cases gives the investigator a place to start.
 
-```prompt
+```brief
 Start in a new browser session on the full list. Select Touch, then open River. Return using the browser's Back button. The filter still says Touch but Tower, a keyboard game, is visible.
 
-If the filter is cleared and selected again the list is correct. Find the first point at which the label and the list disagree. Reproduce the problem before editing anything. Keep the working case as a check.
+Clearing and reselecting the filter repairs the display. Restore the correct list on Back without losing that working case. Use a local copy, investigate the cause and keep a test that exposes the original fault. Bring back evidence of the repair or the decision that prevents it.
 ```
 
 The last observation rules out some tempting solutions. A catalogue that always described Tower as a touch game would probably remain wrong when the filter was applied again. The fact that a second selection fixes the list suggests that the same data is being interpreted differently on the return journey. That is a lead, quite a long way short of a diagnosis.
@@ -51,6 +51,12 @@ The last observation rules out some tempting solutions. A catalogue that always 
 ## 2. Find the first wrong result
 
 **In plain terms.** A fault often becomes visible several steps after the mistake that caused it. Give the AI a way to see the intermediate results so that it can correct the right step. **Who should read it:** anyone who has watched an assistant fix the same problem several times.
+
+### Who runs the investigation?
+
+The following example shows the work an agent can do between receiving the report and returning a repair. The intermediate checks give you a way to assess its investigation if it gets stuck. An agent with a browser, a local copy and permission to repair the display can carry out the investigation in one run.
+
+A useful interruption would be a discovery that the site deliberately resets the list to promote new games. Restoring the filter would then change an existing product decision. Until there is evidence of a conflict like that, leave the diagnosis, the choice of repair and the repeated checks with the agent.
 
 ### A worked investigation
 
@@ -154,7 +160,7 @@ A new conversation that receives a detailed account of why the old approach was 
 
 ### A replacement brief
 
-```prompt
+```brief
 Keep the current version available for comparison. In a separate local copy, build the simplest way to compare a game's picture, title and description while keeping Play reachable. Preserve keyboard operation, links to individual games and the ability to return to a filtered list.
 
 You may discard the expanding panel. Use the same six records and window sizes for both versions. Report any behaviour the new version leaves out, including anything the brief failed to mention. Do not replace the original.
@@ -182,7 +188,7 @@ This often finds leftovers. A temporary switch for comparing designs can remain 
 
 ### Try it yourself
 
-On a copy of a project, pick a feature you've amended several times. Ask the AI to list the behaviours each amendment protects. Mark which ones you still need. Save the current version and ask for a simpler alternative in a separate copy.
+Choose a feature that has accumulated a succession of fixes. Agree which behaviours matter and let the agent produce a simpler alternative on a separate copy. Give it responsibility for comparing both versions and identifying any losses. Keep the original available until you decide.
 
 Try both with the awkwardest example you have. For the catalogue, enlarge the text, use the longest title and try to open the right game. Pick a winner, or keep the original if the alternative buys you nothing. Record the reason while you can still see it.
 

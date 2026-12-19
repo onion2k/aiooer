@@ -40,12 +40,12 @@ The order often matters. If the site has no preview footage, an afternoon spent 
 
 If the question is how to apply an existing design system, supply the system, a page that uses it well and the parts of it relevant to this job. Searching for general advice on component design may actively get in the way. If the question is how to break out of a familiar approach, giving the agent only examples of your own work will tend to keep it there.
 
-For a new problem, ask for a small selection before asking for a detailed review. Read the reasons for the selection. Five sites that share a template give you five examples of the same decision. A library catalogue, a collection of short films and a games site might give you three quite different ways of helping a person choose something they cannot name.
+For a new problem, consider how much the agent could learn by trying the strongest idea it finds. Research that leads to a working example is often easier to judge than a long survey. Five sites that share a template give you five examples of the same decision. A library catalogue, a collection of short films and a games site might give you three quite different ways of helping a person choose something they cannot name.
 
-```prompt
-Find three ways a person can choose something unfamiliar from a collection in less than a minute. Include one example outside games. For each, give a link to the actual example, explain what the person sees before choosing and identify a condition under which that approach would fail here.
+```brief
+Find out how a visitor could choose an unfamiliar game in under a minute. Study collections that solve a similar problem, including one outside games. Use what you learn to make a working local example with the existing games. Leave the published site alone.
 
-Say which examples you could inspect directly. Stop after the comparison. The next decision is which approach to try on this site.
+Show the choice a visitor can now make, link to the examples you could inspect and explain which finding changed the design. Identify what still needs trying with a real visitor.
 ```
 
 One legitimate answer is that the agent cannot inspect any of the examples. A sign-in page is evidence that an account is required. It tells you nothing about the screen beyond it. You can supply an authorised screenshot, look at a public demonstration, choose a different example or leave the question open. Giving the model a more impressive job title will not get it past a sign-in page.
@@ -86,6 +86,10 @@ If the source turns out to be a product announcement saying that previews have b
 An article about a study, a newsletter quoting the article and a conference slide quoting the newsletter make three search results. They supply one observation. Follow the links until you reach the study or until the trail stops. If an article adds a worked example, keep it for the additional value it supplies. Counting the links overstates the evidence.
 
 The same distinction applies to this guide. A model maker's report can tell you what it tested and which model it used. A practitioner can show you the brief, the output and what went wrong on a particular job. Neither can establish how much time your team will save next month. To answer that, keep a record of comparable jobs of your own, including the attempts you dropped.
+
+### Who chooses what to try?
+
+If the trial takes minutes on a local copy, the agent can select an approach, try it, discard it and bring back the comparison that proved useful. If trying it requires a week of somebody else's time or a change to the service people use, give the agent the investigation and recommendation as its whole assignment. The person who can make the commitment then has evidence on which to decide. The point at which research ends is determined by the cost of acting on it.
 
 ### What the research leaves for you to decide
 

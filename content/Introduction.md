@@ -55,9 +55,9 @@ This module covers the craft of using and building with models. Parts 1 and 2 ar
 | [Part 7: What good enough means](file/c03b8f42-9e17) | Decide what to require of a throwaway script or a lasting service | 25 min |
 | [Part 8: Trust and autonomy](file/c03b8f42-9e18) | Delegate decisions according to their consequences | 20 min |
 | [Part 9: Managing your work](file/c03b8f42-9e19) | Keep project knowledge across conversations and divide work between models | 25 min |
-| [Part 10: A short checklist](file/c03b8f42-9e1a) | Brief the AI, check progress and decide when the work is ready | 2 min |
+| [Part 10: A short checklist](file/c03b8f42-9e1a) | Delegate a whole outcome and decide where your judgement is needed | 3 min |
 
-This module covers the decisions you make when you give work to an AI assistant. Parts 1 to 3 take an idea from a first conversation to an agreed plan. Parts 4 to 6 cover research, feedback and what to do when the first attempt falls short. Parts 7 to 9 cover the standard the work has to meet, which decisions to delegate and how to manage several pieces of work at once. The examples range from a game built to try an idea to software a team will maintain for years. Part 9 ends with two quick references. Use [the checklist in part 10](file/c03b8f42-9e1a) as you work. Allow about three and a quarter hours for the reading, plus time for the exercises.
+How much of a job can you leave to an agent? Start with [the checklist and three worked assignments](file/c03b8f42-9e1a). Parts 1 and 2 cover establishing a shared understanding of the problem. Parts 3 and 4 show how to agree an approach and test the assumptions behind it. Parts 5 and 6 cover giving the agent the means to check and improve its own work. Parts 7 and 8 explain where human judgement matters most. Part 9 brings the work together and shows what to preserve for next time. Allow about three and a quarter hours for the reading, plus time for the exercises.
 
 ### AI in the organisation
 | Part | After it you can | Time |
@@ -133,7 +133,7 @@ Each module numbers its own parts, so every route names its modules. If you are 
 
 | Reader | Route |
 | --- | --- |
-| Anyone working with an AI assistant | Working with AI parts 1 to 3, then part 5 for checking the work and part 8 for deciding what to delegate. Keep [the checklist](file/c03b8f42-9e1a) open as you work |
+| Anyone working with an AI assistant | Start with [the checklist](file/c03b8f42-9e1a). Read Working with AI parts 2 and 3 to agree the work, part 5 to make it checkable and part 9 for a complete example |
 | Engineering manager or technical lead | Practical AI in order, then Working with AI parts 7 and 8, AI in the organisation, then language models parts 1 to 3. Read the deep dives in the areas where your engineers will test you |
 | Engineer | Practical AI in order with the deep dives, then language models parts 1 to 3, then AI in the organisation parts 1 and 2 |
 | Product or delivery lead | Practical AI parts 1 and 2, then AI in the organisation part 1 in full and part 2 sections 1, 2 and 7, then the checklist in practical AI part 9 section 3 |

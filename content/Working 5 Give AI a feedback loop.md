@@ -76,10 +76,10 @@ Ask for evidence of the awkward moments. If the AI says the game was playable, a
 
 The first report says that the site has been checked on mobile and desktop. Ask for the widths. Suppose they were 390 and 1440 pixels. Now suppose the layout switches from two columns to three at 800 pixels. Each card can have less room at 800 than at 799. Testing the smallest and largest screens missed the most interesting pair.
 
-```prompt
-Find where the number of columns changes. At each change, inspect the page immediately below and above it and at the change itself. Use the longest title, a missing image and a game with two types of control. Increase the text size and repeat the narrowest layout.
+```brief
+Make the catalogue usable across the widths it supports, including when the text is enlarged. Card titles, control requirements and Play must remain available. Use the browser to find and fix the awkward cases, particularly where the column count changes.
 
-For each failure, report the smallest set of steps that reproduces it. Save the before and after views at the same size. Confirm that the title, the controls and the action are all still available.
+Leave the game data alone. Demonstrate the result with the longest title, a missing image and a game with two types of control. Preserve a repeatable check for any fault you find and report anything you could not verify.
 ```
 
 There is no special virtue in checking every pixel. Looking on either side of a rule is useful because something changes there. If the layout fits as many cards as there is room for, ask the browser to record how many cards share the first row as the width changes. Inspect the points at which the count changes. Take the same approach to a navigation bar that turns into a menu.
@@ -177,7 +177,13 @@ Try a small version of that comparison on a local copy of the games site. Save t
 
 If you're copying error messages out of a terminal and pasting them into a conversation, ask whether the AI could run that check directly in a suitable test environment. Keep the same standard of evidence. You should be able to run the check yourself.
 
-The sequence is simple. Build a small change. Inspect it. Compare it with the goal. Improve it. Repeat the check. Before finishing, run the wider set of tests in case fixing one screen broke another.
+Once the goal is agreed, the agent can make a change, inspect the result, compare it with the goal, correct it and repeat the check. The wider tests still have to pass. The person directing the job should be able to leave during that sequence and return to a demonstration or a question that changes the work.
+
+### How to tell whether the agent can work unattended
+
+Suppose a layout check fails. Can the agent see the failing size and the picture, change the local layout and repeat the same check? If the answer to all three is yes, there is little reason for the failure to land in your queue. If only you can see the picture, closing that gap may be the most valuable work you do today.
+
+Now suppose the layout only fits if the description of the controls is removed. The agent can try another arrangement. If the choice really is between omitting information and changing an agreed design, it should show the alternatives. You are needed because the goal is in question, even though the tools are working perfectly.
 
 ### Read a failure report
 
@@ -219,7 +225,7 @@ Now ask for the printed version. An entirely correct calculation may arrive at t
 
 ### Try it yourself
 
-Choose one interaction you've already had to correct twice. Ask the AI to reproduce it and keep a failing test. Have it make the repair, show that the test passes and run the rest of the relevant checks. Ask for a short report that distinguishes what passed, what failed and what it couldn't try.
+Delegate a repair to an interaction you have already had to correct twice. Give the agent a way to reproduce it and the means to run the checks. Leave it responsible for demonstrating the repair and retaining a test that would catch a recurrence. Review what it could not try.
 
 Then try the same interaction in a way the test doesn't cover. On the instructions example, close the dialogue using the on-screen button instead of Escape. Does focus still go back?
 

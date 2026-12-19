@@ -80,7 +80,7 @@ These are arrangements for individual decisions. You might ask an agent to pursu
 
 ### A brief that lets the agent get on with it
 
-```prompt
+```brief
 Use the local showcase. Improve the way a visitor chooses a game on a phone. You can change the presentation, the copy describing controls and the order in which information appears. Use your judgement and inspect the result in a browser.
 
 Keep every game available, preserve existing addresses and leave the games themselves alone. Use the checks already in the project. Do not publish.
@@ -109,6 +109,12 @@ A small investment in a check before publication can do more for delegation than
 ## 3. Put extra effort where it can change the answer
 
 **In plain terms.** Start with a straightforward explanation of the job. Add instructions, tools or another agent when you can say what problem that addition solves. **Who should read it:** anyone spending longer constructing a prompt than describing the work.
+
+### Decide what to change after a disappointing result
+
+Suppose the agent reports that the site works on a phone, but Play is out of reach. Before rewriting the brief, find out what the agent could see and do. If it never opened the site, give it a working preview and a way to use the controls. If it opened the site but checked only the first card, make the awkward case part of the acceptance test. If it found the fault but had no authority to change the layout, reconsider the boundary.
+
+Only one of those problems concerns the description of the desired result. Repeating the request more emphatically will do little for the other two. The useful change is the one that lets the agent complete the next attempt without the same intervention.
 
 ### What a persona adds
 
@@ -196,7 +202,7 @@ Put the missing fact within reach. Delegate the reversible choice. Arrange the g
 
 ### Try it yourself
 
-Choose a decision you've always reserved for yourself. Let the AI make it on a copy of the work. Before looking, write down what would cause you to overrule it. Inspect the result and the evidence. Decide whether you want to delegate that choice again. Repeat the experiment when your tools change substantially.
+Choose a decision you usually reserve for yourself. Give the agent a complete job on a copy of the work, including authority to make that decision. Before it starts, write down the circumstances in which it should interrupt you. Compare those with the interruptions you actually received. Would a better check, a clearer limit or a different division of responsibility let the next job run further?
 
 ## Say it two ways
 
