@@ -656,6 +656,7 @@ ${swatches()}
 .home-lede{--start:1;--span:7;margin:1.4em 0 0;max-width:30em;font-size:1.3em;line-height:1.5}
 .hero-side{--start:9;--span:4;display:flex;flex-direction:column;gap:1.5em;padding-top:1.9em}
 .home-meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.75em;color:var(--ink-2)}
+.home-meta a{display:inline-flex;align-items:center;min-height:44px}
 .home-meta li{display:flex;align-items:center;gap:0.5em;margin:0}
 .cta-row{display:flex;flex-direction:column;align-items:stretch;gap:0.7em}
 /* The height is in em so it grows with the text, and never under 48px so
@@ -669,6 +670,7 @@ ${swatches()}
 .home-section > .shell{row-gap:1.6em;align-items:start}
 .home-h2{margin:0;font-family:var(--font-display);font-weight:900;font-size:3.3em;line-height:0.94;letter-spacing:-0.04em;scroll-margin-top:1em}
 .home-section p{margin:0 0 var(--para);max-width:var(--measure)}
+.split > .change-date{font-size:1.7em;line-height:1.1}
 .split > .home-h2{--span:4;--span-md:6}
 .split-body{--start:5;--span:7;--span-md:6}
 .section-intro{--span:7;--span-md:6}

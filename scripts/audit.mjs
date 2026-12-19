@@ -237,6 +237,7 @@ const fileOf = (board) => pageFile(WHERE.get(board));
 // The directory of models: reference rather than reading, so it has no
 // contents to follow and is neither the home page nor a part.
 const CATALOGUE = parseModels(CONTENT_DIR);
+const CHANGELOG = 'changelog/index.html';
 const DIRECTORY = 'models/index.html';
 // The learning directory: links out, grouped by kind. Reference like the
 // models, so it has no contents to follow either.
@@ -1061,12 +1062,13 @@ async function auditPage(file) {
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
       if (seen.h1 !== 'Models') wrong.push(`heading "${seen.h1}"`);
       if (!seen.title.startsWith('Models · ')) wrong.push(`page title "${seen.title}"`);
-    } else if (file === LEARNING_PAGE) {
-      const crumbs = ['Introduction', 'Learning'];
+    } else if (file === LEARNING_PAGE || file === CHANGELOG) {
+      const name = file === CHANGELOG ? 'Changelog' : 'Learning';
+      const crumbs = ['Introduction', name];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
-      if (seen.h1 !== 'Learning') wrong.push(`heading "${seen.h1}"`);
-      if (!seen.title.startsWith('Learning · ')) wrong.push(`page title "${seen.title}"`);
+      if (seen.h1 !== name) wrong.push(`heading "${seen.h1}"`);
+      if (!seen.title.startsWith(name + ' · ')) wrong.push(`page title "${seen.title}"`);
     } else if (MODULE_PAGES.has(file)) {
       // A module's page names the module in its breadcrumb, its heading and
       // its page title, lists every one of its parts, and leads on to the
@@ -1106,8 +1108,8 @@ async function auditPage(file) {
         'modules',
         part
           ? `${file}: ${part.module}, part ${part.n} of ${part.of}, in its label, breadcrumb and title; ways on and back right`
-          : file === DIRECTORY || file === LEARNING_PAGE
-            ? `${file}: ${seen.h1}, named in its breadcrumb, heading, title and header; no dead links`
+          : file === DIRECTORY || file === LEARNING_PAGE || file === CHANGELOG
+            ? `${file}: ${seen.h1}, named in its breadcrumb, heading and title; no dead links`
             : MODULE_PAGES.has(file)
               ? `${file}: ${MODULE_PAGES.get(file).name}, ${seen.cards} parts listed, named in its breadcrumb, heading and title; ways on and back right`
               : `${file}: ${seen.home.map((m) => `${m.name} ${m.cards} cards (${m.coming} coming)`).join(', ')}; no dead links`,
@@ -1303,7 +1305,12 @@ async function auditPage(file) {
     [390, 844],
     [1440, 3200],
   ];
-  const follows = file !== 'index.html' && file !== DIRECTORY && file !== LEARNING_PAGE && !MODULE_PAGES.has(file);
+  const follows =
+    file !== 'index.html' &&
+    file !== DIRECTORY &&
+    file !== CHANGELOG &&
+    file !== LEARNING_PAGE &&
+    !MODULE_PAGES.has(file);
   for (const [width, height] of run('spy') && follows ? frames : []) {
     const page = await open(file, { width, height });
     const count = await page.evaluate(() => document.querySelectorAll('.article > section > h2').length);
@@ -1663,7 +1670,7 @@ async function auditPage(file) {
       const kind =
         file === 'index.html'
           ? 'home'
-          : file === DIRECTORY
+          : file === DIRECTORY || file === CHANGELOG
             ? 'directory'
             : file === LEARNING_PAGE
               ? 'learning'

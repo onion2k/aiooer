@@ -212,7 +212,7 @@ function courseCount(modules) {
 // The home page on the twelve-column grid: every section is a grid-12, and
 // every set of blocks (a module's parts, the four ideas, the legend, the routes)
 // is a grid-12 of its own whose rows size to the tallest block.
-function homeMain(intro, parts) {
+function homeMain(intro, parts, latest) {
   const S = intro.sections;
   const purpose = section(intro, 'What this guide is for').blocks.filter((b) => b.type === 'paragraph');
   const lede = renderInline(purpose[0].tokens);
@@ -271,7 +271,7 @@ function homeMain(intro, parts) {
   const kicker = intro.pageTitle.charAt(0) + intro.pageTitle.slice(1).toLowerCase();
   return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${esc(kicker)}</p>${decorTag()}<h1 class="home-title">${esc(
     intro.courseTitle,
-  )}</h1><div class="hero-rule"></div><p class="home-lede">${lede}</p><div class="hero-side"><ul class="home-meta label" role="list"><li>${ICONS.book}<span>${esc(courseCount(intro.modules))}</span></li><li>${ICONS.clock}<span>About ${esc(hoursOf(written))} of reading</span></li><li>${ICONS.calendar}<span>Written in September 2026${intro.author ? ` by ${esc(intro.author)}` : ''}</span></li></ul><div class="cta-row"><a class="btn-primary" href="page:${first.out}"><span>Start with Part ${first.n}: ${esc(
+  )}</h1><div class="hero-rule"></div><p class="home-lede">${lede}</p><div class="hero-side"><ul class="home-meta label" role="list"><li>${ICONS.book}<span>${esc(courseCount(intro.modules))}</span></li><li>${ICONS.clock}<span>About ${esc(hoursOf(written))} of reading</span></li><li>${ICONS.calendar}<span>Written in September 2026${intro.author ? ` by ${esc(intro.author)}` : ''}</span></li><li>${ICONS.calendar}<a href="page:Changelog">Changelog · ${longDate(latest)}</a></li></ul><div class="cta-row"><a class="btn-primary" href="page:${first.out}"><span>Start with Part ${first.n}: ${esc(
     first.shortTitle,
   )}</span>${ICONS.arrowRight}</a>${primerLink}<a class="btn-quiet" href="page:Models">Browse the model directory</a><a class="btn-quiet" href="#suggested-routes">Choose a reading route</a></div>${tools('home')}${decorStrip()}</div></div>
 <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">What this course is for</h2><div class="split-body">${purposeRest}</div></div></section>
@@ -288,6 +288,23 @@ function homeMain(intro, parts) {
 <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="a-note-on-currency">A note on currency</h2><div class="split-body currency">${paragraphs(
     S['A note on currency'].blocks,
   )}</div></div></section></main>`;
+}
+
+export function changelogFile(changelog, intro) {
+  const course = intro.courseTitle;
+  const entries = changelog
+    .map(
+      ({ date, changes }) =>
+        `<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2 change-date" id="changes-${date}"><time datetime="${date}">${longDate(date)}</time></h2><div class="split-body">${changes.map((c) => `<p><strong><a href="page:${c.page}">${esc(c.title)}</a>.</strong> ${esc(smartPlain(c.text))}</p>`).join('')}</div></div></section>`,
+    )
+    .join('');
+  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Changelog', 'Changelog')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title">Changelog</h1>${tools('directory')}</div></div>${entries}</main>`;
+  return pageFile({
+    title: `Changelog · ${course}`,
+    description: 'New lessons, revised advice and updates to the AI field guide, with links to the pages that changed.',
+    body: `${header(intro.modules, null, course)}${main}${footer(intro.modules, currencyNote(intro), course)}`,
+    page: { deepKeys: [] },
+  });
 }
 
 // ------------------------------------------------------------ the directory
@@ -445,9 +462,9 @@ function pageFile({ title, description, body, page }) {
   };
 }
 
-export function homeFile(intro, parts, page) {
+export function homeFile(intro, parts, latest) {
   const course = intro.courseTitle;
-  const body = `${header(intro.modules, null, course, 'home')}${homeMain(intro, parts)}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(intro.modules, null, course, 'home')}${homeMain(intro, parts, latest)}${footer(intro.modules, currencyNote(intro), course)}`;
   const written = parts.filter((p) => p.written);
   return pageFile({
     title: `${course}: ${sentenceCase(intro.pageTitle)}`,
@@ -456,7 +473,7 @@ export function homeFile(intro, parts, page) {
       `${courseCount(intro.modules)}, about ${hoursOf(written)} of reading.`,
     ),
     body,
-    page: { ...page, deepKeys: [] },
+    page: { deepKeys: [] },
   });
 }
 

@@ -158,5 +158,5 @@ export function footer(modules, currencyNote, course) {
           .join('')}</ul></div>`,
     )
     .join('');
-  return `<div class="shell decor-strip-wrap">${decorStrip()}</div><footer class="site-footer"><div class="shell grid-12"><p class="footer-title">${esc(course)}</p><nav class="footer-nav" aria-label="All pages"><ul class="footer-links footer-home" role="list"><li><a href="page:Main">Introduction</a></li><li><a href="page:Learning">Learning</a></li><li><a href="page:Models">Models</a></li></ul>${groups}</nav><p class="footer-note">${currencyNote}</p></div></footer>`;
+  return `<div class="shell decor-strip-wrap">${decorStrip()}</div><footer class="site-footer"><div class="shell grid-12"><p class="footer-title">${esc(course)}</p><nav class="footer-nav" aria-label="All pages"><ul class="footer-links footer-home" role="list"><li><a href="page:Main">Introduction</a></li><li><a href="page:Learning">Learning</a></li><li><a href="page:Models">Models</a></li><li><a href="page:Changelog">Changelog</a></li></ul>${groups}</nav><p class="footer-note">${currencyNote}</p></div></footer>`;
 }

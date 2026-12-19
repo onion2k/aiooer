@@ -18,7 +18,7 @@ import path from 'node:path';
 import { parsePart, parseIntro } from './content.mjs';
 import { parseModels } from './models.mjs';
 import { parseLearning } from './learning.mjs';
-import { homeFile, partFile, moduleFile, directoryFile, learningFile } from './pages.mjs';
+import { homeFile, changelogFile, partFile, moduleFile, directoryFile, learningFile } from './pages.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { expand } from './template.mjs';
 import { CONTENT_DIR, STATIC_SITE as OUT, ROOT } from './paths.mjs';
@@ -59,8 +59,21 @@ for (const key of Object.keys(DIAGRAMS)) if (!used.has(key)) throw new Error('Dr
 // Only a module with a written part gets a page: one with none has nothing
 // to list and no address a reader could have reached.
 const liveModules = intro.modules.filter((m) => m.parts.some((p) => p.written));
+const changelog = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'changelog.json'), 'utf8'));
+if (!changelog.length) throw new Error('Empty changelog');
+for (const [i, { date, changes }] of changelog.entries()) {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    new Date(date).toISOString().slice(0, 10) !== date ||
+    (i && date >= changelog[i - 1].date)
+  )
+    throw new Error('Expected valid changelog dates, newest first: ' + date);
+  if (!changes.length || changes.some((c) => !c.title || !c.text || !/^[A-Za-z0-9-]+$/.test(c.page)))
+    throw new Error('Incomplete changelog entry for ' + date);
+}
 const pages = [
-  { url: '', name: intro.courseTitle, make: () => homeFile(intro, parts, {}) },
+  { url: '', name: intro.courseTitle, make: () => homeFile(intro, parts, changelog[0].date) },
+  { url: 'changelog/', name: 'Changelog', changelog, make: () => changelogFile(changelog, intro) },
   { url: 'learning/', name: 'Learning', directory: learning, make: () => learningFile(learning, intro) },
   { url: 'models/', name: 'Models', directory: catalogue, make: () => directoryFile(catalogue, intro) },
   ...liveModules.map((m) => ({ url: m.url, name: m.name, module: m, make: () => moduleFile(m, intro) })),
@@ -73,6 +86,7 @@ const pages = [
 ];
 const addresses = new Map([
   ['Main', ''],
+  ['Changelog', 'changelog/'],
   ['Learning', 'learning/'],
   ['Models', 'models/'],
   ...liveModules.map((m) => [`mod-${m.slug}`, m.url]),

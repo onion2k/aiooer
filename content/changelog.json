@@ -1,0 +1,102 @@
+[
+  {
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "page": "mod-working-with-ai",
+        "title": "Working with AI",
+        "text": "Ten new parts follow a piece of work from the first conversation to the point where you can accept the result. Worked examples and exercises show how to set limits, give an agent feedback and check its work independently."
+      },
+      {
+        "page": "Working10",
+        "title": "A short checklist",
+        "text": "The new module ends with an interactive checklist. Use it on your next task to agree what success looks like and decide which decisions need your approval."
+      },
+      {
+        "page": "Practical5",
+        "title": "Agentic work",
+        "text": "A new example shows how to ask an agent to restore a visitor’s filter, demonstrate the fix in the browser and leave a test that fails on the old version."
+      },
+      {
+        "page": "Main",
+        "title": "Copy or download",
+        "text": "You can now copy a citation or download the guide in Markdown. If you only need one section of a lesson, copying it includes a link back to that section."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "Added GPT-6.3 Astra, MAI-Transcribe-2.5 and Muse Ember 1.1. The entries for GPT-6.2 Astra and Muse Ember now point to their replacements."
+      }
+    ]
+  },
+  {
+    "date": "2026-11-09",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "Added GPT-6.1 Terra, Muse Wonder, Grok Voice 3.0 and DeepSeek-V4.1-Flash-1017."
+      }
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "Added Meta Muse Spark Open to the list of open-weight models."
+      }
+    ]
+  },
+  {
+    "date": "2026-10-04",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "Added Claude Sonnet 5.5, GPT-6.1 Sol and MiMo-V2.6-Flash."
+      }
+    ]
+  },
+  {
+    "date": "2026-09-27",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "Added GPT-6 Sol and marked GPT-5.6 Sol as superseded."
+      }
+    ]
+  },
+  {
+    "date": "2026-09-22",
+    "changes": [
+      {
+        "page": "Learning",
+        "title": "Learning",
+        "text": "A new directory brings together courses, books, blogs and code for readers who want to go further."
+      }
+    ]
+  },
+  {
+    "date": "2026-09-20",
+    "changes": [
+      {
+        "page": "mod-intro-to-ai",
+        "title": "Intro to AI",
+        "text": "Three optional parts give newcomers a place to start before Practical AI."
+      },
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "The new directory lists hosted and open-weight models, what they can do and when they appeared."
+      }
+    ]
+  }
+]

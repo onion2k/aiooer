@@ -1,7 +1,7 @@
 // Publish the same parsed blocks as the reader, keeping Markdown formatting
 // on ordinary prose and replacing interactive figures with text.
 import { DIAGRAMS } from './diagrams.mjs';
-import { PAGE_FILES, smartPlain } from './inline.mjs';
+import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
 import { delivery } from './calculator.mjs';
 import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
 
@@ -94,7 +94,7 @@ export function editions(pages, addresses, intro) {
   const files = new Map();
   const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
   const modules = pages.filter((p) => p.module);
-  const references = pages.filter((p) => p.directory);
+  const references = pages.filter((p) => p.directory || p.changelog);
   const lessons = (p) => pages.filter((q) => q.lesson?.moduleSlug === p.module.slug);
   function resolve(md) {
     return md.replace(/\]\(file\/([0-9a-f-]+)\)/g, (_, id) => {
@@ -121,6 +121,15 @@ export function editions(pages, addresses, intro) {
     } else if (module) {
       body = join([source(module.notes), list(lessons(page).map((p) => link(p) + ' — ' + p.lesson.summary))]);
     } else if (page.directory) body = directory(page.directory);
+    else if (page.changelog)
+      body = join(
+        page.changelog.map(({ date, changes }) =>
+          join([
+            '## ' + longDate(date),
+            list(changes.map((c) => `[${c.title}](${site}${addresses.get(c.page)}). ${c.text}`)),
+          ]),
+        ),
+      );
     else
       body = join([
         ...Object.values(intro.sections).map((s) => join(['## ' + s.heading, source(s.blocks)])),

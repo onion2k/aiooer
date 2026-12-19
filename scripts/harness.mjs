@@ -33,6 +33,7 @@ export function pageMap() {
   const c = course();
   const map = new Map([
     ['Main', ''],
+    ['Changelog', 'changelog/'],
     ['Learning', 'learning/'],
     ['Models', 'models/'],
   ]);

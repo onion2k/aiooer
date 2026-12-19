@@ -2,6 +2,10 @@
 
 Run `npm run check:quick` to build and validate the site. Run `node scripts/editions.mjs` after the build to exercise every page and section copy in Chromium with an in-memory clipboard. This also runs in `npm run check`. The build uses https://ai.ooer.com/ for citations and canonical links on every host. Page navigation and downloads stay on the current host.
 
+## Updating the changelog
+
+For changes readers would want to revisit, add a short note to `content/changelog.json`. Group changes under one ISO date per day, newest first. Use a page key from the build (for example `Working10`, `mod-working-with-ai` or `Models`) and a descriptive link title. The first date appears on the home page. The same entries supply the website and Markdown editions.
+
 ## Editing a lesson
 
 - Keep the full lesson in its Markdown file. Add its one-paragraph introduction to `content/summaries.json` using the part key, for example `Practical8`.

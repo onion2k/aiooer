@@ -16,6 +16,7 @@ export function discovery(pages) {
 const listItems = (items) =>
   items.map(({ name, url }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }));
 function entries(p) {
+  if (p.changelog) return p.changelog.map(({ date }) => ({ name: date, url: site + p.url + '#changes-' + date }));
   if (p.module) return p.module.parts.filter((x) => x.written).map((x) => ({ name: x.shortTitle, url: site + x.url }));
   if (p.directory.models) return p.directory.models.map((m) => ({ name: m.name, url: m.source }));
   return p.directory.sections.flatMap((s) => s.links.map((l) => ({ name: l.title, url: l.url })));
