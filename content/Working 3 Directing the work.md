@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the third of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
+This is the third of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 7 minutes, excluding the exercise.
 
 [Part 2](file/c03b8f42-9e12) was about making the outcome clear. There is a good reason to leave the means of achieving it open for a little longer. If you suggest a solution when you describe the problem, the assistant may spend its effort improving that solution before either of you has considered another.
 
@@ -44,6 +44,14 @@ The word "unknown" in step one deserves attention. A player selecting "works on 
 ## 3. Give the model a way to make progress
 
 **In plain terms.** A goal needs a way to tell whether the latest attempt is better. Agree when the AI may keep trying and when it should come back to you. **Who should read it:** anyone who wants to leave an AI working independently.
+
+### Separate the plan from the goal
+
+[OpenAI's June 2026 guide to directing Codex remotely](https://developers.openai.com/blog/mastering-codex-remote-for-engineering) distinguishes agreeing the approach from setting the conditions for finishing. Try writing the two separately. If you can change your mind about the approach without rewriting the goal, the agent has room to manoeuvre.
+
+**Plan.** Compare labels with a filter on a small sample of the catalogue. Try the preferred version with the full list.
+
+**Goal.** A visitor can find every game known to support touch. No game with unknown controls is described as touch compatible. A visitor can get back to the full list in its original order. Demonstrate all three on a narrow screen.
 
 ### Hill climbing
 

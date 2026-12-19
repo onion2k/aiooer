@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the sixth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 5 minutes, excluding the exercise.
+This is the sixth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
 
 [Part 5](file/c03b8f42-9e15) described a way to give the AI feedback on each attempt. There is a decision to make before asking for another attempt. Is the fault in the implementation, in the approach, or in the understanding of the problem?
 
@@ -41,6 +41,12 @@ Ask "Given what is known about the problem now, how would you approach it from s
 | Rewind | The previous version was better in a way you can demonstrate | A saved copy of both versions |
 | Replace | The central assumption no longer holds | The brief, examples and checks that still apply |
 | Compare | Two plausible designs are cheap to try | The same data and task for both |
+
+### Compare two interpretations of the same brief
+
+Simon Willison [repeated the game experiment from part 1 with Codex and GPT-5.6 Sol Ultra](https://simonwillison.net/2026/Aug/7/moonlight-mayhem/) in August 2026. This time the player had to rescue the other members of the gang and use them to reach the prize. Willison preferred that interpretation despite an obvious drawing fault. A single comparison says little about which model will usually do better. It shows how much the two solutions can differ before either has had a round of feedback.
+
+If you want an independent alternative, give a fresh conversation the original brief and the examples it must handle. Leave out the current implementation. Compare both attempts against the most important requirement before spending time polishing either.
 
 ## 3. Decide whether the next attempt is worthwhile
 

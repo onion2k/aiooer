@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the eighth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
+This is the eighth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 7 minutes, excluding the exercise.
 
 Where a mistake is easy to spot and cheap to put right, it can cost more to anticipate it than to let the agent do the work and correct the result. That is a good reason to give the agent considerable freedom on some jobs. It also suggests how to recognise the jobs that deserve closer supervision.
 
@@ -42,6 +42,14 @@ An elaborate prompt often survives the problem it was written to solve. If a mod
 Compare "Act as a world-class accessibility expert" with "Starting at the address bar, reach every game using the keyboard. Record where focus disappears and which game cannot be opened." The second instruction gives the AI a task and gives you a way to assess the answer.
 
 A perspective can be useful. Ask what a first-time visitor would struggle with. Then watch a first-time visitor. The AI's suggestion gives you something to look for. It doesn't supply the visitor's experience.
+
+### Retest instructions when the model changes
+
+[OpenAI's September 2026 guidance on prompts and skills for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) gives a useful example. A repository may tell every agent to read a long list of documents before making any change. A short note explaining when each document matters can give the model enough information to choose.
+
+Try the same small task in two clean copies of the project, with the old instructions in one and the shorter version in the other. Keep permissions, project constraints and checks the same. Compare the changes and the work needed to get there. Repeat on a harder task before removing guidance shared by a team.
+
+A model upgrade gives you a reason to repeat the trial. In December 2026 [OpenAI reported improvements in GPT-6.3 Astra's handling of project conventions and test failures](https://openai.com/index/introducing-gpt-6-3-astra/). To see whether that helps your project, try a previous task where the agent needed help getting the tests to run. Check that it actually ran them and left the assertions intact.
 
 ### Would another model help?
 

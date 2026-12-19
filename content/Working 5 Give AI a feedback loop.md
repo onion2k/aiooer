@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the fifth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 9 minutes, excluding the exercise.
+This is the fifth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 10 minutes, excluding the exercise.
 
 [Part 3](file/c03b8f42-9e13) described how a model can improve a result a step at a time. Each step needs feedback. If a person has to open the site, reproduce the problem, describe it to the AI and check the repair on every attempt, the work can proceed only as fast as that person can inspect it.
 
@@ -72,6 +72,12 @@ This example deliberately puts focus on the button. It says nothing about whethe
 | Is the help usable? | Run an accessibility scan with help open, then try it with the keyboard | Can different players understand and use it? |
 
 A deterministic check applies a fixed rule to the evidence. The rule about focus can give the same answer to the same question every time. A browser run can still vary with timing, data and the environment. Keep the starting state predictable and wait for an observable change rather than guessing how long it will take.
+
+### Use the old version as a check
+
+When Anthropic [migrated its Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust) in November 2026, the team used the running service to check the replacement. Rewriting the tests along with the code risked carrying the same misunderstanding into both.
+
+Try a small version of that comparison on a local copy of the games site. Save the old catalogue's list of game identifiers for each filter. Run the same inputs through the new version. Ask the agent to show added, missing and reordered entries separately. Mark the differences you intended before asking it to investigate the rest. If the change was meant to fix a bug, matching the old behaviour on that case would be a failure.
 
 ## 4. Close the loop
 

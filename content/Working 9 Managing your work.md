@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the last of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
+This is the last of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 8 minutes, excluding the exercise.
 
 There are two ways to have several pieces of work in progress. One person can direct several unrelated projects, each with its own conversation. Within a single project, one agent can divide the work between several others. The two arrangements put the burden of coordination in different places.
 
@@ -19,6 +19,10 @@ Take a developer working on a game, a site to showcase the games and a report fo
 A change of subject is a useful point at which to start a fresh conversation. While the subject stays the same, a long discussion may be valuable precisely because it contains the reasons for decisions, including the alternatives already tried and rejected. Keep the discussion going while that history helps.
 
 Ask the AI to maintain an `AGENTS.md` or `CLAUDE.md` file so that a fresh conversation can pick up the project without a lengthy explanation. [Practical AI part 3](file/f3a91c20-6d4e) covers the files and how to use them with different tools.
+
+A long investigation is one reason to make an exception. In [Dex Horthy's July 2026 discussion of context with Gergely Orosz](https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy), one session records what it learnt about the code and later sessions use written findings and design decisions to plan the work. The person directing it reviews the architecture while it is still cheap to change.
+
+To try that approach, ask for a short handover with the relevant files, the behaviour observed, the unresolved questions and the evidence for each conclusion. Give it to a fresh session and ask which assumptions need checking before implementation.
 
 ### Decide what should survive
 
@@ -59,6 +63,8 @@ One way to divide the work is to use a large reasoning model for planning and le
 For example, once the team has agreed how to describe controls, one agent could check the catalogue entries against the individual games. Another could add examples to the tests for the filter. Give them the same definition of "unknown". Ask the coordinating model to resolve discrepancies, integrate the changes and run the whole journey.
 
 If both agents need to change the same file or keep asking each other what the rules mean, there may be little benefit in splitting the job. It's quite reasonable for the planning model to do the work itself.
+
+[Anthropic's November 2026 description of Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) illustrates two arrangements. A larger model can direct smaller ones, or a smaller model can consult a larger one when it gets stuck. Choose according to where the difficult decision lies. If the work needs dividing up, start with the model that can plan it. If the procedure is already clear, identify the exceptions that need a second opinion.
 
 ### Try it yourself
 

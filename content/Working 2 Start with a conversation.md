@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the second of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 5 minutes, excluding the exercise.
+This is the second of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
 
 [Part 1](file/c03b8f42-9e11) used a prototype to answer a question about an idea. An even cheaper way to discover what needs settling is to explain the idea to someone else. An AI assistant can ask about the parts you have left out, including the ones you had not realised needed a decision.
 
@@ -31,6 +31,12 @@ A second question exposed a distinction worth teaching. Is the purpose of the co
 "Ask about anything unclear in the brief" can give you a long questionnaire. Try asking which unanswered question would make the biggest difference to the proposed work. Then ask what the AI would do differently depending on your answer.
 
 Suppose the brief is "Make it easier to find a game." Are people returning to a favourite whose name they know, or choosing something new for a five-minute break? The first answer might suggest recent games and search. The second suggests showing playing time and a glimpse of the action. You can now have a useful conversation about who visits the site.
+
+In [Matt Pocock's walkthrough of a feature from discussion to review](https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n) in November 2026, a question about a thumbnail editor comes down to whether it contains a diagram or a copy of the diagram at a particular moment. One way to settle that distinction is to ask what should happen to yesterday's thumbnail when somebody changes the diagram today.
+
+Try this with a term in your own brief.
+
+"Find a word in the brief that could mean two different things. Give an example where the two meanings would lead to different behaviour. Ask which behaviour is wanted before choosing how to store the data."
 
 ## 2. Make disagreement useful
 

@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the seventh of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
+This is the seventh of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 7 minutes, excluding the exercise.
 
 The same piece of software can be adequate for one job and quite unsuitable for another. A script that helps its author find a few missing pictures might be useful for ten minutes. Put it in charge of a public catalogue and a mistake the author would have spotted and corrected by hand can recur every night.
 
@@ -37,6 +37,10 @@ A short life doesn't guarantee a cheap mistake. A script that deletes the only c
 There is a difference between an engineer understanding every line of a program and being able to understand any part of it when the need arises. The first takes a person's time today. The second depends on how the software is written, even if nobody ever has occasion to read some of it.
 
 In the catalogue, an engineer should be able to find the rule about image formats, see which parts of the system depend on it and establish why an unreadable folder is treated differently from an empty one. Those are useful requirements to give the AI before it writes the code.
+
+[Armin Ronacher and Mario Zechner discuss the limits of automated checks](https://www.aihero.dev/armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd) in a November 2026 interview with Matt Pocock. Zechner describes an important difference between seeing a large collection of passing tests and seeing a particular reported fault reproduced by a failing test that passes after the repair.
+
+For a consequential change, ask the author to show one such example and explain one failure the checks would miss. In the catalogue, a test can prove that an unreadable folder leaves the last picture in place. It takes a separate check to establish that anyone responsible for restoring access will hear about the failure.
 
 ### Give the AI a maintenance task
 

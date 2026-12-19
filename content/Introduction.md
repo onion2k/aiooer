@@ -47,14 +47,14 @@ This module covers the craft of using and building with models. Parts 1 and 2 ar
 | Part | After it you can | Time |
 | --- | --- | --- |
 | [Part 1: Rethinking how you work](file/c03b8f42-9e11) | Try an idea cheaply and decide whether to take it further | 6 min |
-| [Part 2: Start with a conversation](file/c03b8f42-9e12) | Use questions to refine an idea and uncover assumptions | 5 min |
-| [Part 3: Directing the work](file/c03b8f42-9e13) | Agree a plan and give the AI a goal it can work towards | 6 min |
-| [Part 4: Research, ambition and expertise](file/c03b8f42-9e14) | Turn research into criteria you can use to judge a first attempt | 5 min |
-| [Part 5: Give AI a feedback loop](file/c03b8f42-9e15) | Give AI ways to inspect, test and improve its own work | 9 min |
-| [Part 6: Getting to good](file/c03b8f42-9e16) | Choose between fixing a problem and starting again | 5 min |
-| [Part 7: What good enough means](file/c03b8f42-9e17) | Decide what to require of a throwaway script or a lasting service | 6 min |
-| [Part 8: Trust and autonomy](file/c03b8f42-9e18) | Delegate decisions according to their consequences | 6 min |
-| [Part 9: Managing your work](file/c03b8f42-9e19) | Keep project knowledge across conversations and divide work between models | 6 min |
+| [Part 2: Start with a conversation](file/c03b8f42-9e12) | Use questions to refine an idea and uncover assumptions | 6 min |
+| [Part 3: Directing the work](file/c03b8f42-9e13) | Agree a plan and give the AI a goal it can work towards | 7 min |
+| [Part 4: Research, ambition and expertise](file/c03b8f42-9e14) | Turn research into criteria you can use to judge a first attempt | 6 min |
+| [Part 5: Give AI a feedback loop](file/c03b8f42-9e15) | Give AI ways to inspect, test and improve its own work | 10 min |
+| [Part 6: Getting to good](file/c03b8f42-9e16) | Choose between fixing a problem and starting again | 6 min |
+| [Part 7: What good enough means](file/c03b8f42-9e17) | Decide what to require of a throwaway script or a lasting service | 7 min |
+| [Part 8: Trust and autonomy](file/c03b8f42-9e18) | Delegate decisions according to their consequences | 7 min |
+| [Part 9: Managing your work](file/c03b8f42-9e19) | Keep project knowledge across conversations and divide work between models | 8 min |
 
 This module covers the decisions you make when you give work to an AI assistant. Parts 1 to 3 take an idea from a first conversation to an agreed plan. Parts 4 to 6 cover research, feedback and what to do when the first attempt falls short. Parts 7 to 9 cover the standard the work has to meet, which decisions to delegate and how to manage several pieces of work at once. The examples range from a game built to try an idea to software a team will maintain for years. Allow about an hour for the reading, plus time for the exercises.
 

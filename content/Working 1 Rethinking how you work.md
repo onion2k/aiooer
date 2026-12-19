@@ -36,6 +36,12 @@ You could make a beautiful still picture of that bend for very little effort. It
 | A new search facility | Can people find things by the names they actually use? | Try ten real queries against a small, representative collection |
 | A training course | Can someone apply the advice unaided? | Give one exercise to a colleague and watch where they get stuck |
 
+### What a playable version reveals
+
+In August 2026 Simon Willison gave Claude Fable 5 an old game idea and some pictures. His [account of building Raccoon Heist](https://simonwillison.net/2026/Aug/5/raccoon-heist/) includes the agent's browser tests. It produced a working game. It also left out much of what made the original idea a heist.
+
+Before trying a prototype, write down the one decision you want the player to have to make. Play a round. If you can finish without ever making that decision, the prototype has yet to test the idea.
+
 ### Which costs have changed?
 
 How often do you dismiss an idea on the basis of what it would have cost you to try it two years ago? Take one of those estimates apart. The implementation might have got cheaper. Recruiting the right people for a trial might still take a month.

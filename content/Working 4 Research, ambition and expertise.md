@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the fourth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 5 minutes, excluding the exercise.
+This is the fourth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
 
 The instruction to research a subject, understand it and build a brilliant example asks for three different things. The last is the easiest to ask for and the hardest to assess. Two people can agree that a game should be exceptional and disagree about whether a difficult first minute is a virtue or a fault.
 
@@ -24,6 +24,12 @@ Imagine asking for research into how a game teaches someone to play without a pa
 - How quickly can they try again if they get it wrong?
 
 Ask which examples the AI could play, which it saw in recordings and which it only read about. A recording can tell you that an object flashed when the player pressed a key. It won't tell you how the controls felt to the person pressing it.
+
+### What the research leaves for you to decide
+
+In a [September 2026 conversation at the Computer History Museum](https://computerhistory.org/blog/in-conversation-with-boris-cherny-creator-of-claude-code/), Claude Code creator Boris Cherny discusses why engineers benefit from exploring design and other disciplines. A useful way to bring that curiosity to a brief is to ask the same question from two disciplines.
+
+For the sailing game, ask what a graphic designer would change to make the wind easier to see. Then ask what a game designer would lose if the wind were always obvious. Take a prediction from each answer into the first trial. The designer's title in the question gives you a perspective to investigate. Watching a player tells you whether the prediction holds.
 
 ### Turn an observation into an experiment
 
