@@ -295,6 +295,10 @@ ${swatches()}
 .prose-list > li{margin:0 0 0.9em;padding-left:0.3em}
 .prose-list > li::marker{color:var(--ink)}
 .prose-list > li > p{margin-bottom:0.6em}
+.prose-list:has(> .task){padding-left:0}
+.prose-list > .task{list-style:none;padding-left:0}
+.task label{display:flex;gap:0.65em;cursor:pointer}
+.task input{flex:none;width:44px;height:44px;margin:0;cursor:pointer;accent-color:var(--link)}
 .article strong{font-weight:800}
 /* A code span is kept whole and its spaces kept, since a leading space can
    be the point. A long one with no spaces, which the renderer marks, may

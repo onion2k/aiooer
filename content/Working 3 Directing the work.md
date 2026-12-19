@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the third of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the third of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 [Part 2](file/c03b8f42-9e12) was about making the outcome clear. There is a good reason to leave the means of achieving it open for a little longer. If you suggest a solution when you describe the problem, the assistant may spend its effort improving that solution before either of you has considered another.
 

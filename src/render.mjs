@@ -66,7 +66,10 @@ function renderListItem(item, ctx) {
   const toks = item.tokens || [];
   // A tight item is one "text" token; a loose one holds paragraphs.
   if (toks.length === 1 && (toks[0].type === 'text' || toks[0].type === 'paragraph')) {
-    return `<li>${renderInline(toks[0].tokens || [{ type: 'text', text: toks[0].text }])}</li>`;
+    const body = renderInline(toks[0].tokens || [{ type: 'text', text: toks[0].text }]);
+    if (item.task)
+      return `<li class="task"><label><input type="checkbox" form="task-list"${item.checked ? ' checked' : ''}><span>${body}</span></label></li>`;
+    return `<li>${body}</li>`;
   }
   const inner = toks
     .map((t) => {

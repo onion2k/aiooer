@@ -55,8 +55,9 @@ This module covers the craft of using and building with models. Parts 1 and 2 ar
 | [Part 7: What good enough means](file/c03b8f42-9e17) | Decide what to require of a throwaway script or a lasting service | 25 min |
 | [Part 8: Trust and autonomy](file/c03b8f42-9e18) | Delegate decisions according to their consequences | 20 min |
 | [Part 9: Managing your work](file/c03b8f42-9e19) | Keep project knowledge across conversations and divide work between models | 25 min |
+| [Part 10: A short checklist](file/c03b8f42-9e1a) | Brief the AI, check progress and decide when the work is ready | 2 min |
 
-This module covers the decisions you make when you give work to an AI assistant. Parts 1 to 3 take an idea from a first conversation to an agreed plan. Parts 4 to 6 cover research, feedback and what to do when the first attempt falls short. Parts 7 to 9 cover the standard the work has to meet, which decisions to delegate and how to manage several pieces of work at once. The examples range from a game built to try an idea to software a team will maintain for years. Part 9 ends with two quick references. Allow about three and a quarter hours for the reading, plus time for the exercises.
+This module covers the decisions you make when you give work to an AI assistant. Parts 1 to 3 take an idea from a first conversation to an agreed plan. Parts 4 to 6 cover research, feedback and what to do when the first attempt falls short. Parts 7 to 9 cover the standard the work has to meet, which decisions to delegate and how to manage several pieces of work at once. The examples range from a game built to try an idea to software a team will maintain for years. Part 9 ends with two quick references. Use [the checklist in part 10](file/c03b8f42-9e1a) as you work. Allow about three and a quarter hours for the reading, plus time for the exercises.
 
 ### AI in the organisation
 | Part | After it you can | Time |
@@ -124,7 +125,7 @@ This module will grow. Each part stands alone, and each names products and figur
 - **Glossary** at the end of each part defines every technical term introduced there.
 - **Sources** appear where a part quotes study results or legal dates.
 
-Five modules end with two reference sections for use on their own: the explanations you will need most often, each in a line, and every misconception in the module with a one-line response. They close part 9 of practical AI, part 9 of Working with AI, part 3 of AI in the organisation, part 3 of language models and part 7 of generative media.
+Five modules include two reference sections for use on their own: the explanations you will need most often, each in a line, and every misconception in the module with a one-line response. They close part 9 of practical AI, part 9 of Working with AI, part 3 of AI in the organisation, part 3 of language models and part 7 of generative media.
 
 ## Suggested routes
 
@@ -132,7 +133,7 @@ Each module numbers its own parts, so every route names its modules. If you are 
 
 | Reader | Route |
 | --- | --- |
-| Anyone working with an AI assistant | Working with AI parts 1 to 3, then part 5 for checking the work and part 8 for deciding what to delegate |
+| Anyone working with an AI assistant | Working with AI parts 1 to 3, then part 5 for checking the work and part 8 for deciding what to delegate. Keep [the checklist](file/c03b8f42-9e1a) open as you work |
 | Engineering manager or technical lead | Practical AI in order, then Working with AI parts 7 and 8, AI in the organisation, then language models parts 1 to 3. Read the deep dives in the areas where your engineers will test you |
 | Engineer | Practical AI in order with the deep dives, then language models parts 1 to 3, then AI in the organisation parts 1 and 2 |
 | Product or delivery lead | Practical AI parts 1 and 2, then AI in the organisation part 1 in full and part 2 sections 1, 2 and 7, then the checklist in practical AI part 9 section 3 |

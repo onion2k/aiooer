@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the seventh of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
+This is the seventh of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
 
 The same piece of software can be adequate for one job and quite unsuitable for another. A script that helps its author find a few missing pictures might be useful for ten minutes. Put it in charge of a public catalogue and a mistake the author would have spotted and corrected by hand can recur every night.
 

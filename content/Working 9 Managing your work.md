@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the last of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises and reference sections.
+This is the ninth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises and reference sections.
 
 There are two ways to have several pieces of work in progress. One person can direct several unrelated projects, each with its own conversation. Within a single project, one agent can divide the work between several others. The two arrangements put the burden of coordination in different places.
 
@@ -252,7 +252,7 @@ At the end of a piece of work, ask the AI to update the project instructions wit
 
 Pick one part of your working day that still feels laborious. It might be explaining the project, copying failures back into a conversation or checking a layout at six widths. Give the AI enough information and access to try that job once. Judge the result. Keep the change if it helps.
 
-When several people depend on the result, the questions change again. [AI across the software lifecycle](file/d6e2a95b-3f14) follows the work through a team.
+For a short reminder to use on the next job, see [the checklist](file/c03b8f42-9e1a). When several people depend on the result, the questions change again. [AI across the software lifecycle](file/d6e2a95b-3f14) follows the work through a team.
 
 ## Say it two ways
 

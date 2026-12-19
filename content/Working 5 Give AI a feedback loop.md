@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the fifth of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
+This is the fifth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
 
 [Part 3](file/c03b8f42-9e13) described how a model can improve a result a step at a time. Each step needs feedback. If a person has to open the site, reproduce the problem, describe it to the AI and check the repair on every attempt, the work can proceed only as fast as that person can inspect it.
 

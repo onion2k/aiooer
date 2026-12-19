@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the sixth of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the sixth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 [Part 5](file/c03b8f42-9e15) described a way to give the AI feedback on each attempt. There is a decision to make before asking for another attempt. Is the fault in the implementation, in the approach, or in the understanding of the problem?
 

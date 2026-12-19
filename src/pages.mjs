@@ -62,7 +62,7 @@ function partHero(part) {
 }
 
 function partArticle(part, parts) {
-  return part.sections
+  const content = part.sections
     .map(
       (s) =>
         `<section class="sec sec-${s.kind}">${sectionHeading(s)}${renderBlocks(s.blocks, {
@@ -72,6 +72,11 @@ function partArticle(part, parts) {
         })}</section>`,
     )
     .join('');
+  const hasTasks = part.sections.some((s) => s.blocks.some((b) => b.type === 'list' && b.items.some((i) => i.task)));
+  // Keep sections directly inside the article for the contents navigation.
+  return hasTasks
+    ? `${content}<form id="task-list"><button type="reset" class="btn-line">Reset checklist</button></form>`
+    : content;
 }
 
 // The part's number, set huge in the three left columns above the contents,

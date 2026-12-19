@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the second of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the second of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 [Part 1](file/c03b8f42-9e11) used a prototype to answer a question about an idea. An even cheaper way to discover what needs settling is to explain the idea to someone else. An AI assistant can ask about the parts you have left out, including the ones you had not realised needed a decision.
 

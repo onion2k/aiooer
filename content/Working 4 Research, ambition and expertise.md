@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the fourth of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the fourth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 The instruction to research a subject, understand it and build a brilliant example asks for three different things. The last is the easiest to ask for and the hardest to assess. Two people can agree that a game should be exceptional and disagree about whether a difficult first minute is a virtue or a fault.
 

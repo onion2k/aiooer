@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the eighth of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the eighth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 Where a mistake is easy to spot and cheap to put right, it can cost more to anticipate it than to let the agent do the work and correct the result. That is a good reason to give the agent considerable freedom on some jobs. It also suggests how to recognise the jobs that deserve closer supervision.
 

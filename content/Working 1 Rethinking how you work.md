@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the first of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the first of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 [Practical AI](file/b4e9d0a7-3c81) introduced the tools. This module follows a piece of work from the first discussion of an idea to the point at which somebody else has to maintain it. The question throughout is where a person's judgement makes the most difference.
 
