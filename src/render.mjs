@@ -101,7 +101,14 @@ function highlightPython(code) {
 // What a block is called, by the language its fence names. A block with no
 // language is a formula, as it always was. A language the course has not used
 // before stops the build, so a block is never labelled as something it is not.
-const CODE_LABELS = { python: 'Python code', json: 'JSON', prompt: 'Prompt', file: 'File', names: 'Model names' };
+const CODE_LABELS = {
+  js: 'JavaScript code',
+  python: 'Python code',
+  json: 'JSON',
+  prompt: 'Prompt',
+  file: 'File',
+  names: 'Model names',
+};
 // A prompt, and a file of instructions such as AGENTS.md, are prose: they wrap
 // like prose, so no one scrolls sideways to read a sentence.
 const PROSE = new Set(['prompt', 'file']);

@@ -10,11 +10,11 @@ The guide is written for people in engineering, product and leadership who need 
 
 It has a point of view. Most people use AI to lower their own effort on work they would have done anyway, and then check everything by hand, which slows the AI to human pace. The larger prize is to change how work is done so that the AI's speed shows up in delivery, and to take on things that were never worth attempting before.
 
-That change needs confidence about where AI can be trusted, where it cannot, and what must be built to close the gap. Practical AI and AI in the organisation supply the practice. The language models module supplies the reasons.
+That change needs confidence about where AI can be trusted, where it cannot, and what must be built to close the gap. Practical AI introduces the tools. Working with AI follows one person using them. AI in the organisation takes that experience into a team. The language models module supplies the reasons.
 
 ## The modules
 
-The guide is in six modules, in three steps: use it well, see how it works, then explore further. An optional primer comes before them, for readers who are new to AI. Each numbers its own parts from 1, and a reference to "part 3" inside a part means part 3 of the same module.
+The guide is in seven modules, in three steps: use it well, see how it works, then explore further. An optional primer comes before them, for readers who are new to AI. Each numbers its own parts from 1, and a reference to "part 3" inside a part means part 3 of the same module.
 
 ### Intro to AI (optional)
 
@@ -41,6 +41,22 @@ This module is optional. It is a primer for anyone who has come to the guide wit
 | [Part 9: Guardrails and evals](file/7a3f2c68-91de) | Contain what a model can do, and measure whether it is doing it well | 25 min |
 
 This module covers the craft of using and building with models. Parts 1 and 2 are how nearly everyone meets AI: the chat window, and the AI inside software they already use. Parts 3 to 9 are what to do when that is no longer enough: the instruction files, skills and plugins that shape an agent, what happens when one runs, models that take more than text, connecting a model to tools and systems, answering from your own documents, and keeping the result safe and measured. It names products and file formats throughout, and those date quickly. It is where the guide starts, and it needs no knowledge of how a model works. Its first part lists the seven things about a model's behaviour that the rest leans on. Its part 9 ends with a design review checklist and the module's own two reference sections. The whole module is about four hours of reading.
+
+### Working with AI
+
+| Part | After it you can | Time |
+| --- | --- | --- |
+| [Part 1: Rethinking how you work](file/c03b8f42-9e11) | Try an idea cheaply and decide whether to take it further | 6 min |
+| [Part 2: Start with a conversation](file/c03b8f42-9e12) | Use questions to refine an idea and uncover assumptions | 5 min |
+| [Part 3: Directing the work](file/c03b8f42-9e13) | Agree a plan and give the AI a goal it can work towards | 6 min |
+| [Part 4: Research, ambition and expertise](file/c03b8f42-9e14) | Turn research into criteria you can use to judge a first attempt | 5 min |
+| [Part 5: Give AI a feedback loop](file/c03b8f42-9e15) | Give AI ways to inspect, test and improve its own work | 9 min |
+| [Part 6: Getting to good](file/c03b8f42-9e16) | Choose between fixing a problem and starting again | 5 min |
+| [Part 7: What good enough means](file/c03b8f42-9e17) | Decide what to require of a throwaway script or a lasting service | 6 min |
+| [Part 8: Trust and autonomy](file/c03b8f42-9e18) | Delegate decisions according to their consequences | 6 min |
+| [Part 9: Managing your work](file/c03b8f42-9e19) | Keep project knowledge across conversations and divide work between models | 6 min |
+
+Chris Neale describes how he decides what to leave to AI and where to spend his own time. His examples range from trying out ideas for games to setting expectations for software his teams will maintain for years. Each part includes an exercise. The times cover the reading alone.
 
 ### AI in the organisation
 | Part | After it you can | Time |
@@ -116,7 +132,8 @@ Each module numbers its own parts, so every route names its modules. If you are 
 
 | Reader | Route |
 | --- | --- |
-| Engineering manager or technical lead | Practical AI in order, then AI in the organisation, then language models parts 1 to 3. Read the deep dives in the areas where your engineers will test you |
+| Anyone working with an AI assistant | Working with AI parts 1 to 3, then part 5 for checking the work and part 8 for deciding what to delegate |
+| Engineering manager or technical lead | Practical AI in order, then Working with AI parts 7 and 8, AI in the organisation, then language models parts 1 to 3. Read the deep dives in the areas where your engineers will test you |
 | Engineer | Practical AI in order with the deep dives, then language models parts 1 to 3, then AI in the organisation parts 1 and 2 |
 | Product or delivery lead | Practical AI parts 1 and 2, then AI in the organisation part 1 in full and part 2 sections 1, 2 and 7, then the checklist in practical AI part 9 section 3 |
 | Non-technical leader | The "In plain terms" openers throughout practical AI, then AI in the organisation part 1 section 1, part 2 sections 1 to 3 and part 3 sections 5 and 6 in full |
@@ -135,4 +152,4 @@ Each module numbers its own parts, so every route names its modules. If you are 
 
 ## A note on currency
 
-The guide was written in September 2026. The mechanisms the guide explains change slowly. Products, prices and regulation change quickly. All prices are illustrative, and the regulatory detail in part 3 of the AI in the organisation module is correct only as of that date. Section 7 of that part describes a quarterly habit for keeping your own picture up to date.
+The guide was written in September 2026, with Working with AI added in December 2026. The mechanisms the guide explains change slowly. Products, prices and regulation change quickly. All prices are illustrative, and the regulatory detail in part 3 of the AI in the organisation module is correct only as of September 2026. Section 7 of that part describes a quarterly habit for keeping your own picture up to date.

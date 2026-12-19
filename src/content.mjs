@@ -24,6 +24,7 @@ const MODULE_FILES = {
   'Generative media': 'Media',
   'Running AI locally': 'Local',
   'Practical AI': 'Practical',
+  'Working with AI': 'Working',
   'Other AI models': 'Other',
 };
 

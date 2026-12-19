@@ -15,11 +15,9 @@
 // difference loses nothing. They are deliberately quieter than the blue and
 // the yellow, which carry meaning and must keep the eye.
 //
-// The same seven serve every theme but high contrast, which has none: a mid
-// tone reads against a near-white ground and a near-black one alike, and each
-// clears 3.5:1 against every ground it can sit on, so a band is always a band
-// and never a smudge. They carry no text, so nothing needs 7:1 on them.
-export const HUE_NAMES = ['sand', 'coral', 'mint', 'periwinkle', 'apricot', 'aqua', 'lilac'];
+// The high contrast theme uses a single colour for every module.
+// The other themes keep the decoration within HUE_RANGE.
+export const HUE_NAMES = ['sand', 'coral', 'rose', 'mint', 'periwinkle', 'apricot', 'aqua', 'lilac'];
 export const HUE_COUNT = HUE_NAMES.length;
 
 export const THEMES = {
@@ -62,11 +60,12 @@ export const THEMES = {
     mark: '#C0C0BD',
     hue1: '#E0D2BB', // sand
     hue2: '#FFB0A3', // coral
-    hue3: '#A9E4C3', // mint
-    hue4: '#B7C6F5', // periwinkle
-    hue5: '#F7CB9E', // apricot
-    hue6: '#A3DCEA', // aqua
-    hue7: '#DCBCEE', // lilac
+    hue3: '#F3BBD2', // rose
+    hue4: '#A9E4C3', // mint
+    hue5: '#B7C6F5', // periwinkle
+    hue6: '#F7CB9E', // apricot
+    hue7: '#A3DCEA', // aqua
+    hue8: '#DCBCEE', // lilac
   },
   white: {
     label: 'White',
@@ -107,11 +106,12 @@ export const THEMES = {
     mark: '#C8C8C5',
     hue1: '#E0D2BB', // sand
     hue2: '#FFB0A3', // coral
-    hue3: '#A9E4C3', // mint
-    hue4: '#B7C6F5', // periwinkle
-    hue5: '#F7CB9E', // apricot
-    hue6: '#A3DCEA', // aqua
-    hue7: '#DCBCEE', // lilac
+    hue3: '#F3BBD2', // rose
+    hue4: '#A9E4C3', // mint
+    hue5: '#B7C6F5', // periwinkle
+    hue6: '#F7CB9E', // apricot
+    hue7: '#A3DCEA', // aqua
+    hue8: '#DCBCEE', // lilac
   },
   dark: {
     label: 'Dark',
@@ -152,11 +152,12 @@ export const THEMES = {
     mark: '#383835',
     hue1: '#403C35', // sand
     hue2: '#4E3632', // coral
-    hue3: '#2F4037', // mint
-    hue4: '#373C4A', // periwinkle
-    hue5: '#463A2D', // apricot
-    hue6: '#2F3F43', // aqua
-    hue7: '#423948', // lilac
+    hue3: '#4B3340', // rose
+    hue4: '#2F4037', // mint
+    hue5: '#373C4A', // periwinkle
+    hue6: '#463A2D', // apricot
+    hue7: '#2F3F43', // aqua
+    hue8: '#423948', // lilac
   },
   contrast: {
     label: 'High contrast',
@@ -197,11 +198,12 @@ export const THEMES = {
     mark: '#000000',
     hue1: '#FFFFFF', // sand
     hue2: '#FFFFFF', // coral
-    hue3: '#FFFFFF', // mint
-    hue4: '#FFFFFF', // periwinkle
-    hue5: '#FFFFFF', // apricot
-    hue6: '#FFFFFF', // aqua
-    hue7: '#FFFFFF', // lilac
+    hue3: '#FFFFFF', // rose
+    hue4: '#FFFFFF', // mint
+    hue5: '#FFFFFF', // periwinkle
+    hue6: '#FFFFFF', // apricot
+    hue7: '#FFFFFF', // aqua
+    hue8: '#FFFFFF', // lilac
   },
 };
 
@@ -269,7 +271,7 @@ export const HUE_RANGE = { min: 1.15, max: 2.2 };
 // it, so its value there is never used.
 export const MARK_RANGE = { min: 1.15, max: 2.2 };
 export const MARK_PAIRS = [['mark', 'bg']];
-export const HUE_PAIRS = Array.from({ length: 7 }, (_, i) => `hue${i + 1}`).flatMap((h) => [
+export const HUE_PAIRS = Array.from({ length: HUE_COUNT }, (_, i) => `hue${i + 1}`).flatMap((h) => [
   [h, 'bg'],
   [h, 'surface'],
   [h, 'sunk'],

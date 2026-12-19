@@ -93,7 +93,8 @@ A useful way to think about any task is to ask two questions. Is the work mostly
 
 | If you want to | Go to |
 | --- | --- |
-| Get better results from the AI tools you use, starting tomorrow | [Practical AI](file/f3a91c20-6d4e), from part 1 |
+| Get better results from the AI tools you use, starting tomorrow | [Practical AI](file/b4e9d0a7-3c81), from part 1 |
+| Decide what to delegate and how to check the result | [Working with AI](file/c03b8f42-9e11) |
 | See where AI pays off across a team and an organisation, and make the case for it | [AI in the organisation](file/d6e2a95b-3f14) |
 | Understand what is happening inside | [Language models](file/590c1ae1-8bf3) |
 | Run a model on your own computer | Running AI locally |
