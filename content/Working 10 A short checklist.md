@@ -79,3 +79,5 @@ In [Working with AI - Advanced](file/c03b8f42-9e21) you can try the report assig
 | You have an idea and need to agree the job | [Agree the brief](file/c03b8f42-9e21) | [agree-the-brief](file/c03b8f42-9e31) |
 | The agent can work on its own if it can tell when it's wrong | [Prove the check](file/c03b8f42-9e22) | [prove-the-check](file/c03b8f42-9e32) |
 | You need to judge the result or leave it for someone else | [Resume the work](file/c03b8f42-9e23) | [resume-the-work](file/c03b8f42-9e33) |
+
+For common coding and team tasks, try [Software development workflows](file/c03b8f42-9e24): seven copyable assignments for prototyping, learning a codebase, writing a ticket, adding unit and end-to-end tests, writing a changelog and preparing a weekly update. Each explains what to supply and how to judge the result.

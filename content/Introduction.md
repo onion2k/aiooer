@@ -66,8 +66,9 @@ How much of a job can you leave to an agent? Start with [the checklist and three
 | [Part 1: Agree the brief](file/c03b8f42-9e21) | Turn a recurring job into a trial that could change your mind | 5 min |
 | [Part 2: Prove the check](file/c03b8f42-9e22) | Catch a convincing wrong answer and investigate a changed result | 5 min |
 | [Part 3: Resume the work](file/c03b8f42-9e23) | Combine separate contributions and pick up a job in a fresh session | 5 min |
+| [Part 4: Software development workflows](file/c03b8f42-9e24) | Prototype, explore a codebase, write tickets, test changes and report progress | 15 min |
 
-Once you can delegate a job, how do you make it safe to repeat? Follow one weekly report through a trial, a failed check and a handover. Each part includes a workflow you can try in chat and a skill you can keep. Start with [the checklist](file/c03b8f42-9e1a) if this is your first assignment.
+Once you can delegate a job, how do you make it safe to repeat? Follow one weekly report through a trial, a failed check and a handover. The first three parts each include a workflow you can try in chat and a skill you can keep. Part 4 adds seven software development assignments, from prototyping and learning a codebase to testing and reporting progress. Start with [the checklist](file/c03b8f42-9e1a) if this is your first assignment.
 
 ### AI in the organisation
 | Part | After it you can | Time |

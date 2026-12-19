@@ -19,6 +19,7 @@ export const PAGE_FILES = {
   'c03b8f42-9e21': 'Advanced1',
   'c03b8f42-9e22': 'Advanced2',
   'c03b8f42-9e23': 'Advanced3',
+  'c03b8f42-9e24': 'Advanced4',
   'c03b8f42-9e31': 'skill-agree-the-brief',
   'c03b8f42-9e32': 'skill-prove-the-check',
   'c03b8f42-9e33': 'skill-resume-the-work',

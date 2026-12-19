@@ -45,5 +45,6 @@
   "Other1": "Quantisation reduces numerical precision, distillation trains a smaller model from a teacher, and pruning removes parts of a network. Each can affect accuracy and speed differently.",
   "Other2": "A world model predicts how a situation might change when an agent acts. Those predictions can help the agent compare possible actions before choosing one.",
   "Other3": "A diffusion language model can revise many positions in a passage together. The number of refinement steps affects both speed and output quality.",
-  "Other4": "Some decisions call for a category and a probability. A specialised predictive model can supply a score that you can test against real outcomes."
+  "Other4": "Some decisions call for a category and a probability. A specialised predictive model can supply a score that you can test against real outcomes.",
+  "Advanced4": "Give an agent a bounded software development task with evidence of success. Seven assignments cover prototypes, codebase exploration, tickets, unit and end-to-end tests, changelogs and weekly updates."
 }
