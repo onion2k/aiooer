@@ -93,10 +93,9 @@ ${swatches()}
   overflow-wrap:break-word;
 }
 .reader *,.reader *::before,.reader *::after{box-sizing:border-box}
-@media (max-width:40em){.reader{--base:1.125rem}}
-/* Standard is 20px, generous for a phone held close and a lot on a large
-   screen read from further away, so Smaller comes down to 17px for that and
-   Smallest, a step further by the same 0.15, to 14px. */
+@media (max-width:40em){.reader{--base:1rem}}
+/* Standard is 20px on larger screens and 16px on phones. Reading-size
+   choices scale either base, while rem keeps the browser font preference. */
 .size-smallest{--scale:0.7}.size-smaller{--scale:0.85}.size-large{--scale:1.15}.size-larger{--scale:1.3}.size-largest{--scale:1.5}
 .spacing-wide{--lh:1.8}.spacing-widest{--lh:2}
 /* Short keeps every line under 80 characters, and offering it is how the
