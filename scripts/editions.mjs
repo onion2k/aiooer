@@ -32,19 +32,36 @@ try {
         if (!ok) throw Error(canonical + ' ' + msg);
       };
       const copy = async (button) => {
-        const status = button.closest('.exports,.copy-section').querySelector('[role=status]');
+        const status = button.closest('.exports,.copy-section,.assignment').querySelector('[role=status]');
         window.copied = '';
         button.click();
         for (let n = 0; n < 100 && !status.textContent; n++) await new Promise((resolve) => setTimeout(resolve, 5));
         check(window.copied && status.textContent === 'Copied', button.textContent + ' ' + status.textContent);
         return window.copied;
       };
+      check(document.querySelector('.exports summary'), 'Missing copy controls');
       document.querySelector('.exports summary').click();
       check(document.documentElement.scrollWidth <= innerWidth, 'Overflow');
       const citation = await copy(document.querySelector('[data-copy="citation"]'));
       check(citation.endsWith(canonical), 'Wrong citation');
       const md = await copy(document.querySelector('[data-copy="page"]'));
       check(md === (await (await fetch('index.md')).text()), 'Wrong Markdown');
+      const briefs = [...md.matchAll(/^```assignment\n[^\n]+\n\n([\s\S]*?)\n```/gm)];
+      const examples = document.querySelectorAll('.assignment');
+      check(examples.length === briefs.length, 'Missing assignment');
+      for (const [i, example] of examples.entries()) {
+        await new Promise((resolve) => {
+          example.addEventListener('toggle', resolve, { once: true });
+          example.querySelector('summary').click();
+        });
+        check(document.documentElement.scrollWidth <= innerWidth, 'Assignment overflow');
+        check((await copy(example.querySelector('button'))) === briefs[i][1], 'Wrong brief');
+      }
+      for (const link of document.querySelectorAll('a[href$="/SKILL.md"]:not(.ext)')) {
+        const response = await fetch(link.href);
+        const name = link.href.split('/').at(-2);
+        check(response.ok && (await response.text()).startsWith('---\nname: ' + name + '\n'), link.href);
+      }
       const buttons = document.querySelectorAll('[data-copy="section"]');
       for (const button of buttons) {
         const id = button.closest('section').querySelector('h2').id;
@@ -54,6 +71,15 @@ try {
       }
       return buttons.length;
     }, origin + url);
+  }
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(preview.url(width === 320 ? '' : pages.get('Advanced1')));
+    await page.getByRole('link', { name: 'Skills + Workflows', exact: true }).click();
+    await page.waitForSelector(':target');
+    const destination = page.locator(':target');
+    assert.ok(await destination.evaluate((el) => el.getBoundingClientRect().top < innerHeight));
+    assert.equal(await destination.locator('..').locator('a[href$="/SKILL.md"]').count(), 3);
   }
   assert.deepEqual(errors, []);
   console.log('Checked', pages.size, 'pages and', sections, 'section copies.');

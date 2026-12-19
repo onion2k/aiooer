@@ -84,7 +84,14 @@ const pages = [
     make: () => partFile(m, parts, intro, {}),
   })),
 ];
+// Only publish the individual skill files linked from the guide.
+const skills = new Map();
+for (const name of ['agree-the-brief', 'prove-the-check', 'resume-the-work']) {
+  const file = `skills/${name}/SKILL.md`;
+  skills.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8'));
+}
 const addresses = new Map([
+  ...Array.from(skills.keys(), (file) => ['skill-' + file.split('/')[1], file]),
   ['Main', ''],
   ['Changelog', 'changelog/'],
   ['Learning', 'learning/'],
@@ -153,8 +160,11 @@ for (const record of pages) {
   written.push(name);
 }
 
-const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages)]);
-for (const [file, data] of assets) fs.writeFileSync(path.join(OUT, file), data);
+const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages), ...skills]);
+for (const [file, data] of assets) {
+  fs.mkdirSync(path.join(OUT, path.dirname(file)), { recursive: true });
+  fs.writeFileSync(path.join(OUT, file), data);
+}
 
 checkPublication(pages, assets);
 

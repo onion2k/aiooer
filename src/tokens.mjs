@@ -17,7 +17,7 @@
 //
 // The high contrast theme uses a single colour for every module.
 // The other themes keep the decoration within HUE_RANGE.
-export const HUE_NAMES = ['sand', 'coral', 'rose', 'mint', 'periwinkle', 'apricot', 'aqua', 'lilac'];
+export const HUE_NAMES = ['sand', 'coral', 'rose', 'sage', 'mint', 'periwinkle', 'apricot', 'aqua', 'lilac'];
 export const HUE_COUNT = HUE_NAMES.length;
 
 export const THEMES = {
@@ -61,11 +61,12 @@ export const THEMES = {
     hue1: '#E0D2BB', // sand
     hue2: '#FFB0A3', // coral
     hue3: '#F3BBD2', // rose
-    hue4: '#A9E4C3', // mint
-    hue5: '#B7C6F5', // periwinkle
-    hue6: '#F7CB9E', // apricot
-    hue7: '#A3DCEA', // aqua
-    hue8: '#DCBCEE', // lilac
+    hue4: '#C6D9A1', // sage
+    hue5: '#A9E4C3', // mint
+    hue6: '#B7C6F5', // periwinkle
+    hue7: '#F7CB9E', // apricot
+    hue8: '#A3DCEA', // aqua
+    hue9: '#DCBCEE', // lilac
   },
   white: {
     label: 'White',
@@ -107,11 +108,12 @@ export const THEMES = {
     hue1: '#E0D2BB', // sand
     hue2: '#FFB0A3', // coral
     hue3: '#F3BBD2', // rose
-    hue4: '#A9E4C3', // mint
-    hue5: '#B7C6F5', // periwinkle
-    hue6: '#F7CB9E', // apricot
-    hue7: '#A3DCEA', // aqua
-    hue8: '#DCBCEE', // lilac
+    hue4: '#C6D9A1', // sage
+    hue5: '#A9E4C3', // mint
+    hue6: '#B7C6F5', // periwinkle
+    hue7: '#F7CB9E', // apricot
+    hue8: '#A3DCEA', // aqua
+    hue9: '#DCBCEE', // lilac
   },
   dark: {
     label: 'Dark',
@@ -153,11 +155,12 @@ export const THEMES = {
     hue1: '#403C35', // sand
     hue2: '#4E3632', // coral
     hue3: '#4B3340', // rose
-    hue4: '#2F4037', // mint
-    hue5: '#373C4A', // periwinkle
-    hue6: '#463A2D', // apricot
-    hue7: '#2F3F43', // aqua
-    hue8: '#423948', // lilac
+    hue4: '#393F30', // sage
+    hue5: '#2F4037', // mint
+    hue6: '#373C4A', // periwinkle
+    hue7: '#463A2D', // apricot
+    hue8: '#2F3F43', // aqua
+    hue9: '#423948', // lilac
   },
   contrast: {
     label: 'High contrast',
@@ -199,11 +202,12 @@ export const THEMES = {
     hue1: '#FFFFFF', // sand
     hue2: '#FFFFFF', // coral
     hue3: '#FFFFFF', // rose
-    hue4: '#FFFFFF', // mint
-    hue5: '#FFFFFF', // periwinkle
-    hue6: '#FFFFFF', // apricot
-    hue7: '#FFFFFF', // aqua
-    hue8: '#FFFFFF', // lilac
+    hue4: '#FFFFFF', // sage
+    hue5: '#FFFFFF', // mint
+    hue6: '#FFFFFF', // periwinkle
+    hue7: '#FFFFFF', // apricot
+    hue8: '#FFFFFF', // aqua
+    hue9: '#FFFFFF', // lilac
   },
 };
 

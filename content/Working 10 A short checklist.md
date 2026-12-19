@@ -69,3 +69,13 @@ Bring a one-page example, a comparison showing whether the decisions would chang
 ```
 
 For a worked example of the whole process, see [the showcase from first conversation to handover](file/c03b8f42-9e19).
+
+## 7. Try a guided workflow
+
+In [Working with AI - Advanced](file/c03b8f42-9e21) you can try the report assignment with sample records. Pick the point where you need help. Each workflow has a prompt to copy and a reusable skill.
+
+| Where you are | Workflow | Skill file |
+| --- | --- | --- |
+| You have an idea and need to agree the job | [Agree the brief](file/c03b8f42-9e21) | [agree-the-brief](file/c03b8f42-9e31) |
+| The agent can work on its own if it can tell when it's wrong | [Prove the check](file/c03b8f42-9e22) | [prove-the-check](file/c03b8f42-9e32) |
+| You need to judge the result or leave it for someone else | [Resume the work](file/c03b8f42-9e23) | [resume-the-work](file/c03b8f42-9e33) |

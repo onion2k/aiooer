@@ -14,7 +14,7 @@ That change needs confidence about where AI can be trusted, where it cannot, and
 
 ## The modules
 
-The guide is in seven modules, in three steps: use it well, see how it works, then explore further. An optional primer comes before them, for readers who are new to AI. Each numbers its own parts from 1, and a reference to "part 3" inside a part means part 3 of the same module.
+The guide is in eight modules, in three steps: use it well, see how it works, then explore further. An optional primer comes before them, for readers who are new to AI. Each numbers its own parts from 1, and a reference to "part 3" inside a part means part 3 of the same module.
 
 ### Intro to AI (optional)
 
@@ -58,6 +58,16 @@ This module covers the craft of using and building with models. Parts 1 and 2 ar
 | [Part 10: A short checklist](file/c03b8f42-9e1a) | Delegate a whole outcome and decide where your judgement is needed | 3 min |
 
 How much of a job can you leave to an agent? Start with [the checklist and three worked assignments](file/c03b8f42-9e1a). Parts 1 and 2 cover establishing a shared understanding of the problem. Parts 3 and 4 show how to agree an approach and test the assumptions behind it. Parts 5 and 6 cover giving the agent the means to check and improve its own work. Parts 7 and 8 explain where human judgement matters most. Part 9 brings the work together and shows what to preserve for next time. Allow about three and a quarter hours for the reading, plus time for the exercises.
+
+### Working with AI - Advanced
+
+| Part | After it you can | Time |
+| --- | --- | --- |
+| [Part 1: Agree the brief](file/c03b8f42-9e21) | Turn a recurring job into a trial that could change your mind | 5 min |
+| [Part 2: Prove the check](file/c03b8f42-9e22) | Catch a convincing wrong answer and investigate a changed result | 5 min |
+| [Part 3: Resume the work](file/c03b8f42-9e23) | Combine separate contributions and pick up a job in a fresh session | 5 min |
+
+Once you can delegate a job, how do you make it safe to repeat? Follow one weekly report through a trial, a failed check and a handover. Each part includes a workflow you can try in chat and a skill you can keep. Start with [the checklist](file/c03b8f42-9e1a) if this is your first assignment.
 
 ### AI in the organisation
 | Part | After it you can | Time |

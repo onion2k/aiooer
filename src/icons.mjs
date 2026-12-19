@@ -41,6 +41,7 @@ export const ICON_NAMES = {
   filter: 'filter',
   models: 'machine-learning-model',
   learning: 'education',
+  workflows: 'flow--sequence',
   // What a model can do, and how it is got hold of. models.mjs names these.
   capChat: 'chat',
   capReasoning: 'idea',

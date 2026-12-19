@@ -25,6 +25,7 @@ const MODULE_FILES = {
   'Running AI locally': 'Local',
   'Practical AI': 'Practical',
   'Working with AI': 'Working',
+  'Working with AI - Advanced': 'Advanced',
   'Other AI models': 'Other',
 };
 

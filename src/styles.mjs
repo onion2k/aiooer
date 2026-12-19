@@ -160,24 +160,20 @@ ${swatches()}
 /* Header */
 .site-header{position:relative;background:var(--bg);border-top:var(--bw-heavy) solid var(--ink);border-bottom:var(--bw) solid var(--ink)}
 .header-bar{align-items:center;min-height:4.75em;padding-block:0.6em;row-gap:0.6em}
-.reader .wordmark{--span:4;--span-md:3;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:900;font-size:1.45em;line-height:1;letter-spacing:-0.025em;color:var(--ink);text-decoration:none}
+.reader .wordmark{--span:3;--span-md:3;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:900;font-size:1.45em;line-height:1;letter-spacing:-0.025em;color:var(--ink);text-decoration:none}
 .reader .wordmark:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:0.08em}
-/* One of the header's items is a link and the others are buttons, and they
-   have to look like each other: without this the link takes the link colour
-   and an underline, and sits among two things that take neither. */
+/* Keep navigation links and panel buttons visually consistent. */
 .reader a.header-btn{color:var(--ink);text-decoration:none}
 .reader a.header-btn:hover{color:var(--bg);text-decoration:none}
-/* Four buttons need two thirds of the row to sit on one line at desktop
-   width. On six columns there is no half of the row that holds them, and a
-   right-hand stack of three rows left the wordmark marooned beside it, so
-   they take a row of their own under the wordmark instead. */
-.header-actions{--start:5;--span:8;--start-md:1;--span-md:6;justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0.6em}
+/* The actions move below the wordmark on the six-column grid. */
+.header-actions{--start:4;--span:9;--start-md:1;--span-md:6;justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0.6em}
 @container page (width < 62em){
   .reader .wordmark{--span-md:6}
   .header-actions{justify-self:start;justify-content:flex-start}
 }
 @container page (width < 40em){
   .header-actions{justify-self:stretch}
+  .header-actions .workflows-link{flex-basis:100%}
   .header-btn{flex:1 1 0;justify-content:center;padding-inline:0.7em;text-align:left}
 }
 
