@@ -89,9 +89,9 @@ The line is drawn straight and is really a loop. What is learned in operation, f
 | Stage | The question it answers | What AI adds | Section |
 | --- | --- | --- | --- |
 | Discovery | What is the problem, and for whom? | Reading everything: interviews, tickets, usage data, the old system | 2 |
-| Planning | What exactly will we build, and how? | Specifications, questions nobody asked, impact across the codebase, options | 3 |
+| Planning | What do we need to settle before we build? | Finding gaps, trying alternatives, tracing the effect of a decision across the codebase | 3 |
 | Building | How do we make it? | The coding agents of [part 5 of the practical AI module](file/1d8f42a6-b93e) | 4 |
-| Review | Is this change right, and safe? | A tireless first pass, so that people read what needs a person | 5 |
+| Review | Is this change right, and safe? | Running the checks, showing what changed and finding cases the tests missed | 5 |
 | QA and testing | Does it work, and does it still work? | Tests at a scale nobody would write by hand, and testing by using the product | 6 |
 | Release and operations | Is it out, and is it healthy? | Change summaries, risk flags, the first ten minutes of an incident | 7 |
 
@@ -127,38 +127,40 @@ That matches the shape of the technology. A model is strong at condensing what i
 
 ## 3. Planning
 
-**In plain terms.** Planning turns "what is needed" into "what we will build": a description precise enough to build from, broken into pieces, with the risks thought about. It has always been rushed, because writing things down is slow and the urge to start is strong. AI makes the writing fast, so there is no longer an excuse to skip it. Its most useful trick is asking the questions nobody thought to ask. **Who should read it:** everyone.
+**In plain terms.** A useful plan brings a decision forward to a time when it is cheap to change. Sometimes the team can settle it by reading a proposal. Sometimes somebody needs to try the thing first. **Who should read it:** everyone.
 
-### Why this stage pays most
+### What to settle first
 
-[Part 3 of the practical AI module](file/f3a91c20-6d4e) described working from a specification: intent, then specification, then plan, each reviewed by a person before the next. It was presented there as a way to get better work from an agent. It is also the highest-leverage use of AI in the whole lifecycle, for the reason in section 1: an error caught here costs a sentence. The engineer's effort moves to the two ends of the work, saying precisely what is wanted and judging whether it was delivered, and this is the first of those ends.
+Take the invoice rule in [Practical AI part 3](file/f3a91c20-6d4e). The people who authorise payments need to agree what happens at exactly £10,000. An engineer can show them three example invoices and record the answers as acceptance tests. Where several systems issue invoices, a shared specification gives their owners something to work from.
+
+Now suppose the people approving invoices are missing the ones that need attention today. Before anyone specifies a new dashboard, let the agent find out how an invoice reaches the queue. Give it a sample day and ask for a version the team can try. If the oldest invoice is waiting for a missing document, sorting by age may do little to help. Watching someone try the work has changed the plan. [Working with AI part 3](file/c03b8f42-9e13) explores that choice.
 
 ### What to use it for
 
 - **Finding the gaps.** Give the model a draft specification and ask what is ambiguous, what is missing, and what question a developer would have to stop and ask on day three. This is the contractor test from part 3 of the practical AI module run in reverse, and it is cheap and consistently useful. Do it before the refinement meeting, not during it.
 - **Acceptance criteria.** Turn a description into statements that can be checked, including the unhappy paths: the empty list, the expired session, the second click. These become the tests in section 6.
 - **Impact analysis.** A coding agent can read the codebase and report what a change will touch: which modules, which callers, which tests, which other teams. People are poor at this in large systems, since nobody holds the whole thing in their head.
-- **Options.** Ask for three designs with the trade-offs of each, not one. Record the choice and the reasons in a short decision record, which the next agent, and the next engineer, will read.
+- **Options.** Hear the agent's proposal before offering yours. When a choice will be hard to undo, ask what else it considered and which evidence would change its recommendation. Keep the reason for the decision.
 - **Breaking work down.** Small, independent pieces with a clear definition of done are what both agents and reviewers handle best, and part 2 explains why small batches matter more when AI is writing.
-- **The test plan, first.** Decide how the change will be verified before it is built. If nobody can say, the specification is not finished.
+- **The test plan.** Decide what would settle the question. For the approval rule, run the examples at the boundary. For the queue, watch which invoice a colleague picks first and ask why.
 
 ### Cautions
 
-- **Plausible is not right.** A model will produce a confident, well-formatted plan for a system it has misunderstood. The plan is for a person to review, and the review is the point, as part 3 of the practical AI module said.
+- **Plausible plans.** A plan can look convincing while leaving out an entire route through the software. Ask the agent to trace an example through the running system. Review the decisions that depend on what it finds.
 - **Estimates.** Models have no basis for estimating how long your team takes. Your own tracker does. Use the model to find comparable past work, and the history to estimate.
 - **Volume.** It is now effortless to produce a twelve-page specification. Nobody will read it. Ask for the shortest document that answers the questions.
 
 ## 4. Building
 
-**In plain terms.** This is the stage the rest of the module has covered. **Who should read it:** it is two paragraphs.
+**In plain terms.** Once the team agrees what to achieve, give the agent the means to finish a piece of work and check it. **Who should read it:** anyone handing work to an agent.
 
-Parts 3 to 5 of the practical AI module covered it: instruction files, briefs, skills, agent definitions and the working patterns that hold up. The only point to add is about proportion. Building is the stage where AI is already most used and where a further gain is worth least to the whole, by the arithmetic of section 1.
+Give the agent a test environment with sample invoices, a way to sign in as two different approvers and a way to inspect the audit trail. Let it choose the implementation, make the change and try each route. It can correct a broken form by itself. If two services disagree about which approvals count, the team needs to see that discrepancy before the agent builds the rule into both.
 
-What building well does do is help the stages either side. Code written against a reviewed specification, in small changes, with tests, is quick to review and quick to verify. The practices of part 5 of the practical AI module matter as much for what they do to review and testing as for the time they save in writing.
+The next person should be able to run the same examples. Keep the tests with the change and record why the business chose that rule. This shortens the next review and gives the team a way to check a later change to the limit.
 
 ## 5. Review
 
-**In plain terms.** Every change is checked by a colleague before it goes in. When AI writes code several times faster, the colleagues become the queue. The answer is not to stop checking. It is to let an AI do the first, thorough, tedious pass on everything, so that people spend their attention on what needs judgement: the design, the risky paths, the things a machine cannot know. Set up badly, an AI reviewer is a fountain of nitpicks that everyone learns to ignore. **Who should read it:** everyone. This is where most teams' constraint now sits.
+**In plain terms.** When changes arrive faster than colleagues can read them, find out what people spend their time checking. Give the repeatable work to tools. Keep people responsible for deciding whether the change is right and whether the evidence is good enough for the risk. **Who should read it:** everyone.
 
 ### Why it is the constraint
 
@@ -166,33 +168,33 @@ Section 1's study is the general case. Agents produce more changes, and each hum
 
 ### The division of labour
 
-| | An AI reviewer does well | A person is still needed for |
+| Question | What the agent can establish | Where a person comes in |
 | --- | --- | --- |
-| Coverage | Reads every line of every change, at any hour, at the same standard | Deciding which changes deserve a careful human look |
-| Defects | Logic slips, missed error handling, unsafe patterns, inconsistencies with the rest of the codebase, missing tests | Whether this is the right change at all |
-| Standards | The conventions in the instruction file, applied every time | Judging when a convention should bend |
-| Context | What is in the repository and the specification | What was said in a meeting, what the customer meant, what is about to change |
-| Accountability | None | All of it. A person owns what is merged |
+| Does the rule work at the limit? | Run the agreed examples against every route that issues an invoice | Confirm which rule the business intended |
+| Can one person approve twice? | Try two sessions with the same identity and inspect the audit trail | Decide which forms of delegated authority count |
+| Does the change follow local conventions? | Run the formatter, linter and type checker | Judge exceptions and the cost of maintaining them |
+| What has been overlooked? | Trace callers and try a route the existing tests omit | Identify a manual process or customer agreement missing from the repository |
+| Is it ready to release? | Show the changes, checks, failures and remaining uncertainty | The people accountable for the release decide |
 
-Part 5 of the practical AI module recommends review by a fresh session with no knowledge of the author's reasoning, and review by risk: automated checks and AI review on everything, human reading concentrated on design and on the paths where a mistake is expensive. That is the working pattern.
+An AI reviewer can be useful where you can name a gap. Suppose the browser tests all pass. Is there a way to send an invoice without using the browser? A reviewer might find a bulk import job. Have the agent try an invoice through that job and keep the failing example as a test. The next change can be checked even if no model thinks to ask the question again.
 
 ### Signal, or it is worthless
 
 A reviewer that raises forty comments of which three matter is worse than none, because people stop reading. The evidence says this is the common failure. A 2026 study of code review agents on open-source pull requests rated the agents' comments for usefulness and found that twelve of the thirteen agents averaged under 60% signal, and that among pull requests reviewed only by an agent and then abandoned, most had received comments that were under 30% signal. Pull requests reviewed only by an agent were merged 45% of the time, against 68% for those reviewed only by people.
 
-Those are agents running on strangers' projects with default settings. The remedy is the craft of this module applied to the reviewer:
+Before adding a reviewer to the team's routine, try it on changes where you know what escaped the existing checks. See what it finds on ordinary changes too.
 
 - Tell it what to look for and what to leave alone. Style belongs to the formatter and the linter, as it always did.
 - Give it the specification and the instruction file, so that it reviews against intent and not only against taste.
 - Ask for findings ranked by severity, each with the failing case, and cap the number.
-- Have a second pass try to disprove each finding before it is posted. A finding that survives is worth a person's time.
-- Measure it: what share of its comments lead to a change? That figure is the reviewer's eval, in the sense of [part 9 of the practical AI module](file/7a3f2c68-91de), and it should be watched.
+- Reproduce the finding. Where possible, run the example on the old and new versions to see whether the change introduced the fault.
+- Measure the time spent investigating comments and the faults found that existing checks missed. Keep examples of both useful findings and false alarms for the next trial. [Practical AI part 9](file/7a3f2c68-91de) explains how to build that collection into an eval.
 
 ### Review is not only for code
 
-The same first pass works on everything else a team writes and another person must approve: specifications, designs, test plans, database migrations, infrastructure changes, documentation, the instruction files and skills of parts 3 and 4 of the practical AI module. A model that has read the specification is also well placed to answer the reviewer's first question, which is whether the change does what was asked.
+Take a change to the instructions for approving an invoice. The agent can follow them in a test account, check the names on the buttons and find links that no longer work. A colleague who has never used the system can tell you where they got stuck.
 
-Authors should use it first. A change that has been through an AI review before a colleague sees it arrives without the small problems, and the human review is shorter and about the right things.
+Each has answered a different question. Reading the instructions a second time would have told you little about whether a new starter could actually use them.
 
 ## 6. QA and testing
 
@@ -263,11 +265,11 @@ Part 2 gives the method: take the last thirty completed pieces of work, find whe
 
 ### The practical AI module, applied
 
-| Stage | Instruction files and skills (practical AI parts 1 and 2) | Connections and retrieval (practical AI parts 4 and 5) | Guardrails and measures (practical AI part 6) |
+| Stage | Instruction files and skills (Practical AI parts 3 and 4) | Connections and retrieval (Practical AI parts 7 and 8) | Guardrails and measures (Practical AI part 9) |
 | --- | --- | --- | --- |
 | Discovery | A skill for how you synthesise research | Tickets, interviews, analytics, the old codebase | Quotes traced to sources. Personal data kept in bounds |
-| Planning | The specification format, the decision record template | The codebase, the tracker, past decisions | A person reviews every plan. Count questions raised before build, not after |
-| Review | What to look for, what to ignore, severity levels | The specification, the diff, the conventions | Share of comments acted on. Time a change waits for review |
+| Planning | When to try a prototype, where to record a decision | The codebase, the tracker, past decisions | Agree consequential choices early. Track rework caused by missed assumptions |
+| Review | Checks to run, gaps worth investigating | The agreed behaviour, the diff, the running software | Confirmed faults missed by existing checks. Time a change waits for review |
 | Testing | How you write tests, and from what | The specification, bug reports, the running product | Tests must be shown to fail. Test files are not edited to pass |
 | Operations | Runbooks as skills | Logs, metrics, deployments, read-only | Suggestions and not actions. Approval gates on anything that changes production |
 
@@ -287,7 +289,7 @@ Coding is about a sixth of the work. Make it instant and delivery improves by a 
 | Discovery synthesis | Clustering, counting and tracing themes across interviews, tickets and usage data, with each claim linked to its source | It reads everything customers have told us, sorts it, and shows where each conclusion came from |
 | Latent requirement | A need inferred from described workflows and workarounds, not stated as a request | What people need but did not think to ask for, found in how they describe their day |
 | Impact analysis | An agent searches the codebase for everything a proposed change touches | Before we start, it tells us what else this will disturb |
-| AI first-pass review | An automated reviewer with the specification and conventions in context, tuned for signal and ranked by severity | A tireless first reader checks everything, so that people read only what needs a person |
+| AI review | A targeted search for defects outside existing checks, followed by an attempt to reproduce each finding | It can suggest a case we missed. We try it and keep the useful test |
 | Signal-to-noise | The share of an automated reviewer's comments that lead to a change | How many of its remarks were worth making. Too few, and everyone stops listening |
 | Oracle problem | Tests derived from the implementation assert its current behaviour, defects included | Ask it to test the code against itself, and it will confirm that the code does what it does |
 | Mutation testing | Seeding faults to check that the tests detect them | Breaking the code on purpose to see whether the tests notice |
@@ -304,11 +306,11 @@ Coding is about a sixth of the work. Make it instant and delivery improves by a 
 
 ### "We have an AI reviewer now, so review is covered"
 
-**True:** an AI reviewer reads everything, at once, to the same standard, and catches a useful share of real defects.
+**True:** an AI reviewer can find defects the author and the existing tests missed.
 
 **Misleading:** out of the box most are noisy, and noise teaches people to ignore them. None knows what was agreed in a meeting or whether the change should exist. A person still owns what is merged.
 
-**What to say:** "It does the first pass on everything, so our people can spend their review time on design and on the risky changes. We track how many of its comments are acted on, and tune it until most are."
+**What to say:** "We run the checks on every change. We use a reviewer where it finds additional faults we can demonstrate. People decide whether the remaining risk is acceptable."
 
 ### "The AI wrote tests and they all pass, so the code works"
 

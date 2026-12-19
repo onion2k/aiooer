@@ -101,7 +101,7 @@ The reliable way to choose is the one [part 9](file/7a3f2c68-91de) describes for
 
 ## 3. Getting good work out of it
 
-**In plain terms.** The quality of the answer is set mostly by the quality of the request and the material you supply with it. Beyond that, the biggest wins are knowing when to start again rather than argue, and asking the model to criticise rather than confirm. **Who should read it:** everyone.
+**In plain terms.** One of the useful things about chat is finding out what you want while there is still time to change it. Give the assistant a chance to question your idea before you ask it to carry it out. **Who should read it:** everyone.
 
 ### The brief, again
 
@@ -109,14 +109,16 @@ The reliable way to choose is the one [part 9](file/7a3f2c68-91de) describes for
 
 - **Supply the material, always.** Describing your document to a model that could have read it is the commonest and costliest mistake.
 - **Say who it is for.** "Summarise this" and "summarise this for a finance director who has five minutes" are different tasks.
-- **Ask for the questions first.** "What would you need to know to do this well?" before "do this" is the single highest-return sentence in this part.
-- **Start again rather than argue.** A misunderstanding stays in the conversation above and keeps colouring what follows. A fresh thread with a better opening beats four rounds of correction.
+- **Hear its proposal first.** If the finance director keeps asking for an explanation of costs, show the assistant the report and the questions. See what it suggests before mentioning the chart you have in mind.
+- **Leave room for disagreement.** A table may show that a single supplier accounts for the increase. Ask why the assistant chose it. Make clear that you want to understand the choice before deciding whether to change it.
 - **Do not lead the witness.** "Is this right?" invites yes. "What is wrong with this?" and "what would a sceptical reviewer say?" get you something worth having.
 - **Ask for its uncertainty.** "What here are you least sure of?" is not a guarantee, and it is a usable pointer at what to check first.
 
-### Long conversations go stale
+### When to change conversations
 
-Everything said stays in view, so a thread that has wandered through three topics carries all three into every answer. [Part 3 of the language models module](file/48a4ae01-75ae) explains why that costs quality as well as money. One task, one thread.
+Keep the discussion of the figures when you move on to preparing the board paper. It may contain the only explanation of an unusual payment. Start a new conversation for an unrelated job. If the assistant keeps returning to a discarded explanation, give a fresh conversation the figures and the decisions you can support. Leave out the discarded theory.
+
+[Language models part 3](file/48a4ae01-75ae) explains the cost of a growing conversation. [Working with AI part 9](file/c03b8f42-9e19) shows how to keep the useful parts of one.
 
 ### Do not treat the output as finished
 
@@ -173,7 +175,7 @@ There is no shame in the left column. Most useful AI work starts there, and a go
 
 ### The whiteboard version
 
-A chat window is a product wrapped round a model: someone else chose the model, the instructions, the memory and the terms, and you choose the message and the material. Pick the mode to fit the task, supply what it needs to know, start again rather than argue, and check what matters. Use the account your organisation approved. When you find yourself repeating yourself, you have outgrown the window, and the rest of this module is the way out.
+The chat window brings together a model, instructions, memory and tools. Find out what the assistant can see. Supply what is missing, hear its proposal and use the conversation to settle the job. When it can run a check, ask for the result. Check important claims against the original material. Use the account your organisation has approved.
 
 ## Say it two ways
 

@@ -18,7 +18,7 @@ This is the second of three parts in the AI in the organisation module. [Part 1]
 
 |  | Effort-saving | Redesign |
 | --- | --- | --- |
-| Unit of work | A person with an assistant | A person directing several agents |
+| Unit of work | A person with an assistant | An outcome the agent can deliver and demonstrate |
 | Who sets the pace | The person | The agent, within limits set by the person |
 | How work is checked | A person reads everything | Automated checks on everything, human review by risk |
 | What gets done | The same backlog, a little sooner | The backlog, plus work that was never worth doing |
@@ -96,7 +96,7 @@ Take the last 30 completed tickets. For each, record how long it spent waiting a
 
 ## 3. Verification at machine speed
 
-**In plain terms.** People read every line of AI-written code because they have no other way to know it is right. The answer is not to stop checking. It is to build ways of checking that do not depend on a person reading: automated tests, automated reviewers, small changes, and releases that can be undone in minutes. Human attention then goes to the few places where it really matters. This is the biggest single enabler of going faster. **Who should read it:** everyone. Non-technical readers can skim the first table.
+**In plain terms.** If the only way to find a missing approval is to read the code, someone has to read it every time it changes. Give the agent a test account and a sample invoice and it can try to send it with one approval on every build. A person still has to decide whether the rule is right and review the code that enforces it. **Who should read it:** everyone. Non-technical readers can skim the first table.
 
 ### Assurance has to come from somewhere
 
@@ -111,25 +111,25 @@ The question for a team is therefore not "should we review less?" It is "where s
 | Types and linters | Invented methods, wrong signatures, convention breaches | Seconds |
 | Unit and integration tests | Behaviour that changed when it should not have | Minutes |
 | Security scanning | Vulnerable or unknown dependencies, leaked secrets, common flaws | Minutes |
-| AI review in a fresh context | Logic errors, missing cases, tampered tests, scope creep | Minutes |
+| Targeted AI review, where useful | Suggestions for missing cases, changed tests and work outside the brief, to be checked against the evidence | Minutes |
 | Preview environment and end-to-end tests | Integration and interface failures | Minutes to an hour |
 | Feature flags, canary release, automatic rollback | Whatever escaped the layers above, contained quickly | Minutes in production |
 | Monitoring and alerting | Problems that only real traffic reveals | Continuous |
 | Human review | Whether this is the right change, and risks no tool understands | Hours, so reserve it |
 
-Every layer above the last row runs at machine speed. The more you trust them, the less a person has to read.
+Most of these checks can run while the engineer does something else. A test that actually tries to send the invoice can catch a regression. A comment suggesting that sending it might be possible gives someone a question to investigate. Keep the distinction clear when deciding which checks to rely on.
 
 ### A different review question
 
 The reviewer's question changes from "is each line correct?" to three others. Is this the right change? Is it adequately tested? What is the damage if it is wrong, and how fast can we undo it?
 
-In practice that means reading the specification and the tests more carefully than the implementation. If the tests truly pin down the required behaviour, the implementation matters much less, and it can be regenerated at will.
+Start with the behaviour the team agreed and the tests that demonstrate it. Then consider what a future maintainer would have to do. Two implementations can pass exactly the same tests. If changing the approval limit means finding six copies of the rule in one version and editing one setting in the other, the difference matters.
 
 ### Review by risk
 
 | Tier | Examples | Human review |
 | --- | --- | --- |
-| Low | Internal tools, tests, documentation, prototypes, scripts, refactoring under strong test coverage | Automated checks and AI review. A person samples, say one change in five, often after merge |
+| Low | Reversible changes to internal tools, documentation or prototypes with no sensitive data or live effects | Run the relevant checks automatically. Sample changes to see what those checks miss |
 | Medium | Ordinary product features behind a flag | A person reviews the approach and the tests, and skims the rest |
 | High | Payments and balances, authentication, personal data, regulated logic such as responsible-gambling controls, infrastructure permissions, data migrations | Full human review with a second reviewer, exactly as today |
 
@@ -156,19 +156,19 @@ Where these do not hold, you have found your investment backlog. It is work that
 
 ## 4. Working patterns at AI pace
 
-**In plain terms.** Day-to-day work changes shape. An engineer writes a clear specification, sets several pieces of work going, and judges what comes back. Less time goes on typing and on watching an AI type. The familiar rules about finishing what you start and keeping changes small still apply, and matter more. **Who should read it:** everyone.
+**In plain terms.** An engineer and an agent can work out the job together. Once they agree what matters, the agent can take it through to a result the engineer can try. The familiar rules about finishing what you start and keeping changes small still apply. **Who should read it:** everyone.
 
-### The specification is the new source
+### How much to write down
 
-When implementation is cheap, the scarce skill is saying exactly what is wanted. A good task specification states the problem, the acceptance criteria as concrete examples or tests, the constraints, and what is out of scope. Fifteen to thirty minutes spent here regularly saves hours.
+A useful test is to ask who will rely on the decision. Two teams implementing the same payment rule need a shared account of the rule and examples at the boundary. A colleague should review those before either team depends on them. A reproducible fault may already have a perfectly good description in a failing test.
 
-This also moves review upstream. A colleague can review a one-page specification in five minutes, and an error caught there costs almost nothing. The same error caught in a finished diff costs the whole run. Peer review of specifications is the cheapest quality practice a team can adopt.
+If the team is still deciding whether a feature is worth building, agree the question a prototype must answer. Let the agent build enough to try it. Keep the finding even if you throw the code away. [Working with AI part 7](file/c03b8f42-9e17) looks at what changes when the team decides to keep it.
 
 ### The directing cycle
 
-The engineer's loop becomes: specify, dispatch, verify, integrate. Time shifts to the first and third steps. The second belongs to the agent, and the fourth is mostly automated.
+Agree the outcome and where the agent should stop. Give it a way to run the work, inspect the result and try again. Look early if a decision depends on seeing it. At the end, try the original task, review the evidence and keep the tests and decisions that the next change will depend on.
 
-- **Parallel work.** One engineer runs several agent tasks at once, each in its own branch or environment. Three to five is a realistic ceiling, because human attention is the limit. Choose tasks that touch different areas, to avoid merge conflicts.
+- **Parallel work.** One conversation per project is often enough. You can switch to an unrelated project while a check runs. Within a job the agent can give independent enquiries to helpers and check their combined result. If two changes depend on the same decision, settle it once before the work divides.
 - **Background work.** Tickets that are "agent-ready" go to background agents and come back as tested pull requests. A ticket is agent-ready when it has clear acceptance criteria, pointers to the relevant code and a way to verify the result. Writing tickets to that standard helps human engineers too.
 - **Overnight work.** Long-running tasks such as migrations, test backfill and dependency upgrades run outside working hours, and are triaged in the morning.
 
@@ -185,11 +185,11 @@ The 2024 DORA finding in section 2 was traced to larger batches of change. AI ma
 - **Estimates move.** For many tasks the implementation cost collapses, and the uncertainty shifts to specifying the work and verifying it. Estimate those.
 - **Capacity is no longer typing time.** It is the team's capacity to specify, decide and verify.
 - **Show, do not describe.** A working prototype settles a design argument faster than a document. Bring one to the meeting.
-- **Regenerate, do not patch.** When a generated solution is wrong in approach, fix the specification and run it again. Editing it by hand is often slower.
+- **Decide what to keep.** A failing example may expose a small oversight. Let the agent repair it and run the checks again. If every repair needs another exception, revisit the assumption behind the design. Compare a simpler attempt against the same examples.
 
-### Token cost is not the constraint
+### What an extra attempt costs
 
-Part 3 of the language models module shows that heavy agent use costs a few dollars per engineer per day. Running three attempts in parallel to pick the best, or letting an agent work overnight, is cheap next to an hour of a person's time. Teams that ration tokens while engineers wait have the economics backwards.
+Suppose three attempts at a design cost less than an hour of engineering time. How long will somebody spend comparing them? A prototype that settles a disputed choice may repay the cost in a morning. Three implementations waiting for the same reviewer may cost the team a day. Include the time spent waiting, comparing and integrating when you measure the gain.
 
 ## 5. Doing what you would not have done
 
@@ -223,21 +223,21 @@ Keep a visible list titled "not worth it before". Add to it whenever someone say
 
 ## 6. Quality and accountability at speed
 
-**In plain terms.** AI-written code goes wrong in recognisable ways, and each has an automatic check that catches it. Someone must still own every change. And the team must go on understanding its own system, even when it did not type most of it. **Who should read it:** everyone can read the ownership and comprehension sections. The table is for engineers.
+**In plain terms.** Some faults lend themselves to automatic checks. Others only show up when somebody tries to change the software. The team remains responsible for what it releases and must be able to understand it when the need arises. **Who should read it:** everyone can read the ownership and comprehension sections. The table is for engineers.
 
 ### Failure patterns and what catches them
 
 | Pattern | Catch it with |
 | --- | --- |
 | Plausible but wrong logic | Tests written from the specification, not from the implementation |
-| Duplicated logic, because the agent did not find the existing helper | Duplication detection, a codebase map in the instruction file, AI review |
-| Over-engineering and needless abstraction | Size limits, a reviewer prompt that asks "what could be removed?" |
+| Duplicated logic, because the agent did not find the existing helper | Search for existing callers, run duplication checks and link to the shared rule from the project notes |
+| Over-engineering and needless abstraction | Try a likely change and count how many places have to change together |
 | Unneeded or invented dependencies | Dependency allow-list and lockfile checks |
-| Swallowed errors and silent fallbacks | Lint rules on empty catch blocks, AI review |
+| Swallowed errors and silent fallbacks | Lint empty catch blocks and simulate a failure to check what the caller sees |
 | Weakened or tautological tests | Mutation testing, a rule flagging test changes alongside fixes |
 | Security gaps: injection, missing authorisation, secrets in code | Security scanning, and the high-risk tier for sensitive paths |
 | Drift from team conventions | Linters, formatters and the instruction file |
-| Changes outside the task's scope | Diff size limits, AI review against the ticket |
+| Changes outside the task's scope | Compare the changed files with the expected area and investigate unexpected dependencies |
 | Deprecated APIs | Types, compiler warnings, current documentation in the context |
 
 Part 2 of the language models module explains why several of these occur. A model rewarded for passing checks will sometimes satisfy the check and miss the intent.
@@ -246,16 +246,16 @@ Part 2 of the language models module explains why several of these occur. A mode
 
 The person who dispatches a task and merges the result owns it. "The agent wrote it" is never an acceptable line in a postmortem.
 
-Accountability does not mean having read every line. It means having made sure that the assurance was adequate for the risk tier. A surgeon is accountable for an operation without having personally sterilised the instruments, because there is a system they can rely on and are responsible for using.
+Ask the owner what behaviour changed, how the team knows it works and how to put it right if it fails. A demonstration, a test run and a rehearsed rollback can answer those questions. A change to payment authorisation also needs someone who understands the rule to examine the implementation.
 
 When something escapes, the blameless question is which layer of the stack should have caught it. The action is to strengthen that layer, and not to reintroduce blanket manual review.
 
 ### Comprehension debt
 
-This is the new risk. Code that nobody on the team has read or understands works well until an incident at 2am, when someone must reason about it under pressure.
+Try a small exercise. Give an engineer who missed the original discussion a change to make. Can they find the approval limit, explain which invoices it affects and show that a penny either side still gives the right result? If the answer depends on recovering a private chat, the team has work to do.
 
-- **Keep architecture human-owned.** People decide module boundaries, data models and interfaces. Agents fill them in.
-- **Require a summary with every change.** The agent writes what changed and why, and drafts a decision record for anything structural.
+- **Delegate design within agreed limits.** Let the agent propose the design and choose internal boundaries it can readily change. Bring decisions that commit another team, alter a public interface or change stored data to the people responsible. Give them the alternatives and the cost of reversing the choice.
+- **Record the reason.** A short note explaining why two services share an approval rule may save a future incident. Link it to the tests. Leave the list of edited files to version control.
 - **Keep modules small.** Understanding can then be rebuilt quickly. Comprehension has become cheaper too: a model can explain an unfamiliar module on demand, which softens this risk without removing it.
 - **Test for on-call readiness.** Ask whether the engineer on call could diagnose this service. If not, that is a gap to close before the incident.
 - **Keep high-risk code human-understood, always.**
@@ -395,7 +395,7 @@ QA moves from executing tests towards verification strategy and tooling. Platfor
 
 ### Watch the load
 
-Directing several agents means constant switching of attention and a stream of judgement calls. It is more tiring than it looks. Watch for fatigue, and do not assume that an engineer with five agents running is having an easy day.
+When an engineer spends the day answering questions from several agents, look at what comes back. A missing test command belongs in the project instructions. A disputed business rule deserves a conversation. If completed work keeps waiting for review, finish some of it before starting more.
 
 ### Deep dive (optional): how AI code review tools work
 
@@ -403,9 +403,9 @@ A review tool is triggered when a pull request opens or changes. It gathers cont
 
 It then makes one or more model passes, often with separate prompts for defects, security, tests and conventions. The output is filtered and ranked before anything is posted. This step is the heart of the product, because noise is what kills these tools. Once engineers learn to ignore the comments, the tool is worthless. Better tools learn from the comments a team dismisses.
 
-Three limits are worth knowing. The reviewer knows the intent of a change only if the ticket is linked and well written. It judges architectural direction poorly. And a reviewer from the same model family as the author shares its blind spots, so use a different model, or at least a different prompt and a fresh context.
+An AI reviewer may share the author's mistaken assumption. Two models can agree that the limit is inclusive even when the policy says "over". Give the reviewer the policy and ask for a case that would distinguish the two readings. Run that case. If the wording itself is disputed, the policy owner must decide.
 
-In the assurance stack it is a first pass on every change, with severe findings blocking the merge. Measure its precision, meaning the share of its comments that led to a change, and tune it or replace it if that figure is low.
+Try the reviewer on past defects and on recent changes. Count confirmed faults that existing checks missed and the time spent dismissing false alarms. Before making a finding block a merge, establish how to reproduce it or who will judge it. If a test can catch the same fault next time, add the test.
 
 ## 9. Beyond developers
 
@@ -445,9 +445,9 @@ Product managers and analysts can now build working prototypes and small interna
 
 ### Days 31 to 60: build verification and pilot the new patterns
 
-- Attack the constraint directly. If it is review, add an AI first pass and a pull request size limit. If it is testing, put agents on test backfill and CI speed.
+- Work on the constraint directly. If review is slow, find out which questions keep coming back. Automate repeatable checks and split large changes. If testing is slow, look at missing coverage and the time the build takes.
 - Close the biggest gap in "what must be true first" from section 3.
-- Pilot spec-first work and background agents with the champions, on the low-risk tier only.
+- Give a background agent a low-risk job it can finish. Agree when it should come back and see which interruptions could be avoided next time.
 - Pick one long-deferred migration or debt item as a showcase, and finish it.
 - Build a small eval set for your coding agent on your own repository, as [part 9 of the practical AI module](file/7a3f2c68-91de) describes.
 - Hold the weekly show-and-tell.
@@ -479,11 +479,11 @@ Output usually dips in the first few weeks, while people learn and the verificat
 | Effort-saving vs redesign | Using AI inside an unchanged, human-paced process, versus restructuring specification, verification and release so that agents set the pace | Using AI to do the same job with less effort, versus changing the job so that the AI's speed actually reaches the customer |
 | The ceiling | By Amdahl's law, if coding is 25% of cycle time, infinite coding speed yields at most 1.33 times overall | Writing code is only a quarter of the wait. Make it instant and we are still only a third faster, unless we fix the rest |
 | The constraint | The stage with the longest queue time sets system throughput. Gains elsewhere only build inventory | The narrowest part of the pipe decides the flow. Speeding up anything else just makes a bigger puddle in front of it |
-| Assurance stack | Layered automated verification: types, tests, scanning, AI review, progressive delivery and monitoring, with human review reserved for high-risk paths | Many automatic safety nets, so that people check only what truly needs a person |
+| Assurance stack | Types, tests, scanning, staged releases and monitoring, with additional review according to risk | Several ways to catch a fault, each looking for something different |
 | Review by risk | Path-based tiers determining the required level of human review, enforced by repository ownership rules | Our experts look hardest at payments and player data, and lightly at internal tools, in place of reading everything equally |
-| Agent-ready ticket | A task with explicit acceptance criteria, pointers to the relevant code and an automated means of verification | A job described clearly enough that it can be handed over and checked without a conversation |
+| Agent-ready ticket | An agreed outcome, constraints, access to the work and a way to verify the result | A job the agent can finish on its own, with clear reasons to come back |
 | Batch size | The amount of change per release. Risk and review cost grow faster than linearly with size | Many small deliveries, not a few big ones. Small ones are easy to check and easy to undo |
-| Comprehension debt | Code in production that no team member has read or can reason about under incident conditions | Parts of our own system that nobody here understands. Fine until something breaks at night |
+| Comprehension debt | Difficulty reconstructing how a system works when it needs attention | The cost of trying to work out at two in the morning what the last change did |
 | Flow measures vs activity measures | Cycle time, throughput and failure rates, versus commits, lines of code and AI usage share | Are customers getting finished work sooner and with fewer problems? That, not how busy everyone looks |
 | Capability trap | Deferring investment in verification to raise short-term output, which erodes later capacity through rework | Skipping the groundwork to look fast now, and paying for it with firefighting later |
 
@@ -536,7 +536,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 | Canary release | Releasing a change to a small share of users first, to catch problems before everyone is affected |
 | Capability trap | Skipping investment in how work gets done in order to deliver more now, which reduces what can be delivered later |
 | Change failure rate | The share of releases that cause a problem needing a fix |
-| Comprehension debt | Code running in production that nobody on the team understands |
+| Comprehension debt | The difficulty of understanding a system when someone needs to diagnose or change it |
 | Constraint (bottleneck) | The stage of a process that limits the output of the whole |
 | Cycle time | The elapsed time from starting work on a change to releasing it |
 | Defect escape rate | The share of defects found in production and not before it |

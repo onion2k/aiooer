@@ -250,7 +250,7 @@ The ideas from this module that you will explain most often, each in one line fo
 | Outgrowing chat | When you do it every day, or it has to run without you, the window is no longer the right shape | 1 |
 | In-app AI | The AI built into software we already use. Someone else wrote its instructions | 2 |
 | Vendor study | Their numbers, from their consultants, about a company that does not exist | 2 |
-| Context engineering | Writing a good brief. The AI knows only what we put in front of it, so what we include decides the result | 3 |
+| Context engineering | Give it the facts only you know and a way to find the rest | 3 |
 | Instruction file | The note we would leave a new colleague on day one, which the AI reads at the start of every session | 3 |
 | Asked versus enforced | We can ask the AI not to do something, and it usually will not. If it must never happen, we lock the door as well | 3 |
 | Agent | An AI that works through a task step by step, checking the result of each step before the next | 5 |
@@ -277,14 +277,14 @@ All twenty-seven misconceptions from the practical AI module, each with a one-li
 | "The AI in our tools is safer, because we already use those tools" | Being an existing supplier is a good start, not an answer. We ask what each feature can see | 2 |
 | "The vendor's study shows it pays for itself" | Their figure is about a company that does not exist. Ours takes a fortnight to measure | 2 |
 | "It summarised the thread, so I know what happened" | Good enough to catch up. Before I act on it, I open the thread | 2 |
-| "Prompt engineering is about finding the magic words" | There are no secret phrases. If the output is poor, the brief was missing something, and we fix the brief | 3 |
+| "Prompt engineering is about finding the magic words" | Check what the agent could see, what it assumed and how it tested the result | 3 |
 | "A longer instruction file makes a better agent" | We write down what it cannot find out for itself, and keep it to a page or two | 3 |
 | "It is in the instruction file, so the agent will not do it" | The file shapes what it does. For anything that must never happen, we also make it impossible | 3 |
 | "An agent is just a smarter model" | The model is the engine. Whether the vehicle gets anywhere depends on what we build around it | 5 |
 | "Agents, skills and plugins are three names for the same thing" | A skill is something it knows, an agent is somewhere it sends work, and a plugin is the box they ship in | 4 |
 | "If the agent ignored my skill, the skill is broken" | It picks by the description. If ours is not chosen, we rewrite it in the words someone would use | 4 |
 | "A skill is only text, so it is safe to install" | For an agent, instructions are code. We install skills the way we install software | 4 |
-| "More agents will get it done faster" | We add a helper when one agent runs out of room or time. One well-briefed agent with good tests beats a committee | 5 |
+| "More agents will get it done faster" | Give a helper an independent job and check whether the whole change reaches the customer sooner | 5 |
 | "Cloud agents mean we ship more" | They change what we can attempt. Whether it reaches a customer depends on review, so we widen that first | 5 |
 | "It sees the image the way I do" | It is an excellent reader and a poor measurer. We check counts, positions and exact figures | 6 |
 | "It watched the whole video" | It saw a frame a second and heard the soundtrack. For anything quick or small, we send the short clip | 6 |

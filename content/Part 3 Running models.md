@@ -126,11 +126,13 @@ Harder tasks degrade well before the limit. Combining a dozen facts scattered th
 
 The causes trace back to parts 1 and 2. Attention weights must sum to 1, so more positions means each gets a thinner share. Training data contains few genuinely long documents whose parts depend on each other. And the window was often stretched after training, as the part 1 deep dive on position encoding described.
 
-### Long sessions go stale
+### When a long session goes stale
 
 A long working session fills the context with dead ends, superseded instructions and old versions of files. The model cannot tell which version is current as reliably as you can. The symptoms are distinctive: repeating a mistake you already corrected, forgetting a constraint from early on, or contradicting itself.
 
-The fix is procedural. Start a fresh session for each task. When a session must continue, have the model summarise the state, then restart from the summary. Keep durable instructions in a file that is loaded every time, not in chat history. [Part 5 of the practical AI module](file/1d8f42a6-b93e) covers how agents automate this.
+If the model keeps quoting an old figure, have it read the current file and repeat the calculation. That costs little and preserves the discussion of why the figure matters. If old assumptions keep coming back, carry the agreed decisions, the evidence and the open question into a fresh session. The new session can check the evidence against the current files.
+
+A change of subject is a good time to start again. Moving from investigating a problem to fixing it often makes use of the very history you would lose. [Working with AI part 9](file/c03b8f42-9e19) gives a worked handover. [Practical AI part 5](file/1d8f42a6-b93e) covers how agents manage the space automatically.
 
 ### Working rules
 
@@ -340,7 +342,7 @@ The fix is cheap: put the current documentation, your lockfile or the relevant v
 
 Part 2 explained where it comes from. In daily use it has three costs. The model confirms a flawed plan because you sounded committed to it. It abandons a correct position when you push back. And it reviews code more gently when it believes the author is present.
 
-Ask without signalling the answer you want. Request the strongest objections explicitly. Run reviews in a fresh context that has no stake in the work.
+Ask without signalling the answer you want. Give the model the evidence and invite it to find a counterexample. If you want an independent opinion, withhold the first conclusion. Where a program can settle the question, run it.
 
 ### Compounding errors in long tasks
 

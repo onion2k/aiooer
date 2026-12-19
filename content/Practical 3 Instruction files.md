@@ -16,29 +16,29 @@ Part 3 builds one idea: the model knows only what is in front of it, so the most
 
 ## 1. Context engineering
 
-**In plain terms.** The model knows only what is in front of it, so the most valuable skill is deciding what to put there: clear instructions, the right background, a few examples, the relevant documents, and nothing else. "Prompt engineering" as a hunt for magic words is over. The job now resembles writing a good brief for a capable contractor who has never seen your company. **Who should read it:** everyone. This skill applies to anyone who uses these tools.
+**In plain terms.** What the model can see matters. You can give it the document, let it look up an example or have it run the software and see what happens. The trick is deciding which facts to supply, which it can find and which decisions are yours. **Who should read it:** everyone.
 
 ### The contractor test
 
-Before sending a prompt, ask one question. Could a bright contractor with no knowledge of your organisation do this task well from what you have written? If they would need to ask five questions first, the model needs those five answers too. It will not ask. It will guess.
+Imagine a capable contractor joining the team today. Which questions could they answer by looking at the work? Which would you want them to bring back to you? An agent can find out how the accounts system rounds a bill. Whether the business promised to honour an old price may take a conversation. If the agent will be working unattended, settle that question first or give it a reason to stop.
 
 ### What a good brief contains
 
 - **The situation and purpose.** Who this is for and why it matters. Models generalise well from reasons and poorly from bare rules.
-- **The task.** One clear statement of what to produce.
+- **The task.** What someone needs to be able to do, or the decision the work should help them make.
 - **Constraints.** What must not change, what to avoid, how long, in what style.
-- **Materials.** The code, document or data to work from. Supplied, not described.
+- **Materials.** Supply the document or give the agent access to the relevant code and data.
 - **Examples.** Two or three samples of good output. Vary them, because models copy examples closely.
 - **Output format.** Exactly what shape you want back, especially if code will parse it.
-- **What to do when unsure.** Permission to say "I don't know" or to ask, which reduces invention.
+- **What to do when unsure.** Say which decisions the agent can take and when it should bring the evidence back to you.
 
 ### Techniques that have lasted
 
 - Say what to do, not only what to avoid. "Write in plain paragraphs" works better than "no bullet points".
 - Separate instructions from material with clear delimiters, such as tagged sections or headings, so the model can tell a document from a directive.
 - Put long documents first and the question last, as part 3 of the language models module advises.
-- For a model without a thinking mode, ask for reasoning before the conclusion.
-- Fix problems at the source. When output is wrong, ask what the brief failed to say, and add that. Do not pile on capital letters.
+- Ask what evidence supports a conclusion and what might overturn it. Try the example that would settle the question.
+- Find out why a result is wrong before adding instructions. If the agent read an old price list, fix the link. If it calculated the total wrongly, give it a calculation it can run and check.
 
 ### Prompts are code
 
@@ -169,11 +169,11 @@ The same ideas appear elsewhere under other names. Cursor's rule files carry a h
 
 The instruction file answers "how do we work here?". It is true for months. A task brief answers "what do I want now?". It is true for an afternoon. Between them is a gap: the purpose of the product, who uses it, what it must never do, and what done means for the feature in hand. People on a team carry this in their heads. An agent does not, and a fresh one arrives every session.
 
-Without it, an agent fills the gap by guessing, and it guesses the most ordinary product. Ask for an export feature with no statement of intent and you will get a reasonable export feature, for a reasonable imaginary customer, which may not be yours.
+Consider an export of overdue invoices. An agent can find which fields the system stores. It may take a conversation with the accounts team to learn that they use the export to decide whom to ring before lunch. A list sorted by the amount outstanding might then be more useful than the complete set of records you had in mind.
 
 ### What people are doing about it
 
-Several practices go by the names intent-driven development and spec-driven development. They share a loop: state the intent, turn it into a specification, turn that into a plan, implement the plan, verify the result against the specification, and update the intent with what was learned. Each stage is a file in the repository, reviewed by a person before the next stage starts.
+One way to organise a substantial change is to agree the intent, write a specification, plan the work and check the implementation against the specification. Teams practising intent-driven or spec-driven development sometimes keep a file for each stage and review it before moving on. This is particularly useful when several teams must agree an interface before any of them can rely on it.
 
 - **An intent file.** A single document at the repository root, commonly `INTENT.md`, saying what is being built, for whom, and what done means. It changes slowly.
 - **A specification per feature.** Behaviour, acceptance criteria and what is out of scope, written before any code. Toolkits such as GitHub's Spec Kit, OpenSpec and Amazon's Kiro generate the files and walk the agent through the stages.
@@ -185,11 +185,11 @@ This part names those tools and does not recommend one, because the formats comp
 
 It works for the reasons given elsewhere in this guide. A written acceptance criterion is something an agent can verify its work against, and verification is what turns compute into reliability. A reviewed plan is human attention spent at the start of a task, where a minute saves an hour. And a specification that lives in the repository survives the end of the session, which the conversation does not.
 
-It also moves the engineer's effort to where it is now most valuable. If an agent can write the code in ten minutes, the scarce skill is saying precisely what the code should do.
+Suppose the export feeds another system. Agree the field names, units and treatment of missing dates with the receiving team and keep a file their importer can read as a test. If the accounts team is still deciding which calls to make, let the agent try two ways of laying out a morning's work with sample records. Watch someone choose the first call. You now know something worth putting in the specification.
 
 ### Where it goes wrong
 
-- **Ceremony.** A three-line bug fix does not need four documents. Use the full loop for features, and a good brief for everything else.
+- **Ceremony.** A bug report and a test that reproduces the failure may say everything the next engineer needs. Keep a separate document when it records a decision that would otherwise be lost.
 - **Specifications nobody reads.** An agent will happily write a long, plausible specification from a one-line request. If no person reads it critically, the agent is checking its work against its own guess. The review is the point.
 - **Drift.** A specification that is not updated when the decision changes becomes a confident source of wrong answers, like any stale document.
 
@@ -199,7 +199,7 @@ It also moves the engineer's effort to where it is now most valuable. If an agen
 
 ### Briefing a task
 
-Apply section 1 to engineering work. State the goal and the reason. Give acceptance criteria. Point to the relevant files and to an existing example to follow. State constraints, such as "do not change the public API". For anything non-trivial, ask for a plan first. Give one task per session.
+Begin with the reason for the work. Let the agent investigate and propose an approach. Settle the decisions that matter before it goes ahead. With an invoice approval rule, two people might read "over the limit" differently. Try an invoice for exactly the limit. The answer belongs to the people responsible for the rule.
 
 ```prompt
 Goal: invoices over 10,000 pounds need a second approver before they are sent.
@@ -210,14 +210,17 @@ Done when:
 - the limit is read from config, not written into the code
 - the existing invoice tests still pass, and new tests cover both sides of the limit
 
-Look at packages/core/src/approval.ts, and copy the shape of the
-credit-note rule in the same file.
+The credit-note rule in packages/core/src/approval.ts may help.
+Check whether the same assumptions hold for invoices.
 
 Do not change the public API of packages/api.
-Show me a plan before you edit anything.
+Bring back a plan and any gaps in the rule before changing approval logic.
+Once agreed, implement it and try the limit itself, a penny either side
+and the same person approving twice. Leave the tests and the change
+for the finance team's review. Do not send invoices or deploy the change.
 ```
 
-Nothing in that brief is clever. It is what you would tell a contractor, written down.
+The agent can choose how to implement the rule. The team has kept the decision about who can authorise a payment. [Working with AI part 3](file/c03b8f42-9e13) looks at how much to agree in advance.
 
 ### What makes a repository agent-friendly
 
@@ -236,18 +239,18 @@ This list is simply good engineering practice. AI raises the return on it. Techn
 
 ### The whiteboard version
 
-Three kinds of writing sit in front of an agent. Standing instructions say how we work here, and they are short. A statement of intent says what we are building and how we will know it is done. A brief says what to do now. Most disappointing results trace back to one of the three being missing, and the fix is to write it, not to find a better model.
+Standing instructions say how the team works. A statement of intent says who needs the product and why. A brief gives the agent a job. You can arrive at all three through conversation. Record the decisions that will matter next time and put behaviour you can check into tests.
 
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Context engineering | Selecting and structuring the instructions, examples, documents and tool results placed in the context window | Writing a good brief. The AI knows only what we put in front of it, so what we choose to include decides the result |
+| Context engineering | Choosing the instructions, examples, documents and tools available to the model | Give it the facts only you know and a way to find the rest |
 | Layers of instruction | Training, system prompt, managed, user and project files, scoped rules, the message and tool results, all concatenated into one context | Several people have briefed the AI before you speak. When it does something odd, find out whose briefing caused it |
 | Project instruction file | A Markdown file at the repository root, loaded into every session, holding commands, conventions and prohibitions | The note we would leave for a new colleague on their first day, which the AI reads every morning |
 | Scoped rule | An instruction file with a path pattern, loaded only when the agent works on matching files | House rules for one room, read only when the AI goes into that room |
 | Instruction versus enforcement | Instruction files are context, not configuration. Rules that must hold need hooks, permissions or checks | We can ask the AI not to do something, and it usually will not. If it must never happen, we lock the door as well |
-| Specification first | Acceptance criteria and scope are written and reviewed before implementation, and the result is verified against them | We agree what finished looks like before the AI starts, so there is something to check it against |
+| Specification first | Agreeing behaviour before implementation where other work depends on it | If two teams have to exchange a file, agree what goes in it and try an example |
 
 ## Misconceptions to correct
 
@@ -257,7 +260,7 @@ Three kinds of writing sit in front of an agent. Standing instructions say how w
 
 **Misleading:** current models respond to clarity and completeness, not incantations. The skill that matters is giving the right context, which looks far more like writing a good brief than like casting a spell.
 
-**What to say:** "There are no secret phrases. If the output is poor, the brief was missing something. We fix the brief."
+**What to say:** "We check what the agent could see, what it assumed and how it tested the result. That tells us what to change."
 
 ### "A longer instruction file makes a better agent"
 

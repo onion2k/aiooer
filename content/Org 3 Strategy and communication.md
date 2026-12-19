@@ -206,7 +206,7 @@ Three points stand out. Tools are a fifth of the total. The largest line is the 
 | --- | --- | --- | --- |
 | Effort-saving only | Tools rolled out, process unchanged. Coding is 1.3 times faster and is a quarter of cycle time | About 6% | $130,000 |
 | Partial redesign | The main constraint is widened, and review by risk covers the low tier | About 20% | $440,000 |
-| Full redesign | Spec-first work, background agents and a trusted assurance stack across the team | About 40% on suitable work | $880,000 |
+| Full redesign | Teams delegate whole jobs, automate repeatable checks and review by risk | About 40% on suitable work | $880,000 |
 
 The first scenario does not pay back the investment in year one. This is the most useful row in the case. It tells leadership that buying licences alone yields a marginal return, and that the return lies in the process change. It also keeps the ask honest.
 
@@ -340,7 +340,7 @@ Most announcements change little. A few developments would justify rethinking yo
 
 ### In closing
 
-The guide makes one argument. These systems are statistical machines with known strengths and predictable failure modes. Because the failures are predictable, you can build checks that do not depend on a person reading everything. Once you have those checks, you can let the AI work at its own pace, reorganise the team around direction and verification, and take on work that was never worth attempting. The tools will keep changing. Understanding the mechanism, measuring honestly and redesigning the work will serve you through every change.
+The guide makes one argument. Give the agent room to finish a job whose purpose you both understand. Let it run the work, see what went wrong and put it right. Where a tool can settle a question, give it that tool. Where the decision belongs to a person, bring that person the evidence. Keep the checks and the reasons for decisions that will matter next time. Judge the investment by what reaches the customer and what it costs the team to look after it.
 
 ## Core explanations
 
@@ -349,12 +349,12 @@ The seven ideas from this module that you will explain most often, each in one l
 | Idea | Say it like this | Part |
 | --- | --- | --- |
 | Whole-process gain | Making one step instant helps only as much as that step mattered, and coding is a small step. We improve the whole line | 1 |
-| AI first-pass review | A tireless first reader checks everything, so that people read only what needs a person | 1 |
+| AI review | A reviewer can suggest a case we missed. We try it and keep the useful test | 1 |
 | The oracle problem | Ask it to test the code against itself, and it will confirm that the code does what it does. Tests come from what the code should do | 1 |
 | Effort-saving vs redesign | Doing the same job with less effort, versus changing the job so that the AI's speed reaches the customer | 2 |
 | The constraint | The narrowest part of the pipe decides the flow. Speeding up anything else makes a bigger puddle in front of it | 2 |
-| Assurance stack | Many automatic safety nets, so that people check only what truly needs a person | 2 |
-| Review by risk | Our experts look hardest at payments and player data and lightly at internal tools, in place of reading everything equally | 2 |
+| Assurance stack | Several ways to catch a fault, each looking for something different | 2 |
+| Review by risk | Our experts look hardest at payments and player data. We sample low-risk changes to see what the checks miss | 2 |
 
 ## Misconceptions quick reference
 
@@ -363,7 +363,7 @@ The seven misconceptions from this module, each with a one-line response. Every 
 | Claim | Short response | Part |
 | --- | --- | --- |
 | "AI in software development means AI writing the code" | Writing code was never the slow part. We use AI along the whole line, starting where our work waits longest | 1 |
-| "We have an AI reviewer now, so review is covered" | It does the first pass on everything, so people review design and risk. We track how many of its comments are acted on | 1 |
+| "We have an AI reviewer now, so review is covered" | Run repeatable checks on every change. Use AI review where it uncovers additional faults and verify the findings | 1 |
 | "The AI wrote tests and they all pass, so the code works" | We generate tests from what the code should do, and break the code on purpose to check that the tests notice | 1 |
 | "AI makes everyone a 10x developer" | It makes typing ten times faster, and typing is a quarter of delivery. The gain comes from changing the rest | 2 |
 | "Percentage of AI-written code shows success" | That shows the tool is open. I report whether finished work arrives sooner and fails less | 2 |

@@ -8,7 +8,7 @@ This is a field guide to AI: what it is, how to use it well, how it works undern
 
 The guide is written for people in engineering, product and leadership who need to discuss AI with both technical and non-technical colleagues, accurately and without hype. Most of it is about building software, because that is the work the author knows and where the evidence is best. The two parts it opens with, and the module on generative media, assume no engineering at all.
 
-It has a point of view. Most people use AI to lower their own effort on work they would have done anyway, and then check everything by hand, which slows the AI to human pace. The larger prize is to change how work is done so that the AI's speed shows up in delivery, and to take on things that were never worth attempting before.
+The guide takes a view on how to use AI. Talk through the problem while there is still room to change your mind. Agree what a good result would look like and which decisions the agent can make. Give it the means to try the work, find faults and put them right. Spend your own time on the questions that need your judgement. One reward is finishing jobs sooner. Another is attempting things you would once have left alone.
 
 That change needs confidence about where AI can be trusted, where it cannot, and what must be built to close the gap. Practical AI introduces the tools. Working with AI covers how to direct the work and judge the result. AI in the organisation takes the same questions into a team. The language models module supplies the reasons.
 
@@ -134,11 +134,11 @@ Each module numbers its own parts, so every route names its modules. If you are 
 | Reader | Route |
 | --- | --- |
 | Anyone working with an AI assistant | Start with [the checklist](file/c03b8f42-9e1a). Read Working with AI parts 2 and 3 to agree the work, part 5 to make it checkable and part 9 for a complete example |
-| Engineering manager or technical lead | Practical AI in order, then Working with AI parts 7 and 8, AI in the organisation, then language models parts 1 to 3. Read the deep dives in the areas where your engineers will test you |
-| Engineer | Practical AI in order with the deep dives, then language models parts 1 to 3, then AI in the organisation parts 1 and 2 |
-| Product or delivery lead | Practical AI parts 1 and 2, then AI in the organisation part 1 in full and part 2 sections 1, 2 and 7, then the checklist in practical AI part 9 section 3 |
-| Non-technical leader | The "In plain terms" openers throughout practical AI, then AI in the organisation part 1 section 1, part 2 sections 1 to 3 and part 3 sections 5 and 6 in full |
-| One hour only | Practical AI part 1, AI in the organisation part 1 section 1 and part 2 sections 1 to 3, language models part 3 section 7, and the two reference sections that close practical AI part 9 |
+| Engineering manager or technical lead | Start with [the worked example](file/c03b8f42-9e19) and Working with AI parts 7 and 8. Read Practical AI parts 3 to 5 and 9 for the tools, then AI in the organisation and the deep dives in Language models that your team needs |
+| Engineer | Try [the checklist](file/c03b8f42-9e1a) on a change of your own. Read Working with AI parts 3, 5 and 7, then Practical AI with the deep dives, Language models and AI in the organisation parts 1 and 2 |
+| Product or delivery lead | Start with [the conversation](file/c03b8f42-9e12) and Working with AI parts 3 and 6. Read Practical AI parts 1 and 2, then AI in the organisation part 1 and part 2 sections 1, 2 and 7 |
+| Non-technical leader | Read the three assignments in [the checklist](file/c03b8f42-9e1a), the "In plain terms" openers in Practical AI and AI in the organisation part 1 section 1, part 2 sections 1 to 3 and part 3 sections 5 and 6 |
+| One hour only | Read [the checklist](file/c03b8f42-9e1a), Working with AI parts 2 and 5 and the worked example in part 9. Try one assignment on a small job of your own |
 | Engineer building an AI feature | Practical AI parts 3 to 9 in order, with language models part 3 section 7 for why the failures happen. Take the checklist in part 9 section 3 to every design review |
 | Anyone who wants a model on their own machine | Language models part 3, then running AI locally parts 1 to 3. Add part 4 before letting an agent near your files |
 | Designer, marketer or producer making media | Generative media part 7 in full, then the part for your medium from parts 2 to 5, then part 6 sections 4, 7, 9 and 10, with the "In plain terms" openers of part 1 |

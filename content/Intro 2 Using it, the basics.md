@@ -10,20 +10,20 @@ This is the second of three parts in the intro to AI module, which is optional a
 
 ### What part 2 gives you
 
-Part 2 builds one idea: treat it as a very capable new colleague who knows nothing about your situation. You would brief such a person properly, give them the documents, read their work before it went out, and not hand them the keys to everything on the first day. The same four habits are most of what using AI well means.
+A capable new colleague can ask a question that changes your mind about the job. Give the assistant that opportunity too. Explain the problem, show it the material and find out what is unclear. You can settle the details together. Keep control of what goes out under your name.
 
 ## 1. A conversation, not a search box
 
-**In plain terms.** People who are new to AI tend to type three words, as they would into a search engine, and judge it on the first reply. It works much better as a conversation. Say what you actually want, in full sentences, and then respond to what comes back: "shorter", "more formal", "you have misunderstood the second point". **Who should read it:** everyone new to this.
+**In plain terms.** You can start with a problem you have yet to work out how to solve. Say what is happening and who is affected. The assistant can help you discover which question to ask. **Who should read it:** everyone new to this.
 
 ### What it remembers
 
-Within one conversation the assistant can see everything said so far, so you can build on earlier replies without repeating yourself. Between conversations it remembers nothing, unless the product has a memory feature, in which case it is re-reading notes it kept, not recalling you.
+The assistant can draw on earlier exchanges in the same conversation. The amount it can keep in view is limited. If you open another conversation, what carries over depends on the product's memory and the files you share with it.
 
 Two practical consequences follow.
 
-- **Start a new conversation for a new topic.** Old material stays in view and gets in the way. A long, wandering conversation gives worse answers than a fresh one.
-- **When it goes wrong, start again.** If it has misunderstood badly, arguing rarely helps, because the misunderstanding is still there in the conversation above. Open a new one and ask better.
+- **Stay with the subject while the history helps.** If you have just agreed which customers a policy applies to, keep that discussion to hand when you write to them.
+- **Change conversations when the subject changes.** If the assistant keeps applying an old rule you have corrected, check the document it is reading. A new conversation with the same out-of-date policy will have the same problem.
 
 ### Give it the material
 
@@ -31,16 +31,16 @@ It does not know your document, your email thread, your spreadsheet or your code
 
 ## 2. Asking well
 
-**In plain terms.** The quality of what you get depends mostly on the quality of what you ask. There are no magic words. A good request says what you want, who it is for, why, and what shape the answer should take, exactly as a good request to a person would. **Who should read it:** everyone. It takes two minutes to learn and pays back for ever.
+**In plain terms.** Give the assistant what you know about the job. Say where you are unsure and let it ask questions. By the time the two of you agree what is needed, you may have a different job in mind. **Who should read it:** everyone.
 
-### The parts of a good request
+### What the assistant may need to know
 
-- **The task.** One clear statement of what you want produced.
+- **The task.** What someone should be able to do afterwards.
 - **The situation.** Who it is for and why. "A summary" is vague. "A summary for our finance director, who has five minutes and cares about cost and risk" is not.
 - **The material.** The thing to work from, pasted or attached.
 - **Constraints.** Length, tone, what to leave out, what must not change.
 - **The shape of the answer.** A table, three bullet points, an email, a list of questions.
-- **Permission to be unsure.** "If you do not know, say so" reduces invention noticeably.
+- **Open questions.** Which gaps could it settle by looking at the material? Which would it need to ask you about?
 
 Compare two requests for the same thing.
 
@@ -58,11 +58,13 @@ not guess.
 [the policy, pasted here]
 ```
 
-The second takes a minute longer to write and saves ten minutes of going back and forth.
+The second request makes sense if you have already decided who needs an email. Suppose all you know is that customers keep ringing to ask which returns policy applies. Where did the figure of 30 days come from?
 
-### Then improve it
+### Work out who needs to hear from you
 
-The first reply is a draft. Say what is wrong with it, specifically: "too long", "the second paragraph is the important one, lead with that", "less cheerful". You can also ask it to help you ask: "What else would you need to know to do this well?" is one of the most useful questions there is.
+Give the assistant the old and new policies and a few examples of the questions customers ask, with identifying details removed. Ask it to find a purchase where the answer depends on which policy applies. It may turn out that the important date is the day the goods arrived. An email based on purchase dates could miss precisely the people who need it.
+
+If the policies leave the date open to interpretation, settle it with the person responsible. The assistant can then draft the email and try it against the examples. Can each customer tell what to do? Read the result before sending it. [Working with AI part 2](file/c03b8f42-9e12) explores how questions like these improve the original idea.
 
 [Part 3 of the practical AI module](file/f3a91c20-6d4e) turns this into a method, under the name context engineering.
 
@@ -79,13 +81,13 @@ The first reply is a draft. Say what is wrong with it, specifically: "too long",
 | Facts, figures, dates, names | It may invent them | Verify each one that matters against a real source |
 | Quotations and references | It can produce quotes nobody said, and papers, cases or links that do not exist | Open every one. Never pass on a reference you have not seen |
 | Calculations | It can make arithmetic slips, especially without tools | Redo them, or ask it to show the working and use a calculator or code |
-| Code | It may use functions that do not exist, or do something subtly different from what you asked | Run it. Test it. Read what it changed |
+| Code | It may run successfully and still do the wrong thing | Try it on a known example in a safe place. Have the assistant run the tests if it can. Review changes that could cause harm |
 | Advice on law, health, money or safety | It may be out of date, wrong for your country, or simply wrong | Treat it as a starting point for a conversation with someone qualified |
 
 ### Useful habits
 
 - **Ask where it came from.** If the assistant can search, ask for sources and open them. If it cannot, treat facts as unverified.
-- **Ask it to check itself.** "What in this answer are you least sure of?" and "What would someone who disagreed say?" both work better than you would expect. They are not a substitute for checking.
+- **Look for a missed case.** Ask which customer might misunderstand the email. Check the answer against the policy. The assistant's confidence tells you little about whether it has found them all.
 - **Do not lead the witness.** Ask "is this right?" and it will tend to say yes. Ask "what is wrong with this?" and you will learn more.
 - **Be careful where it matters.** The effort should follow the consequences. A brainstorm needs no checking. A figure in a board paper needs a source.
 
@@ -105,13 +107,13 @@ The first reply is a draft. Say what is wrong with it, specifically: "too long",
 
 ### The whiteboard version
 
-Talk to it in full sentences and keep talking. Tell it what you want, for whom, why and in what shape, and give it the material. Read everything before you use it, and check facts, quotes and numbers against something real. Use approved tools, and keep secrets and personal data out. It is a capable colleague who knows nothing about your situation and is sometimes wrong.
+Explain the problem and supply the material. Use the conversation to work out what would help. Check important claims against their sources and try the result on a real example. Read what you send under your name. Use approved tools and keep secrets and personal data out of everything else.
 
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Conversation | Each reply is generated from the whole conversation so far, and nothing persists between sessions | It can see everything said in this chat, and nothing from any other |
+| Conversation | Earlier exchanges form part of the context available to the model, within a limit | You can build on an earlier decision. Check what carries over when you start a new chat |
 | Prompt | The text supplied to the model, including instructions, material and earlier turns | What you ask, plus everything you give it to work from |
 | Supplying material | Placing the source text in the context, so that the answer is grounded in it | Paste the document in. Do not describe it |
 | Verification | Checking outputs against an independent source, in proportion to the cost of an error | Read it before you use it, and check what matters against something real |
@@ -152,7 +154,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 | Approved tool | An AI product your organisation has agreed terms with and cleared for work use |
 | Attachment | A file given to the assistant to work from |
 | Brief | A request that says what is wanted, for whom, why, and in what shape |
-| Conversation | One continuous exchange, in which the assistant can see everything said so far |
+| Conversation | An exchange in which the assistant can draw on earlier replies |
 | Memory feature | A product feature that stores notes between conversations and shows them to the model again |
 | Personal data | Information about an identifiable person, which data protection law covers wherever it is sent |
 | Prompt | What you give the model: your request and any material with it |

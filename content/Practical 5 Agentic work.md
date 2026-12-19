@@ -45,10 +45,10 @@ Use the simplest design that works. Many things proposed as agents are better bu
 
 ### What makes an agent succeed
 
-- **A clear goal and a definition of done.** "Fix the failing test in the payments module without changing its public interface" works. "Improve the code" does not.
+- **A clear goal and a definition of done.** Restore the visitor's filter when they return from a game. Show it working in the browser and leave a test that fails on the old version. That gives the agent a way to tell when it has finished.
 - **Feedback from the environment.** Tests, compilers, type checkers and linters tell the agent whether a step worked. This is the verification theme from parts 2 and 3 of the language models module, and it is the largest single factor in agent reliability.
 - **Good tools**, designed as part 7 describes.
-- **A plan before action**, for anything sizeable. Have the agent write a plan, review it, then let it proceed. A wrong plan caught early costs a minute. Caught late it costs the whole run.
+- **A plan that exposes decisions.** Let the agent investigate first. If two services disagree about a rule, settle it before changing them. If the doubt is about a layout, a working example may settle it sooner.
 - **Limits** on steps, spend and time.
 
 ### Levels of autonomy
@@ -67,16 +67,16 @@ Part 3 of the language models module shows that a filling context degrades quali
 
 - **Compaction.** Summarise progress and continue from the summary.
 - **Notes files.** The agent records decisions and progress in a file and re-reads it. This is memory outside the context, and it survives a restart.
-- **Sub-agents.** Exploration is delegated to a fresh context that returns only a summary. The main context stays clean, and sub-agents can run in parallel. Section 4 covers them.
+- **Sub-agents.** A helper can search a large collection and return the relevant passages and their locations. Section 3 covers the cost of handing work over.
 - **Just-in-time loading.** Keep file paths and references in context, and load contents only when needed. Skills, in section 3, apply the same idea to instructions.
 
 ### Compounding error
 
-Part 3 of the language models module gives the arithmetic: 98% reliability per step gives 36% over 50 steps. The counters are checkpoints to return to, such as a commit after each working step, and automatic verification between steps. Human attention is best spent at the start, on the plan, where a minute of review prevents an hour of wasted work. Review at the end should be proportional to risk, which section 6 sets out.
+Part 3 of the language models module gives the arithmetic for a run in which every step has to succeed. At 98% reliability per independent step, the chance of getting all 50 right is about 36%. An agent that can detect a failure, return to a working version and try again has a different job. Give it checkpoints and a way to tell when it has recovered.
 
 ### Multi-agent systems
 
-An orchestrating agent can hand parts of a task to worker agents. This suits broad, parallel work such as researching many sources or searching a large codebase. It multiplies token use several times over and adds coordination failures. Do not begin there. Add agents when a single one demonstrably runs out of context or time.
+A separate agent may help where a task needs different permissions, a lot of reading or an independent investigation. Each handover also costs time and risks losing detail. Decide what evidence the coordinating agent will need when the helper returns.
 
 ### Deep dive (optional): compaction strategies
 
@@ -91,7 +91,7 @@ There is a trade-off with prompt caching from part 3 of the language models modu
 
 ## 3. Delegation and running in parallel
 
-**In plain terms.** One agent working alone runs out of room on a long task, and works one thing at a time. Two answers: hand parts of the job to fresh helpers with clean memories, and run several agents at once on separate work. Both help. Both cost more than people expect. **Who should read it:** engineers, and anyone puzzled by an agent that "spawned" something.
+**In plain terms.** You can leave an agent to finish one job while you work on something else. It may in turn give some of the job to helpers. The important question is who will put the pieces together and check that the whole thing works. **Who should read it:** anyone directing agents.
 
 ### Sub-agents at run time
 
@@ -103,15 +103,17 @@ It costs two. The helper knows only what it was told, so the hand-off is a brief
 
 ### Several agents at once
 
-An orchestrating agent can hand parts of a task to worker agents. This suits broad, parallel work such as researching many sources or searching a large codebase. It multiplies token use several times over and adds coordination failures. Do not begin there. Add agents when a single one demonstrably runs out of context or time.
+Working on two unrelated projects is the straightforward case. While an agent runs the tests for the accounts system you can discuss the design of the website in another conversation. Neither depends on what the other decides.
 
-The same caution applies to a person running several agents side by side, each on its own branch. It is the pattern that gets the most out of these tools, and it moves the constraint onto the person: you can direct three agents and review one at a time.
+On one project, give the coordinating agent the whole outcome. It might ask separate helpers to find every place that issues an invoice and every place that records an approval. It can check their lists against the code and try issuing an invoice through each route. You can stay in one conversation.
+
+Two agents independently changing the approval rule have a harder job. Separate branches protect their files, but they can still make different decisions about when a second signature is needed. Agree that rule once and give one agent responsibility for the combined change and its tests.
 
 ### What the measurements show
 
 A production-scale study of one coding agent in June 2026, covering 3.2 million users and 13 million sessions, found the shape of this work plainly. A session is a few user turns, each unfolding into a long autonomous loop of model calls almost always paired with running a tool. Cached context is reused about 90% of the time within a turn and only about 55% across turns, and is thrown away entirely when the model is switched or the context is compacted. The idle gaps between turns, while a person reads and decides, are far longer than the agent's own bursts of work.
 
-Two things follow. The cost of an agent is dominated by what happens inside a turn, which is why the context work in section 2 pays. And the person is the slow part, which is the argument for parallel work and for [part 1 of the AI in the organisation module](file/d6e2a95b-3f14).
+The figures give a reason to keep an eye on both costs. How much work does the agent do inside a turn? How long does the result wait for a decision? If three changes are already waiting for the same person, starting a fourth may simply lengthen the queue. [AI in the organisation part 1](file/d6e2a95b-3f14) follows the work through to delivery.
 
 ## 4. Where the agent runs
 
@@ -120,7 +122,7 @@ Two things follow. The cost of an agent is dominated by what happens inside a tu
 | Where | What it looks like | Suits | Watch for |
 | --- | --- | --- | --- |
 | In the editor | Completions and a chat panel, you driving every step | Small changes, exploring | The gain is capped by your reading speed |
-| In the terminal | You give a task and watch it work, steering as it goes | Most day-to-day work | Long sessions going stale |
+| In the terminal | The agent can work in your checkout and run local checks | Work that needs the local environment | What else it can reach |
 | In the background, on your machine | It works while you do something else | Well-specified tasks | Knowing what it did |
 | In the cloud | You hand over a ticket; it works in its own sandbox and opens a pull request | Well-specified, independent work; migrations; backfilling tests | The queue of pull requests nobody has read |
 | In the pipeline | It reviews changes, triages failures, drafts notes | Work that must happen every time | Noise, as [part 1 of the AI in the organisation module](file/d6e2a95b-3f14) found for review agents |
@@ -132,7 +134,7 @@ By 2026 every major vendor offers one: you assign a task and it works alone, in 
 What to know before adopting one:
 
 - **The sandbox is the safety.** The agent has its own environment, its own credentials and no access to yours. That is what makes it safe to leave alone, and it means the environment has to be good enough to build and test in, or the agent is working blind.
-- **It cannot ask you a question.** Anything ambiguous will be guessed. That puts all the weight on the brief, which is [part 3](file/f3a91c20-6d4e).
+- **Questions may have to wait.** Where the agent cannot reach you, agree what it can decide and what should stop the run. A report of two conflicting rules, with an example, can save a wasted implementation.
 - **The bottleneck moves immediately.** Agents that open pull requests faster than people can review them create a queue, not throughput. That is the finding in part 1 of the AI in the organisation module, and it is the single most common way a cloud agent programme disappoints.
 - **Benchmarks are not the job.** The published scores on standard task sets rose from about 2% to nearly 80% between late 2023 and early 2026, which is a real advance and still says nothing about your codebase. Run your own.
 
@@ -159,12 +161,12 @@ Four form factors are common:
 
 ### Working patterns that hold up
 
-- **Plan, review, execute.** Approve the approach before code is written. This is the cheapest and most valuable place for human attention.
+- **Agree the approach.** Look at the plan while a consequential decision is still cheap to change. If the question is whether a customer can find a control, try an early version in the browser.
 - **Test first.** Have the agent write a failing test from the bug report, confirm that it fails, then fix the code. This guards against the reward hacking described in part 2 of the language models module.
 - **Commit often.** Small commits are checkpoints to roll back to.
-- **Fresh session per task.** This avoids the stale context problems from part 3 of the language models module.
-- **Independent review.** Have a fresh session, with no knowledge of the author, review every diff before a person sees it.
-- **Review by risk, not by habit.** A person remains accountable for what is merged. How they discharge that changes. Automated checks and AI review cover everything. Human reading concentrates on design decisions and on high-risk paths such as money, security, personal data and regulated logic, with spot checks elsewhere.
+- **Keep useful history.** Continue while earlier decisions help. When you change subject or the agent keeps acting on stale information, carry the current evidence and open questions into a new conversation.
+- **Let the agent finish the job.** Give it a safe place to run the work. Let it reproduce the fault, try a repair and repeat the checks. Ask it to stop if the evidence runs out, progress stalls or the fix requires a decision outside its remit.
+- **Review by risk.** Run repeatable checks on every change. A second agent can look for a missed case. Have it give an example you can test. Reserve close human attention for design choices, disputed behaviour and costly mistakes. Whoever accepts the change remains accountable.
 
 ### Working at the agent's pace
 
@@ -172,9 +174,9 @@ The common first pattern is one developer, one agent, watching it work and then 
 
 Teams that get much more from these tools change the shape of the work:
 
-- **Run agents in parallel.** One engineer directs several tasks at once, each in its own branch or environment, and moves between them as they need input.
+- **Leave independent work to run.** Try a second job when it can proceed independently and you have time to review both results.
 - **Hand off to background agents.** Well-specified tickets go to agents that return tested pull requests. Nobody watches them work.
-- **Shift effort to the two ends.** The engineer's time moves to specifying the task well and to deciding whether the result is acceptable. The middle belongs to the agent.
+- **Choose when to look.** An early preview can change a design decision. Once the direction is clear, let the agent work through the details and bring back the result and the checks it ran.
 - **Invest in verification you can trust.** Reading every line is a substitute for tests, types and checks you do not have. Each improvement to automated verification reduces how much must be read.
 - **Do what was not worth doing before.** Build three prototypes to choose between instead of debating one. Backfill tests on legacy code. Complete the migration that was always deferred. Write the internal tool nobody had time for.
 
@@ -193,7 +195,7 @@ None of this removes accountability. It changes where assurance comes from. Skip
 
 ### The whiteboard version
 
-An agent is a model in a loop with tools, a brief, feedback and limits. It is reliable in proportion to how well it can check its own work, so tests and types matter more than the model. On a long task it runs out of room, so it summarises, takes notes and hands work to helpers. It can run in your editor, your terminal, or on someone else's computer and come back with a pull request, and that last kind moves the bottleneck onto whoever reviews it.
+Agree the job, the decisions the agent can take and how it will know when it has finished. Give it tools to run the work and check the result. Let it correct failures and try again. Review the evidence, decide what still needs attention and keep the useful checks. [Working with AI](file/c03b8f42-9e1a) gives three examples of complete assignments.
 
 ## Say it two ways
 
@@ -223,7 +225,7 @@ An agent is a model in a loop with tools, a brief, feedback and limits. It is re
 
 **Misleading:** every hand-off is a brief that can be misunderstood, every summary drops detail, and the token bill multiplies. Work that is not really independent gets slower, because the agents now have to be reconciled. And the person reviewing is still one person.
 
-**What to say:** "We add a helper when one agent is running out of room or time, not before. One well-briefed agent with good tests beats a committee."
+**What to say:** "We give a helper a job it can finish independently and check whether the whole change reaches the customer sooner."
 
 ### "Cloud agents mean we ship more"
 

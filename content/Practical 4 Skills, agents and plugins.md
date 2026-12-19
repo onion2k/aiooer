@@ -83,7 +83,7 @@ Some harnesses let a skill be marked so that only a person can invoke it, typica
 
 ## 2. Agent definitions
 
-**In plain terms.** An agent definition is a short file describing a helper the main agent can hand a job to: what it is for, how it should behave, which tools it may use and which model it runs on. Writing one is how a team says "when the job is reviewing a change, use this reviewer, with these instructions and read-only tools". What happens when the helper actually runs is [part 5](file/1d8f42a6-b93e). **Who should read it:** engineers.
+**In plain terms.** An agent definition describes a job the main agent can hand to a helper, which tools the helper may use and which model it runs on. A team might want a helper to read logs without being able to change the service. [Part 5](file/1d8f42a6-b93e) covers what happens when it runs. **Who should read it:** engineers.
 
 ### What the file declares
 
@@ -91,7 +91,7 @@ A definition is Markdown with a short header, kept beside the skills in the same
 
 - **A name**, which is how it is addressed.
 - **A description of when to use it**, which the main agent matches against the task exactly as it matches a skill's description. The same warning applies: vague descriptions mean the helper is never chosen.
-- **A system prompt of its own**, which is the whole of its briefing. It does not inherit the conversation.
+- **Instructions for the helper.** Include the question, the evidence it can use and what to return. Check how much of the original conversation the tool passes on.
 - **The tools it may use,** optionally. This is the useful part: a reviewer can be given read-only tools, and a helper that reads untrusted web pages can be given nothing private to leak.
 - **The model it runs on,** optionally. A cheap, fast model for searching, a strong one for deciding.
 - **Skills to preload,** optionally, so it starts knowing a procedure.
@@ -100,8 +100,10 @@ A definition is Markdown with a short header, kept beside the skills in the same
 
 - **Isolation.** Work that produces a lot of output nobody will refer to again: searching a codebase, reading logs, surveying documentation.
 - **Narrower permissions,** as above, which is one of the defences in [part 9](file/7a3f2c68-91de).
-- **A second opinion.** A reviewer that has not read the author's reasoning is not anchored by it.
-- **A procedure with a person attached.** A definition plus its preloaded skills is a role, written down.
+- **A second opinion.** Give the helper a question the first investigation left open. Can it find an invoice in the sample that the proposed rule would wrongly exclude? Ask for the record and the reason so the main agent can try it.
+- **A recurring job.** When the same investigation needs the same limited access and the same procedure each week, a definition can bring them together.
+
+Calling a helper a senior accountant gives it neither the records nor the authority to interpret a disputed rule. For a single calculation the main agent can usually run the check itself. Write a definition when you can explain what the separation buys you.
 
 ### Skill or agent definition
 
