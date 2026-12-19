@@ -4,11 +4,17 @@
 
 ## About this part
 
-This is the fifth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 10 minutes, excluding the exercise.
+This is the fifth of nine parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
 
 [Part 3](file/c03b8f42-9e13) described how a model can improve a result a step at a time. Each step needs feedback. If a person has to open the site, reproduce the problem, describe it to the AI and check the repair on every attempt, the work can proceed only as fast as that person can inspect it.
 
 A website built to showcase a collection of games illustrates how much of that work an agent can take on. Given a broad design brief, access to a browser and a tool such as Playwright, the agent can inspect the layout, try the controls, run accessibility checks and repeat the work at different screen sizes. Where the controls allow it, the agent can play the games too.
+
+### What part 5 gives you
+
+There are four separate jobs in checking a change. Decide what ought to happen, arrange for the agent to observe what actually happens, compare the two and give the result back to whoever can act on it. The checks that make the biggest difference are often quite small. Being able to reproduce a single failure in a second can change the way the agent approaches the whole job.
+
+The examples use a browser. The same decisions arise when an assistant can run a spreadsheet, query a collection of records or inspect a document it has laid out. Wherever there is a gap between what the agent can produce and what it can inspect, somebody has to carry the result across it.
 
 ## 1. Bring the outcome forward
 
@@ -21,6 +27,34 @@ For a website, the first useful result may be a working interface with sample da
 For a games site, give the first layout awkward material to work with. Include the longest title, a portrait image among the landscape ones, a game with no picture and a description twice the usual length. Use examples you have permission to use. If you make up the data, label it as such.
 
 A grid of identical cards will flatter almost any design. The awkward row tells you what the design does when a new game arrives.
+
+### What the agent can see
+
+There are several different meanings of "look at the site". Ask which one the agent used before relying on the answer.
+
+| Evidence available | A question it can answer | Something it can easily miss |
+| --- | --- | --- |
+| The source files | Is there code to create a Play button? | The page failed before reaching it |
+| The structure of the running page | Does the browser expose a button with the right name? | Another element covers it |
+| A picture of the screen | Can the player see the whole button? | It does nothing when pressed |
+| An interaction in the browser | Does pressing it start the game? | The person playing did not realise it was a button |
+| Somebody trying it for the first time | Where did that person hesitate? | A failure on a different device or with different data |
+
+The temptation is to ask for the last and most expensive kind of evidence for everything. A person playing games all afternoon is a particularly poor way of finding one broken link among six hundred. Have a program check the destinations. Spend the person's time finding out whether the words on a small number of links give a fair idea of where they lead.
+
+### Give the agent a working environment
+
+Before asking for a substantial change, try a small request. "Start the current site locally. Open the catalogue in a browser. Find the title of the first game, run the existing checks and report any failure. Leave the code unchanged." If the agent cannot do this on the unmodified project, the first job is to find out why.
+
+This establishes a baseline. A missing font, an empty test database and a browser that cannot start are three quite different problems. They can all produce a disappointing screenshot. Ask the agent to show which page it reached, which data was loaded and which checks actually ran. It may need an example file or the command the team already uses to set up a test copy. Give it those before asking it to invent an alternative environment.
+
+Keep the test copy separate from live activity. Trying a game may submit a score. Trying a contact form may send a message. An instruction to try every control is reasonable only when you know where each action ends up. Use a local substitute for an external service and inspect what it would have received. Record the fact that delivery has yet to be tried.
+
+### Choose the first useful display
+
+Suppose the catalogue gets its pictures from a service that is still being written. Waiting for it delays the first judgement of the design. A page with hard-coded cards lets you see the design today, but the real service may omit a picture or return a title in a different form.
+
+Ask for one small file of representative records in the agreed format. Make the preview read that file through the same code that will display the real response. Include a missing picture and a title long enough to wrap. When the service arrives, compare one real response with the examples before drawing conclusions from the preview. This gives the early version a useful life as a test case.
 
 ## 2. Ask for a journey
 
@@ -37,6 +71,36 @@ That last sentence matters. If the agent finds a game with broken controls, you 
 A screenshot of the catalogue and another of a running game leave out the moment when the player opens the instructions. Does the text cover the start button? Can you scroll to the bottom? Can you close the instructions and carry on where you were?
 
 Ask for evidence of the awkward moments. If the AI says the game was playable, ask what it did, what changed on screen and how it knew a second round had started. If its browser couldn't deliver input to the game, that's a gap in the test. Record it.
+
+### A worked example of a responsive layout
+
+The first report says that the site has been checked on mobile and desktop. Ask for the widths. Suppose they were 390 and 1440 pixels. Now suppose the layout switches from two columns to three at 800 pixels. Each card can have less room at 800 than at 799. Testing the smallest and largest screens missed the most interesting pair.
+
+```prompt
+Find where the number of columns changes. At each change, inspect the page immediately below and above it and at the change itself. Use the longest title, a missing image and a game with two types of control. Increase the text size and repeat the narrowest layout.
+
+For each failure, report the smallest set of steps that reproduces it. Save the before and after views at the same size. Confirm that the title, the controls and the action are all still available.
+```
+
+There is no special virtue in checking every pixel. Looking on either side of a rule is useful because something changes there. If the layout fits as many cards as there is room for, ask the browser to record how many cards share the first row as the width changes. Inspect the points at which the count changes. Take the same approach to a navigation bar that turns into a menu.
+
+Imagine the agent reports that there is now no horizontal scrolling. Look at the longest title. Hiding the overflow can make the measurement pass by cutting off the words. Measure the thing a person needs as directly as you can. Where a narrow layout deliberately shortens a title, establish how the visitor can get the full title before choosing.
+
+### Play the game twice
+
+For the first run give the agent the instructions that appear on the page. Ask it to start, make a deliberate mistake, recover and finish. For the second, give it the rules and ask it to reach an awkward state quickly. These are different tests. The first may reveal an instruction missing from the page. The second may reveal a failure that takes a new player hours to encounter.
+
+A game drawn into a single canvas illustrates why the means of inspection matters. The browser may expose one drawing area where a person sees a fleet of boats. A check for the presence of the canvas will pass while the screen is blank. A screenshot will show the boat. Two screenshots either side of a key press can show movement. They still leave the question of whether the key caused it. Repeat the run without the key press from the same starting state.
+
+For difficult cases, give the test version a way to start one move before the event of interest. Put the boat immediately before the finish with a known score. Cross the line, start again and check the score. Then play one complete round from the normal start. The shortcut made the failure cheap to reproduce. The full round checks that the normal route reaches the same state.
+
+### Deep dive (optional): making a variable game repeatable
+
+If the wind changes at random, a repair can appear to work because the wind was favourable on the next attempt. Give the test a way to select a fixed sequence of changes. One common technique is to start a repeatable random number generator with a recorded value, called a seed. The same seed produces the same sequence when the same generator is called in the same order.
+
+A seed alone may be insufficient. A change in the drawing code might ask for an extra random number to draw a ripple. The next number used for the wind then changes. Separating the sequence that governs play from the one used for decoration makes the test less dependent on the drawing code. Recording the wind itself is sometimes simpler.
+
+Time matters too. Holding a key down for half a second may cause a different number of updates on a busy machine. For a precise test of the rules, advance the simulation by a known number of steps. For a test of the experience, run it in the browser at normal speed. A game can get the first exactly right and still feel dreadful on the second.
 
 ## 3. Turn a failure into a check
 
@@ -73,6 +137,32 @@ This example deliberately puts focus on the button. It says nothing about whethe
 
 A deterministic check applies a fixed rule to the evidence. The rule about focus can give the same answer to the same question every time. A browser run can still vary with timing, data and the environment. Keep the starting state predictable and wait for an observable change rather than guessing how long it will take.
 
+### Decide who supplies the expected answer
+
+Return to the five games in [part 3](file/c03b8f42-9e13). There is a particularly easy test to write. Ask the catalogue code which games support touch, select Touch in the browser and check that the names agree. This will find a problem displaying the answer. It cannot find a misunderstanding in the catalogue code if both sides use it.
+
+Write the expected names into the example independently. A person can work out by inspection that River and Harbour should appear. Now change the implementation temporarily in a disposable copy so that it includes Bridge. The check ought to fail and name Bridge. This is a small instance of testing the test itself.
+
+There are other ways of getting an expected answer.
+
+| Source of the answer | Example | Limitation |
+| --- | --- | --- |
+| A worked case | River and Harbour, in that order | Covers only the cases chosen |
+| A rule that must always hold | Applying the same filter twice leaves the result unchanged | An empty list every time also obeys the rule |
+| A relationship between two runs | Adding one keyboard-only title leaves the touch list unchanged | It might already have been wrong |
+| A separate calculation | Add the totals by hand for a small report | The two calculations may share a mistaken definition |
+| A known working version | Compare the old and new catalogues on the same records | Preserves old defects unless you identify the intended differences |
+
+Combine examples with general rules. A worked example catches the always-empty result. An ordering check over many lists catches a sort that happens to give the right answer for River and Harbour. A second model might think of the sort problem. Once somebody has thought of it, the program can check it on every change.
+
+### When a picture makes a good test
+
+Save a reference image once somebody has agreed that it is right. Compare later pictures taken with the same browser, typeface, data and window size. Decide what to do about clocks, moving pictures and other things that should change. Freezing an animation at an agreed point is often more useful than ignoring the whole area it occupies.
+
+A difference between the pictures means that something visible changed. It takes another decision to say whether that was intended. If the change to the site was a new design, accepting every new picture automatically would throw away the opportunity to inspect it. Ask for the differences grouped by cause. One new line height can account for a hundred changed pages. Check the common cause once, then look for the pages where it pushed something important out of view.
+
+For a frequently changing list, a picture of every possible ordering is expensive to maintain. Keep a few representative pictures and check the order as text. This is a useful division of labour between visual judgement and a deterministic check.
+
 ### Use the old version as a check
 
 When Anthropic [migrated its Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust) in November 2026, the team used the running service to check the replacement. Rewriting the tests along with the code risked carrying the same misunderstanding into both.
@@ -88,6 +178,44 @@ Try a small version of that comparison on a local copy of the games site. Save t
 If you're copying error messages out of a terminal and pasting them into a conversation, ask whether the AI could run that check directly in a suitable test environment. Keep the same standard of evidence. You should be able to run the check yourself.
 
 The sequence is simple. Build a small change. Inspect it. Compare it with the goal. Improve it. Repeat the check. Before finishing, run the wider set of tests in case fixing one screen broke another.
+
+### Read a failure report
+
+A good report lets the next person take one decision without rerunning the whole investigation. Here is an illustrative result from a catalogue repair.
+
+```file
+Before
+At 800 pixels the third card dropped its Play link below a fixed-height panel. The link still received keyboard focus. At 799 and 801 it was visible with the same title.
+
+Change
+Cards now grow with their contents. The number of columns is unchanged.
+
+Repeated
+The original example at all three widths, then the same case with enlarged text. The focused link was visible. The existing keyboard tests passed.
+
+Open
+The new height moves the following row down on pages with long titles. A comparison is ready. No physical phone was available.
+```
+
+The open item is worth retaining even if the agent believes the change is an improvement. The person choosing between an even grid and extra space now has the comparison. The developer investigating another report can see exactly which conditions were tried.
+
+### What to do when the check will not run
+
+A failure to run and a failure of the behaviour are different outcomes. Ask the agent to run the smallest part that does work. If the browser is unavailable, the filtering rule may still be testable. If the data service is unavailable, a recorded example may be enough to reproduce a layout problem. Name the untried interaction in the report and leave the corresponding acceptance criterion open.
+
+When a check fails intermittently, ask for the evidence from the first failure before allowing retries to obscure it. Repeat in a fresh session and then immediately after another test. A difference between those results suggests that state survives from one test to the next. A longer wait might conceal the symptom. Waiting for the page to reach the state the test actually needs is a better first remedy when timing is the cause.
+
+### When to pay for a permanent check
+
+Keep a short check for behaviour that matters, can fail again and is cheap to exercise. For an experiment due to be discarded this afternoon, a recording and a list of steps may suffice. For the control used to start every game on a site, the same broken interaction affects every visitor. It deserves a repeatable check even if the repair took one line.
+
+Consider the cost of a false alarm. If the only check of a button compares the whole home page as a picture, a new game added on Friday may break the test every week. People soon learn to approve the new picture without looking. A small check that activates the button and observes the result is more likely to retain their attention. Use the picture for the layout it was intended to protect.
+
+### Beyond the browser
+
+Suppose an AI has prepared a weekly spreadsheet. Ask it to change one quantity on a copy and predict the effect on the relevant subtotal and grand total before recalculating. Try a blank entry, a zero and a return. A formula can give the expected total on the current figures while entirely omitting a row that happens to be zero. The changed input exposes the omission.
+
+Now ask for the printed version. An entirely correct calculation may arrive at the meeting with the final column on a page of its own. The calculation and the print preview are the spreadsheet equivalents of the filtering rule and the visit to the site. An agent that can check both gives you back the time you would have spent carrying information from one tool to another.
 
 ### Try it yourself
 
@@ -108,6 +236,9 @@ Run checks on the page with the menu open, the filter applied and the empty resu
 | Assertion | A test compares observed state with an expected value. | Did the keyboard land back on Instructions? |
 | Regression test | Keep a reproducible check for a previously observed failure. | Will the test catch the same fault next time? |
 | Emulation | Run a browser with selected device characteristics. | Try a phone-sized screen on the computer. |
+| Baseline | Observe the unmodified system under the same conditions. | Was it already broken? |
+| Independent expected result | Determine the answer without calling the function being checked. | Work out the five answers by hand. |
+| Repeatability | Control the data, initial state and relevant sources of variation. | Can the next attempt start with the same wind? |
 
 ## Misconceptions to correct
 
@@ -144,6 +275,11 @@ Run checks on the page with the menu open, the filter applied and the empty resu
 | Assertion | A condition a test requires to hold. |
 | Deterministic check | A rule that gives the same answer for the same inputs. |
 | Regression | A failure in behaviour that used to work. |
+| Baseline | The result before the change, used for comparison. |
+| Seed | A starting value for a repeatable sequence of apparently random numbers. |
+| Canvas | An area of a web page in which a program can draw, for example, a game. |
+| Regression test | A check retained to detect the return of a previously observed fault. |
+| False alarm | A check reporting a problem when the intended behaviour is intact. |
 
 ## Sources
 
