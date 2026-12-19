@@ -9,6 +9,10 @@
 // where a value goes and loops where a list does; logic.mjs says what those
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
+import { checkPublication } from './check-publication.mjs';
+import { editions } from './editions.mjs';
+import { metadata, discovery } from './discovery.mjs';
+import { unescapeEntities } from './inline.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parsePart, parseIntro } from './content.mjs';
@@ -25,6 +29,17 @@ const READER = path.join(ROOT, 'src', 'reader.js');
 const intro = parseIntro(CONTENT_DIR);
 const parts = intro.parts;
 const models = parts.filter((p) => p.written).map((src) => parsePart(CONTENT_DIR, src));
+const summaries = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'summaries.json'), 'utf8'));
+const questions = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'questions.json'), 'utf8'));
+for (const m of models) {
+  for (const b of m.sections.flatMap((s) => s.blocks)) {
+    if (b.type !== 'myth') continue;
+    b.question = questions[b.id];
+    if (!b.question?.endsWith('?')) throw new Error('Missing question for ' + m.out + ' ' + b.id);
+  }
+  m.summary = summaries[m.out];
+  if (!m.summary) throw new Error('Missing summary for ' + m.out);
+}
 const catalogue = parseModels(CONTENT_DIR);
 const learning = parseLearning(CONTENT_DIR);
 
@@ -45,11 +60,16 @@ for (const key of Object.keys(DIAGRAMS)) if (!used.has(key)) throw new Error('Dr
 // to list and no address a reader could have reached.
 const liveModules = intro.modules.filter((m) => m.parts.some((p) => p.written));
 const pages = [
-  { url: '', make: () => homeFile(intro, parts, {}) },
-  { url: 'learning/', make: () => learningFile(learning, intro) },
-  { url: 'models/', make: () => directoryFile(catalogue, intro) },
-  ...liveModules.map((m) => ({ url: m.url, make: () => moduleFile(m, intro) })),
-  ...models.map((m) => ({ url: m.url, make: () => partFile(m, parts, intro, {}) })),
+  { url: '', name: intro.courseTitle, make: () => homeFile(intro, parts, {}) },
+  { url: 'learning/', name: 'Learning', directory: learning, make: () => learningFile(learning, intro) },
+  { url: 'models/', name: 'Models', directory: catalogue, make: () => directoryFile(catalogue, intro) },
+  ...liveModules.map((m) => ({ url: m.url, name: m.name, module: m, make: () => moduleFile(m, intro) })),
+  ...models.map((m) => ({
+    url: m.url,
+    name: m.module + ' · ' + m.fullTitle,
+    lesson: m,
+    make: () => partFile(m, parts, intro, {}),
+  })),
 ];
 const addresses = new Map([
   ['Main', ''],
@@ -72,7 +92,8 @@ const calcRule = `<script>window.CALC_RULE={${[rule.cleanDays, rule.cleanSaving,
   .map((fn) => `${fn.name}:${String(fn)}`)
   .join(',')}};</script>`;
 
-function page({ title, description, helmet, body, vals, calculator }, from) {
+function page({ title, description, helmet, body, vals, calculator }, record) {
+  const from = record.url;
   const html = expand(body, vals).replace(/href="page:([A-Za-z0-9-]+)/g, (m, key) => {
     const to = addresses.get(key);
     if (to === undefined) throw new Error(`A link to ${key}, which is not a page of the site`);
@@ -85,7 +106,9 @@ function page({ title, description, helmet, body, vals, calculator }, from) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
+${metadata(record, intro)}
 ${helmet}
+<noscript><style>.deep-body[hidden]{display:block}.deep-state{display:none}</style></noscript>
 </head>
 <body>
 ${html}
@@ -100,12 +123,26 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.copyFileSync(READER, path.join(OUT, 'reader.js'));
 
 const written = [];
-for (const { url, make } of pages) {
+for (const record of pages) {
+  const { url, make } = record;
+  const data = make();
+  record.description = unescapeEntities(data.description);
+  const author = record.lesson ?? (!url ? intro : null);
+  record.credit = author
+    ? [author.author, author.date].filter(Boolean).join(' · ')
+    : record.directory
+      ? 'Checked ' + record.directory.checked
+      : '';
   const name = `${url}index.html`;
   fs.mkdirSync(path.join(OUT, path.dirname(name)), { recursive: true });
-  fs.writeFileSync(path.join(OUT, name), page(make(), url));
+  fs.writeFileSync(path.join(OUT, name), page(data, record));
   written.push(name);
 }
+
+const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages)]);
+for (const [file, data] of assets) fs.writeFileSync(path.join(OUT, file), data);
+
+checkPublication(pages, assets);
 
 // A hole or a loop still standing would be a piece of the page that never
 // rendered, and a link that lands nowhere is one a reader would follow into a
@@ -126,6 +163,7 @@ for (const name of written) {
     const href = m[1];
     if (!href || /^(https?:)?\/\//.test(href)) continue;
     const landing = path.posix.normalize(path.posix.join(path.posix.dirname(name), href));
+    if (assets.has(landing)) continue;
     const target = landing.endsWith('/') || !landing.endsWith('.html') ? `${landing}/index.html` : landing;
     const clean = path.posix.normalize(target).replace(/^\.\//, '');
     if (!written.includes(clean))

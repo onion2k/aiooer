@@ -982,7 +982,10 @@ async function auditPage(file) {
   // page links to a page that was not built.
   if (run('modules')) {
     const written = COURSE.parts.filter((p) => p.written);
-    const built = new Set(FULL_PAGES);
+    const built = new Set([
+      ...FULL_PAGES,
+      ...fs.readdirSync(STATIC_SITE, { recursive: true }).filter((f) => /\.(md|txt)$/.test(f)),
+    ]);
     const part = written.find((p) => fileOf(p.out) === file);
     const page = await open(file);
     const seen = await page.evaluate(() => ({

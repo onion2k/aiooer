@@ -170,7 +170,7 @@ Look it up, then answer. The looking up is where it goes right or wrong. Start w
 
 **True:** answering from supplied sources cuts invention sharply and makes answers checkable.
 
-**Misleading:** the model can still misread a passage, mix it with its own memory, or answer when the search found nothing useful. The result is also only as good as the documents.
+**Misleading:** No. Retrieval-augmented generation can reduce hallucinations, but the model can still misread a passage, mix it with its own memory, or answer when the search found nothing useful. The result is also only as good as the documents.
 
 **What to say:** "It makes the AI work from our documents and show its sources, which helps a lot. We still check that the sources say what it claims, and the quality of our documentation now matters more than ever."
 

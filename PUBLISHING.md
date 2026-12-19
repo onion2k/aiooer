@@ -1,0 +1,33 @@
+# Publishing the AI field guide
+
+Run `npm run check:quick` to build and validate the site. Run `node scripts/editions.mjs` after the build to exercise every page and section copy in Chromium with an in-memory clipboard. This also runs in `npm run check`. The build uses https://ai.ooer.com/ for citations and canonical links on every host. Page navigation and downloads stay on the current host.
+
+## Editing a lesson
+
+- Keep the full lesson in its Markdown file. Add its one-paragraph introduction to `content/summaries.json` using the part key, for example `Practical8`.
+- Keep the original quoted misconception in the Markdown. The heading ID it generates is the key for a self-contained question in `content/questions.json`. Editing the question leaves existing links intact. When editing an original claim, check the old anchor before changing it.
+- A lesson byline records when it was written. The directories record when their facts or links were checked. The sitemap omits modification dates because the repository has no consistent editorial revision field.
+- Check the source links and summary when revising a claim. Review new diagrams in both editions. The HTML and text descriptions use the same entries in `src/diagrams.mjs`.
+
+## Discovery and downloads
+
+The root sitemap lists published HTML only. The crawler policy allows all crawlers, including model training crawlers. The Markdown files and complete download use a noindex response header to keep duplicate downloads out of search results. The Markdown links serve plain text for direct browser viewing.
+
+Each page has an `index.md`. Each module has a `module.md` containing its overview and lessons. The guide index is `llms.txt` and the full text is `llms-full.txt`. All include public links. A copied lesson section includes its permanent heading link and a link to the lesson’s sources when available.
+
+## Verifying a release
+
+1. Run `npm run dev` and, in a second terminal, `npm run visibility -- http://127.0.0.1:5190/`. Check Copy or download at a phone width. In Practical AI part 3, copy the project instruction file section. The example’s Commands and Done means headings should be included and the following section excluded.
+2. After a production deploy, run `npm run visibility` from the matching build. It checks the homepage, a lesson, the discovery files and sample downloads over HTTP. A preview can be checked by passing its root URL with a trailing slash.
+3. In the verified Google Search Console and Bing Webmaster Tools properties, submit `https://ai.ooer.com/sitemap.xml` and inspect a sample lesson. Check citation activity in Bing AI Performance when data is available.
+4. For each release, try the questions below in web-enabled assistants. Record the date, assistant, query, cited URL and any incorrect claim. Test once without mentioning the guide and once asking for the answer from ai.ooer.com. The second test checks retrieval when the source is already known.
+
+| Question                                                           | Expected evidence                                                                                     |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Does RAG eliminate hallucinations?                                 | Practical AI part 8 explains that retrieval can reduce errors and a model can still misread a source. |
+| Can an instruction file stop an agent running a forbidden command? | Practical AI part 3 distinguishes instructions from enforced permissions.                             |
+| Why might halving coding time barely change release time?          | AI in the organisation part 1 explains time spent in other stages.                                    |
+
+## Measuring traffic
+
+With an existing combined-format web access log, run `node scripts/traffic.mjs < access.log` locally. The report counts requests and HTTP errors by declared crawler name or AI referrer domain. It skips unrecognised lines and prints no visitor identifiers. Compare equivalent time periods. Agent names can be spoofed, referrals may be absent, and request counts do not measure citations. No visitor tracking script is installed.

@@ -236,6 +236,66 @@
   window.addEventListener('resize', followSoon);
   follow();
 
+  // Fetch the edition only on demand. Section boundaries are checked at build time.
+  var exportsPanel = document.querySelector('.exports');
+  exportsPanel.addEventListener('toggle', followSoon);
+  var canonical = document.querySelector('link[rel=canonical]').href;
+  var schema = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+  var work =
+    schema.find(function (entry) {
+      return entry.author;
+    }) || schema[0];
+  var citation = [
+    work.author?.name,
+    document.title,
+    work.datePublished || (work.lastReviewed && 'Checked ' + work.lastReviewed),
+    canonical,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  var sections = Array.from(document.querySelectorAll('.sec-title'));
+  var edition;
+  async function copyText(button) {
+    if (button.dataset.copy === 'citation') return citation;
+    if (!edition) {
+      var response = await fetch('index.md');
+      if (!response.ok) throw new Error('Edition unavailable');
+      edition = await response.text();
+    }
+    if (button.dataset.copy === 'page') return edition;
+    var heading = button.closest('section').querySelector('.sec-title');
+    var pieces = edition.split(/^## (?=\[)/m);
+    if (pieces.length !== sections.length + 1) throw new Error('Mismatched edition');
+    var piece = pieces[sections.indexOf(heading) + 1];
+    if (!piece?.split('\n')[0].endsWith('](' + canonical + '#' + heading.id + ')')) throw new Error('Section changed');
+    var sources = document.querySelector('.sec-sources .sec-title');
+    var reference = sources && sources !== heading ? '\n\n[Lesson sources](' + canonical + '#' + sources.id + ')' : '';
+    return citation + '#' + heading.id + '\n\n## ' + piece.trim() + reference;
+  }
+  if (navigator.clipboard?.writeText) {
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+      var container = button.closest('.copy-section,.exports');
+      container.hidden = false;
+      button.hidden = false;
+      var status = container.querySelector('[role=status]');
+      button.addEventListener('click', async function () {
+        status.textContent = '';
+        try {
+          // Safari needs the clipboard request during the original click.
+          if (window.ClipboardItem && navigator.clipboard.write) {
+            var data = copyText(button).then(function (text) {
+              return new Blob([text], { type: 'text/plain' });
+            });
+            await navigator.clipboard.write([new ClipboardItem({ 'text/plain': data })]);
+          } else await navigator.clipboard.writeText(await copyText(button));
+          status.textContent = 'Copied';
+        } catch {
+          status.textContent = 'Could not copy. Select the text manually or open View Markdown.';
+        }
+      });
+    });
+  }
+
   // Native disclosures keep the examples readable without script or clipboard access.
   document.querySelectorAll('.assignment').forEach(function (example) {
     example.addEventListener('toggle', followSoon);

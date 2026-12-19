@@ -49,6 +49,21 @@ export function currencyNote(intro) {
 
 // ---------------------------------------------------------------- part pages
 
+function tools(kind, slug) {
+  const root = kind === 'lesson' ? '../../' : kind === 'home' ? './' : '../';
+  const module = slug
+    ? `<a href="${kind === 'lesson' ? '../' : ''}module.md" download="${slug}.md">Download module</a>`
+    : '';
+  return `<details class="exports"><summary>Copy or download</summary>
+    <div class="export-actions">
+      <button type="button" class="btn-line" data-copy="page" hidden>Copy as Markdown</button>
+      <button type="button" class="btn-line" data-copy="citation" hidden>Copy citation</button>
+      <a href="index.md">View Markdown</a>${module}
+      <a href="${root}llms-full.txt" download="ai-field-guide.md">Download entire guide</a>
+    </div><span role="status"></span>
+  </details>`;
+}
+
 function partHero(part) {
   const meta = part;
   const title = part.subtitle
@@ -56,9 +71,9 @@ function partHero(part) {
     : esc(part.title);
   return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}<p class="eyebrow label">${esc(part.module)} · Part ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
     minutes(meta.time),
-  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><div class="outcome"><p class="outcome-label label">${ICONS.outcome}<span>After this part you can</span></p><p class="outcome-text">${esc(
+  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="lesson-summary">${esc(part.summary)}</p><div class="outcome"><p class="outcome-label label">${ICONS.outcome}<span>After this part you can</span></p><p class="outcome-text">${esc(
     smartPlain(meta.outcome),
-  )}.</p></div></div>`;
+  )}.</p></div>${tools('lesson', part.moduleSlug)}</div>`;
 }
 
 function partArticle(part, parts) {
@@ -74,7 +89,7 @@ function partArticle(part, parts) {
           parts,
           sectionKind: s.kind,
           headingId: s.id,
-        })}${s === lastTask ? reset : ''}</section>`,
+        })}${s === lastTask ? reset : ''}<div class="copy-section" hidden><button type="button" class="btn-line" data-copy="section">Copy section<span class="sr-only"> — ${esc(s.heading)}</span></button> <span role="status"></span></div></section>`,
     )
     .join('');
 }
@@ -258,7 +273,7 @@ function homeMain(intro, parts) {
     intro.courseTitle,
   )}</h1><div class="hero-rule"></div><p class="home-lede">${lede}</p><div class="hero-side"><ul class="home-meta label" role="list"><li>${ICONS.book}<span>${esc(courseCount(intro.modules))}</span></li><li>${ICONS.clock}<span>About ${esc(hoursOf(written))} of reading</span></li><li>${ICONS.calendar}<span>Written in September 2026${intro.author ? ` by ${esc(intro.author)}` : ''}</span></li></ul><div class="cta-row"><a class="btn-primary" href="page:${first.out}"><span>Start with Part ${first.n}: ${esc(
     first.shortTitle,
-  )}</span>${ICONS.arrowRight}</a>${primerLink}<a class="btn-quiet" href="page:Models">Browse the model directory</a><a class="btn-quiet" href="#suggested-routes">Choose a reading route</a></div>${decorStrip()}</div></div>
+  )}</span>${ICONS.arrowRight}</a>${primerLink}<a class="btn-quiet" href="page:Models">Browse the model directory</a><a class="btn-quiet" href="#suggested-routes">Choose a reading route</a></div>${tools('home')}${decorStrip()}</div></div>
 <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">What this course is for</h2><div class="split-body">${purposeRest}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="the-modules">The modules</h2><div class="section-intro">${paragraphs(
     intro.lead,
@@ -285,7 +300,7 @@ export function directoryFile(dir, intro) {
   const checked = longDate(dir.checked);
   const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Models', 'Models')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title" id="directory-title">Models</h1><ul class="hero-meta label" role="list"><li>${
     ICONS.models
-  }<span>${dir.models.length} models</span></li><li>${ICONS.calendar}<span>Checked ${esc(checked)}</span></li></ul></div><div class="module-lede directory-lede">${dir.about.map((p) => `<p>${esc(smartPlain(p))}</p>`).join('')}</div>${directory(
+  }<span>${dir.models.length} models</span></li><li>${ICONS.calendar}<span>Checked ${esc(checked)}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede">${dir.about.map((p) => `<p>${esc(smartPlain(p))}</p>`).join('')}</div>${directory(
     dir,
   )}</div></main>`;
   const body = `${header(intro.modules, null, course, 'models')}${main}${footer(intro.modules, currencyNote(intro), course)}`;
@@ -330,7 +345,7 @@ export function learningFile(dir, intro) {
     ICONS.learning
   }<span>${dir.count} ${dir.count === 1 ? 'link' : 'links'}</span></li><li>${ICONS.calendar}<span>Checked ${esc(
     longDate(dir.checked),
-  )}</span></li></ul></div><div class="module-lede directory-lede">${dir.about
+  )}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede">${dir.about
     .map((p) => `<p>${esc(smartPlain(p))}</p>`)
     .join('')}</div>${dir.sections.map(learnSection).join('')}</div></main>`;
   const body = `${header(intro.modules, null, course, 'learning')}${main}${footer(intro.modules, currencyNote(intro), course)}`;
@@ -365,7 +380,7 @@ function moduleMain(m, modules) {
     m,
   )}${decorTag()}<p class="eyebrow label">${esc(m.name)}</p><h1 class="title">${esc(m.name)}</h1><ul class="hero-meta label" role="list"><li>${ICONS.book}<span>${esc(
     moduleMeta(m),
-  )}</span></li></ul></div><div class="module-notes module-lede">${notes}</div>${start}<ol class="part-cards grid-12" role="list">${m.parts
+  )}</span></li></ul>${tools('module', m.slug)}</div><div class="module-notes module-lede">${notes}</div>${start}<ol class="part-cards grid-12" role="list">${m.parts
     .map((p) => card(p, 'h2'))
     .join('')}</ol>${modulePager(m, modules)}</div></main>`;
 }

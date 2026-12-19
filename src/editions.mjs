@@ -1,0 +1,156 @@
+// Publish the same parsed blocks as the reader, keeping Markdown formatting
+// on ordinary prose and replacing interactive figures with text.
+import { DIAGRAMS } from './diagrams.mjs';
+import { PAGE_FILES, smartPlain } from './inline.mjs';
+import { delivery } from './calculator.mjs';
+import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
+
+export const site = 'https://ai.ooer.com/';
+const join = (parts) => parts.filter(Boolean).join('\n\n');
+const source = (tokens) => join(tokens.map((t) => t.raw.trim()));
+const list = (items) => items.map((item) => '- ' + item).join('\n');
+
+function diagram(d) {
+  const lines = ['**' + d.caption + '**'];
+  if (d.inputs) lines.push(d.inputs.label + ' — ' + d.inputs.items.join(', '));
+  if (d.steps)
+    lines.push(
+      d.steps
+        .map((s, i) => i + 1 + '. ' + [s.add && 'Add', s.text, s.note, s.tag].filter(Boolean).join(' '))
+        .join('\n'),
+    );
+  if (d.lanes) lines.push(list(d.lanes.map((l) => l.label + ' — ' + l.steps.join(' → '))));
+  if (d.messages)
+    lines.push(
+      d.messages
+        .map((m, i) => i + 1 + '. ' + d.participants[m.from] + ' to ' + d.participants[m.to] + ' — ' + m.text)
+        .join('\n'),
+    );
+  return join([...lines, d.loop]);
+}
+
+function calculator(b) {
+  return join([
+    '**' + b.caption + '**',
+    list(b.stages.map((s) => s.name + ' — ' + s.days + ' ' + b.unit)),
+    list(
+      b.presets.map((p) => {
+        const { before, after } = delivery(b.stages.map((s) => ({ ...s, saved: p.saved[s.name] ?? 0 })));
+        return p.label + ' — ' + before + ' → ' + after + ' ' + b.unit;
+      }),
+    ),
+  ]);
+}
+
+function block(b) {
+  switch (b.type) {
+    case 'diagram':
+      return diagram(DIAGRAMS[b.key]);
+    case 'calculator':
+      return calculator(b);
+    case 'deep':
+      return join(['### Deep dive (optional) — ' + b.title, ...b.blocks.map(block)]);
+    case 'myth':
+      return join([
+        '### ' + smartPlain(b.question),
+        '**Common misconception** ' + smartPlain(b.claim),
+        ...b.parts.map((p) => p.markdown),
+      ]);
+    default:
+      if (!b.markdown) throw new Error('Missing Markdown for ' + b.type);
+      return b.markdown;
+  }
+}
+
+function directory(data) {
+  const entries = data.models
+    ? data.models.map((m) =>
+        join([
+          '## ' + m.name,
+          [m.provider, ACCESS[m.access].label, m.size, m.released, STATUS[m.status]].join(' · '),
+          m.does.map((k) => CAPABILITIES[k].label).join(', '),
+          m.notes,
+          list(
+            ['context', 'price', 'cutoff', 'licence'].map(
+              (k) => k[0].toUpperCase() + k.slice(1) + ' — ' + (m[k] || 'Not published'),
+            ),
+          ),
+          '[Source](' + m.source + ')',
+        ]),
+      )
+    : data.sections.map((s) =>
+        join([
+          '## ' + s.heading,
+          s.about,
+          ...s.links.map((l) =>
+            join(['### [' + l.title + '](' + l.url + ')', [l.by, l.published].filter(Boolean).join(' · '), l.about]),
+          ),
+        ]),
+      );
+  return join([...data.about, ...entries]);
+}
+
+export function editions(pages, addresses, intro) {
+  const files = new Map();
+  const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
+  const modules = pages.filter((p) => p.module);
+  const references = pages.filter((p) => p.directory);
+  const lessons = (p) => pages.filter((q) => q.lesson?.moduleSlug === p.module.slug);
+  function resolve(md) {
+    return md.replace(/\]\(file\/([0-9a-f-]+)\)/g, (_, id) => {
+      const url = addresses.get(PAGE_FILES[id]);
+      if (url === undefined) throw new Error('Unpublished link ' + id);
+      return '](' + site + url + ')';
+    });
+  }
+  for (const page of pages) {
+    const { lesson, module, url, name } = page;
+    const head = join(['# ' + name, page.credit, '[Read online](' + site + url + ')']);
+    let body;
+    if (lesson) {
+      body = join([
+        lesson.summary,
+        '**Learning outcome** ' + lesson.outcome + '.',
+        ...lesson.sections.map((s) =>
+          join([
+            '## [' + (s.number ? s.number + '. ' : '') + s.heading + '](' + site + url + '#' + s.id + ')',
+            ...s.blocks.map(block),
+          ]),
+        ),
+      ]);
+    } else if (module) {
+      body = join([source(module.notes), list(lessons(page).map((p) => link(p) + ' — ' + p.lesson.summary))]);
+    } else if (page.directory) body = directory(page.directory);
+    else
+      body = join([
+        ...Object.values(intro.sections).map((s) => join(['## ' + s.heading, source(s.blocks)])),
+        '## Reference',
+        list(references.map(link)),
+      ]);
+    files.set(url + 'index.md', resolve(join([head, body])) + '\n');
+  }
+  const bundle = (group) => group.map((p) => files.get(p.url + 'index.md')).join('\n---\n\n');
+  for (const m of modules) files.set(m.url + 'module.md', bundle([m, ...lessons(m)]));
+  files.set('llms-full.txt', bundle([pages[0], ...modules.flatMap((m) => [m, ...lessons(m)]), ...references]));
+  files.set(
+    'llms.txt',
+    join([
+      '# ' + intro.courseTitle,
+      '> ' + pages[0].description,
+      list([link(pages[0]), '[Complete guide](' + site + 'llms-full.txt)']),
+      ...modules.map((m) =>
+        join([
+          '## ' + m.name,
+          list([
+            link(m),
+            '[Download module](' + site + m.url + 'module.md)',
+            ...lessons(m).map((p) => link(p) + ' — ' + p.lesson.summary),
+          ]),
+        ]),
+      ),
+      '## Reference',
+      list(references.map(link)),
+    ]) + '\n',
+  );
+  return files;
+}

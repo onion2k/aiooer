@@ -16,8 +16,9 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "check:quick": "prettier --check . --log-level warn && eslint . && node scripts/contrast.mjs && npm run --silent build",
-    "check": "npm run --silent check:quick && node scripts/look.mjs && node scripts/audit.mjs",
-    "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && git config core.hooksPath .githooks || true"
+    "check": "npm run --silent check:quick && node scripts/editions.mjs && node scripts/look.mjs && node scripts/audit.mjs",
+    "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && git config core.hooksPath .githooks || true",
+    "visibility": "node scripts/visibility.mjs"
   },
   "devDependencies": {
     "@carbon/icons": "11.88.0",

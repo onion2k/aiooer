@@ -13,6 +13,9 @@ import { fileURLToPath } from 'node:url';
 import { STATIC_SITE } from '../src/paths.mjs';
 
 const TYPES = {
+  '.md': 'text/plain; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.css': 'text/css',

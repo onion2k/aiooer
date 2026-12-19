@@ -300,6 +300,18 @@ ${swatches()}
 .task label{display:flex;gap:0.65em;cursor:pointer}
 .task input{flex:none;width:44px;height:44px;margin:0;cursor:pointer;accent-color:var(--link)}
 .assignment{max-width:var(--measure);margin:0 0 var(--para);border:var(--bw) solid var(--edge)}
+.lesson-summary{max-width:var(--measure);margin:1.4em 0 0;font-size:1.1em}
+.exports{margin-top:1.2em}
+.hero-side .exports{margin:0}
+.exports summary{cursor:pointer;color:var(--link);font-weight:700;min-height:44px;padding-block:0.6em}
+.exports summary:hover{text-decoration:underline}
+.exports:not([open]) .export-actions{display:none}
+.export-actions{display:flex;flex-wrap:wrap;gap:0.5em 1em;align-items:center}
+.export-actions a{display:inline-flex;align-items:center;min-height:44px}
+.copy-section{margin-top:1.5em}
+.exports .btn-line[hidden],.copy-section[hidden]{display:none}
+.exports [role=status]:not(:empty){display:block;margin-top:0.6em}
+@media print{.exports,.copy-section{display:none}}
 .assignment summary{cursor:pointer;min-height:44px;padding:0.7em;color:var(--link);font-weight:700}
 .assignment summary:hover{text-decoration:underline}
 .assignment:not([open]) .assignment-body{display:none}

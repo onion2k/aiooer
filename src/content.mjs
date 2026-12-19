@@ -90,7 +90,21 @@ function trimTokens(tokens) {
 
 function splitMythPart(tok) {
   const label = plainText(tok.tokens[0].tokens).trim().replace(/:$/, '');
-  return { label, tokens: trimTokens(tok.tokens.slice(1)) };
+  const title = { True: 'What’s true', Misleading: 'What the claim misses' }[label] ?? label;
+  return {
+    label,
+    title,
+    markdown:
+      '**' +
+      title +
+      '**\n\n' +
+      tok.raw
+        .trim()
+        .slice(tok.tokens[0].raw.length)
+        .trim()
+        .replace(/^[a-z]/, (ch) => ch.toUpperCase()),
+    tokens: trimTokens(tok.tokens.slice(1)),
+  };
 }
 
 function uniqueId(base, used) {
@@ -125,7 +139,8 @@ export function parsePart(dir, src) {
   let calculator = null;
   const codeCounts = {};
 
-  const push = (block) => {
+  const push = (block, markdown) => {
+    block.markdown = markdown;
     if (deep) deep.blocks.push(block);
     else if (myth) throw new Error('Unexpected block inside a misconception: ' + JSON.stringify(block).slice(0, 120));
     else section.blocks.push(block);
@@ -136,6 +151,7 @@ export function parsePart(dir, src) {
   };
 
   for (const tok of tokens) {
+    const raw = tok.raw.trim();
     if (tok === h1 || tok === byline || tok.type === 'space') continue;
     if (tok.type === 'heading' && tok.depth === 2) {
       closeNested();
@@ -180,10 +196,15 @@ export function parsePart(dir, src) {
         };
         section.blocks.push(deep);
       } else if (section.kind === 'myths') {
-        myth = { type: 'myth', id: uniqueId('myth-' + slugify(text), used), claim: text, parts: [] };
+        myth = {
+          type: 'myth',
+          id: uniqueId('myth-' + slugify(text), used),
+          claim: text,
+          parts: [],
+        };
         section.blocks.push(myth);
       } else {
-        section.blocks.push({ type: 'h3', id: uniqueId(slugify(text), used), tokens: tok.tokens, text });
+        section.blocks.push({ type: 'h3', markdown: raw, id: uniqueId(slugify(text), used), tokens: tok.tokens, text });
       }
       continue;
     }
@@ -197,7 +218,7 @@ export function parsePart(dir, src) {
     }
     if (tok.type === 'paragraph' && startsWithStrong(tok, 'In plain terms.')) {
       if (deep || myth) throw new Error('In plain terms inside a nested block');
-      section.blocks.push({ type: 'plain', ...splitPlain(tok) });
+      section.blocks.push({ type: 'plain', markdown: raw, ...splitPlain(tok) });
       continue;
     }
     if (tok.type === 'code' && tok.lang === 'mermaid') {
@@ -217,30 +238,46 @@ export function parsePart(dir, src) {
       // renderer can give each scrollable region a name of its own.
       const lang = tok.lang || null;
       codeCounts[lang] = (codeCounts[lang] || 0) + 1;
-      push({ type: 'code', lang, text: tok.text, nth: codeCounts[lang] });
+      push({ type: 'code', lang, text: tok.text, nth: codeCounts[lang] }, raw);
       continue;
     }
     if (isBoldOnly(tok)) {
       closeNested();
       const text = plainText(tok.tokens);
-      section.blocks.push({ type: 'h3', id: uniqueId(slugify(text), used), tokens: tok.tokens[0].tokens, text });
+      section.blocks.push({
+        type: 'h3',
+        markdown: raw,
+        id: uniqueId(slugify(text), used),
+        tokens: tok.tokens[0].tokens,
+        text,
+      });
       continue;
     }
     if (isQuestion(tok)) {
       const q = plainText(tok.tokens[0].tokens).trim();
-      push({ type: 'qa', id: uniqueId('q-' + slugify(q), used), question: q, answer: trimTokens(tok.tokens.slice(1)) });
+      push(
+        { type: 'qa', id: uniqueId('q-' + slugify(q), used), question: q, answer: trimTokens(tok.tokens.slice(1)) },
+        raw,
+      );
       continue;
     }
     if (tok.type === 'table' && section.kind === 'glossary') {
-      push({
-        type: 'glossary',
-        entries: tok.rows.map((r) => ({ term: r[0], meaning: r[1], id: uniqueId('term-' + slugify(r[0].text), used) })),
-      });
+      push(
+        {
+          type: 'glossary',
+          entries: tok.rows.map((r) => ({
+            term: r[0],
+            meaning: r[1],
+            id: uniqueId('term-' + slugify(r[0].text), used),
+          })),
+        },
+        raw,
+      );
       continue;
     }
-    if (tok.type === 'paragraph') push({ type: 'p', tokens: tok.tokens });
-    else if (tok.type === 'list') push({ type: 'list', ordered: tok.ordered, start: tok.start, items: tok.items });
-    else if (tok.type === 'table') push({ type: 'table', header: tok.header, rows: tok.rows });
+    if (tok.type === 'paragraph') push({ type: 'p', tokens: tok.tokens }, raw);
+    else if (tok.type === 'list') push({ type: 'list', ordered: tok.ordered, start: tok.start, items: tok.items }, raw);
+    else if (tok.type === 'table') push({ type: 'table', header: tok.header, rows: tok.rows }, raw);
     else throw new Error(`Unhandled block ${tok.type} in ${src.file}`);
   }
 
@@ -248,6 +285,10 @@ export function parsePart(dir, src) {
     for (const b of s.blocks) {
       if (b.type === 'myth' && b.parts.map((p) => p.label).join('|') !== 'True|Misleading|What to say') {
         throw new Error('Misconception with unexpected parts: ' + b.claim);
+      }
+      if (b.type === 'myth') {
+        const [truth, correction, advice] = b.parts;
+        b.parts = [correction, truth, advice];
       }
     }
   }

@@ -13,3 +13,17 @@
 [build.environment]
   # Pinned so a build here and a build there are the same build.
   NODE_VERSION = "22"
+
+# Readers can open Markdown directly. Avoid duplicate search results for
+# downloads while allowing agents to fetch them.
+[[headers]]
+  for = "/*.md"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    X-Robots-Tag = "noindex"
