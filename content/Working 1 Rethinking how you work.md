@@ -4,27 +4,29 @@
 
 ## About this part
 
-I've always been terrible at finishing things. AI helps in two quite different ways. I can get it to do the bits I find tedious, and I can often get things finished before I lose interest.
+This is the first of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
 
-It's also changed what I'm prepared to start. Most of the games I've written recently are things I'd never have bothered writing before. I can get something playable fairly quickly and then decide whether it's worth taking any further. I get to make that decision by playing the game.
+[Practical AI](file/b4e9d0a7-3c81) introduced the tools. This module follows a piece of work from the first discussion of an idea to the point at which somebody else has to maintain it. The question throughout is where a person's judgement makes the most difference.
 
-This module is an account of how I work. Some of it comes from years of writing software. Some of it involves wondering whether the habits I picked up writing software still serve me well. The examples are mine. The exercises are for you to try on your own work.
+Consider a game that would take several evenings to write. Before giving up the evenings you would want some confidence that the game would be enjoyable. The best way to find out is to play it, which is precisely what you cannot do until you have written it.
 
-## 1. Buy an answer cheaply
+If an AI can produce a playable version in an hour, the decision changes. You can try several ideas, discard most of them and spend the evenings on the one you kept playing after the trial was over.
 
-**In plain terms.** When the cost of trying an idea falls, you can move the decision about whether to pursue it until after you've tried it. **Who should read it:** Anyone with a list of ideas they've never quite got round to.
+## 1. What a prototype has to tell you
 
-### From my own experience
+**In plain terms.** When the cost of trying an idea falls, you can move the decision about whether to pursue it until after you've tried it. **Who should read it:** anyone with a list of ideas they've never quite got round to.
 
-If I had to give up several evenings to find out whether a game was any fun, I'd want to be fairly sure of the answer before I started. That's a peculiar position to be in. The thing that would most help me decide is the thing I've just decided against building.
+### The cost of finding out
 
-The useful question for an AI conversation is "What's the least we'd have to build for me to find out?"
+Separate the cost of answering a question from the cost of finishing the product. A game needs rules, controls, artwork, instructions and a way of starting again. Which of those have to work before you can tell whether the idea is worth pursuing?
+
+Ask the AI to identify the smallest working example that would settle the question. Pay particular attention to what it proposes to leave out.
 
 Suppose you have an idea for a sailing game. You can turn the boat, but you can only see the wind in the movement of the reeds. Is reading the water an enjoyable skill to learn or does the boat just feel unresponsive?
 
 Ask for one bend in a river, a boat you can steer and a patch of reeds. Play it, then ask for a switch that makes the wind visible as an arrow. If steering is still frustrating with the arrow on, improving the reeds is unlikely to help. You've learnt where to look next.
 
-### Keep the expensive uncertainty in the experiment
+### What to leave in
 
 You could make a beautiful still picture of that bend for very little effort. It would tell you almost nothing about steering. A rough working version with ugly reeds might answer the question in a minute. Equally, if the question is whether people can see the reeds on a small screen, the artwork matters a great deal.
 
@@ -34,13 +36,13 @@ You could make a beautiful still picture of that bend for very little effort. It
 | A new search facility | Can people find things by the names they actually use? | Try ten real queries against a small, representative collection |
 | A training course | Can someone apply the advice unaided? | Give one exercise to a colleague and watch where they get stuck |
 
-### A habit worth reconsidering
+### Which costs have changed?
 
 How often do you dismiss an idea on the basis of what it would have cost you to try it two years ago? Take one of those estimates apart. The implementation might have got cheaper. Recruiting the right people for a trial might still take a month.
 
 ## 2. Finish while you still care
 
-**In plain terms.** Decide which loose ends stand between you and someone actually using the work. Give those jobs to the AI while you still have the appetite to judge the result. **Who should read it:** Anyone with a folder full of nearly finished projects.
+**In plain terms.** Decide which loose ends stand between you and someone actually using the work. Give those jobs to the AI while you still have the appetite to judge the result. **Who should read it:** anyone with a folder full of nearly finished projects.
 
 There's an awkward moment in a personal project when you've solved the interesting problem. You know you can do it. There's rather less incentive to spend Saturday morning getting the instructions to fit on a phone.
 
@@ -48,9 +50,9 @@ Ask the AI to take the route a new player would take. Start with a fresh browser
 
 ### Try it yourself
 
-Pick an unfinished project. Complete this sentence before opening the editor. "I'd be happy to give this to someone else if they could ..."
+Pick an unfinished project. Before opening the editor, complete the sentence "Someone using this for the first time should be able to ...".
 
-Ask the AI to attempt that task using only what's available to a newcomer. Have it identify the first obstacle, fix it and try again from the beginning. Try it yourself when it reports success. If the sentence is now true, decide whether to share it. Resist the temptation to lengthen the sentence.
+Ask the AI to attempt that task with only the information available to a newcomer. Have it identify the first obstacle, fix it and start again. When it reports success, try the task yourself. If the newcomer can now complete it, decide whether the work is ready to share. Keep any new ambitions for a separate decision.
 
 ### Deep dive (optional): what to keep from a failed experiment
 
@@ -62,26 +64,26 @@ That observation is worth carrying into a fresh attempt. Keeping all the code ca
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Experiment | Isolate the uncertainty that determines whether to invest further. | What do we need to try before we decide? |
-| Completion criterion | Specify an observable end state. | How will we know we can stop? |
+| Experiment | Isolate the uncertainty that determines whether to invest further. | What would settle the question? |
+| Completion criterion | Specify an observable end state. | How will you know when to stop? |
 
 ## Misconceptions to correct
 
-### ""A discarded prototype is wasted work""
+### "A discarded prototype is wasted work"
 
 **True:** You spent time building something no one will use.
 
 **Misleading:** The decision to stop can save all the time you would have spent finishing it.
 
-**What to say:** We built enough to find out. We have our answer.
+**What to say:** The prototype answered the question. That was its job.
 
-### ""Faster implementation means we can fit in more features""
+### "Faster development leaves room for more features"
 
 **True:** There may be time left over.
 
 **Misleading:** Every extra feature can give you another reason to put off finishing.
 
-**What to say:** Let's use some of the time we've saved to finish this one.
+**What to say:** Use some of the time saved to finish the features already started.
 
 ## Glossary
 

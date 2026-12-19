@@ -4,15 +4,17 @@
 
 ## About this part
 
-I often ask AI to research something, understand it and build a brilliant example. The research is critical. Asking for something brilliant on its own has quite often produced something fairly poor. Even then I've got a starting point. Getting from there to something good draws on the AI's abilities and my own experience.
+This is the fourth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 5 minutes, excluding the exercise.
+
+The instruction to research a subject, understand it and build a brilliant example asks for three different things. The last is the easiest to ask for and the hardest to assess. Two people can agree that a game should be exceptional and disagree about whether a difficult first minute is a virtue or a fault.
 
 ## 1. Find out what makes a good example work
 
-**In plain terms.** Ask the AI to study particular decisions in examples you admire. Look for something you can try in your own work. **Who should read it:** Anyone whose first attempts all look much the same.
+**In plain terms.** Ask the AI to study particular decisions in examples you admire. Look for something you can try in your own work. **Who should read it:** anyone whose first attempts all look much the same.
 
-### From my own experience
+### What to look for in the research
 
-I mostly do frontend work. I want to see the result of a change as early as possible. My natural inclination is to build the visual bit first. One advantage is that I can put a suggestion from the research in front of me and see whether it works in this particular design.
+A first attempt can be useful even when it falls well short of the ambition. It gives you something to compare with the examples the research turned up. In frontend work, build enough of the interface to make that comparison early, while changing the design is still cheap.
 
 Imagine asking for research into how a game teaches someone to play without a page of instructions. A list of highly rated games tells you where to look. "They all have intuitive controls" tells you very little. Ask for an account of the first thirty seconds of play.
 
@@ -31,21 +33,21 @@ Ask for both versions, with the same boat speed once under way. Watch a new play
 
 ## 2. Use your expertise where it counts
 
-**In plain terms.** Turn your reaction to an early attempt into a specific observation the AI can investigate. **Who should read it:** Anyone who can tell something is wrong before they can explain why.
+**In plain terms.** Turn your reaction to an early attempt into a specific observation the AI can investigate. **Who should read it:** anyone who can tell something is wrong before they can explain why.
 
-"I don't like the way the boat handles" is a perfectly good place to start. If you can, go one step further. "When I release the key I expect the boat to carry on turning a little. It stops so abruptly that it feels as though I'm moving a cursor."
+"The boat handles badly" tells the AI where to look. "When the player releases the key the boat stops turning so abruptly that it feels like a cursor" identifies the action, the effect and the reason it matters. The second account is much easier to investigate.
 
 You've described the experience and given the AI room to investigate how the controls work. Ask it to explain the effect of a change before tuning ten things at once. If the result improves, you'll have an idea which change was responsible.
 
-### A habit worth reconsidering
+### Look for a counterexample
 
 It can be tempting to accept the AI's list of best practices as the research. Ask for one example that breaks the proposed rule successfully. A game about mastering difficult controls might quite deliberately put you into trouble immediately. What promise did it make to its players that your game didn't?
 
 ## 3. Work outside your discipline
 
-**In plain terms.** When you can't judge the result directly, use the conversation to learn which questions to ask and where to find independent evidence. **Who should read it:** Anyone relying on AI to do something they couldn't do alone.
+**In plain terms.** When you can't judge the result directly, use the conversation to learn which questions to ask and where to find independent evidence. **Who should read it:** anyone relying on AI to do something they couldn't do alone.
 
-I have more conversations with AI in areas where my trust is low. I need it to explain the alternatives, what could go wrong and how someone who knows the field would tell. Sometimes I still have to rely on it. It's worth being honest about which bits those are.
+The less familiar the subject, the more time it is worth spending on the conversation. Ask what the alternatives are, what could go wrong and how a practitioner would tell. Identify the decisions on which you still have to take the assistant's word. Those are the ones for which independent evidence is most useful.
 
 ### Try it yourself
 
@@ -57,26 +59,26 @@ If you can't inspect the evidence, mark the idea as a suggestion. For a reversib
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Observation | Record behaviour under specified conditions. | What did we actually see? |
-| Hypothesis | Propose an explanation that makes a testable prediction. | If that's the reason, what should happen when we change it? |
+| Observation | Record behaviour under specified conditions. | What actually happened? |
+| Hypothesis | Propose an explanation that makes a testable prediction. | If that's the reason, what should change on the next attempt? |
 
 ## Misconceptions to correct
 
-### ""An ambitious brief guarantees an ambitious result""
+### "An ambitious brief guarantees an ambitious result"
 
 **True:** It communicates your expectations.
 
 **Misleading:** It leaves the AI to guess which qualities matter to you.
 
-**What to say:** Show me what makes a good example work.
+**What to say:** Show what makes a good example work.
 
-### ""I need to know how to build it to contribute""
+### "Only someone who could build it can judge it"
 
 **True:** Practical knowledge can help diagnose a problem.
 
 **Misleading:** Recognising the wrong feel and describing when it occurs can be just as valuable.
 
-**What to say:** I'll describe what happens when I try it.
+**What to say:** Describe what happens when you try it.
 
 ## Glossary
 

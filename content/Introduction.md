@@ -10,7 +10,7 @@ The guide is written for people in engineering, product and leadership who need 
 
 It has a point of view. Most people use AI to lower their own effort on work they would have done anyway, and then check everything by hand, which slows the AI to human pace. The larger prize is to change how work is done so that the AI's speed shows up in delivery, and to take on things that were never worth attempting before.
 
-That change needs confidence about where AI can be trusted, where it cannot, and what must be built to close the gap. Practical AI introduces the tools. Working with AI follows one person using them. AI in the organisation takes that experience into a team. The language models module supplies the reasons.
+That change needs confidence about where AI can be trusted, where it cannot, and what must be built to close the gap. Practical AI introduces the tools. Working with AI covers how to direct the work and judge the result. AI in the organisation takes the same questions into a team. The language models module supplies the reasons.
 
 ## The modules
 
@@ -56,7 +56,7 @@ This module covers the craft of using and building with models. Parts 1 and 2 ar
 | [Part 8: Trust and autonomy](file/c03b8f42-9e18) | Delegate decisions according to their consequences | 6 min |
 | [Part 9: Managing your work](file/c03b8f42-9e19) | Keep project knowledge across conversations and divide work between models | 6 min |
 
-Chris Neale describes how he decides what to leave to AI and where to spend his own time. His examples range from trying out ideas for games to setting expectations for software his teams will maintain for years. Each part includes an exercise. The times cover the reading alone.
+This module covers the decisions you make when you give work to an AI assistant. Parts 1 to 3 take an idea from a first conversation to an agreed plan. Parts 4 to 6 cover research, feedback and what to do when the first attempt falls short. Parts 7 to 9 cover the standard the work has to meet, which decisions to delegate and how to manage several pieces of work at once. The examples range from a game built to try an idea to software a team will maintain for years. Allow about an hour for the reading, plus time for the exercises.
 
 ### AI in the organisation
 | Part | After it you can | Time |

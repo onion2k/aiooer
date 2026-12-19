@@ -4,19 +4,21 @@
 
 ## About this part
 
-I often have two or three projects on the go. They're usually unrelated. I switch between them as the AI finishes a piece of work. Within any one project I generally have one conversation active at a time.
+This is the last of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
 
-That arrangement suits me. It gives me something useful to do while I'm waiting and usually leaves me in little doubt about where we made a particular decision.
+There are two ways to have several pieces of work in progress. One person can direct several unrelated projects, each with its own conversation. Within a single project, one agent can divide the work between several others. The two arrangements put the burden of coordination in different places.
+
+Take a developer working on a game, a site to showcase the games and a report for a team. While the site is running its browser checks the developer can try the latest version of the game. When the checks finish there is a natural opportunity to switch, provided the result makes it easy to pick up the work again.
 
 ## 1. Keep the conversation while it's useful
 
-**In plain terms.** Let the subject determine when you start a fresh conversation. Preserve the decisions a future session will need. **Who should read it:** Anyone who keeps having to explain the same project.
+**In plain terms.** Let the subject determine when you start a fresh conversation. Preserve the decisions a future session will need. **Who should read it:** anyone who keeps having to explain the same project.
 
-### From my own experience
+### When to start a new conversation
 
-I tend to have quite long conversations. I haven't noticed a decline in the quality of the work that would make me routinely start again. I usually change conversations when the topic changes.
+A change of subject is a useful point at which to start a fresh conversation. While the subject stays the same, a long discussion may be valuable precisely because it contains the reasons for decisions, including the alternatives already tried and rejected. Keep the discussion going while that history helps.
 
-I also ask the AI to maintain an `AGENTS.md` or `CLAUDE.md` file in the project. That way I can start a new conversation without having to explain everything again. [Practical AI part 3](file/f3a91c20-6d4e) covers the files and how to use them with different tools.
+Ask the AI to maintain an `AGENTS.md` or `CLAUDE.md` file so that a fresh conversation can pick up the project without a lengthy explanation. [Practical AI part 3](file/f3a91c20-6d4e) covers the files and how to use them with different tools.
 
 ### Decide what should survive
 
@@ -34,27 +36,27 @@ That's a small piece of project knowledge with a reasonable chance of preventing
 | Which two games still need to be checked | The current task list |
 | Every alternative considered on Tuesday | Leave it in the conversation unless someone will need the reasoning |
 
-### A habit worth reconsidering
+### What to leave out of the instruction file
 
-"Write down everything we discussed" makes for an easy handover today and a great deal of reading six months from now. Ask the AI to propose a small edit instead. Have it flag anything the new decision contradicts, show you what it would remove and explain what a future session would do differently after reading the change.
+"Write down the whole discussion" makes for an easy handover today and a great deal of reading six months from now. Ask the AI to propose a small edit instead. Have it flag anything the new decision contradicts, show you what it would remove and explain what a future session would do differently after reading the change.
 
 ## 2. Spend your attention on one decision at a time
 
-**In plain terms.** Several projects can make progress while you concentrate on one. Make it easy to recover your place when you switch. **Who should read it:** Anyone who opens a finished task and has to reread the whole discussion.
+**In plain terms.** Several projects can make progress while you concentrate on one. Make it easy to recover your place when you switch. **Who should read it:** anyone who opens a finished task and has to reread the whole discussion.
 
 Try asking each conversation to finish a piece of work with a demonstration, the checks it actually ran, anything it couldn't establish and the next decision it needs from you.
 
-For the catalogue, "Open the narrow preview and try finding a touch game. The list matches the source data. Three entries have no controls recorded. Should we display them as unknown?" gives you a useful place to resume.
+For the catalogue, "Open the narrow preview and try finding a touch game. The list matches the source data. Three entries have no controls recorded. Should the site display them as unknown?" gives you a useful place to resume.
 
-If two projects finish together, you needn't interrupt what you're doing twice. Let a result wait. If you keep finding that the review queue grows faster than you can clear it, try running one fewer project. The number I happen to run is a description of my working day. It's a poor target for yours.
+If two projects finish together, one result can wait. When work regularly arrives for review faster than you can clear it, try running one fewer project. The useful limit is set by how much attention each decision needs.
 
 ## 3. Give the planning model room to delegate
 
-**In plain terms.** Keep the overall goal and the trade-offs in one place. Let the model divide up work where the pieces can be specified and checked independently. **Who should read it:** Anyone choosing models for planning and implementation.
+**In plain terms.** Keep the overall goal and the trade-offs in one place. Let the model divide up work where the pieces can be specified and checked independently. **Who should read it:** anyone choosing models for planning and implementation.
 
-I deliberately choose a large flagship reasoning model for planning. I rarely switch models in the middle of something. Where the tools allow it, I give the planning model permission to use smaller models as subagents for implementation. That leaves it to decide whether there's anything worth delegating.
+One way to divide the work is to use a large reasoning model for planning and let it delegate well-defined implementation tasks to smaller models where the tools permit it. The planning model keeps the context of the original discussion and decides whether there is anything worth delegating. You can stay in the same conversation throughout.
 
-For example, once we've agreed how controls should be described, one agent could check the catalogue entries against the individual games. Another could add examples to the tests for the filter. Give them the same definition of "unknown". Ask the coordinating model to resolve discrepancies, integrate the changes and run the whole journey.
+For example, once the team has agreed how to describe controls, one agent could check the catalogue entries against the individual games. Another could add examples to the tests for the filter. Give them the same definition of "unknown". Ask the coordinating model to resolve discrepancies, integrate the changes and run the whole journey.
 
 If both agents need to change the same file or keep asking each other what the rules mean, there may be little benefit in splitting the job. It's quite reasonable for the planning model to do the work itself.
 
@@ -72,20 +74,20 @@ When several people depend on the result, the questions change again. [AI across
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Persistent context | Store durable project decisions outside the current session. | What will we wish we'd written down? |
+| Persistent context | Store durable project decisions outside the current session. | What will the next person need to know? |
 | Delegation | Assign a bounded task with an agreed result and verification method. | Can someone else do this bit and show it works? |
 
 ## Misconceptions to correct
 
-### ""Long conversations always need a restart""
+### "Long conversations always need a restart"
 
 **True:** A fresh start can help when the topic changes.
 
 **Misleading:** A useful thread can hold decisions you would have to reconstruct.
 
-**What to say:** Is this conversation still helping us do the work?
+**What to say:** Is the history still useful for the task at hand?
 
-### ""Using several models means managing several chats""
+### "Using several models means managing several chats"
 
 **True:** You can choose to direct each session yourself.
 

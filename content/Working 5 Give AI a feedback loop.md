@@ -4,17 +4,19 @@
 
 ## About this part
 
-I recently built a website to showcase my games. I gave the AI a rough idea of what I wanted and left a good deal of the polish to it. It could open the site in its browser, use Playwright, check accessibility and see how the layout behaved at different sizes.
+This is the fifth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 9 minutes, excluding the exercise.
 
-My part in that process has changed quite considerably. I used to supply much more of the feedback myself. These days I expect AI to look at what it's made, use the tools available to it and, in the case of games, actually play them.
+[Part 3](file/c03b8f42-9e13) described how a model can improve a result a step at a time. Each step needs feedback. If a person has to open the site, reproduce the problem, describe it to the AI and check the repair on every attempt, the work can proceed only as fast as that person can inspect it.
+
+A website built to showcase a collection of games illustrates how much of that work an agent can take on. Given a broad design brief, access to a browser and a tool such as Playwright, the agent can inspect the layout, try the controls, run accessibility checks and repeat the work at different screen sizes. Where the controls allow it, the agent can play the games too.
 
 ## 1. Bring the outcome forward
 
-**In plain terms.** Give yourself and the AI something to inspect while there's still time to change direction. **Who should read it:** Anyone who knows what they want as soon as they see it.
+**In plain terms.** Give yourself and the AI something to inspect while there's still time to change direction. **Who should read it:** anyone who knows what they want as soon as they see it.
 
-### From my own experience
+### What to build first
 
-When I'm working on a frontend, I'd much rather see the interface early than wait until everything behind it is finished. A visual change can take considerably longer to explain than to try. The same applies to a report. Show me a page with figures on it before we spend time automating the collection of those figures.
+For a website, the first useful result may be a working interface with sample data. Much of the work behind it can wait until you have tried the interface. The equivalent for a report is a page with figures in it that the intended reader can use to make a decision before anyone automates the collection of the figures.
 
 For a games site, give the first layout awkward material to work with. Include the longest title, a portrait image among the landscape ones, a game with no picture and a description twice the usual length. Use examples you have permission to use. If you make up the data, label it as such.
 
@@ -22,11 +24,11 @@ A grid of identical cards will flatter almost any design. The awkward row tells 
 
 ## 2. Ask for a journey
 
-**In plain terms.** Give the AI a task someone would actually attempt. Ask it to observe the result at each step and repeat the journey after a fix. **Who should read it:** Anyone reviewing a demonstration that stops at the home page.
+**In plain terms.** Give the AI a task someone would actually attempt. Ask it to observe the result at each step and repeat the journey after a fix. **Who should read it:** anyone reviewing a demonstration that stops at the home page.
 
 Here's a brief you could use on a local copy of a showcase. The details are illustrative.
 
-"Open the site in a fresh browser. Find a game you can play on a phone. Open its instructions, start it, play until you lose and try again. Return to the list. Do the same on a laptop using just the keyboard. Tell me where you had to guess. Fix problems with the site and repeat both journeys. Leave the games themselves alone."
+"Open the site in a fresh browser. Find a game that works on a phone. Open its instructions, start it, play until you lose and try again. Return to the list. Repeat the journey on a laptop using just the keyboard. Record where the next step was unclear. Fix problems with the site and repeat both journeys. Leave the games themselves alone."
 
 That last sentence matters. If the agent finds a game with broken controls, you want to hear about it. You've given it a boundary on what it may repair.
 
@@ -38,7 +40,7 @@ Ask for evidence of the awkward moments. If the AI says the game was playable, a
 
 ## 3. Turn a failure into a check
 
-**In plain terms.** Once you know what should happen, let a tool compare what happened with the expected result. Keep the check for next time. **Who should read it:** Anyone tempted to ask a second AI whether the first one got it right.
+**In plain terms.** Once you know what should happen, let a tool compare what happened with the expected result. Keep the check for next time. **Who should read it:** anyone tempted to ask a second AI whether the first one got it right.
 
 Suppose the buttons work with a mouse but, after you close the instructions with Escape, pressing Tab takes you back to the top of the page. You've lost your place. Agree that closing the dialogue should return keyboard focus to the button that opened it.
 
@@ -66,16 +68,16 @@ This example deliberately puts focus on the button. It says nothing about whethe
 | --- | --- | --- |
 | Did every game appear? | Compare the displayed titles with a known catalogue, including duplicates | Is the order useful? |
 | Does the page fit? | Compare the width of the content with the available width at several sizes | Is anything clipped inside a card? |
-| Can I start again? | Lose, restart and check that the score resets and the controls respond | Do I want another go? |
+| Can the player start again? | Lose, restart and check that the score resets and the controls respond | Does the player want another go? |
 | Is the help usable? | Run an accessibility scan with help open, then try it with the keyboard | Can different players understand and use it? |
 
 A deterministic check applies a fixed rule to the evidence. The rule about focus can give the same answer to the same question every time. A browser run can still vary with timing, data and the environment. Keep the starting state predictable and wait for an observable change rather than guessing how long it will take.
 
 ## 4. Close the loop
 
-**In plain terms.** Give the AI permission to repair failures, repeat the original check and look for damage elsewhere. Ask it to report anything it couldn't verify. **Who should read it:** Anyone who still acts as the messenger between an AI and a test runner.
+**In plain terms.** Give the AI permission to repair failures, repeat the original check and look for damage elsewhere. Ask it to report anything it couldn't verify. **Who should read it:** anyone who still acts as the messenger between an AI and a test runner.
 
-### A habit worth reconsidering
+### Who runs the check?
 
 If you're copying error messages out of a terminal and pasting them into a conversation, ask whether the AI could run that check directly in a suitable test environment. Keep the same standard of evidence. You should be able to run the check yourself.
 
@@ -98,12 +100,12 @@ Run checks on the page with the menu open, the filter applied and the empty resu
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
 | Assertion | A test compares observed state with an expected value. | Did the keyboard land back on Instructions? |
-| Regression test | Keep a reproducible check for a previously observed failure. | Will we notice if the problem comes back? |
+| Regression test | Keep a reproducible check for a previously observed failure. | Will the test catch the same fault next time? |
 | Emulation | Run a browser with selected device characteristics. | Try a phone-sized screen on the computer. |
 
 ## Misconceptions to correct
 
-### ""The AI has seen the page, so it's tested it""
+### "The AI has seen the page, so it's tested it"
 
 **True:** Looking can reveal layout defects.
 
@@ -111,7 +113,7 @@ Run checks on the page with the menu open, the filter applied and the empty resu
 
 **What to say:** What happened when you used it?
 
-### ""A second AI is the best way to check the first""
+### "A second AI is the best way to check the first"
 
 **True:** Another model may spot a missing case.
 
@@ -119,7 +121,7 @@ Run checks on the page with the menu open, the filter applied and the empty resu
 
 **What to say:** Have it write the check and run it.
 
-### ""All the accessibility checks passed, so everyone can use it""
+### "All the accessibility checks passed, so everyone can use it"
 
 **True:** The checks found no failures within their scope.
 

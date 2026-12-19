@@ -4,33 +4,35 @@
 
 ## About this part
 
-My instinct when something goes wrong is to fix it and carry on. If the fix leaves another little problem, I fix that too. It's how I worked when I was a developer. I know there are other ways to approach it. Old habits are hard to break.
+This is the sixth of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 5 minutes, excluding the exercise.
 
-There's a small decision hidden in every request to mend something. You're accepting most of what you've already got. That's often sensible. Occasionally the bit you're accepting is the very thing that's making the problem difficult to solve. This part looks at how to spot that happening while a change of direction is still cheap.
+[Part 5](file/c03b8f42-9e15) described a way to give the AI feedback on each attempt. There is a decision to make before asking for another attempt. Is the fault in the implementation, in the approach, or in the understanding of the problem?
+
+The distinction matters because each request to mend a detail leaves most of the existing work in place. That is usually economical. It can also preserve the very decision that makes the next change difficult.
 
 ## 1. Give the first attempt a job
 
-**In plain terms.** Use the first version to discover something you couldn't express in the original conversation. Describe what happened before prescribing a repair. **Who should read it:** Anyone looking at a result they dislike without quite knowing why.
+**In plain terms.** Use the first version to discover something you couldn't express in the original conversation. Describe what happened before prescribing a repair. **Who should read it:** anyone looking at a result they dislike without quite knowing why.
 
-### From my own experience
+### Describe the difficulty
 
-I often need to see the result before I can explain what I want. Even a fairly poor first attempt gives me something to work with. The danger is that the shape of the attempt starts to dictate the shape of all the feedback I give.
+A first version of an interface gives you something concrete to criticise. It also supplies the vocabulary for the criticism. Once a panel exists it is natural to discuss its height, its position and how to dismiss it. It takes a little more effort to ask what the panel is doing there.
 
 Take a games catalogue with descriptions that slide up over the pictures. The first reaction might be "Make the panel shorter." Ask yourself what prompted it. Perhaps the panel covered the part of the picture that told you what sort of game it was. On a phone you might have to tap to reveal it, then tap again to play.
 
-Try giving the AI the observation instead. "I want to compare the games. The moment I read about one, I lose the picture. Show me a way to keep both available." That leaves the height of the panel open. It also leaves open whether there's a panel at all.
+Give the AI the observation. "Players need to compare the games. Reading the description hides the picture that helps them choose. Show how to keep both available." That leaves the height of the panel open. It also leaves open whether there is a panel at all.
 
 ## 2. Notice what each repair costs
 
-**In plain terms.** Look at the whole result occasionally. A series of sensible small changes can make the next change needlessly difficult. **Who should read it:** Anyone asking for another exception to a rule.
+**In plain terms.** Look at the whole result occasionally. A series of sensible small changes can make the next change needlessly difficult. **Who should read it:** anyone asking for another exception to a rule.
 
 Imagine the shorter panel now clips a long description. The AI adds a More button. The expanded version hides Play, so Play moves above it. That covers the title on small screens. Now there's a separate rule for small screens.
 
 Every change has met the latest request. Taken together, they give you three controls to explain and several combinations to test. Compare that with a picture followed by a title, two lines of text and a link. Perhaps the original effect was worth the extra work. Make the choice with both versions in front of you.
 
-### A habit worth reconsidering
+### When to start again
 
-Ask "Knowing what we now know, how would you build this if we were starting today?" Ask for the answer before giving permission to change anything. You might discover that the AI would keep almost everything. That's useful too.
+Ask "Given what is known about the problem now, how would you approach it from scratch?" Ask for the answer before authorising a rewrite. If the proposed solution is close to the existing one, a local repair may still be the cheapest option.
 
 | Move | When to try it | What to retain |
 | --- | --- | --- |
@@ -42,7 +44,7 @@ Ask "Knowing what we now know, how would you build this if we were starting toda
 
 ## 3. Decide whether the next attempt is worthwhile
 
-**In plain terms.** Name the improvement you want from another pass. Stop when the remaining changes no longer help the person doing the task. **Who should read it:** Anyone who keeps asking for one more round of polish.
+**In plain terms.** Name the improvement you want from another pass. Stop when the remaining changes no longer help the person doing the task. **Who should read it:** anyone who keeps asking for one more round of polish.
 
 ### Try it yourself
 
@@ -61,25 +63,25 @@ That list is one of the most valuable things to keep from the first attempt. It 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
 | Incremental repair | Modify the current implementation to address a specific defect. | Mend the part that's broken. |
-| Behavioural comparison | Run the same scenarios against two alternatives. | Can I still do everything I need to do? |
+| Behavioural comparison | Run the same scenarios against two alternatives. | Can the player still do everything the game requires? |
 
 ## Misconceptions to correct
 
-### ""Starting again wastes everything we've done""
+### "Starting again wastes all the work so far"
 
 **True:** You might discard some useful implementation work.
 
 **Misleading:** You get to keep the understanding and the examples you acquired.
 
-**What to say:** What would we take into another attempt?
+**What to say:** Which parts are worth keeping for another attempt?
 
-### ""Fewer lines means a simpler solution""
+### "Fewer lines means a simpler solution"
 
 **True:** Removing redundant code can help.
 
 **Misleading:** A shorter version may have dropped an important case.
 
-**What to say:** Show me what each version does with the same awkward example.
+**What to say:** Show what each version does with the same awkward example.
 
 ## Glossary
 

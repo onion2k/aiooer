@@ -4,55 +4,57 @@
 
 ## About this part
 
-I used to jump straight in and ask AI to build something. These days I usually start by having a conversation. I often have a good idea of what I want. Having to explain it, and having someone ask me questions about it, improves the idea.
+This is the second of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 5 minutes, excluding the exercise.
 
-Take the word "simple". I might mean that the person using a feature has very few choices to make. You might mean that the person building it has very little code to write. We can agree on a simple solution and still be talking about quite different things. I'd like to find that out before either of us starts work.
+[Part 1](file/c03b8f42-9e11) used a prototype to answer a question about an idea. An even cheaper way to discover what needs settling is to explain the idea to someone else. An AI assistant can ask about the parts you have left out, including the ones you had not realised needed a decision.
+
+Take the word "simple". A designer may mean that the person using a feature has very few choices to make. A developer may mean that the feature takes very little code to implement. Both can agree on a simple solution and discover only when they see it that they meant different things.
 
 ## 1. Give the conversation a purpose
 
-**In plain terms.** Explain what you're trying to do, point the AI at the relevant work and say which decisions are still open. **Who should read it:** Anyone who's asked for an opinion and got a completed implementation back.
+**In plain terms.** Explain what you're trying to do, point the AI at the relevant work and say which decisions are still open. **Who should read it:** anyone who's asked for an opinion and got a completed implementation back.
 
-### From my own experience
+### An example from this guide
 
-This is how I started work on the module you're reading.
+The request that started this module can be paraphrased in two sentences.
 
-"Let's update the documentation on this website to add a new section about working with AI. Read the code first, then we can chat about what to add."
+"Add a section about working with AI to this guide. Read the code first, then discuss what the section should cover before making changes."
 
-There was a reason to read the code. There's already a part on AI chat, another on agents and another on AI in a team. A perfectly reasonable response to "write a section about working with AI" could have covered all three again.
+Reading the existing material matters. The guide already has parts on [AI chat](file/b4e9d0a7-3c81), [agentic work](file/1d8f42a6-b93e) and [AI in a team](file/3e89a4fc-a0bc). A reasonable interpretation of the request would have covered all three again.
 
-The AI came back with a choice. Should this be part of Practical AI or a module of its own? I knew the answer as soon as I saw the question. I wanted a standalone module drawing on my own experience. Neither of those things was in the original request.
+The first question was whether the new material belonged in Practical AI or in a module of its own. The answer settled both the scope and the approach. The new module would draw on experience of doing the work, leaving the explanations of the tools to Practical AI.
 
-The more interesting question came a little later. Was I having the conversation to help the AI understand what I wanted, or to work out what I wanted myself? Both. That answer became the subject of this part.
+A second question exposed a distinction worth teaching. Is the purpose of the conversation to help the AI understand what you want, or to help you work it out? Both happen. Explaining an idea makes you put it into words. The questions that follow show which of those words leave room for different interpretations.
 
 ### Ask for a question that matters
 
-"Ask me anything you need to know" can give you a long questionnaire. Try asking which unanswered question would make the biggest difference to the proposed work. Then ask what the AI would do differently depending on your answer.
+"Ask about anything unclear in the brief" can give you a long questionnaire. Try asking which unanswered question would make the biggest difference to the proposed work. Then ask what the AI would do differently depending on your answer.
 
 Suppose the brief is "Make it easier to find a game." Are people returning to a favourite whose name they know, or choosing something new for a five-minute break? The first answer might suggest recent games and search. The second suggests showing playing time and a glimpse of the action. You can now have a useful conversation about who visits the site.
 
 ## 2. Make disagreement useful
 
-**In plain terms.** Give the AI room to defend a decision and to change its mind when it finds a good reason. **Who should read it:** Anyone who wants a second opinion.
+**In plain terms.** Give the AI room to defend a decision and to change its mind when it finds a good reason. **Who should read it:** anyone who wants a second opinion.
 
-One of the things I find most frustrating is asking why the AI has done something and watching it immediately undo it. I might have spotted a mistake. I might equally be about to learn something.
+Ask an assistant why it made a particular change and it may immediately offer to undo it. The question could mean that you suspect a mistake. It could equally mean that the assistant has found an approach you had not considered and you want to understand it.
 
-Here's an instruction you can adapt.
+Where this happens repeatedly, put a short instruction in the project guidance.
 
-"When I ask why you did something, explain the decision before making any changes. Tell me what you based it on and which alternatives you considered. If you find a mistake, say so. If you still think you're right, explain why. Challenge my assumptions too."
+"Treat a question about a decision as a request for an explanation. Leave the work as it stands. Explain the evidence, the alternatives and the trade-offs. Acknowledge any mistake you find. If the original choice still makes sense, defend it."
 
 ### A question is not a change request
 
-Imagine you ask why the games are in alphabetical order. A useful reply might be "I assumed people came back looking for a title. Alphabetical order keeps it in the same place when you add a game, apart from titles inserted above it. Do you know whether most visitors have played before?"
+Suppose you ask why the games are in alphabetical order. A useful answer would explain that alphabetical order helps returning visitors find a familiar title, then ask what proportion of visitors have played before. Reordering the games by date would have answered neither question.
 
-Now you can examine the assumption. You might check repeat visits or ask a few readers. You can also ask the AI to point to the passage in the brief that led it to that conclusion. If there isn't one, you've learnt something useful about the brief.
+Check the assumption against repeat visits or ask a few readers. You can also ask which passage in the brief suggested that most players were returning visitors. If there isn't one, you have found a decision the AI took on your behalf.
 
-### A habit worth reconsidering
+### Check the explanation
 
 When an explanation sounds convincing, ask what you could look at to establish whether it's right. An explanation offered after the event can be a plausible account of a decision. The change history, a measurement or an example can give you firmer ground.
 
 ## 3. Know when to move on
 
-**In plain terms.** End the conversation with a decision about the next step. Leave room for the work itself to answer some questions. **Who should read it:** Anyone who's spent a long time discussing a detail that would be easy to try.
+**In plain terms.** End the conversation with a decision about the next step. Leave room for the work itself to answer some questions. **Who should read it:** anyone who's spent a long time discussing a detail that would be easy to try.
 
 ### Try it yourself
 
@@ -64,20 +66,20 @@ Compare that account with your original two sentences. Correct one inference. Pi
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Assumption | An unverified premise behind a design decision. | We've taken something for granted. Is it true? |
-| Decision record | Capture the choice, rationale and evidence. | Write down why we did it while we still remember. |
+| Assumption | An unverified premise behind a design decision. | What has been taken for granted? Is it true? |
+| Decision record | Capture the choice, rationale and evidence. | Write down the reason while it is fresh in your mind. |
 
 ## Misconceptions to correct
 
-### ""A good brief answers every question""
+### "A good brief answers every question"
 
 **True:** Clear constraints save wasted work.
 
 **Misleading:** Some of the best questions only occur to you when someone else interprets the brief.
 
-**What to say:** Let's find the questions that would change what we build.
+**What to say:** Which answers would change the design?
 
-### ""Changing its mind shows the AI listened""
+### "Changing its mind shows the AI listened"
 
 **True:** A correction can be justified.
 

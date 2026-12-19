@@ -4,44 +4,46 @@
 
 ## About this part
 
-As a developer I often have a solution in mind before I open the conversation. One of the harder habits to break is telling the AI what it is. I try to get its suggestion first. I can always introduce mine afterwards.
+This is the third of nine parts in the working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 6 minutes, excluding the exercise.
 
-Here's a useful distinction to make while you're reading a plan. Which details describe something you need, and which describe the first way you thought of getting it? In the example below, the need is to help visitors find games they can play. Whether the site needs a filter at all is an open question.
+[Part 2](file/c03b8f42-9e12) was about making the outcome clear. There is a good reason to leave the means of achieving it open for a little longer. If you suggest a solution when you describe the problem, the assistant may spend its effort improving that solution before either of you has considered another.
+
+An experienced developer may already know one way to do the work. Keep that proposal to compare with the AI's first suggestion. The comparison is most useful when both proposals have to meet the same constraints.
 
 ## 1. Get a second approach
 
-**In plain terms.** Share the facts that constrain the solution. Give the AI a chance to form an opinion before it sees yours. **Who should read it:** Anyone who can already see one good way of doing the work.
+**In plain terms.** Share the facts that constrain the solution. Give the AI a chance to form an opinion before it sees yours. **Who should read it:** anyone who can already see one good way of doing the work.
 
-### From my own experience
+### The effect of suggesting a solution
 
-I almost always ask for a plan. It's much easier to find out that we disagree about the approach while it's still a few paragraphs on a screen. It's also a good moment to ask why the AI has chosen to do something differently from the way I'd have done it.
+Ask for a plan before implementation. A disagreement about the approach is usually cheap to resolve while the work amounts to a few paragraphs. Look particularly for decisions that the plan treats as settled simply because they appeared in the request.
 
 Suppose your idea is to put a filter panel down the side of a games catalogue. Start one step earlier.
 
-"Visitors on phones keep opening games that need a keyboard. Read the catalogue and the way a game declares its controls. Suggest an approach. I'd like to understand the options before we change anything."
+"Visitors on phones keep opening games that need a keyboard. Read the catalogue and see how each game declares its controls. Suggest an approach and explain the alternatives before changing anything."
 
 The AI might suggest showing the controls beside each title. Now introduce the filter. Compare the two on a phone with six games, then with sixty. A label helps someone decide whether they can play a particular game. A filter saves someone looking through fifty games they can't play. The size and make-up of the catalogue matter.
 
-### A habit worth reconsidering
+### Which constraints to disclose
 
 Withholding your proposed solution is useful. Withholding the fact that the catalogue must work without JavaScript would waste everyone's time. If you genuinely have to use the existing filter component, say so and explain why.
 
 ## 2. Read the plan for decisions
 
-**In plain terms.** Look for the first point at which you'll learn something, the assumptions the plan relies on and the evidence you'll get at the end. **Who should read it:** Anyone reviewing a plan that looks thorough but is hard to assess.
+**In plain terms.** Look for the first point at which you'll learn something, the assumptions the plan relies on and the evidence you'll get at the end. **Who should read it:** anyone reviewing a plan that looks thorough but is hard to assess.
 
 "Update the data, build the filter, test it" tells you the order of the jobs. Read this version instead.
 
-1. Inspect how controls are recorded. Report how many games have no information. Keep those games visible until we've agreed what an unknown value means.
+1. Inspect how controls are recorded. Report how many games have no information. Keep those games visible until the treatment of unknown controls has been agreed.
 2. Show six representative entries on a narrow screen, including a keyboard game, a touch game, one supporting both and one with no information.
-3. Compare the label and filter approaches using the same entries. Let me try them before changing the full catalogue.
+3. Compare the label and filter approaches using the same entries. Make both available to try before changing the full catalogue.
 4. Apply the agreed design. Check that clearing the filter restores every title in its original order. Run the existing tests.
 
-The detail worth arguing about is the word "unknown" in step one. A player might reasonably understand "works on my phone" to exclude anything we haven't tried. That single decision changes the behaviour of every view.
+The word "unknown" in step one deserves attention. A player selecting "works on this phone" might reasonably expect to see only games known to work. Including games with no information would make the list more complete and the claim less reliable. Settle which promise the filter makes before implementing it.
 
 ## 3. Give the model a way to make progress
 
-**In plain terms.** A goal needs a way to tell whether the latest attempt is better. Agree when the AI may keep trying and when it should come back to you. **Who should read it:** Anyone who wants to leave an AI working independently.
+**In plain terms.** A goal needs a way to tell whether the latest attempt is better. Agree when the AI may keep trying and when it should come back to you. **Who should read it:** anyone who wants to leave an AI working independently.
 
 ### Hill climbing
 
@@ -65,26 +67,26 @@ Keep the best version so far. Ask for one alternative that changes the underlyin
 
 | Idea | Technical version | Non-technical version |
 | --- | --- | --- |
-| Anchoring | An initial proposal can influence which alternatives get considered. | Let me hear your idea before I tell you mine. |
-| Acceptance criterion | An observable condition the delivered change must satisfy. | Show me that clearing the filter brings every game back. |
+| Anchoring | An initial proposal can influence which alternatives get considered. | Ask for a proposal before you offer one. |
+| Acceptance criterion | An observable condition the delivered change must satisfy. | Show that clearing the filter brings every game back. |
 
 ## Misconceptions to correct
 
-### ""The plan should specify every step""
+### "The plan should specify every step"
 
 **True:** Some steps really do have to happen in order.
 
 **Misleading:** A plan full of implementation detail can still leave the important choices unresolved.
 
-**What to say:** What decisions am I agreeing to?
+**What to say:** Which decisions does this plan settle?
 
-### ""Keep going until it works is a complete goal""
+### "Keep going until it works is a complete goal"
 
 **True:** The AI may be able to repair many failures independently.
 
 **Misleading:** It needs to know which result counts and when another attempt would be wasteful.
 
-**What to say:** Here's what to check and when to come back to me.
+**What to say:** Agree what to check and when to stop for advice.
 
 ## Glossary
 
