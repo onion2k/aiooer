@@ -1,4 +1,4 @@
-# Part 3: Resume the work
+# Part 8: Resume the work
 
 2026-12-19 · Chris Neale
 

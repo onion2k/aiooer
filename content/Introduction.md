@@ -63,12 +63,19 @@ How much of a job can you leave to an agent? Start with [the checklist and three
 
 | Part | After it you can | Time |
 | --- | --- | --- |
-| [Part 1: Agree the brief](file/c03b8f42-9e21) | Turn a recurring job into a trial that could change your mind | 5 min |
-| [Part 2: Prove the check](file/c03b8f42-9e22) | Catch a convincing wrong answer and investigate a changed result | 5 min |
-| [Part 3: Resume the work](file/c03b8f42-9e23) | Combine separate contributions and pick up a job in a fresh session | 5 min |
-| [Part 4: Software development workflows](file/c03b8f42-9e24) | Prototype, explore a codebase, write tickets, test changes and report progress | 15 min |
+| [Part 1: Setting goals for agents](file/c03b8f42-9e1b) | Turn a broad ambition into a goal an agent can pursue and a decision you can defend | 10 min |
+| [Part 2: Running an agentic loop](file/c03b8f42-9e1c) | Run a repair locally and recognise when the agent should change course | 15 min |
+| [Part 3: Working with cloud agents](file/c03b8f42-9e1d) | Prepare a remote environment, commission a run and recover an interrupted task | 10 min |
+| [Part 4: Working across repositories](file/c03b8f42-9e1e) | Coordinate a change across two repositories that release independently | 20 min |
+| [Part 5: Improving the way agents work](file/c03b8f42-9e1f) | Compare agents and skills on the same jobs and decide how much to delegate | 10 min |
+| [Part 6: Agree the brief](file/c03b8f42-9e21) | Turn a recurring job into a trial that could change your mind | 12 min |
+| [Part 7: Prove the check](file/c03b8f42-9e22) | Catch a convincing wrong answer and investigate a changed result | 5 min |
+| [Part 8: Resume the work](file/c03b8f42-9e23) | Combine separate contributions and pick up a job in a fresh session | 5 min |
+| [Part 9: Software development workflows](file/c03b8f42-9e24) | Prototype, explore a codebase, write tickets, test changes and report progress | 15 min |
 
-Once you can delegate a job, how do you make it safe to repeat? Follow one weekly report through a trial, a failed check and a handover. The first three parts each include a workflow you can try in chat and a skill you can keep. Part 4 adds seven software development assignments, from prototyping and learning a codebase to testing and reporting progress. Start with [the checklist](file/c03b8f42-9e1a) if this is your first assignment.
+What happens between giving an agent a goal and getting the work back? Parts 1 to 5 follow a games site from a local experiment to a change across two repositories. You'll run a small agentic loop, prepare a cloud agent and compare different ways of doing the work.
+
+Start with [the checklist](file/c03b8f42-9e1a) if you're new to delegation. For practice without code, use the weekly report in parts 6 to 8. Part 9 collects seven software development workflows.
 
 ### AI in the organisation
 | Part | After it you can | Time |

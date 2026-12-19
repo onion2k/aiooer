@@ -1,4 +1,4 @@
-# Part 4: Software development workflows
+# Part 9: Software development workflows
 
 2026-12-19 · Chris Neale
 
@@ -18,7 +18,7 @@ Replace the details with your own project. Supply the repository, the relevant i
 | Explain what changed for users | Write a changelog | [resume-the-work](file/c03b8f42-9e33) |
 | Explain progress and the decisions ahead | Write a weekly update | [resume-the-work](file/c03b8f42-9e33) |
 
-The skill files are optional companions to the assignments. Read a skill before saving it in your agent's skills directory. Keep project facts with the project; the reusable part is the procedure. The first three lessons in this module show these procedures in a worked example.
+The skill files are optional companions to the assignments. Read a skill before saving it in your agent's skills directory. Keep project facts with the project; the reusable part is the procedure. Parts 6 to 8 show these procedures in a worked example.
 
 ## 2. Prototype one journey
 

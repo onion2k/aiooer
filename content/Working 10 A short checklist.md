@@ -72,7 +72,9 @@ For a worked example of the whole process, see [the showcase from first conversa
 
 ## 7. Try a guided workflow
 
-In [Working with AI - Advanced](file/c03b8f42-9e21) you can try the report assignment with sample records. Pick the point where you need help. Each workflow has a prompt to copy and a reusable skill.
+Ready to leave an agent working on its own? Start with [setting goals](file/c03b8f42-9e1b), then [run a local loop](file/c03b8f42-9e1c), [move it to the cloud](file/c03b8f42-9e1d), [work across repositories](file/c03b8f42-9e1e) and [compare the results](file/c03b8f42-9e1f).
+
+For practice in chat, try the report assignment with sample records. Pick the point where you need help. Each workflow has a prompt to copy and a reusable skill.
 
 | Where you are | Workflow | Skill file |
 | --- | --- | --- |

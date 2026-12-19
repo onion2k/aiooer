@@ -20,9 +20,6 @@
   "Working7": "The checks a piece of work needs depend on who relies on it, how long it will last and what happens if it fails.",
   "Working8": "Set the limits of an agent’s authority according to the consequences of a mistake and how easily you can undo it.",
   "Working9": "Keep decisions and project knowledge somewhere the next conversation can find them. Give each model the context it needs for its share of the work.",
-  "Advanced1": "Before you automate a recurring job, find the decision it serves. Try a small example that could persuade you to keep the old way of doing it.",
-  "Advanced2": "Two reports can agree on the total and send people after different orders. Make the check catch that mistake, then work out what to do when the answer changes.",
-  "Advanced3": "A new session needs enough evidence to decide where to start. Bring separate pieces of work together, check the joins and leave the next person a decision they can act on.",
   "Working10": "Before delegating a task, agree on the need, the approach and the evidence of success. Decide which choices require your judgement.",
   "Org1": "Faster coding shortens only one stage of software delivery. Measure the time from discovery to release to find where AI could make the biggest difference.",
   "Org2": "When AI speeds up implementation, work can pile up in review and testing. Follow a change through the team to find where it waits.",
@@ -46,5 +43,13 @@
   "Other2": "A world model predicts how a situation might change when an agent acts. Those predictions can help the agent compare possible actions before choosing one.",
   "Other3": "A diffusion language model can revise many positions in a passage together. The number of refinement steps affects both speed and output quality.",
   "Other4": "Some decisions call for a category and a probability. A specialised predictive model can supply a score that you can test against real outcomes.",
-  "Advanced4": "Give an agent a bounded software development task with evidence of success. Seven assignments cover prototypes, codebase exploration, tickets, unit and end-to-end tests, changelogs and weekly updates."
+  "Advanced1": "A player wants to finish a game on a phone. Work backwards from that ambition to a goal an agent can pursue, a budget for the attempt and evidence that would make you stop.",
+  "Advanced2": "Watch a coding agent use tools, test a hypothesis and recover from a failed repair. Try the exercise in a disposable folder and learn to spot a loop that has stopped producing evidence.",
+  "Advanced3": "Move a local repair to a clean cloud workspace. Check what the agent can see and change, arrange for evidence to survive and decide what to do when a run disappears.",
+  "Advanced4": "A catalogue supplies the games a website displays. Change the agreement between them while old and new versions are both in use, then rehearse a partial rollback.",
+  "Advanced5": "Find out whether a new skill earns its keep. Compare runs, investigate failures, account for review time and choose which decisions an unattended agent can make.",
+  "Advanced6": "Before you automate a recurring job, find the decision it serves. Try a small example that could persuade you to keep the old way of doing it.",
+  "Advanced7": "Two reports can agree on the total and send people after different orders. Make the check catch that mistake, then work out what to do when the answer changes.",
+  "Advanced8": "A new session needs enough evidence to decide where to start. Bring separate pieces of work together, check the joins and leave the next person a decision they can act on.",
+  "Advanced9": "Give an agent a bounded software development task with evidence of success. Seven assignments cover prototypes, codebase exploration, tickets, unit and end-to-end tests, changelogs and weekly updates."
 }

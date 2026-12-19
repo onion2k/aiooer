@@ -126,5 +126,11 @@
   "myth-this-will-replace-the-models-we-use-now": "Will diffusion replace models that generate one token at a time?",
   "myth-it-never-hallucinates": "Can a predictive model still give a wrong answer?",
   "myth-it-is-95-confident-so-this-answer-is-right": "Does 95% confidence mean this particular answer is right?",
-  "myth-this-replaces-language-models": "Can predictive models replace language models?"
+  "myth-this-replaces-language-models": "Can predictive models replace language models?",
+  "myth-a-measurable-goal-is-enough": "Is a measurable goal enough to guide an agent?",
+  "myth-every-failed-attempt-is-wasted": "Does a failed attempt mean the agent wasted its time?",
+  "myth-the-cloud-agent-has-my-project": "Does a cloud agent have everything in my local project?",
+  "myth-two-green-builds-mean-the-change-is-ready": "Can two passing builds prove a cross-repository change is ready?",
+  "myth-the-better-average-tells-us-which-agent-to-use": "Should we always choose the agent with the best average score?",
+  "myth-everything-i-corrected-belongs-in-the-skill": "Should every correction become a skill instruction?"
 }

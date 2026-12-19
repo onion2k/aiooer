@@ -27,3 +27,43 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
     X-Robots-Tag = "noindex"
+
+[[redirects]]
+  from = "/working-with-ai-advanced/1-agree-the-brief/"
+  to = "/working-with-ai-advanced/6-agree-the-brief/"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/1-agree-the-brief/index.md"
+  to = "/working-with-ai-advanced/6-agree-the-brief/index.md"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/2-prove-the-check/"
+  to = "/working-with-ai-advanced/7-prove-the-check/"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/2-prove-the-check/index.md"
+  to = "/working-with-ai-advanced/7-prove-the-check/index.md"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/3-resume-the-work/"
+  to = "/working-with-ai-advanced/8-resume-the-work/"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/3-resume-the-work/index.md"
+  to = "/working-with-ai-advanced/8-resume-the-work/index.md"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/4-software-development-workflows/"
+  to = "/working-with-ai-advanced/9-software-development-workflows/"
+  status = 301
+
+[[redirects]]
+  from = "/working-with-ai-advanced/4-software-development-workflows/index.md"
+  to = "/working-with-ai-advanced/9-software-development-workflows/index.md"
+  status = 301

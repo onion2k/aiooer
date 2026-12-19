@@ -9,6 +9,19 @@ import { esc } from './inline.mjs';
 import { ICONS } from './icons.mjs';
 
 export const DIAGRAMS = {
+  'advanced2-1': {
+    kind: 'flow',
+    layout: 'column',
+    caption: 'One turn of an agentic loop',
+    steps: [
+      { text: 'Read the goal and latest evidence' },
+      { text: 'Choose a tool or propose finishing' },
+      { text: 'Check limits and permissions' },
+      { text: 'Run the tool or verify the result' },
+      { text: 'Record the observation' },
+    ],
+    loop: 'Return to the goal with the new evidence, unless the work is complete, blocked or out of time.',
+  },
   // Part 1, section 1. flowchart LR, with the sampler looping back.
   'part1-1': {
     kind: 'flow',

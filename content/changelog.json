@@ -15,10 +15,10 @@
       {
         "page": "mod-working-with-ai-advanced",
         "title": "Working with AI – Advanced",
-        "text": "Three lessons follow a weekly report from a first trial through a misleading result to a handover. Each includes a workflow to try in chat and a reusable skill."
+        "text": "Follow a goal through a local agentic loop, a cloud run and a change across two repositories. Compare agent runs and try the skills on a weekly report."
       },
       {
-        "page": "Advanced4",
+        "page": "Advanced9",
         "title": "Software development workflows",
         "text": "Seven copyable assignments cover prototyping, learning a codebase, writing tickets, adding unit and end-to-end tests, changelogs and weekly updates. Each includes context to supply, evidence to check and a stopping point."
       },
