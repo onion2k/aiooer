@@ -4,13 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { STATIC_SITE } from '../src/paths.mjs';
-import { site } from '../src/editions.mjs';
+import { site, askGuide } from '../src/editions.mjs';
 
 const root = process.argv[2] || site;
 const files = [
   'robots.txt',
   'sitemap.xml',
   'llms.txt',
+  `skills/${askGuide.skill}/SKILL.md`,
   'llms-full.txt',
   'practical-ai/module.md',
   'practical-ai/8-retrieval/index.md',

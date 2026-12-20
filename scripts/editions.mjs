@@ -86,6 +86,18 @@ try {
         }
         check(document.documentElement.scrollWidth <= innerWidth, 'Skill overflow');
       }
+      const guide = document.getElementById('ask-the-guide');
+      if (guide) {
+        const file = guide.closest('section').querySelector('a[download="SKILL.md"]');
+        const skill = await (await fetch(file.href)).text();
+        const index = await (await fetch('llms.txt')).text();
+        const url = canonical + file.getAttribute('href');
+        check(md.includes(url) && index.includes(url), 'Missing reference skill in guide downloads');
+        check(
+          skill.includes(canonical + 'llms.txt') && skill.includes(canonical + 'llms-full.txt'),
+          'Wrong guide sources',
+        );
+      }
       const buttons = document.querySelectorAll('[data-copy="section"]');
       for (const button of buttons) {
         const id = button.closest('section').querySelector('h2').id;

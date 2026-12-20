@@ -9,6 +9,11 @@ import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
 
 export const site = 'https://ai.ooer.com/';
 export const askGuide = {
+  skill: 'consult-ai-field-guide',
+  skillHelp:
+    'For regular use, give your agent the reference skill. It finds relevant passages, cites the guide and explains how the advice applies to your task.',
+  install:
+    'Save SKILL.md in a folder named consult-ai-field-guide inside your agent’s skills directory. Then ask it to consult the field guide when you have a question.',
   id: 'ask-the-guide',
   title: 'Use the guide with an LLM',
   intro:
@@ -108,6 +113,8 @@ function directory(data) {
 }
 
 export function editions(pages, addresses, intro) {
+  const referenceSkill =
+    '[Download the field guide reference skill](' + site + addresses.get('skill-' + askGuide.skill) + ')';
   const files = new Map();
   const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
   const modules = pages.filter((p) => p.module);
@@ -246,6 +253,10 @@ export function editions(pages, addresses, intro) {
         '```assignment\n' + askGuide.prompt + '\n```',
         askGuide.offline,
         '[Open the guide index](' + site + 'llms.txt) · [Download the full guide](' + site + 'llms-full.txt)',
+        '### Use the guide with an agent',
+        askGuide.skillHelp,
+        referenceSkill,
+        askGuide.install,
         '## What’s new',
         list(
           page.latest.changes
@@ -265,7 +276,7 @@ export function editions(pages, addresses, intro) {
     join([
       '# ' + intro.courseTitle,
       '> ' + pages[0].description,
-      list([link(pages[0]), '[Complete guide](' + site + 'llms-full.txt)']),
+      list([link(pages[0]), '[Complete guide](' + site + 'llms-full.txt)', referenceSkill]),
       ...modules.map((m) =>
         join([
           '## ' + m.name,

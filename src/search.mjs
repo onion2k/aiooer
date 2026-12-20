@@ -66,7 +66,7 @@ export function searchIndex(pages, intro) {
         'Section',
         askGuide.title,
         page.name,
-        [askGuide.intro, askGuide.prompt, askGuide.offline].join(' '),
+        [askGuide.intro, askGuide.prompt, askGuide.offline, askGuide.skillHelp, askGuide.install].join(' '),
         askGuide.id,
       );
     if (page.routes) {

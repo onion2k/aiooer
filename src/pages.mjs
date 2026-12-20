@@ -250,7 +250,11 @@ function homeMain(intro, latest) {
     <div class="split-body"><p>${esc(askGuide.intro)}</p>
     ${renderAssignment(askGuide.prompt, true, 'Copy prompt')}
     <p>${esc(askGuide.offline)}</p>
-    <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div></div>
+    <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div>
+    <h3>Use the guide with an agent</h3>
+    <p>${esc(askGuide.skillHelp)}</p>
+    <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
+    <p>${esc(askGuide.install)}</p></div>
   </div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">Practical tools</h2><div class="split-body quick-links"><a href="page:Working10">Delegation checklist</a><a href="page:Skills">Skills + Workflows</a><a href="page:Models">Model directory</a><a href="page:Learning">Resources</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">What’s new</h2><div class="split-body"><p class="label">${longDate(latest.date)}</p><ul class="updates" role="list">${updates}</ul><a class="btn-quiet" href="page:Changelog">Changelog ${ICONS.arrowRight}</a></div></div></section></main>`;

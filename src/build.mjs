@@ -12,7 +12,7 @@
 import { searchIndex } from './search.mjs';
 import { skillGuide } from './skills.mjs';
 import { checkPublication } from './check-publication.mjs';
-import { editions } from './editions.mjs';
+import { askGuide, editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
 import { PAGE_FILES, unescapeEntities } from './inline.mjs';
 import fs from 'node:fs';
@@ -112,7 +112,7 @@ const pages = [
 // Only publish the individual skill files linked from the guide.
 const skills = new Map();
 const skillLinks = new Map();
-for (const key of Object.values(PAGE_FILES)) {
+for (const key of [...Object.values(PAGE_FILES), 'skill-' + askGuide.skill]) {
   if (!key.startsWith('skill-')) continue;
   const name = key.slice('skill-'.length);
   const file = `skills/${name}/SKILL.md`;
