@@ -78,6 +78,8 @@ You can ask for any of these arrangements in ordinary language. An agent's actua
 
 These are arrangements for individual decisions. You might ask an agent to pursue a working layout, implement exactly the agreed rule for unknown controls and only investigate why one game is slow. Applying a single degree of autonomy to the whole project would either interrupt the layout work repeatedly or give away a decision about the data that you meant to keep.
 
+![An assistant can draft a reply, check the order number and prepare an attachment while you decide whether to offer a refund. If only you can make that promise, let it prepare both replies. Keep the decision and the send button together.](illustration/approval)
+
 ### A brief that lets the agent get on with it
 
 ```brief

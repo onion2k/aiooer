@@ -30,6 +30,8 @@ Read the page as each owner would. Compare the jobs they would take away with th
 
 Jo would chase Sam's order and Sam would go looking for a date Jo should supply. One repair is to print the owner on every row. Another is to sort within each group. Give the agent that choice if either suits the team. Whichever it picks, repeat the check on the page someone will read, after sorting.
 
+![Two builders can each put a support in the right place on their own drawing. The arch still has to span the gap. On the orders page, the equivalent check is to pick one order, sort the page and see whether the same person still owns it.](illustration/join)
+
 ## 3. Leave enough to start again
 
 Imagine opening a new conversation next Monday. "Report finished, all checks passed" leaves you with quite a bit of detective work. Here's a handover you can test by giving it to a fresh chat.

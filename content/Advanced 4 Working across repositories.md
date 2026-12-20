@@ -117,6 +117,8 @@ Two repositories give you at least four combinations to consider. In this table 
 
 Ask which row each team's tests exercise. An agent might have checked the last row using its own invented file. The first live combination could be the second row. Try the old reader against the real candidate file. Some readers reject fields they don't recognise. If yours does, arrange a compatible reader first or supply a separately versioned file.
 
+![The new catalogue and the new site fit together. Tonight only the catalogue goes live. Keep the old site running, give it the new file and try opening one of the original three games. What will a visitor see tomorrow morning?](illustration/versions)
+
 ### The two green checks that missed each other
 
 The catalogue agent returns a file containing `"touchReplay": "true"`. The site agent's fixture contains `"touchReplay": true`. They look almost identical on a review page. The site checks for the Boolean value and displays nothing. Someone suggests treating any non-empty value as true. Try that rule with the text "false" before accepting the repair.

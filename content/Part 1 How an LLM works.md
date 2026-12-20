@@ -110,6 +110,8 @@ The semantic search behind RAG, which [part 8 of the practical AI module](file/0
 
 Attention is how positions in the sequence share information, and it is the only place in the architecture where they do. Every other operation works on one position at a time. If you understand attention, you understand how a model uses context.
 
+![Read “The book fell off the shelf because it was tilted.” Replace “tilted” with “heavy”. Which object do you picture now? At the final word, an attention head can draw on both “book” and “shelf”, giving each a different weight. The torch shows just the strongest beam.](illustration/attention)
+
 ### The mechanism
 
 A developer-friendly way in: attention is a fuzzy hash map lookup. A normal map takes a key, finds the one exact match and returns its value. Attention takes a query, scores it against every key, and returns a weighted blend of all the values.

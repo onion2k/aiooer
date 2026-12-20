@@ -1,6 +1,27 @@
 import { esc } from './inline.mjs';
 import { sketch } from './journey.mjs';
 
+const examples = {
+  'review-queue': 'Where the queue moves',
+  standard: 'What should come out the same?',
+  pilot: 'What did the pilot prove?',
+  'clean-start': 'What travels with the project?',
+  versions: 'Which two pieces have to fit?',
+  join: 'Where the two jobs meet',
+  reference: 'What would you borrow?',
+  approval: 'Where would you pause?',
+  handover: 'Try handing over the map',
+  attention: 'Where does the light fall?',
+  window: 'How much room is left?',
+  quantisation: 'What survives rounding?',
+  memory: 'What else has to fit?',
+  settings: 'Change one dial',
+  gate: 'Who can open the gate?',
+  chart: 'Which answer needs the data?',
+  tool: 'Choosing a tool and using it',
+  drift: 'How far off course?',
+};
+
 const stories = {
   picnic: ['What carries over in a conversation', 'apple', 'basket', 'check'],
   bridge: ['What a failed check tells you', 'build', 'test', 'repair'],
@@ -45,6 +66,9 @@ function pond(x, square, noise = 0) {
   </svg>`;
 }
 export function illustration(name, text) {
+  if (Object.hasOwn(examples, name)) {
+    return `<figure class="figure worked-example"><img loading="lazy" src="art/examples/${name}.webp" width="360" height="360" alt=""><figcaption><strong>${esc(examples[name])}</strong>${esc(text)}</figcaption></figure>`;
+  }
   if (Object.hasOwn(stories, name)) return storyboard(name, text);
   if (name === 'noise') {
     const stages = [

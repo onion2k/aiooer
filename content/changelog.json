@@ -3,6 +3,11 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Org1",
+        "title": "Follow the work through the review queue",
+        "text": "Try 18 new illustrated examples across the guide. See why reviews pile up, test a change across two repositories or work out how much memory a local model needs."
+      },
+      {
         "page": "Advanced2",
         "title": "See how a failed check helps an agent",
         "text": "Watch the puffin repair a toy bridge. Other illustrated examples show how to follow a citation and check the crop of an image."

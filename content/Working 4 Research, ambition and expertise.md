@@ -58,6 +58,8 @@ One legitimate answer is that the agent cannot inspect any of the examples. A si
 
 A first attempt can be useful even when it falls well short of the ambition. It gives you something to compare with the examples the research turned up. In frontend work, build enough of the interface to make that comparison early, while changing the design is still cheap.
 
+![Suppose you want someone to recognise an apple at a glance. The reference painting has a fine red wash and a distinctive outline. Shrink it to the size of a game icon, then take away the colour. Which decision still helps the player?](illustration/reference)
+
 Imagine asking for research into how a game teaches someone to play without a page of instructions. A list of highly rated games tells you where to look. "They all have intuitive controls" tells you very little. Ask for an account of the first thirty seconds of play.
 
 - What can the player see before they touch anything?

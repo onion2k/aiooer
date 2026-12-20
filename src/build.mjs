@@ -170,11 +170,13 @@ const calcRule = `<script>window.CALC_RULE={${[rule.cleanDays, rule.cleanSaving,
 
 function page({ title, description, helmet, body, vals, calculator }, record) {
   const from = record.url;
-  const html = expand(body, vals).replace(/href="page:([A-Za-z0-9-]+)/g, (m, key) => {
-    const to = addresses.get(key);
-    if (to === undefined) throw new Error(`A link to ${key}, which is not a page of the site`);
-    return `href="${linkFrom(from, to)}`;
-  });
+  const html = expand(body, vals)
+    .replaceAll('src="art/', `src="${upTo(from)}art/`)
+    .replace(/href="page:([A-Za-z0-9-]+)/g, (m, key) => {
+      const to = addresses.get(key);
+      if (to === undefined) throw new Error(`A link to ${key}, which is not a page of the site`);
+      return `href="${linkFrom(from, to)}`;
+    });
   return `<!doctype html>
 <html lang="en-GB">
 <head>

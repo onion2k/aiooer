@@ -113,6 +113,8 @@ A GGUF file carries its template inside it, and the apps apply it for you, so th
 
 Temperature and the related settings are explained in part 1 of the language models module. The practical point for local use is that model cards now state recommended values, which differ between families and between a model's thinking and non-thinking modes, and the models are sensitive to them. A model that rambles, repeats itself or loops is often running with the wrong ones. Use the card's.
 
+![Keep the model, prompt and context length fixed. Try the sampling settings on the model card, then change temperature alone. Run each version several times. Does the repetition you noticed become less frequent, or did you just get one good answer?](illustration/settings)
+
 ### Deep dive (optional): speculative decoding
 
 Part 3 of the language models module describes speculative decoding: a small draft model guesses several tokens ahead and the large model checks them all in one pass, accepting those it agrees with. The output is identical to what the large model would have produced alone, and arrives faster.

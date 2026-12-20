@@ -53,6 +53,8 @@ sequenceDiagram
 
 The model's part is limited to choosing a tool and writing its arguments. Your application decides whether to run it, runs it, and returns the result as more context. The loop repeats until the model answers without asking for a tool. This is the inner step of the agent loop from part 5.
 
+![A customer asks when a parcel will arrive. The model proposes a tracking lookup and supplies an order number. The application checks access and calls the carrier. If the carrier times out, what evidence does the model have for a delivery date?](illustration/tool)
+
 ### The description is a prompt
 
 A tool is defined by a name, a description and a schema for its parameters. The model chooses among tools by reading those descriptions, so they deserve the same care as any prompt. Most tool-selection mistakes trace back to vague or overlapping descriptions. Part 4 made the same point about skills, and for the same reason.

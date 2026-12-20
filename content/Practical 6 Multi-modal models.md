@@ -105,6 +105,8 @@ For long runs of clean, printed text, a conventional OCR or PDF parser is cheape
 
 Models explain charts well: what is plotted, the trend, the outlier, what the author wants you to conclude. Reading exact values off a chart is less reliable, because a value is a position, and position is what the grid blurs. If the numbers matter, get the data behind the chart. If only the picture exists, ask for values with a stated tolerance and check a sample.
 
+![The four bars rise from left to right. How much taller is the last than the first? A closer view can help you see the tops, but it cannot supply a missing scale. Ask for the underlying figures before reporting a percentage.](illustration/chart)
+
 ### Screens and computer use
 
 A screenshot is an image like any other, and it closes a loop that text cannot. A coding agent that can see the rendered page, through a browser tool, can tell that the button is off the screen or the text is unreadable, which no test of the markup would show.

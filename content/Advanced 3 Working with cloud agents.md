@@ -90,6 +90,8 @@ For the full games site you may need a runtime, dependencies, a browser, a local
 
 Run it once from a cold start. Then run it with whatever the service normally reuses between tasks. A warm environment can hide a dependency the setup forgot. It can also bring back yesterday's catalogue. Put a recognisable record in the sample and check it reaches the page.
 
+![Imagine packing the next run into a suitcase. You put in the checkout and the setup script. The games load on your laptop because you once installed a browser by hand. What would install it on an empty machine?](illustration/clean-start)
+
 ### Who else gets to use the tools?
 
 A project can contain instructions, build scripts and data written by other people. A task that says "run the tests" may execute code supplied with the change. Consider what that code could read or change in the environment you've prepared. Keep a trial on invented data. Use the service's access controls to withhold credentials and publishing rights the job doesn't need.

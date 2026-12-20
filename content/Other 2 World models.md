@@ -119,6 +119,8 @@ The generative media module's central warning carries over: these models produce
 
 A conventional physics simulator is wrong in known ways: its laws are simplified, and engineers know which. A learned world model is wrong in unknown ways, which vary with the scene. That is the trade. The learned model covers the messy visual variety of the real world, which hand-built simulators cannot, and gives up guarantees.
 
+![Imagine two routes that leave the same harbour a few degrees apart. The first few metres look much the same. By the end they reach different islands. Compare a simulated journey with a recorded one at several points. Where does the first useful difference appear?](illustration/drift)
+
 ### The gap back to reality
 
 Robotics has long had a name for policies that work in simulation and fail on hardware: the sim-to-real gap. World models move the gap. An agent trained inside a model will learn to exploit the model's mistakes, exactly as part 2 of the language models module described models exploiting flawed reward signals. If objects in the model are easier to grasp than in life, the agent learns a grasp that fails in life.

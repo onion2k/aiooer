@@ -47,6 +47,12 @@ try {
       check(citation.endsWith(canonical), 'Wrong citation');
       const md = await copy(document.querySelector('[data-copy="page"]'));
       check(md === (await (await fetch('index.md')).text()), 'Wrong Markdown');
+      for (const figure of document.querySelectorAll('.worked-example')) {
+        const image = figure.querySelector('img');
+        image.loading = 'eager';
+        await image.decode();
+        check(md.includes(figure.querySelector('figcaption').lastChild.textContent), 'Missing example in Markdown');
+      }
       for (const story of document.querySelectorAll('.storyboard')) {
         const captions = Array.from(story.querySelectorAll('li'), (li) => li.textContent);
         check(captions.length === 3 && md.includes(captions.join(' ')), 'Missing illustrated example in Markdown');

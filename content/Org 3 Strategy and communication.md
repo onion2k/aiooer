@@ -238,6 +238,8 @@ Match the request to the 90-day plan in part 2.
 
 This lowers the risk for the sponsor. It also commits you to measurement, which protects you from the perception gap described in part 2.
 
+![A boat that floats in the bath has passed one test. Suppose a pilot halves drafting time with an expert sitting beside every author. Try a week with the support the wider team will actually have. Count the expert’s hours as well as the authors’ time.](illustration/pilot)
+
 ### What not to promise
 
 - **Headcount reduction.** It poisons adoption, and it is rarely what happens. Demand for software expands to absorb the capacity.

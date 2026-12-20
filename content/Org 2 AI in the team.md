@@ -444,6 +444,8 @@ Engineering's assistant took the list of completed tickets and wrote a perfectly
 
 Ask support what they needed from engineering. "Can I tell this player there's a fix she can get today?" is a good deal easier to design a standard around than "How should we use AI for release notes?"
 
+![A cutter gives every biscuit the same outline. For a release, the part worth keeping the same might be the evidence that a player can get the fix. A website team can supply a live URL and a mobile team a store version. Can support answer the same question from either?](illustration/standard)
+
 ### What belongs where
 
 A [skill](file/8d27b5e4-c019#skills) gives the agent a method it can use again. A workflow includes the people, the order of the work, the evidence passed between them and the decision at the end. Give every team the same skill and you can still have a gap in the workflow.

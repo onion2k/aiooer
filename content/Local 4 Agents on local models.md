@@ -105,6 +105,8 @@ There are three separate risks.
 
 **What the agent can reach.** The damage either of those can do is bounded by the agent's access. On a developer's machine that typically includes source code, cloud credentials, SSH keys, a logged-in browser and a password manager.
 
+![Suppose a local agent only needs to read a project. If its account can also write to your documents folder, what stops a mistaken edit there? Compare a request to leave the folder alone with running the task in a workspace where the folder is unavailable.](illustration/gate)
+
 ### Agents that read your messages
 
 Assistants of the OpenClaw kind deserve particular care, because they combine all three conditions that make prompt injection serious: access to private data, exposure to text written by strangers, and the ability to send things out. An assistant that reads incoming messages is reading instructions from anyone who can message you.

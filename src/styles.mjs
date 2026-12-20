@@ -904,6 +904,13 @@ html:has(.site-search[open]){overflow:hidden}
 .sketch{width:6em;aspect-ratio:1;display:block;margin:0 0 1em;background:url(art/puffins.webp) no-repeat;background-size:300% 300%}
 .sketch.scene{background-image:url(art/stories.webp)}
 .sketch.frame{clip-path:inset(0 0 0 2%)}
+.worked-example{display:grid;grid-template-columns:28% minmax(0,1fr);gap:1.4em;align-items:center;border:0}
+.worked-example img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.worked-example strong{display:block;margin-bottom:0.5em;font:800 1.22em/1.16 var(--font-display);letter-spacing:-0.02em}
+@container page (width < 34em){
+  .worked-example{grid-template-columns:1fr;gap:0.85em;padding:1em}
+  .worked-example img{width:7em;justify-self:center}
+}
 .storyboard{border:0;container:story / inline-size}
 .storyboard ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em;padding:0;margin:0;list-style:none}
 .storyboard li{margin:0;line-height:1.5;font-size:0.92em}

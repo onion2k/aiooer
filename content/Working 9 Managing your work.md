@@ -97,6 +97,8 @@ That's a small piece of project knowledge with a reasonable chance of preventing
 | Which two games still need to be checked | The current task list |
 | Every alternative considered on Tuesday | Leave it in the conversation unless someone will need the reasoning |
 
+![Give a colleague a fresh checkout and the instruction to add a game that works with a keyboard. Can they find the rule about tablet users, an example and a check without asking you for the chat? The first place they get stuck tells you what to leave behind.](illustration/handover)
+
 ### What to leave out of the instruction file
 
 "Write down the whole discussion" makes for an easy handover today and a great deal of reading six months from now. Ask the AI to propose a small edit instead. Have it flag anything the new decision contradicts, show you what it would remove and explain what a future session would do differently after reading the change.
