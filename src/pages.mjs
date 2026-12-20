@@ -5,7 +5,7 @@ import { slugify } from './content.mjs';
 
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
 import { askGuide, reference, site } from './editions.mjs';
-import { skillByline, sizeHelp, chatHelp, installIntro, installCheck } from './skills.mjs';
+import { skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
 import { header, lessonNav, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
@@ -253,7 +253,7 @@ function homeMain(intro, latest) {
     <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div>
     <h3>Use the guide with an agent</h3>
     <p>${esc(askGuide.skillHelp)}</p>${skillSummary(reference)}
-    <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
+    <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:Skills#model-sizes">Model sizes explained</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
     <p>${esc(askGuide.install)}</p></div>
   </div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">Practical tools</h2><div class="split-body quick-links"><a href="page:Working10">Delegation checklist</a><a href="page:Skills">Skills + Workflows</a><a href="page:Models">Model directory</a><a href="page:Learning">Resources</a></div></div></section>
@@ -341,6 +341,19 @@ export function guideFile(intro) {
   );
 }
 
+function modelSizeGuide() {
+  const rows = sizeGuide.examples
+    .map(
+      ({ tier, model, text }) =>
+        `<li><strong>${tier}</strong> · <a href="page:Models#entry-${slugify(model)}">${esc(model)}</a><p>${esc(text)}</p></li>`,
+    )
+    .join('');
+  return `<details class="size-guide"><summary>${sizeGuide.title}</summary>
+    <div id="model-sizes"><p>${sizeGuide.intro}</p><ul role="list">${rows}</ul>
+    <p>${sizeGuide.meaning}</p><p>${sizeGuide.test}</p>
+    <div class="quick-links"><a href="page:Org2#standardising-skills-and-workflows-across-teams">Try the release notes example</a></div></div></details>`;
+}
+
 function skillSummary(g) {
   return `<p class="skill-summary">${esc(g.metadata.category)} skill · v${esc(g.metadata.version)} · ${esc(g.size)} model</p>`;
 }
@@ -373,7 +386,7 @@ export function skillsFile(groups, intro) {
     'Skills',
     'Skills + Workflows',
     skillIntro,
-    `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><p>${sizeHelp}</p><a href="page:Practical4">How skills work</a></details>${filters}</div>${sections}`,
+    `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}${filters}</div>${sections}`,
   );
 }
 
@@ -390,7 +403,7 @@ function skillPanel(w) {
   return `<div class="skill-panel">
     <h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>
     ${skillFacts(g)}
-    <p>${sizeHelp}</p>
+    ${modelSizeGuide()}
     <p class="label">Example request</p><p>“${esc(g.example)}”</p>
     <details><summary>Read the skill instructions</summary><div class="skill-text">${esc(g.instructions)}</div></details>
     <h3>Use in chat</h3><p>${chatHelp}</p>

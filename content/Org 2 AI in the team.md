@@ -8,7 +8,7 @@ Part 2 is about the team, and it makes one claim: tools do not produce speed, re
 
 Parts 1 to 3 of the language models module supply what you need to make that change responsibly: what these systems are good at, how they fail, and how to build checks that do not depend on a person reading everything. This part applies it to how a team plans, builds, reviews, measures and grows.
 
-This is the second of three parts in the AI in the organisation module. [Part 1](file/d6e2a95b-3f14) showed where in the software lifecycle the gains are. This part is about the team that has to change to reach them. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 45 minutes.
+This is the second of three parts in the AI in the organisation module. [Part 1](file/d6e2a95b-3f14) showed where in the software lifecycle the gains are. This part is about the team that has to change to reach them. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 50 minutes.
 
 ## 1. Two ways to adopt AI
 
@@ -92,7 +92,7 @@ When coding speeds up, the constraint moves to one of these:
 
 ### Finding yours
 
-Take the last 30 completed tickets. For each, record how long it spent waiting at each stage, using timestamps your tracker and source host already hold. The stage with the largest total wait is your constraint. That is where AI, and your own effort, should go first. Section 10 builds this into a plan.
+Take the last 30 completed tickets. For each, record how long it spent waiting at each stage, using timestamps your tracker and source host already hold. The stage with the largest total wait is your constraint. That is where AI, and your own effort, should go first. Section 11 builds this into a plan.
 
 ## 3. Verification at machine speed
 
@@ -430,7 +430,58 @@ Section 2 listed "decisions" as a place where the bottleneck lands. When enginee
 
 Product managers and analysts can now build working prototypes and small internal tools themselves. This is very good for learning and for speed. It needs one guardrail: a clear line between a personal or sandboxed tool and anything that touches customer data or production, with engineering review at that line.
 
-## 10. A 90-day plan
+## 10. Standardising skills and workflows across teams
+
+**In plain terms.** If three teams write release notes, you can probably live with three different ways of writing them. You have a problem if the word "available" means three different things. Start with a decision another team has to make on the strength of your work. Agree what they can rely on, then see how much of the work you can usefully share. **Who should read it:** anyone whose team has a useful way of working with AI and has been asked to roll it out.
+
+### The release that went out on Tuesday
+
+Suppose a player rings support. She chose Touch, opened a game and went back to the list. Every game came back, including the ones she couldn't play. You fixed that on Tuesday. The release notes say so. Why is she still seeing it on Thursday?
+
+The fix went out on the website. The same change is in the next version of the app, which only your own testers have. The player has the version in the app store.
+
+Engineering's assistant took the list of completed tickets and wrote a perfectly accurate account of the work the team had finished. Support's assistant used that account to tell the player to update her app. You can improve the prose in either answer indefinitely without helping her.
+
+Ask support what they needed from engineering. "Can I tell this player there's a fix she can get today?" is a good deal easier to design a standard around than "How should we use AI for release notes?"
+
+### What belongs where
+
+A [skill](file/8d27b5e4-c019#skills) gives the agent a method it can use again. A workflow includes the people, the order of the work, the evidence passed between them and the decision at the end. Give every team the same skill and you can still have a gap in the workflow.
+
+| Where | What to agree for this job |
+| --- | --- |
+| Across the organisation | A claim that a fix is available names the product, the audience that can get it and the evidence for that claim. Someone owns the decision to publish. |
+| In the shared skill | Take each proposed claim, look for the evidence and flag any gap. Keep the source beside the claim for the reviewer. |
+| In each team | The web team checks the live release and the switch that enables the change. The app team checks the version offered to that group of players in the app store. |
+| At the handover | Support gets a short account of who has the fix, who is still waiting and whom to ask if the evidence is out of date. |
+
+There is no reason for the web team to learn how to query an app store. There is a very good reason for both teams to distinguish "we haven't checked" from "we checked and it isn't available".
+
+### Try it with a second team
+
+Give the second team the same inputs and the [changelog exercise](file/c03b8f42-9e24#write-a-changelog). Ask someone who wasn't in the meeting to use the result to answer the player. Leave the author of the skill out of the room. Every time the author would have leant over and explained something, you've found a dependency you hadn't written down.
+
+Here are three cases to keep with the skill. Agree the answers with support before you run them.
+
+| Evidence supplied | What support should be able to say |
+| --- | --- |
+| The fix is live for everyone on the web and available only to app testers | Web players have it. Updating the public app won't help yet. |
+| The ticket is closed and the release record is missing | We need to check with the release owner before advising the player. |
+| Tuesday's release included the fix and Wednesday's release took it out | The fix was available on Tuesday. It isn't available now. |
+
+The last case will catch a skill that finds evidence for every sentence and still gives the wrong advice. Keep the Tuesday record in the test. Removing it makes the test easier just where you need it to be difficult.
+
+### Who looks after it?
+
+Keep the shared skill and its test cases together in a repository the teams can read. Link to that copy from the organisation’s catalogue of approved tools. Give it an owner, a version, a short account of what changed and the examples it has to pass. Keep the instructions for finding local evidence with the team that knows when those instructions have gone stale. A team that needs an exception should be able to show the case that needs it and say when it will review the exception.
+
+Suppose the app team now releases to one country at a time. Add a case with two countries, one of which has the fix. Try the old and proposed versions on the same examples, using the tools and models the teams actually have. If the shared rule already covers the audience, the app team's check may be all that needs changing. If the handover loses the country, change the handover too.
+
+Try the change with one team, keep the previous version available and tell the other teams which result to look for when they update. Record the skill version alongside the evidence for the run. Otherwise a report that "the skill gets this wrong" can send you off to repair a version the team hasn't installed.
+
+Measure how often support has to go back to engineering and sample the advice players actually received. A fall in questions could mean the handover has improved. It could equally mean that support has stopped asking. [Compare the results](file/c03b8f42-9e1f#read-the-individual-results-before-the-average) before you make the workflow standard.
+
+## 11. A 90-day plan
 
 **In plain terms.** Three months, in three phases: find out where time really goes, build the checks that let you delegate and try the new ways of working on low-risk work, then spread what worked and find the next constraint. **Who should read it:** everyone who will run or sponsor the change.
 
@@ -454,7 +505,7 @@ Product managers and analysts can now build working prototypes and small interna
 
 ### Days 61 to 90: spread and embed
 
-- Extend the working patterns to the whole team.
+- Extend the working patterns to the whole team. Try one shared workflow with a second team, using the handover test in section 10.
 - Codify what worked: an agent-ready ticket template, review-by-risk encoded as repository ownership rules, and a short team working agreement.
 - Compare the measures with the baseline, using the two signatures from section 7.
 - Find the new constraint. It will have moved, quite possibly out of engineering.
@@ -485,6 +536,7 @@ Output usually dips in the first few weeks, while people learn and the verificat
 | Batch size | The amount of change per release. Risk and review cost grow faster than linearly with size | Many small deliveries, not a few big ones. Small ones are easy to check and easy to undo |
 | Comprehension debt | Difficulty reconstructing how a system works when it needs attention | The cost of trying to work out at two in the morning what the last change did |
 | Flow measures vs activity measures | Cycle time, throughput and failure rates, versus commits, lines of code and AI usage share | Are customers getting finished work sooner and with fewer problems? That, not how busy everyone looks |
+| Shared workflow | A common decision rule and acceptance cases, with local ways of obtaining the evidence | We agree what another team can rely on and give them examples they can try |
 | Capability trap | Deferring investment in verification to raise short-term output, which erodes later capacity through rework | Skipping the groundwork to look fast now, and paying for it with firefighting later |
 
 ## Misconceptions to correct
@@ -552,6 +604,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 | Review by risk | Matching the depth of human review to how much damage a faulty change could do |
 | Rework rate | The share of changes that exist to fix other recent changes |
 | Rollback | Undoing a release and returning to the previous version |
+| Shared workflow | A way of working that several teams use, with an agreed handover and examples of the decisions it must support |
 | SPACE | A framework for developer productivity covering satisfaction, performance, activity, communication and efficiency |
 | Spec-first | Writing and reviewing a precise specification before any code is generated |
 | Theory of constraints | The management principle that improvement effort belongs at the bottleneck |

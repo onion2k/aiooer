@@ -81,10 +81,10 @@ Start with [the checklist](file/c03b8f42-9e1a) if you're new to delegation. For 
 | Part | After it you can | Time |
 | --- | --- | --- |
 | [Part 1: AI across the software lifecycle](file/d6e2a95b-3f14) | Apply AI to discovery, planning, review, testing and operations as well as coding, and say why the whole process sets the gain | 40 min |
-| [Part 2: AI in the team](file/3e89a4fc-a0bc) | Redesign how your team works so that AI's speed shows up in delivery | 45 min |
+| [Part 2: AI in the team](file/3e89a4fc-a0bc) | Redesign how your team works so that AI's speed shows up in delivery | 50 min |
 | [Part 3: Strategy and communication](file/bbb9efdd-e221) | Make and defend an AI investment case to any audience | 45 min |
 
-This module takes the practice from one person to a team and an organisation. Part 1 goes along the whole software lifecycle, from discovery to operations, and shows that most of the gain is outside coding. Part 2 is about redesigning how a team works so that the AI's speed reaches delivery, and how to measure whether it has. Part 3 covers the decisions above the team, vendors, risk, governance and the investment case, and how to explain all of it to any audience. It ends with the module's two reference sections. The whole module is about two hours of reading.
+This module takes the practice from one person to a team and an organisation. Part 1 goes along the whole software lifecycle, from discovery to operations, and shows that most of the gain is outside coding. Part 2 shows how to change the way a team works, measure the effect on delivery and share a workflow across teams. Part 3 covers the decisions above the team, vendors, risk, governance and the investment case, and how to explain all of it to any audience. It ends with the module's two reference sections. The whole module is about two hours of reading.
 
 ### Language models
 

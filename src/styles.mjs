@@ -710,6 +710,12 @@ html:has(.site-search[open]){overflow:hidden}
 .skill-paths p{margin:0.4em 0}
 .skill-paths a{display:inline-block}
 .skill-paths .icon{width:0.9em;height:0.9em}
+.size-guide{max-width:var(--measure);margin-bottom:1em}
+.size-guide ul{list-style:none;padding:0}
+.size-guide li{border-top:var(--bw) solid var(--rule);padding-block:0.5em}
+.size-guide li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.size-guide li p{margin:0.3em 0}
+.size-guide #model-sizes{scroll-margin-top:4em}
 .skill-summary{font-weight:700}
 .skill-facts{border-left:var(--bw-heavy) solid var(--link);padding-left:0.85em;margin-block:1em}
 .skill-facts .quick-links a{overflow-wrap:anywhere}

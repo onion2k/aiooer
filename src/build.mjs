@@ -10,7 +10,7 @@
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
 import { searchIndex } from './search.mjs';
-import { readSkill, skillGuide } from './skills.mjs';
+import { readSkill, skillGuide, sizeGuide } from './skills.mjs';
 import { checkPublication } from './check-publication.mjs';
 import { askGuide, reference, site, editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
@@ -55,6 +55,10 @@ for (const m of models) {
   if (!m.summary) throw new Error('Missing summary for ' + m.out);
 }
 const catalogue = parseModels(CONTENT_DIR);
+for (const { model } of sizeGuide.examples) {
+  if (!catalogue.models.some((m) => m.name === model && m.does.includes('chat')))
+    throw Error('Review model size example: ' + model);
+}
 const learning = parseLearning(CONTENT_DIR);
 
 // Every diagram in the course must have a drawing, and every drawing a diagram.

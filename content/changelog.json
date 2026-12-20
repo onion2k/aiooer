@@ -3,9 +3,14 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Org2",
+        "title": "Sharing skills across teams",
+        "text": "Follow a fix from engineering to support and test what one team can safely tell a player on the strength of another team’s release notes."
+      },
+      {
         "page": "Skills",
         "title": "Choose a model for a skill",
-        "text": "Each skill now suggests a starting model size and explains why. See its requirements, version and other workflows that use it."
+        "text": "Try three versions of the same job to see what small, medium and large mean, with examples from the models directory."
       },
       {
         "page": "Skills",

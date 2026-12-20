@@ -115,6 +115,17 @@ try {
     await page.locator('.header-actions').getByRole('link', { name: 'Skills + Workflows' }).click();
     assert.equal(page.url(), preview.url(pages.get('Skills')));
     assert.equal(await page.locator('.workflow-section h2').first().innerText(), 'Everyday workflows');
+    await page.goto(preview.url(pages.get('Skills') + '#model-sizes'));
+    await page.locator('.size-guide[open]').waitFor();
+    const models = await page
+      .locator('#model-sizes li a')
+      .evaluateAll((links) => links.map((a) => [a.textContent, a.href]));
+    assert.equal(models.length, 3);
+    for (const [name, href] of models) {
+      await page.goto(href);
+      assert.equal(await page.locator('.model-row:target .model-name-text').textContent(), name);
+    }
+    await page.goto(preview.url(pages.get('Skills')));
     const workflows = await page.locator('.workflow:has(.assignment)').evaluateAll((items) =>
       items.map((item) => ({
         detail: item.querySelector('h3 a').href,

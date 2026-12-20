@@ -1,4 +1,5 @@
 // Index published content only, keeping each match attached to its own destination.
+import { sizeGuide } from './skills.mjs';
 import { slugify } from './content.mjs';
 import { askGuide, reference, block } from './editions.mjs';
 import { plainText, unescapeEntities } from './inline.mjs';
@@ -87,6 +88,19 @@ export function searchIndex(pages, intro) {
         page.name,
         [skillKeywords(reference), askGuide.install].join(' '),
         askGuide.skill,
+      );
+    if (page.workflows)
+      add(
+        'Section',
+        sizeGuide.title,
+        page.name,
+        [
+          sizeGuide.intro,
+          ...sizeGuide.examples.map((e) => e.tier + ' model ' + e.model + ' ' + e.text),
+          sizeGuide.meaning,
+          sizeGuide.test,
+        ].join(' '),
+        'model-sizes',
       );
     if (page.routes) {
       const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');

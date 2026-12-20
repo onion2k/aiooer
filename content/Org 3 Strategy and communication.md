@@ -173,6 +173,12 @@ New tools appear every week, and some will be worth having. Publish a route with
 - Any agent with write access to production, customer communication or money movement requires a named owner, an approval gate and a review by security.
 - The AI use register from section 3 is kept current.
 
+### When a team offers to share a skill
+
+Ask to see an example that the skill must catch and the name of the person who can withdraw it. Then ask a second team to try the example. [Part 2](file/3e89a4fc-a0bc#standardising-skills-and-workflows-across-teams) does this with a release that reached some players and missed others.
+
+Approval to use the method is one decision. Giving an agent access to a new team's records or the ability to publish on its behalf is another. A team can try the release notes skill on invented records long before it needs either permission.
+
 ### Keep it small
 
 A working group of four or five people, from engineering, security, legal or compliance and one business function, meeting fortnightly, will outperform a large committee. Give it authority to approve. Review the policy each quarter, because the tools will have changed.
@@ -344,7 +350,7 @@ The guide makes one argument. Give the agent room to finish a job whose purpose 
 
 ## Core explanations
 
-The seven ideas from this module that you will explain most often, each in one line for a non-technical listener, with the part that holds the detail. The complete two-audience tables remain at the end of each part. The language models module and the practical AI module keep lists of their own.
+The eight ideas from this module that you will explain most often, each in one line for a non-technical listener, with the part that holds the detail. The complete two-audience tables remain at the end of each part. The language models module and the practical AI module keep lists of their own.
 
 | Idea | Say it like this | Part |
 | --- | --- | --- |
@@ -355,6 +361,7 @@ The seven ideas from this module that you will explain most often, each in one l
 | The constraint | The narrowest part of the pipe decides the flow. Speeding up anything else makes a bigger puddle in front of it | 2 |
 | Assurance stack | Several ways to catch a fault, each looking for something different | 2 |
 | Review by risk | Our experts look hardest at payments and player data. We sample low-risk changes to see what the checks miss | 2 |
+| Shared workflow | Agree what the next team can rely on and give them examples they can try | 2 |
 
 ## Misconceptions quick reference
 

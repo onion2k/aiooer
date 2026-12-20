@@ -1,6 +1,7 @@
 // Publish the same parsed blocks as the reader, keeping Markdown formatting
 // on ordinary prose and replacing interactive figures with text.
-import { readSkill, skillByline, sizeHelp, chatHelp, installIntro, installCheck } from './skills.mjs';
+import { slugify } from './content.mjs';
+import { readSkill, skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
@@ -31,6 +32,24 @@ Suggest one small experiment and a way to check the result. Link to the sections
 const join = (parts) => parts.filter(Boolean).join('\n\n');
 const source = (tokens) => join(tokens.map((t) => t.raw.trim()));
 const list = (items) => items.map((item) => '- ' + item).join('\n');
+
+const sizeLink = '[' + sizeGuide.title + '](' + site + 'skills/#model-sizes)';
+function modelSizeGuide(addresses) {
+  return join([
+    '## ' + sizeGuide.title,
+    sizeGuide.intro,
+    ...sizeGuide.examples.map(
+      ({ tier, model, text }) =>
+        '**' + tier + '** · [' + model + '](' + site + 'models/#entry-' + slugify(model) + ')\n\n' + text,
+    ),
+    sizeGuide.meaning,
+    sizeGuide.test,
+    '[Try the release notes example](' +
+      site +
+      addresses.get('Org2') +
+      '#standardising-skills-and-workflows-across-teams)',
+  ]);
+}
 
 function skillFacts(g) {
   return join([
@@ -205,7 +224,7 @@ export function editions(pages, addresses, intro) {
         '### ' + w.guide.title,
         w.guide.description,
         skillFacts(w.guide),
-        sizeHelp,
+        sizeLink,
         w.guide.metadata.lesson !== site + w.url && '[How the skill works](' + w.guide.metadata.lesson + ')',
         '**Example request** — ' + w.guide.example,
         '### Use in chat',
@@ -246,7 +265,7 @@ export function editions(pages, addresses, intro) {
       body = join([
         skillIntro,
         skillHelp,
-        sizeHelp,
+        modelSizeGuide(addresses),
         ...page.workflows.map((g) =>
           join([
             '## ' + g.name + ' workflows',
@@ -285,7 +304,7 @@ export function editions(pages, addresses, intro) {
         '### Use the guide with an agent',
         askGuide.skillHelp,
         skillFacts(reference),
-        sizeHelp,
+        sizeLink,
         referenceSkill,
         askGuide.install,
         '## What’s new',
