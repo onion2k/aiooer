@@ -111,6 +111,22 @@ Take the last three tasks you did locally. For each one, write down the first th
 
 The games site is about to need something else. Its catalogue lives in a separate project. The site can be working exactly as designed and still advertise a game that needs a keyboard. [Part 4](file/c03b8f42-9e1e) takes the job across that boundary.
 
+## 6. Prepare a cloud run
+
+A cloud worker has returned a green check in twelve seconds. Your laptop still reproduces the fault. Decide whether to ask for a repair or spend the next run on the environment.
+
+```assignment
+Reconcile two checkouts
+
+Locally revision A with an untracked sample file runs four checks and fails Back with Touch. Cloud job 42 reports revision A, three checks passed and no patch. The job page now says complete. I have a separate change in my working tree.
+
+Prepare a read-only investigation for a new worker. Give the first observation that could distinguish a missing fixture from a different test command. Specify what to keep outside the worker and when a repair could begin. Do not upload files, launch a job or change any permissions.
+```
+
+Ask for the actual command and the cases it discovered. The untracked file is a lead. You still need evidence that it supplies the missing case. Check the contents and suitability of any proposed sample before sharing it.
+
+To repeat this workflow, use the [prepare-cloud-run skill](file/c03b8f42-9e36).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

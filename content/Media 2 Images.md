@@ -85,6 +85,42 @@ Four things have changed since the first generation, and they matter more than a
 
 The names will keep changing. The pattern that matters is stable: each family is a separate world.
 
+## 4. Direct an image from brief to final crop
+
+**In plain terms.** Judge the picture in the places it will actually appear. Keep a copy of the best composition before asking for a small repair. **Who should read it:** anyone commissioning an image for more than one layout.
+
+Pond is a game about guiding a little orange boat home at dusk. Its picture has two jobs. On the website it sits behind the title. In a square list of games it has to tell you which one to pick. The picture you prefer at full size may be useless in the list.
+
+### Make the choice visible
+
+```assignment
+Find a composition for Pond
+
+Design cover art for an original game called Pond. One orange paper boat floats on dark teal water at dusk. A single pale ripple curves towards a small wooden jetty. Use flat cut-paper shapes and a restrained palette. Leave the left third of a 16:9 banner quiet for a title I will add separately. No lettering.
+
+Compare two approaches, one overhead and one low over the water. Keep the subject, colours and lighting consistent. The boat must also read in a centred square crop at 96 pixels. If you can generate images, make one draft of each and inspect the two crops. Otherwise give me the two prompts and a test I can run. Stop before polishing either version.
+```
+
+A centred square cut from a 16:9 banner keeps only the middle nine sixteenths of its width. A boat pressed against the right edge will disappear. In a 1600 by 900 picture, the crop starts 350 pixels from the left and ends 350 pixels short of the right edge. Try moving the boat just to the right of centre before making it bigger.
+
+### Repair the winner
+
+Attach the chosen draft for this next step. If you're working in a text chat, take the edit instruction to the tool that made the picture.
+
+```assignment
+Keep the picture and repair one fault
+
+Use the attached Pond cover as the starting image. Keep the camera, paper texture, single orange boat, jetty and palette. A pale ripple crosses the left third where the title will sit. Move only that part of the ripple away from the title area. Keep its curve continuous. Leave the original intact.
+
+Make one edit if you can, or give me the exact instruction to use in an image editor. Compare the result with the original at banner size and in the centred square. Tell me if anything else moved. Don't add text.
+```
+
+Try the title on top in the actual layout. If the repair has made the boat harder to recognise, go back to the selected draft. You can often keep the picture by changing the title position instead.
+
+Continue with [a short shot](file/9a63f5d1-7c40#direct-a-single-shot), [a sound cue](file/c5d82e16-0f9b#make-a-sound-cue) or [a 3D prop](file/1f7a3b94-e652#check-a-generated-3d-prop).
+
+To repeat this workflow, use the [direct-image-generation skill](file/c03b8f42-9e39).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

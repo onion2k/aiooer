@@ -12,7 +12,7 @@
 import { checkPublication } from './check-publication.mjs';
 import { editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
-import { unescapeEntities } from './inline.mjs';
+import { PAGE_FILES, unescapeEntities } from './inline.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parsePart, parseIntro } from './content.mjs';
@@ -86,12 +86,16 @@ const pages = [
 ];
 // Only publish the individual skill files linked from the guide.
 const skills = new Map();
-for (const name of ['agree-the-brief', 'prove-the-check', 'resume-the-work']) {
+const skillLinks = new Map();
+for (const key of Object.values(PAGE_FILES)) {
+  if (!key.startsWith('skill-')) continue;
+  const name = key.slice('skill-'.length);
   const file = `skills/${name}/SKILL.md`;
+  skillLinks.set(key, file);
   skills.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8'));
 }
 const addresses = new Map([
-  ...Array.from(skills.keys(), (file) => ['skill-' + file.split('/')[1], file]),
+  ...skillLinks,
   ['Main', ''],
   ['Changelog', 'changelog/'],
   ['Learning', 'learning/'],

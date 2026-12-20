@@ -176,6 +176,22 @@ If it misses Clear, decide whether the behaviour was discoverable from the brief
 
 You now have a two-file job with a known failure, a cheap check and no need for live data. That's a good first task to move to [a cloud agent](file/c03b8f42-9e1d).
 
+## 6. Run a repair loop
+
+Try the exercise again with a different starting point. In a copy of the broken program in section 2, replace `let choice = 'All';` with `let choice = saved;`. Leave the check alone. You've inherited somebody else's partial repair.
+
+```assignment
+Take over a half-finished repair
+
+In this exercise folder a previous change to site.mjs appears to fix Back. Find out what it broke. Run node check.mjs before editing. Preserve the four checks, all the games and unrelated work. Only site.mjs may change.
+
+For each attempt tell me what you expect to observe, try the change and record the result. Allow two repair attempts in total. Stop sooner if you can't run the check or need a new product rule. Finish by running the original check and trying a fresh visit with a stale choice. Give me the diff and the evidence. Do not install packages or publish anything.
+```
+
+Look for a failing Clear case before the agent starts editing. If it shows you only four green checks at the end, you can't tell whether it understood what the earlier repair had cost.
+
+To repeat this workflow, use the [run-agent-loop skill](file/c03b8f42-9e35).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

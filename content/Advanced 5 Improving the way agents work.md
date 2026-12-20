@@ -126,6 +126,22 @@ Compare the response with your own decision. If the agent proposes a trial, ask 
 
 Take a recurring job of your own through [the report exercise](file/c03b8f42-9e21), or choose a [software development assignment](file/c03b8f42-9e24). Save one case where the agent needed you, one where it succeeded without you and one where it should have stopped earlier. Those three examples will give you a much better starting point for the next change than a general impression of how clever the agent seemed.
 
+## 6. Compare agent runs
+
+You can use a comparison to decide where a skill should run. Try changing the mix of work while keeping every individual result the same.
+
+```assignment
+Find the point where a review skill costs time
+
+A new skill saves 10 minutes of human review on a format mismatch and 6 minutes on a missing export. It costs 5 extra minutes on each spelling fix. Assume one mismatch and one missing export per week. Find the first whole number of spelling fixes that makes the skill cost more review time than it saves. The old process sometimes approved an incompatible release.
+
+Recommend when the skill should run. Give me a fresh case to test your rule, a reason to reject it even if it saves time and a way to compare it with current practice without changing a release.
+```
+
+Four spelling fixes cost twenty extra minutes against sixteen saved. Check whether the agent also notices that a mistaken release could outweigh the entire time saving.
+
+To repeat this workflow, use the [compare-agent-runs skill](file/c03b8f42-9e38).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

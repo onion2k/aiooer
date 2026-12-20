@@ -112,6 +112,22 @@ Stop when the journeys pass, when the evidence points outside the site or when t
 
 Try reading that as the person who will come back after lunch. If the agent reports "Fixed, all tests pass", what will you ask next? Keep that question. [Part 2](file/c03b8f42-9e1c) gives you a small broken program and a way to watch the answer emerge.
 
+## 6. Set a goal for one run
+
+Suppose a colleague wants to halve the time it takes to find a game. Before delegating the work, decide what counts as finding one. Starting the first game automatically would make a very impressive stopwatch reading.
+
+```assignment
+Make the stopwatch hard to fool
+
+Four players tried our game finder. Three picked a suitable game and finished a round. They took 20, 40 and 60 seconds to choose. The fourth gave up after 90 seconds. We want to halve the time it takes to choose.
+
+Propose a goal for one 30-minute local trial. Show how a design could improve the reported time while losing players. Specify which observations to keep, which changes are out of scope and when to stop. Separate what a browser test can establish from what needs another player trial. End with an assignment for the agent. Leave the site unchanged.
+```
+
+The median among successful players is 40 seconds. If the two slower players give up, the median falls to 20 seconds. You'd have hit the target and lost two players. Keep the completion count beside the time and decide whether you'd accept a fall in either. Four people give you a useful rehearsal for the measurement.
+
+To repeat this workflow, use the [set-agent-goals skill](file/c03b8f42-9e34).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

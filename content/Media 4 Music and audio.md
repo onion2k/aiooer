@@ -174,6 +174,24 @@ The pattern is the one part 3 found for video. Open models trail the best hosted
 
 Sound is a waveform, squashed by a codec into a few dozen frames a second. Keep those frames as continuous numbers and you can generate a whole song by removing noise, quickly, with easy editing of any section. Snap them to tokens and a language model can write the song from start to finish, slowly, with better structure and lyrics. Products are one, the other or both. Whatever made it, a generated song is a single mixed recording with no separate parts, it has no real notion of key or tempo, and it tends towards the average. The rights position is unlike any other medium: the labels sued, some have licensed, and what you may do depends on the service and the plan. Never copy a real voice without consent.
 
+## 8. Make a sound cue
+
+**In plain terms.** Listen to the sound at the pace someone will trigger it. **Who should read it:** anyone making a short effect for a game or app.
+
+In Pond the player hears a cue each time a paper boat reaches a jetty. Two boats sometimes arrive a quarter of a second apart. A lovely long splash can turn two arrivals into one.
+
+```assignment
+Make two arrivals easy to hear
+
+Design a short, soft arrival cue for a paper boat in a quiet game. Start with a tiny wooden tap and follow it with a short water sound. No music or voices. The tap should be clear over steady rain. Two arrivals 250 milliseconds apart should sound like two events.
+
+Write a sound generation prompt. If you can produce audio, make one draft, then try it once alone and twice in quick succession. If rain audio isn't available, mark that listening test as outstanding. Give me one change to try if the second tap is hard to hear.
+```
+
+Play the pair without looking at the screen and count the arrivals. Try shortening the water sound first. Making the entire cue louder would also make the first splash louder just as the second boat arrived.
+
+To repeat this workflow, use the [design-sound-cue skill](file/c03b8f42-9e3b).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

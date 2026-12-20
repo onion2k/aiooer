@@ -97,10 +97,12 @@ export function editions(pages, addresses, intro) {
   const references = pages.filter((p) => p.directory || p.changelog);
   const lessons = (p) => pages.filter((q) => q.lesson?.moduleSlug === p.module.slug);
   function resolve(md) {
-    return md.replace(/\]\(file\/([0-9a-f-]+)\)/g, (_, id) => {
+    return md.replace(/\]\(file\/([0-9a-f-]+)(#[a-z0-9-]+)?\)/g, (_, id, fragment = '') => {
       const url = addresses.get(PAGE_FILES[id]);
       if (url === undefined) throw new Error('Unpublished link ' + id);
-      return '](' + site + url + ')';
+      if (fragment && !pages.find((p) => p.url === url)?.lesson?.sections.some((s) => '#' + s.id === fragment))
+        throw new Error('Unknown lesson section ' + url + fragment);
+      return '](' + site + url + fragment + ')';
     });
   }
   for (const page of pages) {

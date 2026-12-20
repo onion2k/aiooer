@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { pageMap, startSite } from './harness.mjs';
 import { site as origin } from '../src/editions.mjs';
+import { PAGE_FILES } from '../src/inline.mjs';
 const preview = await startSite();
 let sections = 0;
 try {
@@ -79,7 +80,24 @@ try {
     await page.waitForSelector(':target');
     const destination = page.locator(':target');
     assert.ok(await destination.evaluate((el) => el.getBoundingClientRect().top < innerHeight));
-    assert.equal(await destination.locator('..').locator('a[href$="/SKILL.md"]').count(), 3);
+    const workflows = await destination.locator('..').evaluate((section) =>
+      [...section.querySelectorAll('a[href$="/SKILL.md"]')].map((link) => ({
+        name: link.href.split('/').at(-2),
+        skill: link.href,
+        lesson: link.closest('tr').querySelector('a').href,
+      })),
+    );
+    const expected = Object.values(PAGE_FILES).filter((key) => key.startsWith('skill-'));
+    assert.deepEqual(workflows.map((w) => 'skill-' + w.name).sort(), expected.sort());
+    for (const { lesson, skill } of workflows) {
+      await page.goto(lesson);
+      const scope = new URL(lesson).hash ? page.locator('section:has(> h2:target)') : page.locator('main');
+      assert.ok(await scope.locator('.assignment').count(), lesson);
+      assert.ok(
+        await scope.locator('a').evaluateAll((links, href) => links.some((a) => a.href === href), skill),
+        lesson,
+      );
+    }
   }
   assert.deepEqual(errors, []);
   console.log('Checked', pages.size, 'pages and', sections, 'section copies.');

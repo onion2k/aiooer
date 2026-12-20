@@ -203,6 +203,22 @@ Ask an agent to trace the field read-only and propose a change that would break 
 
 Keep the version table and one mixed-version test. In [part 5](file/c03b8f42-9e1f) you'll decide whether to turn any of this into a skill and how to tell whether that skill helps the next agent.
 
+## 7. Coordinate a change across repositories
+
+Try a reversal of the usual task. Both changes are already written. Someone now has to decide whether either can go out alone.
+
+```assignment
+Plan a release with an older reader
+
+The catalogue C1 emits name and touch. C2 adds an optional Boolean touchReplay. Kiosk K1 rejects unknown fields. K2 accepts them. Site S1 ignores unknown fields. Site S2 with its new switch on shows only records with touchReplay equal to true. With the switch off it behaves like S1. C1 is still served from some caches.
+
+Draft one assignment per repository for catalogue, kiosk and site. Name an integration owner by role. Predict which combinations fail, give the order you would try and explain what to do if the kiosk must revert to K1 after C2 is live. Distinguish predictions from checks actually run. Make no changes.
+```
+
+K2 needs to reach the kiosks before C2 reaches them. Turning off the website switch can't rescue K1 from an unfamiliar field. If K1 has to come back, arrange a compatible feed for it first and check which copies are still cached.
+
+To repeat this workflow, use the [coordinate-repos skill](file/c03b8f42-9e37).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

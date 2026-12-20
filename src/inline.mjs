@@ -28,6 +28,15 @@ export const PAGE_FILES = {
   'c03b8f42-9e31': 'skill-agree-the-brief',
   'c03b8f42-9e32': 'skill-prove-the-check',
   'c03b8f42-9e33': 'skill-resume-the-work',
+  'c03b8f42-9e34': 'skill-set-agent-goals',
+  'c03b8f42-9e35': 'skill-run-agent-loop',
+  'c03b8f42-9e36': 'skill-prepare-cloud-run',
+  'c03b8f42-9e37': 'skill-coordinate-repos',
+  'c03b8f42-9e38': 'skill-compare-agent-runs',
+  'c03b8f42-9e39': 'skill-direct-image-generation',
+  'c03b8f42-9e3a': 'skill-direct-video-shot',
+  'c03b8f42-9e3b': 'skill-design-sound-cue',
+  'c03b8f42-9e3c': 'skill-review-3d-prop',
   '0a139f54-ef01': 'Main',
   '590c1ae1-8bf3': 'Part1',
   '5086e893-fa85': 'Part2',
@@ -97,13 +106,13 @@ function typeset(text, state) {
 }
 
 export function linkTarget(href) {
-  const m = /^file\/([0-9a-f-]+)$/.exec(href);
+  const m = /^file\/([0-9a-f-]+)(#[a-z0-9-]+)?$/.exec(href);
   if (m) {
     const page = PAGE_FILES[m[1]];
     if (!page) throw new Error('Unknown internal link ' + href);
     // The build turns this into a relative address, since only it knows where
     // the page linking and the page linked to are served from.
-    return { href: `page:${page}`, external: false };
+    return { href: `page:${page}${m[2] ?? ''}`, external: false };
   }
   if (/^https?:\/\//.test(href)) return { href, external: true };
   throw new Error('Unexpected link ' + href);

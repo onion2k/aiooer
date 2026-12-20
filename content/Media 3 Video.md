@@ -160,6 +160,24 @@ What this suits today: short social and advertising pieces, b-roll, establishing
 
 A video model is part 1's machine with time added: the whole clip starts as noise and is cleaned up together, so its frames agree. That costs memory and compute in proportion to the square of the clip's length, so a clip is a few seconds. The model makes shots, and a person makes sequences. Start each shot from a still, because a still fixes composition and carries consistency, and let the prompt describe only the motion: one action, one camera move. Expect physics, things that leave the frame, and faces over time to go wrong, and review for them. Assemble, title and grade in ordinary editing tools.
 
+## 8. Direct a single shot
+
+**In plain terms.** Decide where the subject should end up. Watch the distance between it and a fixed point in the scene. **Who should read it:** anyone turning a still into a short clip.
+
+Use your own starting picture or the [Pond cover](file/4b1e90c7-3d28#direct-an-image-from-brief-to-final-crop). Before asking anything to move, point to the place where the boat should finish. If the jetty is outside the frame you'll need to settle the framing first.
+
+```assignment
+Bring the paper boat alongside
+
+Plan a four-second 16:9 shot for Pond. In the supplied still one orange paper boat is a short distance from a wooden jetty on teal water. Hold the camera still. Let the boat drift towards the jetty, slow down and stop just short of it. Leave half a second of stillness at the end for a cut. Keep the boat's folds, scale and colour consistent.
+
+Give me the shot prompt and a timeline. If a starting image and a video tool are available, make one draft and check the approach and stopping point. Otherwise stop at the plan. Keep the shot silent.
+```
+
+Watch the gap between the boat and the jetty. If the jetty moves towards the boat too, compare it with a fixed corner of the frame. The camera may have moved. If the gap closes because the bow grows longer, look at the folds. Those are two different reasons to reject a convincing arrival.
+
+To repeat this workflow, use the [direct-video-shot skill](file/c03b8f42-9e3a).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

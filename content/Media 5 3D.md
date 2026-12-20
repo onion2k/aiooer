@@ -162,6 +162,24 @@ Everything above makes single objects. Generating a whole navigable scene is a s
 
 3D has little training data, no agreed representation, and sides nobody showed the model. The field first borrowed image models, as a critic and then as a source of several views to rebuild from. The best current systems run part 1's machine directly on a compressed 3D form, one model for the shape and another to paint it with proper materials, working from an input picture. So start from a good picture: one object, flat lighting, three-quarter view, or better, several views. What comes out looks right and is built wrong: a fused skin of too many disorderly triangles with a fragmented texture map. That is fine for static props and needs a modeller's time for anything that moves, is edited or must be accurate. A generated object is not a scan.
 
+## 8. Check a generated 3D prop
+
+**In plain terms.** Try the object in motion in the scene where it will be used. **Who should read it:** anyone taking a generated object into a game or animation.
+
+Take the orange boat from the [Pond image exercise](file/4b1e90c7-3d28#direct-an-image-from-brief-to-final-crop). You're going to steer it round a bend. The picture tells you what one side looks like. What does the player see as it turns?
+
+```assignment
+Prepare a boat that can turn
+
+Write a generation brief and an import test for a low-poly orange paper boat 20 centimetres long. It needs to turn around its centre at the waterline. A player sees it from above and from either side. Keep the folded silhouette clear at small sizes. The water, shadow and jetty belong to the scene.
+
+Describe the reference views to supply, the geometry that matters and what to inspect during a full turn. If you have a model file and a suitable viewer, check the available views and report what you actually observed. Otherwise give me a test plan and tell me what the picture alone cannot establish.
+```
+
+Rotate the object in place. If the boat describes a circle instead of turning on the spot, check the pivot before generating another boat. If the far side disappears halfway round, inspect the faces from that direction. Adding detail to the texture won't fill a hole.
+
+To repeat this workflow, use the [review-3d-prop skill](file/c03b8f42-9e3c).
+
 ## Say it two ways
 
 | Idea | Technical version | Non-technical version |

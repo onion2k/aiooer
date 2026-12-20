@@ -72,9 +72,34 @@ For a worked example of the whole process, see [the showcase from first conversa
 
 ## 7. Try a guided workflow
 
-Ready to leave an agent working on its own? Start with [setting goals](file/c03b8f42-9e1b), then [run a local loop](file/c03b8f42-9e1c), [move it to the cloud](file/c03b8f42-9e1d), [work across repositories](file/c03b8f42-9e1e) and [compare the results](file/c03b8f42-9e1f).
+Choose a workflow to jump to a worked exercise and copy its assignment. To reuse the method on your own work, open the skill file, read it and save it as `SKILL.md` inside a folder named after the skill in your agent's skills directory. You can also paste the instructions into chat. [How skills work](file/8d27b5e4-c019) explains what an agent loads.
 
-For practice in chat, try the report assignment with sample records. Pick the point where you need help. Each workflow has a prompt to copy and a reusable skill.
+### Advanced agent workflows
+
+Start with [setting goals](file/c03b8f42-9e1b) for the full course. For a particular job, go straight to the exercise.
+
+| Workflow | Skill file |
+| --- | --- |
+| [Set a goal for one run](file/c03b8f42-9e1b#set-a-goal-for-one-run) | [set-agent-goals](file/c03b8f42-9e34) |
+| [Run a repair loop](file/c03b8f42-9e1c#run-a-repair-loop) | [run-agent-loop](file/c03b8f42-9e35) |
+| [Prepare a cloud run](file/c03b8f42-9e1d#prepare-a-cloud-run) | [prepare-cloud-run](file/c03b8f42-9e36) |
+| [Coordinate a change across repositories](file/c03b8f42-9e1e#coordinate-a-change-across-repositories) | [coordinate-repos](file/c03b8f42-9e37) |
+| [Compare agent runs](file/c03b8f42-9e1f#compare-agent-runs) | [compare-agent-runs](file/c03b8f42-9e38) |
+
+### Image, video, audio and 3D workflows
+
+Use one paper boat to try four kinds of generation. A text assistant can prepare the prompts and checks. To judge the result, take them to a tool that can make or inspect the asset.
+
+| Workflow | Skill file |
+| --- | --- |
+| [Direct an image from brief to final crop](file/4b1e90c7-3d28#direct-an-image-from-brief-to-final-crop) | [direct-image-generation](file/c03b8f42-9e39) |
+| [Direct a single shot](file/9a63f5d1-7c40#direct-a-single-shot) | [direct-video-shot](file/c03b8f42-9e3a) |
+| [Make a sound cue](file/c5d82e16-0f9b#make-a-sound-cue) | [design-sound-cue](file/c03b8f42-9e3b) |
+| [Check a generated 3D prop](file/1f7a3b94-e652#check-a-generated-3d-prop) | [review-3d-prop](file/c03b8f42-9e3c) |
+
+### Everyday workflows
+
+Try the weekly report in chat or bring a job of your own.
 
 | Where you are | Workflow | Skill file |
 | --- | --- | --- |
