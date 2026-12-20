@@ -10,6 +10,7 @@
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
 import { searchIndex } from './search.mjs';
+import { skillGuide } from './skills.mjs';
 import { checkPublication } from './check-publication.mjs';
 import { editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
@@ -118,6 +119,7 @@ for (const key of Object.values(PAGE_FILES)) {
   skillLinks.set(key, file);
   skills.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8'));
 }
+for (const w of workflowItems) w.guide = skillGuide(w, skills.get(skillLinks.get('skill-' + w.skill)));
 const addresses = new Map([
   ...workflowItems.map((w) => [w.page, w.path]),
   ...skillLinks,

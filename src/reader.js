@@ -291,6 +291,7 @@
   var sections = Array.from(document.querySelectorAll('.sec-title'));
   var edition;
   async function copyText(button) {
+    if (button.dataset.copy === 'skill') return button.closest('.skill-panel').querySelector('.skill-text').textContent;
     if (button.dataset.copy === 'citation') return citation;
     if (!edition) {
       var response = await fetch('index.md');
@@ -309,7 +310,7 @@
   }
   if (navigator.clipboard?.writeText) {
     document.querySelectorAll('[data-copy]').forEach(function (button) {
-      var container = button.closest('.copy-section,.exports');
+      var container = button.closest('.copy-section,.exports,.skill-copy');
       container.hidden = false;
       button.hidden = false;
       var status = container.querySelector('[role=status]');

@@ -697,6 +697,19 @@ html:has(.site-search[open]){overflow:hidden}
 .workflow-step .split-body{min-width:0}
 .workflow-step .quick-links a{overflow-wrap:anywhere}
 @container page (width < 28em){.workflow-step .assignment-body{padding:0.55em}}
+.skill-panel h3{font:800 1.35em/1.2 var(--font-display);margin:1.5em 0 0.55em}
+.skill-panel h3:first-child{margin-top:0}
+.skill-panel .label{margin-bottom:0.35em}
+.skill-panel summary,.skill-paths a{font-weight:700;color:var(--link);min-height:48px;padding-block:0.4em;cursor:pointer}
+.skill-panel summary:hover{text-decoration:underline}
+.skill-text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunk);padding:0.8em}
+.skill-copy button[hidden]{display:none}
+.skill-paths{list-style:none;margin:1em 0;padding:0}
+.skill-paths li{padding:0.85em 0.9em;border:var(--bw) solid var(--edge);background:var(--surface)}
+.skill-paths li + li{margin-top:0.7em}
+.skill-paths p{margin:0.4em 0}
+.skill-paths a{display:inline-block}
+.skill-paths .icon{width:0.9em;height:0.9em}
 .workflow-actions{margin-top:auto}
 .workflow .assignment{margin:1em 0 0}
 .workflow .assignment-body{padding:0.75em}

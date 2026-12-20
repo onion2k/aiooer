@@ -47,7 +47,16 @@ export function searchIndex(pages, intro) {
         'Workflow',
         workflow.title,
         workflow.category + ' · Skill ' + workflow.skill,
-        [workflow.about, workflow.prepare, ...workflow.exercise.map(block), ...workflow.check.map(block)].join(' '),
+        [
+          workflow.about,
+          workflow.guide.description,
+          workflow.guide.inputs,
+          workflow.guide.result,
+          workflow.guide.example,
+          workflow.prepare,
+          ...workflow.exercise.map(block),
+          ...workflow.check.map(block),
+        ].join(' '),
       );
     } else {
       add(page.module ? 'Module' : 'Page', page.name, '', page.description);

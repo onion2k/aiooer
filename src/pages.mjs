@@ -4,6 +4,7 @@ import { slugify } from './content.mjs';
 // markup starts at. The build fills the holes and writes the file.
 
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
+import { chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
 import { header, lessonNav, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
@@ -345,6 +346,31 @@ export function skillsFile(groups, intro) {
   );
 }
 
+function skillPanel(w) {
+  const g = w.guide;
+  const tools = g.tools
+    .map(
+      (tool) => `<li><strong>${tool.label}</strong>
+    <p><code class="is-long">${tool.path}</code></p>
+    <p>Start your request with <code class="is-long">${tool.invoke}</code>.</p>
+    <a href="${tool.docs}">${tool.label} skill guide ${ICONS.external}</a></li>`,
+    )
+    .join('');
+  return `<div class="skill-panel">
+    <h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>
+    <p><strong>What to supply</strong> — ${esc(g.inputs)}</p>
+    <p><strong>What to expect</strong> — ${esc(g.result)}</p>
+    <p class="label">Example request</p><p>“${esc(g.example)}”</p>
+    <details><summary>Read the skill instructions</summary><div class="skill-text">${esc(g.instructions)}</div></details>
+    <h3>Use in chat</h3><p>${chatHelp}</p>
+    <div class="skill-copy"><button type="button" class="btn-line" data-copy="skill" hidden>Copy skill instructions</button> <span role="status"></span></div>
+    <h3>Install in a project</h3><p>${installIntro}</p>
+    <div class="quick-links"><a href="page:skill-${w.skill}" download="SKILL.md">Download SKILL.md ${ICONS.arrowDown}</a></div>
+    <ul class="skill-paths" role="list">${tools}</ul>
+    <h3>Check the installation</h3><p>${installCheck}</p>
+    <div class="quick-links"><a href="page:${w.key}#${w.id}">Read the lesson</a><a href="page:Skills#${w.id}">All workflows</a></div></div>`;
+}
+
 export function workflowFile(w, intro) {
   const course = intro.courseTitle;
   const step = (title, id, content) =>
@@ -358,12 +384,12 @@ export function workflowFile(w, intro) {
     ${pageCrumbs(w.title, w.page, true)}
     <p class="label">${w.category} workflow</p><h1 class="title">${esc(w.title)}</h1>
     <p class="lesson-summary">${esc(w.about)}</p>
-    <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a></div>
+    <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a><a href="#repeat">How to use the skill</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a></div>
     ${tools('workflow')}</div></div>
     ${step('Before you start', 'prepare', `<p>${esc(w.prepare)}</p>${setup}`)}
     ${step(w.briefs.length > 1 ? 'Try the briefs in order' : 'Try the brief', 'brief', `<p>Copy the brief into your assistant. ${w.briefs.length > 1 ? 'Choose a draft before you use the second brief.' : 'For your own task, replace the example details first.'}</p>${renderBlocks(w.exercise, { headingId: 'brief', openBrief: true })}`)}
     ${step('Check the result', 'check', renderBlocks(w.check, { headingId: 'check' }))}
-    ${step('Use it again', 'repeat', `<p>${skillHelp}</p><div class="quick-links"><a href="page:skill-${w.skill}" download="SKILL.md">Download ${w.skill} skill</a><a href="page:${w.key}#${w.id}">Read the lesson</a><a href="page:Skills#${w.id}">All workflows</a></div>`)}
+    ${step('Use the skill', 'repeat', skillPanel(w))}
     </main>`;
   return pageFile({
     title: `${w.title} · Skills + Workflows · ${course}`,

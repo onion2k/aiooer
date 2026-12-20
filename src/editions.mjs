@@ -1,5 +1,6 @@
 // Publish the same parsed blocks as the reader, keeping Markdown formatting
 // on ordinary prose and replacing interactive figures with text.
+import { chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
@@ -167,8 +168,31 @@ export function editions(pages, addresses, intro) {
         ...w.exercise.map(block),
         '## Check the result',
         ...w.check.map(block),
-        '## Use it again',
-        skillHelp,
+        '## Use the skill',
+        '### ' + w.guide.title,
+        w.guide.description,
+        '**What to supply** — ' + w.guide.inputs,
+        '**What to expect** — ' + w.guide.result,
+        '**Example request** — ' + w.guide.example,
+        '### Use in chat',
+        chatHelp,
+        '[Read the skill instructions](' + site + addresses.get('skill-' + w.skill) + ')',
+        '### Install in a project',
+        installIntro,
+        ...w.guide.tools.map(
+          (t) =>
+            '[' +
+            t.label +
+            '](' +
+            t.docs +
+            ') — Save as `' +
+            t.path +
+            '` and start your request with `' +
+            t.invoke +
+            '`.',
+        ),
+        '### Check the installation',
+        installCheck,
         '[Get skill](' +
           site +
           addresses.get('skill-' + w.skill) +

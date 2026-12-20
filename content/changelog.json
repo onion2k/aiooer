@@ -4,6 +4,11 @@
     "changes": [
       {
         "page": "Skills",
+        "title": "Try a skill in chat or install it",
+        "text": "Preview the instructions, copy them into chat or follow the project setup for Codex and Claude Code. Each workflow includes a request to try."
+      },
+      {
+        "page": "Skills",
         "title": "A page for each workflow",
         "text": "Open a workflow to see what you need, copy the brief and check the result. Share the page or download its skill to use again."
       },

@@ -33,7 +33,7 @@ try {
         if (!ok) throw Error(canonical + ' ' + msg);
       };
       const copy = async (button) => {
-        const status = button.closest('.exports,.copy-section,.assignment').querySelector('[role=status]');
+        const status = button.closest('.exports,.copy-section,.assignment,.skill-copy').querySelector('[role=status]');
         window.copied = '';
         button.click();
         for (let n = 0; n < 100 && !status.textContent; n++) await new Promise((resolve) => setTimeout(resolve, 5));
@@ -63,6 +63,28 @@ try {
         const response = await fetch(link.href);
         const name = link.href.split('/').at(-2);
         check(response.ok && (await response.text()).startsWith('---\nname: ' + name + '\n'), link.href);
+      }
+      if (document.querySelector('.workflow-page')) {
+        const panel = document.querySelector('.skill-panel');
+        const download = panel.querySelector('a[download="SKILL.md"]');
+        const skill = download.href.split('/').at(-2);
+        const source = await (await fetch(download.href)).text();
+        const body = source.split('\n---\n')[1].trim();
+        check((await copy(panel.querySelector('[data-copy="skill"]'))) === body, 'Wrong skill instructions');
+        panel.querySelector('details').open = true;
+        check(panel.querySelector('.skill-text').textContent === body, 'Wrong preview');
+        for (const [folder, prefix] of [
+          ['.agents', '$'],
+          ['.claude', '/'],
+        ]) {
+          const path = folder + '/skills/' + skill + '/SKILL.md';
+          check(panel.textContent.includes(path) && md.includes(path), 'Missing ' + path);
+          check(
+            panel.textContent.includes(prefix + skill) && md.includes('`' + prefix + skill + '`'),
+            'Wrong invocation',
+          );
+        }
+        check(document.documentElement.scrollWidth <= innerWidth, 'Skill overflow');
       }
       const buttons = document.querySelectorAll('[data-copy="section"]');
       for (const button of buttons) {
