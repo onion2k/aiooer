@@ -382,7 +382,7 @@
         group.hidden = !count;
       });
       workflowSearch.querySelector('[role=status]').textContent = total
-        ? total + (total === 1 ? ' workflow' : ' workflows')
+        ? total + (total === 1 ? ' result' : ' results')
         : 'No matches. Try another word or category.';
     }
     workflowSearch.hidden = false;
@@ -585,7 +585,7 @@
       try {
         const response = await fetch(new URL('search.json', root));
         if (!response.ok) throw Error('Search unavailable');
-        const groups = { Workflow: 'Workflows', Model: 'Models', Resource: 'Resources' };
+        const groups = { Workflow: 'Workflows', Skill: 'Workflows', Model: 'Models', Resource: 'Resources' };
         entries = (await response.json()).map((entry) => ({
           ...entry,
           group: groups[entry.type] || 'Guide',
@@ -622,6 +622,10 @@
       // A same-page fragment keeps the current directory filters in place.
       if (link.pathname !== location.pathname || !link.hash) return;
       const target = document.getElementById(link.hash.slice(1));
+      if (target?.hidden && target.matches('.workflow')) {
+        query.value = '';
+        workflowSearch.querySelector('button').click();
+      }
       if (target?.hidden && target.matches('.model-row')) {
         filterForm.reset();
         sift();

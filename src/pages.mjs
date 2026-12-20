@@ -342,11 +342,16 @@ export function guideFile(intro) {
 }
 
 export function skillsFile(groups, intro) {
-  const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
+  const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a skill or workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
+  const reference = `<div class="workflow" id="${askGuide.skill}">
+    <h3><a href="page:Main#${askGuide.id}">${askGuide.skillTitle}</a></h3>
+    <p>${esc(askGuide.skillHelp)}</p>
+    <div class="workflow-actions"><a href="page:skill-${askGuide.skill}">Read SKILL.md</a><a href="page:skill-${askGuide.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${askGuide.skill}</span></a></div>
+    <details class="skill-setup"><summary>How to use this skill</summary><p>${esc(askGuide.install)}</p><div class="quick-links"><a href="page:Main#${askGuide.id}">Try the example prompt</a></div></details></div>`;
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p><div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}</div></div></section>`,
+        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p><div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? reference : ''}</div></div></section>`,
     )
     .join('');
   return collection(

@@ -1,5 +1,5 @@
 import { slugify } from './content.mjs';
-import { site } from './editions.mjs';
+import { site, askGuide } from './editions.mjs';
 import { esc } from './inline.mjs';
 
 export function discovery(pages) {
@@ -17,7 +17,12 @@ export function discovery(pages) {
 const listItems = (items) =>
   items.map(({ name, url }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }));
 function entries(p, intro) {
-  if (p.workflows) return p.workflows.flatMap((g) => g.items.map((w) => ({ name: w.title, url: site + w.path })));
+  if (p.workflows)
+    return p.workflows.flatMap((g) => {
+      const items = g.items.map((w) => ({ name: w.title, url: site + w.path }));
+      if (g.name === 'Everyday') items.push({ name: askGuide.skillTitle, url: site + p.url + '#' + askGuide.skill });
+      return items;
+    });
   if (p.guide) return intro.modules.map((m) => ({ name: m.name, url: site + m.url }));
   if (p.routes)
     return intro.sections['Suggested routes'].blocks

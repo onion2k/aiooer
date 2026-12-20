@@ -55,6 +55,15 @@ try {
     await page.goto(preview.url(pages.get('Skills')));
     await page.locator('#workflow-query').fill('unmatched-xyzzy');
     await opener.click();
+    await scope.selectOption('Workflows');
+    await input.fill('consult the AI field guide');
+    await first.click();
+    const skill = page.locator('#consult-ai-field-guide:target');
+    await skill.waitFor();
+    const [download] = await Promise.all([page.waitForEvent('download'), skill.locator('a[download]').click()]);
+    assert.equal(download.suggestedFilename(), 'SKILL.md');
+    assert.equal(await download.failure(), null);
+    await opener.click();
     await input.fill('final crop');
     await scope.selectOption('Workflows');
     await first.click();

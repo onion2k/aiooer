@@ -9,6 +9,7 @@ import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
 
 export const site = 'https://ai.ooer.com/';
 export const askGuide = {
+  skillTitle: 'Consult the AI field guide',
   skill: 'consult-ai-field-guide',
   skillHelp:
     'For regular use, give your agent the reference skill. It finds relevant passages, cites the guide and explains how the advice applies to your task.',
@@ -240,6 +241,14 @@ export function editions(pages, addresses, intro) {
                 ...w.briefs.map(block),
               ]),
             ),
+            g.name === 'Everyday' &&
+              join([
+                '### ' + askGuide.skillTitle,
+                askGuide.skillHelp,
+                referenceSkill,
+                askGuide.install,
+                '[Example prompt](' + site + '#' + askGuide.id + ')',
+              ]),
           ]),
         ),
       ]);

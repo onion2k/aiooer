@@ -115,7 +115,7 @@ try {
     await page.locator('.header-actions').getByRole('link', { name: 'Skills + Workflows' }).click();
     assert.equal(page.url(), preview.url(pages.get('Skills')));
     assert.equal(await page.locator('.workflow-section h2').first().innerText(), 'Everyday workflows');
-    const workflows = await page.locator('.workflow').evaluateAll((items) =>
+    const workflows = await page.locator('.workflow:has(.assignment)').evaluateAll((items) =>
       items.map((item) => ({
         detail: item.querySelector('h3 a').href,
         title: item.querySelector('h3 a').textContent,
@@ -126,6 +126,17 @@ try {
     );
     const expected = Object.values(PAGE_FILES).filter((key) => key.startsWith('skill-'));
     assert.deepEqual([...new Set(workflows.map((w) => 'skill-' + w.skill.split('/').at(-2)))].sort(), expected.sort());
+    const reference = page.locator('#consult-ai-field-guide');
+    await page.getByRole('button', { name: 'Everyday', exact: true }).click();
+    await page.locator('#workflow-query').fill('field guide reference');
+    assert.equal(await page.locator('.workflow:visible').count(), 1);
+    await reference.locator('summary').click();
+    assert.equal(
+      await reference.locator('a[download]').evaluate((a) => a.href),
+      preview.url('skills/consult-ai-field-guide/SKILL.md'),
+    );
+    assert.equal(await reference.locator('h3 a').evaluate((a) => a.href), preview.url('#ask-the-guide'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole('button', { name: 'Creative', exact: true }).click();
     await page.locator('#workflow-query').fill('final crop');
     assert.equal(await page.locator('.workflow:visible').count(), 1);
@@ -133,7 +144,7 @@ try {
     assert.equal(await page.locator('.workflow:visible').count(), 0);
     await page.locator('#workflow-query').fill('');
     await page.getByRole('button', { name: 'All', exact: true }).click();
-    assert.equal(await page.locator('.workflow:visible').count(), workflows.length);
+    assert.equal(await page.locator('.workflow:visible').count(), workflows.length + 1);
     for (const { lesson, id, detail, skill, title } of workflows) {
       await page.goto(detail);
       assert.equal(await page.locator('h1').textContent(), title);

@@ -69,6 +69,8 @@ export function searchIndex(pages, intro) {
         [askGuide.intro, askGuide.prompt, askGuide.offline, askGuide.skillHelp, askGuide.install].join(' '),
         askGuide.id,
       );
+    if (page.workflows)
+      add('Skill', askGuide.skillTitle, page.name, [askGuide.skillHelp, askGuide.install].join(' '), askGuide.skill);
     if (page.routes) {
       const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
       for (const [who, route] of table.rows) {
