@@ -14,7 +14,7 @@ That change needs confidence about where AI can be trusted, where it cannot, and
 
 ## The modules
 
-The guide is in eight modules, in three steps: use it well, see how it works, then explore further. An optional primer comes before them, for readers who are new to AI. Each numbers its own parts from 1, and a reference to "part 3" inside a part means part 3 of the same module.
+The guide groups nine modules into four areas. Start with the optional primer if you are new to AI. Each module numbers its own parts from 1, and a reference to "part 3" inside a part means part 3 of the same module.
 
 ### Intro to AI (optional)
 
@@ -96,6 +96,17 @@ This module takes the practice from one person to a team and an organisation. Pa
 
 This module is what happens behind the scenes. Part 1 follows a prompt through the machine. Part 2 explains how a model comes by its abilities and its habits. Part 3 covers what it costs to run and how it fails, and ends with the module's two reference sections. None of it is needed to use the tools well. Every technical idea is included because it explains a behaviour you have seen or a decision you will make. The whole module is about two hours of reading.
 
+### Other AI models
+
+| Part | After it you can | Time |
+| --- | --- | --- |
+| [Part 1: Small models](file/e4b7a1d3-5c92) | Explain how quantising, distilling and pruning make a model small, what each costs, and what a very small model is good for | 30 min |
+| [Part 2: World models](file/96c3f08a-d417) | Say what a world model predicts, how it differs from a video model, and what it is for | 25 min |
+| [Part 3: Diffusion language models](file/2d5e8b61-a3f0) | Explain how a language model can write a whole passage at once and refine it, and what that trades against writing word by word | 25 min |
+| [Part 4: System one models](file/b18f4c27-6e9a) | Tell when a decision needs a typed answer with a probability, and not generated text | 30 min |
+
+This module will grow. Each part stands alone, and each names products and figures that date quickly. It covers kinds of model that the other modules do not: small models such as the Smol, Phi and Needle families, world models such as NVIDIA's Cosmos, DeepMind's Genie and World Labs' work, language models built on diffusion, and models such as Jev that return a decision and no text. Part 4 describes a product announced days before it was written, from its maker's own figures, and says so. The whole module is about two hours of reading.
+
 ### Running AI locally
 
 | Part | After it you can | Time |
@@ -122,17 +133,6 @@ This module is hands-on, and it dates faster than the others. It covers the hard
 
 This module covers models that generate images, video, music and 3D objects. Part 1 explains the machine they share, and the second design that competes with it. Parts 2 to 5 take each medium in turn. Part 6 covers how models are adapted with fine-tunes, LoRAs, control inputs and style transfer, where to run them, and the questions of rights and provenance. Part 7 covers how to prompt them. You can read this module without the first. The whole module is about four hours of reading.
 
-### Other AI models
-
-| Part | After it you can | Time |
-| --- | --- | --- |
-| [Part 1: Small models](file/e4b7a1d3-5c92) | Explain how quantising, distilling and pruning make a model small, what each costs, and what a very small model is good for | 30 min |
-| [Part 2: World models](file/96c3f08a-d417) | Say what a world model predicts, how it differs from a video model, and what it is for | 25 min |
-| [Part 3: Diffusion language models](file/2d5e8b61-a3f0) | Explain how a language model can write a whole passage at once and refine it, and what that trades against writing word by word | 25 min |
-| [Part 4: System one models](file/b18f4c27-6e9a) | Tell when a decision needs a typed answer with a probability, and not generated text | 30 min |
-
-This module will grow. Each part stands alone, and each names products and figures that date quickly. It covers kinds of model that the other modules do not: small models such as the Smol, Phi and Needle families, world models such as NVIDIA's Cosmos, DeepMind's Genie and World Labs' work, language models built on diffusion, and models such as Jev that return a decision and no text. Part 4 describes a product announced days before it was written, from its maker's own figures, and says so. The whole module is about two hours of reading.
-
 ## How each part is laid out
 
 - **In plain terms** opens each numbered section. It is a short non-technical summary, followed by a note on which parts of the section a non-technical reader needs and which they can skip.
@@ -147,7 +147,7 @@ Five modules include two reference sections for use on their own: the explanatio
 
 ## Suggested routes
 
-Each module numbers its own parts, so every route names its modules. If you are new to AI, read the optional intro to AI module first, whichever route you take.
+Each module numbers its own parts, so every route names its modules. If you are new to AI, read the [optional intro to AI module](file/a7f20c15-9d3e) first, whichever route you take.
 
 | Reader | Route |
 | --- | --- |
@@ -157,10 +157,10 @@ Each module numbers its own parts, so every route names its modules. If you are 
 | Product or delivery lead | Start with [the conversation](file/c03b8f42-9e12) and Working with AI parts 3 and 6. Read Practical AI parts 1 and 2, then AI in the organisation part 1 and part 2 sections 1, 2 and 7 |
 | Non-technical leader | Read the three assignments in [the checklist](file/c03b8f42-9e1a), the "In plain terms" openers in Practical AI and AI in the organisation part 1 section 1, part 2 sections 1 to 3 and part 3 sections 5 and 6 |
 | One hour only | Read [the checklist](file/c03b8f42-9e1a), Working with AI parts 2 and 5 and the worked example in part 9. Try one assignment on a small job of your own |
-| Engineer building an AI feature | Practical AI parts 3 to 9 in order, with language models part 3 section 7 for why the failures happen. Take the checklist in part 9 section 3 to every design review |
-| Anyone who wants a model on their own machine | Language models part 3, then running AI locally parts 1 to 3. Add part 4 before letting an agent near your files |
-| Designer, marketer or producer making media | Generative media part 7 in full, then the part for your medium from parts 2 to 5, then part 6 sections 4, 7, 9 and 10, with the "In plain terms" openers of part 1 |
-| Engineer building a media pipeline | Generative media parts 1 to 7 in order, with the deep dives |
+| Engineer building an AI feature | [Practical AI part 3](file/f3a91c20-6d4e) through part 9 in order, with language models part 3 section 7 for why the failures happen. Take the checklist in part 9 section 3 to every design review |
+| Anyone who wants a model on their own machine | [Language models part 3](file/48a4ae01-75ae), then [running AI locally](file/a1c4e7f2-5b38) parts 1 to 3. Add part 4 before letting an agent near your files |
+| Designer, marketer or producer making media | [Generative media part 7](file/e08a7d54-9b32) in full, then the part for your medium from parts 2 to 5, then part 6 sections 4, 7, 9 and 10, with the "In plain terms" openers of part 1 |
+| Engineer building a media pipeline | [Generative media](file/7c41d2a9-1e05) parts 1 to 7 in order, with the deep dives |
 
 ## Four ideas that run through everything
 

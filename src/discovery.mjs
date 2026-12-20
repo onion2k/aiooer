@@ -1,3 +1,4 @@
+import { slugify } from './content.mjs';
 import { site } from './editions.mjs';
 import { esc } from './inline.mjs';
 
@@ -15,7 +16,14 @@ export function discovery(pages) {
 
 const listItems = (items) =>
   items.map(({ name, url }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }));
-function entries(p) {
+function entries(p, intro) {
+  if (p.workflows)
+    return p.workflows.flatMap((g) => g.items.map((w) => ({ name: w.title, url: site + p.url + '#' + w.id })));
+  if (p.guide) return intro.modules.map((m) => ({ name: m.name, url: site + m.url }));
+  if (p.routes)
+    return intro.sections['Suggested routes'].blocks
+      .find((b) => b.type === 'table')
+      .rows.map((r) => ({ name: r[0].text, url: site + p.url + '#' + slugify(r[0].text) }));
   if (p.changelog) return p.changelog.map(({ date }) => ({ name: date, url: site + p.url + '#changes-' + date }));
   if (p.module) return p.module.parts.filter((x) => x.written).map((x) => ({ name: x.shortTitle, url: site + x.url }));
   if (p.directory.models) return p.directory.models.map((m) => ({ name: m.name, url: m.source }));
@@ -44,6 +52,7 @@ export function metadata(p, intro) {
     );
   } else {
     const crumbs = [{ name: intro.courseTitle, url: site }];
+    if (p.module || p.lesson) crumbs.push({ name: 'Guide', url: site + 'guide/' });
     if (p.lesson) {
       const l = p.lesson;
       const parent = site + l.moduleSlug + '/';
@@ -65,7 +74,7 @@ export function metadata(p, intro) {
         ...base,
         isPartOf: { '@id': p.module ? course : site + '#site' },
         lastReviewed: p.directory?.checked,
-        mainEntity: { '@type': 'ItemList', itemListElement: listItems(entries(p)) },
+        mainEntity: { '@type': 'ItemList', itemListElement: listItems(entries(p, intro)) },
       });
     }
     graph.push({

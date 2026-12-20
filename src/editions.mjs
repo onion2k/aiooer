@@ -1,5 +1,6 @@
 // Publish the same parsed blocks as the reader, keeping Markdown formatting
 // on ordinary prose and replacing interactive figures with text.
+import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
 import { delivery } from './calculator.mjs';
@@ -94,7 +95,7 @@ export function editions(pages, addresses, intro) {
   const files = new Map();
   const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
   const modules = pages.filter((p) => p.module);
-  const references = pages.filter((p) => p.directory || p.changelog);
+  const references = pages.filter((p) => p.directory || p.changelog || p.guide || p.routes || p.workflows);
   const lessons = (p) => pages.filter((q) => q.lesson?.moduleSlug === p.module.slug);
   function resolve(md) {
     return md.replace(/\]\(file\/([0-9a-f-]+)(#[a-z0-9-]+)?\)/g, (_, id, fragment = '') => {
@@ -132,9 +133,55 @@ export function editions(pages, addresses, intro) {
           ]),
         ),
       );
+    else if (page.routes) body = source(intro.sections['Suggested routes'].blocks);
+    else if (page.guide)
+      body = join([
+        '[Reading routes](' + site + 'guide/routes/)',
+        ...guideAreas(intro.modules).map((g) =>
+          join([
+            '## ' + g.name,
+            g.about,
+            ...g.modules.map((m) =>
+              join([
+                '### [' + m.name + '](' + site + m.url + ')',
+                list(m.parts.filter((p) => p.written).map((p) => '[' + p.shortTitle + '](' + site + p.url + ')')),
+              ]),
+            ),
+          ]),
+        ),
+        ...Object.values(intro.sections)
+          .filter((s) => !['The modules', 'Suggested routes'].includes(s.heading))
+          .map((s) => join(['## ' + s.heading, source(s.blocks)])),
+      ]);
+    else if (page.workflows)
+      body = join([
+        skillIntro,
+        skillHelp,
+        ...page.workflows.map((g) =>
+          join([
+            '## ' + g.name + ' workflows',
+            ...g.items.map((w) =>
+              join([
+                '### ' + w.title,
+                w.about,
+                '[Read lesson](' + site + w.url + ') · [Get skill](' + site + addresses.get('skill-' + w.skill) + ')',
+                ...w.briefs.map(block),
+              ]),
+            ),
+          ]),
+        ),
+      ]);
     else
       body = join([
-        ...Object.values(intro.sections).map((s) => join(['## ' + s.heading, source(s.blocks)])),
+        homeIntro,
+        '[Start with the checklist](' + site + addresses.get('Working10') + ')',
+        list(paths.map(([key, label, about]) => '[' + label + '](' + site + addresses.get(key) + ') — ' + about)),
+        '## What’s new',
+        list(
+          page.latest.changes
+            .slice(0, 3)
+            .map((c) => '[' + c.title + '](' + site + addresses.get(c.page) + ') — ' + c.text),
+        ),
         '## Reference',
         list(references.map(link)),
       ]);

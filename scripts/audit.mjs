@@ -242,7 +242,17 @@ const DIRECTORY = 'models/index.html';
 // The learning directory: links out, grouped by kind. Reference like the
 // models, so it has no contents to follow either.
 const LEARNING = parseLearning(CONTENT_DIR);
-const LEARNING_PAGE = 'learning/index.html';
+const LEARNING_PAGE = 'resources/index.html';
+const GUIDE = 'guide/index.html';
+const ROUTES = 'guide/routes/index.html';
+const SKILLS = 'skills/index.html';
+const collections = new Map([
+  [LEARNING_PAGE, 'Resources'],
+  [GUIDE, 'Guide'],
+  [ROUTES, 'Reading routes'],
+  [SKILLS, 'Skills + Workflows'],
+  [CHANGELOG, 'Changelog'],
+]);
 const MODULE_PAGES = new Map(
   course()
     .modules.filter((m) => m.parts.some((p) => p.written))
@@ -402,14 +412,20 @@ async function longestLine(page) {
 // it fills, and the column it sits in, in pixels.
 async function textWidths(page) {
   return page.evaluate(() => {
-    const p = [...document.querySelectorAll('.article > section > p, .split-body > p, .module-lede > p')].find(
-      (e) => e.getClientRects().length,
-    );
+    const p = [
+      ...document.querySelectorAll(
+        '.article > section > p, .split-body > p, .module-lede > p, .workflow > p, .route > p',
+      ),
+    ].find((e) => e.getClientRects().length);
     if (!p) throw new Error('No running text on this page to measure');
+    // Compare the paragraph with the content area inside its card or column.
+    const parent = getComputedStyle(p.parentElement);
     return {
       measure: Math.round(parseFloat(getComputedStyle(p).maxWidth)),
       rendered: Math.round(p.getBoundingClientRect().width),
-      column: Math.round(p.parentElement.getBoundingClientRect().width),
+      column: Math.round(
+        p.parentElement.clientWidth - parseFloat(parent.paddingLeft) - parseFloat(parent.paddingRight),
+      ),
     };
   });
 }
@@ -784,16 +800,7 @@ async function decorClashes(page) {
 
 // The grids of blocks, and how far apart the tallest and shortest block in
 // each are. A grid that is shut away in a closed panel is not measured.
-const GRIDS = [
-  '.part-cards',
-  '.ideas',
-  '.legend',
-  '.routes',
-  '.pager',
-  '.parts-list',
-  '.settings-grid',
-  '.learn-cards',
-];
+const GRIDS = ['.part-cards', '.ideas', '.legend', '.routes', '.pager', '.settings-grid', '.learn-cards'];
 async function gridSpreads(page, selectors = GRIDS) {
   return page.evaluate((selectors) => {
     const out = [];
@@ -814,21 +821,14 @@ async function gridSpreads(page, selectors = GRIDS) {
 // The containers that must lay out on twelve columns at desktop width, by
 // kind of page. Each is checked open; the panels' grids with the panel open.
 const TWELVE = {
-  home: [
-    '.header-bar',
-    '.home-hero',
-    '.home-section > .shell',
-    '.part-cards',
-    '.ideas',
-    '.legend',
-    '.routes',
-    '.site-footer > .shell',
-  ],
+  home: ['.header-bar', '.home-hero', '.home-section > .shell', '.entry-grid', '.site-footer > .shell'],
+  guide: ['.header-bar', '.directory-layout', '.ideas', '.legend', '.site-footer > .shell'],
+  routes: ['.header-bar', '.directory-layout', '.routes', '.site-footer > .shell'],
   part: ['.header-bar', '.layout', '.site-footer > .shell'],
   module: ['.header-bar', '.module-layout', '.site-footer > .shell'],
   directory: ['.header-bar', '.directory-layout', '.site-footer > .shell'],
   learning: ['.header-bar', '.learning-layout', '.learn-cards', '.site-footer > .shell'],
-  panels: ['.parts-list', '.settings-grid'],
+  panels: ['.settings-grid'],
 };
 // A container is on twelve columns when its grid has exactly twelve tracks
 // of one width. Counting tracks alone is not enough: an item placed at column
@@ -913,8 +913,10 @@ async function auditPage(file) {
     await setSetting(page, 'deep', 'open');
     await runAxe(page, `${file} ${theme}, settings and deep dives open`);
     await page.locator('button[aria-controls="settings-panel"]').click();
-    await page.locator('button[aria-controls="parts-panel"]').click();
-    await runAxe(page, `${file} ${theme}, parts open`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.menu-toggle').click();
+    for (const toggle of await page.locator('.toc-toggle').all()) await toggle.click();
+    await runAxe(page, `${file} ${theme}, mobile navigation open`);
     await page.close();
   }
 
@@ -1007,8 +1009,7 @@ async function auditPage(file) {
         coming: g.querySelectorAll('.parts-item.is-coming').length,
       })),
       h1: document.querySelector('h1')?.textContent.trim() ?? null,
-      // What the header says is the page the reader is on. Only the two
-      // directories have a button of their own to mark.
+      // Current top-level destination.
       headerHere: [...document.querySelectorAll('.header-actions [aria-current="page"]')].map((a) =>
         a.textContent.trim(),
       ),
@@ -1018,7 +1019,7 @@ async function auditPage(file) {
       home: [...document.querySelectorAll('.module')].map((m) => ({
         name: m.querySelector('.module-title')?.textContent.trim(),
         level: m.querySelector('.module-title')?.tagName,
-        cards: m.querySelectorAll('.part-card').length,
+        cards: m.querySelectorAll('.guide-lessons li').length,
         coming: m.querySelectorAll('.part-card.is-coming').length,
         comingLinks: m.querySelectorAll('.part-card.is-coming a').length,
       })),
@@ -1034,9 +1035,12 @@ async function auditPage(file) {
       items: m.parts.length,
       coming: m.parts.filter((p) => !p.written).length,
     }));
-    if (JSON.stringify(seen.groups) !== JSON.stringify(wantGroups))
+    wantGroups.sort((a, b) => a.name.localeCompare(b.name));
+    seen.groups.sort((a, b) => a.name.localeCompare(b.name));
+    if (part && JSON.stringify(seen.groups) !== JSON.stringify(wantGroups))
       wrong.push(`the parts panel groups ${JSON.stringify(seen.groups)}, wanted ${JSON.stringify(wantGroups)}`);
-    const wantHere = file === DIRECTORY ? ['Models'] : file === LEARNING_PAGE ? ['Learning'] : [];
+    const wantHere =
+      file === DIRECTORY ? ['Models'] : [LEARNING_PAGE, GUIDE, SKILLS].includes(file) ? [collections.get(file)] : [];
     if (JSON.stringify(seen.headerHere) !== JSON.stringify(wantHere))
       wrong.push(
         `the header marks ${JSON.stringify(seen.headerHere)} as this page, wanted ${JSON.stringify(wantHere)}`,
@@ -1045,7 +1049,7 @@ async function auditPage(file) {
       const i = written.indexOf(part);
       const label = `${part.module} · Part ${part.n} of ${part.of}`;
       if (seen.label !== label) wrong.push(`label "${seen.label}", wanted "${label}"`);
-      const crumbs = ['Introduction', part.module, `Part ${part.n}: ${part.shortTitle}`];
+      const crumbs = ['Home', 'Guide', part.module, `Part ${part.n}: ${part.shortTitle}`];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
       if (!seen.title.includes(`${part.module}, part ${part.n}: `)) wrong.push(`page title "${seen.title}"`);
@@ -1057,14 +1061,14 @@ async function auditPage(file) {
     } else if (file === DIRECTORY) {
       // The directory names itself in its breadcrumb, its heading and its
       // page title, the way every other page does.
-      const crumbs = ['Introduction', 'Models'];
+      const crumbs = ['Home', 'Models'];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
       if (seen.h1 !== 'Models') wrong.push(`heading "${seen.h1}"`);
       if (!seen.title.startsWith('Models · ')) wrong.push(`page title "${seen.title}"`);
-    } else if (file === LEARNING_PAGE || file === CHANGELOG) {
-      const name = file === CHANGELOG ? 'Changelog' : 'Learning';
-      const crumbs = ['Introduction', name];
+    } else if (collections.has(file) && file !== GUIDE) {
+      const name = collections.get(file);
+      const crumbs = ['Home', name];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
       if (seen.h1 !== name) wrong.push(`heading "${seen.h1}"`);
@@ -1076,7 +1080,7 @@ async function auditPage(file) {
       const mod = MODULE_PAGES.get(file);
       const modules = COURSE.modules;
       const i = modules.findIndex((x) => x.name === mod.name);
-      const crumbs = ['Introduction', mod.name];
+      const crumbs = ['Home', 'Guide', mod.name];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
       if (seen.h1 !== mod.name) wrong.push(`heading "${seen.h1}", wanted "${mod.name}"`);
@@ -1094,14 +1098,23 @@ async function auditPage(file) {
       const after = modules.slice(i + 1).find((x) => x.parts.some((p) => p.written));
       if (went(seen.prev) !== side(before)) wrong.push(`previous lands on ${went(seen.prev)}, wanted ${side(before)}`);
       if (went(seen.next) !== side(after)) wrong.push(`next lands on ${went(seen.next)}, wanted ${side(after)}`);
-    } else {
+    } else if (file === GUIDE) {
+      if (seen.h1 !== 'Guide' || seen.crumbs.join('/') !== 'Home/Guide')
+        wrong.push('Guide heading or breadcrumb missing');
       const wantHome = COURSE.modules.map((m) => {
         const coming = m.parts.filter((p) => !p.written).length;
         return { name: m.name, level: 'H3', cards: m.parts.length, coming, comingLinks: 0 };
       });
+      wantHome.sort((a, b) => a.name.localeCompare(b.name));
+      seen.home.sort((a, b) => a.name.localeCompare(b.name));
       if (JSON.stringify(seen.home) !== JSON.stringify(wantHome))
         wrong.push(`home modules ${JSON.stringify(seen.home)}, wanted ${JSON.stringify(wantHome)}`);
     }
+    if (
+      file === 'index.html' &&
+      (seen.home.length || !seen.links.includes('/guide/') || !seen.links.includes('/skills/'))
+    )
+      wrong.push('Home must lead to the guide and workflows without repeating the full catalogue');
     if (wrong.length) fail('modules', `${file}: ${wrong.join('; ')}`);
     else
       pass(
@@ -1143,7 +1156,7 @@ async function auditPage(file) {
   }
 
   // The four ideas' numerals are the text colour, in every theme.
-  for (const theme of run('numerals') && file === 'index.html' ? THEMES : []) {
+  for (const theme of run('numerals') && file === GUIDE ? THEMES : []) {
     const page = await open(file);
     if (theme !== 'paper') {
       await setSetting(page, 'theme', theme);
@@ -1305,12 +1318,7 @@ async function auditPage(file) {
     [390, 844],
     [1440, 3200],
   ];
-  const follows =
-    file !== 'index.html' &&
-    file !== DIRECTORY &&
-    file !== CHANGELOG &&
-    file !== LEARNING_PAGE &&
-    !MODULE_PAGES.has(file);
+  const follows = file !== 'index.html' && file !== DIRECTORY && !collections.has(file) && !MODULE_PAGES.has(file);
   for (const [width, height] of run('spy') && follows ? frames : []) {
     const page = await open(file, { width, height });
     const count = await page.evaluate(() => document.querySelectorAll('.article > section > h2').length);
@@ -1530,10 +1538,10 @@ async function auditPage(file) {
         hue: getComputedStyle(el.closest('.hero')).getPropertyValue('--hue').trim(),
         words: el.textContent.trim(),
       }));
-      const groups = [...document.querySelectorAll('.parts-group, .footer-group')].map((el) => ({
+      const groups = [...document.querySelectorAll('.parts-group, .footer-group-title')].map((el) => ({
         where: 'a group of parts',
         hue: getComputedStyle(el).getPropertyValue('--hue').trim(),
-        words: el.querySelector('.parts-group-title, .footer-group-title')?.textContent.trim() || '',
+        words: (el.querySelector('.parts-group-title') || el).textContent.trim(),
       }));
       const pagers = [...document.querySelectorAll('.pager-link')].map((el) => ({
         where: 'a way on',
@@ -1637,7 +1645,8 @@ async function auditPage(file) {
     await setSetting(page, 'deep', 'open');
     const round = await roundCorners(page);
     await page.locator('button[aria-controls="settings-panel"]').click();
-    await page.locator('button[aria-controls="parts-panel"]').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.menu-toggle').click();
     round.push(...(await roundCorners(page)));
     const unique = [...new Set(round)];
     if (unique.length) fail('corners', `${file}: ${unique.length} rounder than 2px: ${unique.slice(0, 6).join('; ')}`);
@@ -1649,10 +1658,7 @@ async function auditPage(file) {
   for (const width of run('grids') ? [1440, 390] : []) {
     const page = await open(file, { width, height: 900 });
     const spreads = await gridSpreads(page);
-    await page.locator('button[aria-controls="parts-panel"]').click();
-    spreads.push(...(await gridSpreads(page, ['.parts-list'])));
-    const panelTracks = width === 1440 ? await columnCounts(page, ['.parts-list']) : [];
-    await page.locator('button[aria-controls="parts-panel"]').click();
+    const panelTracks = [];
     await page.locator('button[aria-controls="settings-panel"]').click();
     spreads.push(...(await gridSpreads(page, ['.settings-grid'])));
     if (width === 1440) panelTracks.push(...(await columnCounts(page, ['.settings-grid'])));
@@ -1670,13 +1676,17 @@ async function auditPage(file) {
       const kind =
         file === 'index.html'
           ? 'home'
-          : file === DIRECTORY || file === CHANGELOG
-            ? 'directory'
-            : file === LEARNING_PAGE
-              ? 'learning'
-              : MODULE_PAGES.has(file)
-                ? 'module'
-                : 'part';
+          : file === GUIDE
+            ? 'guide'
+            : file === ROUTES
+              ? 'routes'
+              : file === DIRECTORY || file === CHANGELOG || file === SKILLS
+                ? 'directory'
+                : file === LEARNING_PAGE
+                  ? 'learning'
+                  : MODULE_PAGES.has(file)
+                    ? 'module'
+                    : 'part';
       const counts = [...(await columnCounts(page, TWELVE[kind])), ...panelTracks];
       const wrong = counts.filter((c) => c.tracks !== 12 || !c.equal);
       if (wrong.length)

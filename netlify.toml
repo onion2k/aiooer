@@ -67,3 +67,8 @@
   from = "/working-with-ai-advanced/4-software-development-workflows/index.md"
   to = "/working-with-ai-advanced/9-software-development-workflows/index.md"
   status = 301
+
+[[redirects]]
+  from = "/learning/*"
+  to = "/resources/:splat"
+  status = 301

@@ -6,6 +6,7 @@
 import { ICONS } from './icons.mjs';
 
 export const PAGE_FILES = {
+  'c03b8f42-9e40': 'Skills',
   'c03b8f42-9e11': 'Working1',
   'c03b8f42-9e12': 'Working2',
   'c03b8f42-9e13': 'Working3',

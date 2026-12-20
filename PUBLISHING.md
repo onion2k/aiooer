@@ -6,6 +6,12 @@ Run `npm run check:quick` to build and validate the site. Run `node scripts/edit
 
 For changes readers would want to revisit, add a short note to `content/changelog.json`. Group changes under one ISO date per day, newest first. Use a page key from the build (for example `Working10`, `mod-working-with-ai` or `Models`) and a descriptive link title. The first date appears on the home page. The same entries supply the website and Markdown editions.
 
+## Navigation and workflows
+
+The Guide and lesson sidebar use the same four areas in `src/navigation.mjs`. When adding a module, include its prefix in one area. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label.
+
+The Skills + Workflows directory takes each brief from its lesson. In `src/navigation.mjs`, choose the lesson key, numbered section, skill folder, optional display title and short description. Use a unique section heading for each workflow because that heading supplies its link. Register new skill files in `PAGE_FILES` in `src/inline.mjs`. Run the editions check to verify the lesson links, skill downloads and copy actions.
+
 ## Editing a lesson
 
 - Keep the full lesson in its Markdown file. Add its one-paragraph introduction to `content/summaries.json` using the part key, for example `Practical8`.

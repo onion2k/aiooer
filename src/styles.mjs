@@ -158,22 +158,30 @@ ${swatches()}
 
 /* Header */
 .site-header{position:relative;background:var(--bg);border-top:var(--bw-heavy) solid var(--ink);border-bottom:var(--bw) solid var(--ink)}
-.header-bar{align-items:center;min-height:4.75em;padding-block:0.6em;row-gap:0.6em}
+.header-bar{align-items:center;min-height:4em;padding-block:0.6em;row-gap:0.6em}
 .reader .wordmark{--span:3;--span-md:3;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:900;font-size:1.45em;line-height:1;letter-spacing:-0.025em;color:var(--ink);text-decoration:none}
 .reader .wordmark:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:0.08em}
-/* Keep navigation links and panel buttons visually consistent. */
-.reader a.header-btn{color:var(--ink);text-decoration:none}
-.reader a.header-btn:hover{color:var(--bg);text-decoration:none}
-/* The actions move below the wordmark on the six-column grid. */
-.header-actions{--start:4;--span:9;--start-md:1;--span-md:6;justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0.6em}
+/* Primary destinations stay separate from reading controls. */
+.header-actions{--span:8;display:flex;justify-content:flex-end;gap:1.5em;align-items:center;flex-wrap:wrap}
+.reader .header-actions a{min-width:44px;display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+.reader .header-actions a:is(:hover,[aria-current]){border-color:var(--link);color:var(--link)}
+.settings-toggle{--span:1;justify-self:end;justify-content:center;padding:0.45em;min-width:48px}
+.menu-toggle{display:none}
 @container page (width < 62em){
-  .reader .wordmark{--span-md:6}
-  .header-actions{justify-self:start;justify-content:flex-start}
+  .header-bar{display:flex;flex-wrap:wrap;gap:0.5em}
+  .reader .wordmark{flex:1;font-size:1.2em}
+  .menu-toggle{display:flex;padding-inline:0.6em}
+  .header-actions{order:4;width:100%;gap:0.35em 1.2em;justify-content:flex-start;border-top:var(--bw) solid var(--ink)}
+  .header-actions[hidden]{display:none}
 }
 @container page (width < 40em){
-  .header-actions{justify-self:stretch}
-  .header-actions .workflows-link{flex-basis:100%}
-  .header-btn{flex:1 1 0;justify-content:center;padding-inline:0.7em;text-align:left}
+  .header-actions{flex-direction:column;align-items:stretch;gap:0}
+  .header-actions a{border-top:1px solid var(--rule)}
+  .menu-toggle .icon{display:none}
+}
+@container page (width < 22em){
+  .reader .wordmark{flex-basis:100%}
+  .menu-toggle{flex:1;justify-content:center}
 }
 
 /* Panels opened from the header */
@@ -183,7 +191,7 @@ ${swatches()}
 .panel-title{font-family:var(--font-display);font-weight:900;font-size:2.1em;line-height:1;letter-spacing:-0.03em;margin:0}
 .panel-note{margin:0;color:var(--ink-2)}
 .panel-actions{display:flex;flex-wrap:wrap;gap:0.75em;margin-top:1.6em}
-.settings-grid,.parts-list{list-style:none;margin:0;padding:0;row-gap:var(--gutter);grid-auto-rows:1fr}
+.settings-grid{list-style:none;margin:0;padding:0;row-gap:var(--gutter);grid-auto-rows:1fr}
 .setting{--span:4;--span-md:3;margin:0;padding:1em 1.1em 1.2em;border:var(--bw) solid var(--edge);background:var(--surface)}
 .setting-legend{float:left;width:100%;padding:0;margin:0 0 0.8em}
 .setting-legend + *{clear:both}
@@ -196,30 +204,22 @@ ${swatches()}
 .choice input{width:1.15em;height:1.15em;margin:0;flex:none;accent-color:var(--ink)}
 .choice input:focus-visible{outline:none}
 .swatch{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border:1px solid var(--edge);font-family:var(--font-display);font-weight:900;font-size:0.95em;line-height:1}
-.parts-intro{margin:0 0 1.2em}
-.reader .parts-home{display:inline-flex;align-items:center;gap:0.5em;min-height:44px;font-weight:700}
-.parts-item{--span:4;--span-md:3;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:0.5em;padding:1em 1.1em;border:var(--bw) solid var(--edge);background:var(--surface)}
-.parts-item.is-current{background:var(--ink);color:var(--bg)}
-.reader .parts-link{display:flex;flex-direction:column;gap:0.2em;min-height:44px;color:inherit;text-decoration:none}
-.parts-title{font-family:var(--font-display);font-weight:800;font-size:1.2em;line-height:1.15;letter-spacing:-0.01em;color:var(--link);text-decoration:underline;text-decoration-thickness:0.08em;text-underline-offset:0.18em}
-.reader .parts-link:hover .parts-title{text-decoration-thickness:0.16em}
-.is-current .parts-title{color:var(--bg)}
-.parts-here{margin-left:0.5em}
-/* A group of parts for each module. A part still to come is words on the
-   sunk ground with no link, so it cannot be mistaken for somewhere to go. */
-.parts-group + .parts-group{margin-top:1.6em}
-.parts-group-title{margin:0 0 0.7em}
-.parts-item.is-coming{background:var(--sunk)}
-.parts-title.is-plain{color:inherit;text-decoration:none}
-
-/* Part pages: the giant number and the contents in the left three columns,
-   the title and the text in the right nine. */
-.layout{row-gap:3em;padding-bottom:1em;align-items:start}
-.hero-num{--start:1;--span:3;margin:0.35em 0 0;color:var(--ink)}
-/* The digits carry the type, and the column carries the placing, so the
-   reticle under them is sized in the reader's own text and not in twelve
-   times it. */
-.hero-num-digits{display:block;font-family:var(--font-display);font-weight:900;font-size:12em;line-height:0.8;letter-spacing:-0.07em}
+/* Lesson navigation */
+.lesson-nav,.lesson-rail{font-size:0.87em;line-height:1.4}
+.rail-heading,.parts-item a,.related a{display:flex;align-items:center;gap:0.55em;min-height:44px;padding:0.4em 0.25em}
+.rail-heading{font-weight:800;justify-content:space-between;border-bottom:var(--bw-heavy) solid var(--ink)}
+.lesson-nav .label{margin:1.6em 0 0.6em;color:var(--ink-2)}
+.parts-group{border-bottom:1px solid var(--rule)}
+.parts-group-title,.footer-group summary,.skill-tools summary{cursor:pointer;min-height:44px;padding-block:0.65em;font-weight:700}
+.parts-group-title:hover,.skill-tools summary:hover,.footer-group summary:hover{text-decoration:underline}
+.parts-list{list-style:none;padding:0;margin:0 0 0.5em}
+.parts-item{margin:0}
+.reader .parts-item a{text-decoration:none;color:var(--ink);align-items:baseline;padding-inline:0.6em}
+.reader .parts-item a:hover{text-decoration:underline}
+.reader .parts-item a[aria-current]{background:var(--ink);color:var(--bg);font-weight:800}
+.related{margin-top:1.5em}
+.related p{margin:0}
+.layout{row-gap:1em;padding-bottom:1em;align-items:start}
 .hero{--start:4;--span:9;padding-block:2em 2.4em;border-bottom:var(--bw-heavy) solid var(--ink)}
 /* A part's hero is indented to leave the first three columns for its number.
    A module's page and the directory have no number, so theirs start at the
@@ -238,10 +238,17 @@ ${swatches()}
 .outcome{margin:1.8em 0 0;padding:1em 1.2em 1.1em;max-width:calc(var(--measure) + 2.8em);background:var(--surface);border:var(--bw) solid var(--edge)}
 .outcome-label{display:flex;align-items:center;gap:0.5em;margin:0 0 0.45em}
 .outcome-text{margin:0;font-size:1.05em}
-.toc{--start:1;--span:3;font-size:0.95em}
-.article{--start:4;--span:9}
+@container page (width >= 62em){
+  .layout{row-gap:2.5em}
+  .layout .hero,.layout .article{--start:4;--span:6}
+  .layout .hero{grid-row:1}
+  .layout .title{font-size:3.25em}
+  .lesson-nav,.lesson-rail{grid-row:1 / span 2;--span:3;position:sticky;top:1em;max-height:max(10em,calc(100vh - 8.5em));overflow:auto;margin-top:2.3em;padding:0.25em 0.55em}
+  .lesson-nav{--start:1}
+  .lesson-rail{--start:10}
+  #lesson-list[hidden],#toc-list[hidden]{display:block}
+}
 @container page (width < 62em){
-  .hero-num{display:none}
   .title{font-size:3.2em}
   .hero{padding-block:1.2em 2em}
 }
@@ -250,12 +257,6 @@ ${swatches()}
 /* Contents */
 .toc-title{margin:0;font-family:var(--font-body);font-size:1em;line-height:1.3}
 .toc-static{display:none}
-/* Where the reader is, in the sticky contents: the module over the part, so
-   that once the page's own title has scrolled away this still says it. The
-   part's name is set in the title face, since it is a title. */
-.toc-where{display:block;color:var(--ink-2)}
-.toc-page{display:block;font-family:var(--font-display);font-weight:900;font-size:1.15em;line-height:1.15;margin-top:0.15em}
-.toc-toggle .toc-where,.toc-toggle .toc-page{text-align:left}
 .toc-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1em;min-height:52px;padding:0.6em 1em;border:var(--bw) solid var(--edge);border-radius:var(--r);background:var(--surface);color:var(--ink);font-weight:800;text-align:left}
 .toc-toggle:hover{background:var(--ink);color:var(--bg)}
 .toc-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -276,10 +277,8 @@ ${swatches()}
 .reader .toc-list a:hover{background:var(--ink);color:var(--bg)}
 .toc-num{flex:none;min-width:1.6em;font-family:var(--font-mono);font-weight:700;font-size:0.9em}
 @container page (width >= 62em){
-  .toc{position:sticky;top:1.5em;max-height:calc(100vh - 3em);overflow-y:auto;padding:0.2em 0.2em 0.5em 0}
   .toc-static{display:block;padding:0 0 0.7em;border-bottom:var(--bw-heavy) solid var(--ink);margin-bottom:0.2em}
   .toc-toggle{display:none}
-  .toc-list[hidden]{display:block}
 }
 
 /* The article */
@@ -510,7 +509,7 @@ ${swatches()}
 /* Code */
 .code-block{margin:1.5em 0 2.25em;max-width:var(--wide)}
 .code-cap{margin:0 0 0.5em!important}
-.code{margin:0;padding:1.1em 1.3em;overflow-x:auto;background:var(--code-bg);color:var(--code-ink);border:var(--bw) solid var(--edge);font-family:var(--font-mono);font-size:0.86em;line-height:1.65;tab-size:4;white-space:pre}
+.code{min-height:44px;margin:0;padding:1.1em 1.3em;overflow-x:auto;background:var(--code-bg);color:var(--code-ink);border:var(--bw) solid var(--edge);font-family:var(--font-mono);font-size:0.86em;line-height:1.65;tab-size:4;white-space:pre}
 /* A prompt is prose, not code: it wraps like prose, so no one scrolls
    sideways to read a sentence. */
 .code.is-prose{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -634,10 +633,57 @@ ${swatches()}
 .footer-note{--start:5;--span:7;--span-md:6;margin:0;max-width:var(--measure);color:var(--footer-ink)}
 @container page (width < 40em){.footer-links{grid-template-columns:minmax(0,1fr)}}
 
-/* Home */
-.home-hero{padding-block:2.4em 3.6em}
+@container page (width < 62em){
+  .layout .hero{padding-bottom:1em}
+  .layout .crumbs li:last-child,.layout .crumbs li:nth-last-child(2) .crumb-sep{display:none}
+  .lesson-rail .exports{margin:0.4em 0 0}
+}
+/* Home and browsing */
+.entry-grid,.updates{list-style:none;margin:0;padding:0}
+.entry-grid{row-gap:var(--gutter)}
+.entry{--span:4;--span-md:3;position:relative;margin:0;padding:1em;background:var(--surface);border:var(--bw) solid var(--ink);box-shadow:inset 0 0.5em var(--hue)}
+.entry a{display:flex;align-items:center;gap:0.5em;min-height:44px;font-family:var(--font-display);font-size:1.22em;font-weight:800;line-height:1.15}
+.entry a::after{content:"";position:absolute;inset:0}
+.entry .label{font-size:0.65em;color:var(--ink)}
+.entry svg{margin-left:auto}
+.home-section .entry p{margin:0.6em 0 0}
+.quick-links,.workflow-actions{display:flex;flex-wrap:wrap;gap:0.6em 1em}
+.quick-links button,.quick-links a,.workflow-actions a,.skill-tools a,.guide-lessons a,.updates a{min-width:44px;display:inline-flex;align-items:center;min-height:44px;gap:0.5em;font-weight:700}
+.jump,.skill-tools{padding-block:1.25em 2em}
+.area-title{--span:4}
+.area-modules{--start:6;--span:7}
+.area-modules .module:first-child{margin-top:0}
+.area-title .home-h2,.area-modules .module-title{margin-bottom:0.5em}
+.guide-lessons{padding-left:1.75em}
+.guide-lessons li{margin:0;border-bottom:1px solid var(--rule)}
+.guide-lessons li::marker{font-family:var(--font-mono);font-weight:700}
+.directory-layout:has(+ .skill-tools) .hero{padding-block:1em;border:0}
+.skill-tools{padding-block:0 1.25em}
+.home-section.workflow-section{padding-block:1.75em}
+.skill-tools p{max-width:var(--measure)}
+.workflow-search{margin-top:1em}
+.workflow-search label{display:block;font-weight:800}
+.workflow-search input{display:block;width:100%;max-width:var(--measure);margin:0.4em 0 1em;padding:0.6em;min-height:48px;font:inherit;background:var(--surface);color:var(--ink);border:var(--bw) solid var(--edge);border-radius:0}
+.workflow-search input::placeholder{color:var(--ink-2)}
+.workflow-search button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.workflow-search [role=status]{display:block;margin-top:1em}
+.workflows{display:grid;gap:var(--gutter);grid-template-columns:repeat(2,minmax(0,1fr))}
+.workflow:not([hidden]){display:flex;flex-direction:column;border:var(--bw) solid var(--ink);background:var(--surface);padding:1.2em;scroll-margin-top:1em}
+.workflows:has(.assignment[open]){align-items:start}
+.workflow:target,.route:target{outline:4px solid var(--link);outline-offset:3px}
+.workflow h3{font:800 1.4em/1.12 var(--font-display);margin:0 0 0.55em}
+.workflow-actions{margin-top:auto}
+.workflow .assignment{margin:1em 0 0}
+.workflow .assignment-body{padding:0.75em}
+.workflow .assignment-body p{white-space:pre-line}
+.workflow .assignment summary{padding:0.55em}
+@container page (width < 48em){.workflows{grid-template-columns:minmax(0,1fr)}.workflow{padding:0.8em}}
+@container page (width < 28em){.workflow .assignment-body{padding:0.35em}}
+
+.home-hero{padding-block:2.4em 1.5em}
+.home-hero + .home-section{padding-top:2em}
 .home-kicker{margin:0 0 1.1em}
-.home-title{margin:0;font-family:var(--font-display);font-weight:900;font-size:7.4em;line-height:0.87;letter-spacing:-0.05em;text-wrap:balance}
+.home-title{margin:0;font-family:var(--font-display);font-weight:900;font-size:6.7em;line-height:0.87;letter-spacing:-0.05em;text-wrap:balance}
 .hero-rule{margin-top:1.3em;border-top:var(--bw-heavy) solid var(--ink)}
 /* A part page's band sits between the breadcrumbs and the eyebrow that names
    its module, so the colour and the words arrive together. */
@@ -734,7 +780,7 @@ ${swatches()}
 .specimen.is-text{font-family:var(--font-display);font-weight:900;font-size:1.6em;letter-spacing:-0.03em;line-height:1;text-transform:none}
 .spec-true{color:var(--true-ink)}.spec-false{color:var(--false-ink)}.spec-say{color:var(--say-ink)}
 .section-outro{--span:7;--span-md:6}
-.route{--span:3;--span-md:3;margin:0;display:flex;flex-direction:column;gap:0.6em;padding:1.2em 1.3em 1.4em;background:var(--surface);border:var(--bw) solid var(--edge)}
+.route{--span:6;--span-md:3;margin:0;display:flex;flex-direction:column;gap:0.6em;padding:1.2em 1.3em 1.4em;background:var(--surface);border:var(--bw) solid var(--edge)}
 /* Four routes sit four across. Six sit three and three, since four and two
    would leave half a row empty, and nine sit three by three, since four, four
    and one would leave most of one. */
@@ -753,7 +799,7 @@ ${swatches()}
   .home-title{font-size:3.1em}
   .home-lede{font-size:1.15em}
   .home-h2{font-size:2.1em}
-  .home-hero{padding-block:1.6em 2.8em}
+  .home-hero{padding-block:1.6em 1em}
   .home-section{padding-block:2.6em 3.2em}
 }
 
@@ -837,6 +883,6 @@ ${swatches()}
   .seq-step{border-bottom-color:CanvasText}
 }
 @media (prefers-reduced-motion:reduce){.reader *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{.site-header,.toc,.pager,.site-footer,.skip-link,.hero-num,.decor{display:none}.deep-body[hidden]{display:block}.reader{background:#fff;color:#000}}
+@media print{.site-header,.lesson-nav,.lesson-rail,.workflow-search,.toc,.pager,.site-footer,.skip-link,.decor{display:none}.deep-body[hidden]{display:block}.reader{background:#fff;color:#000}}
 `;
 }

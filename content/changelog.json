@@ -1,9 +1,29 @@
 [
   {
+    "date": "2026-12-20",
+    "changes": [
+      {
+        "page": "Guide",
+        "title": "A new way to browse the guide",
+        "text": "Explore four subject areas, choose a reading route and switch lessons from the guide beside each article."
+      },
+      {
+        "page": "Skills",
+        "title": "Skills + Workflows",
+        "text": "Find a task by category or keyword, copy the assignment and download the skill from one page."
+      },
+      {
+        "page": "Routes",
+        "title": "Reading routes",
+        "text": "Pick a starting point for your role, from a first conversation to building an AI feature."
+      }
+    ]
+  },
+  {
     "date": "2026-12-19",
     "changes": [
       {
-        "page": "Working10",
+        "page": "Skills",
         "title": "Skills + Workflows",
         "text": "Five agent skills cover goals, repair loops, cloud runs, changes across repositories and comparing results. Four creative workflows take a paper boat from cover art to video, sound and a 3D prop."
       },

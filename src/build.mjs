@@ -18,7 +18,18 @@ import path from 'node:path';
 import { parsePart, parseIntro } from './content.mjs';
 import { parseModels } from './models.mjs';
 import { parseLearning } from './learning.mjs';
-import { homeFile, changelogFile, partFile, moduleFile, directoryFile, learningFile } from './pages.mjs';
+import { workflowGroups } from './navigation.mjs';
+import {
+  guideFile,
+  routesFile,
+  skillsFile,
+  homeFile,
+  changelogFile,
+  partFile,
+  moduleFile,
+  directoryFile,
+  learningFile,
+} from './pages.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { expand } from './template.mjs';
 import { CONTENT_DIR, STATIC_SITE as OUT, ROOT } from './paths.mjs';
@@ -71,17 +82,22 @@ for (const [i, { date, changes }] of changelog.entries()) {
   if (!changes.length || changes.some((c) => !c.title || !c.text || !/^[A-Za-z0-9-]+$/.test(c.page)))
     throw new Error('Incomplete changelog entry for ' + date);
 }
+const workflows = workflowGroups(models);
+const workflowItems = workflows.flatMap((g) => g.items);
 const pages = [
-  { url: '', name: intro.courseTitle, make: () => homeFile(intro, parts, changelog[0].date) },
+  { url: '', name: intro.courseTitle, latest: changelog[0], make: () => homeFile(intro, parts, changelog[0]) },
+  { url: 'guide/', name: 'Guide', guide: true, make: () => guideFile(intro) },
+  { url: 'guide/routes/', name: 'Reading routes', routes: true, make: () => routesFile(intro) },
+  { url: 'skills/', name: 'Skills + Workflows', workflows, make: () => skillsFile(workflows, intro) },
   { url: 'changelog/', name: 'Changelog', changelog, make: () => changelogFile(changelog, intro) },
-  { url: 'learning/', name: 'Learning', directory: learning, make: () => learningFile(learning, intro) },
+  { url: 'resources/', name: 'Resources', directory: learning, make: () => learningFile(learning, intro) },
   { url: 'models/', name: 'Models', directory: catalogue, make: () => directoryFile(catalogue, intro) },
   ...liveModules.map((m) => ({ url: m.url, name: m.name, module: m, make: () => moduleFile(m, intro) })),
   ...models.map((m) => ({
     url: m.url,
     name: m.module + ' · ' + m.fullTitle,
     lesson: m,
-    make: () => partFile(m, parts, intro, {}),
+    make: () => partFile(m, parts, intro, workflowItems),
   })),
 ];
 // Only publish the individual skill files linked from the guide.
@@ -98,7 +114,10 @@ const addresses = new Map([
   ...skillLinks,
   ['Main', ''],
   ['Changelog', 'changelog/'],
-  ['Learning', 'learning/'],
+  ['Guide', 'guide/'],
+  ['Routes', 'guide/routes/'],
+  ['Skills', 'skills/'],
+  ['Learning', 'resources/'],
   ['Models', 'models/'],
   ...liveModules.map((m) => [`mod-${m.slug}`, m.url]),
   ...models.map((m) => [m.out, m.url]),
@@ -133,7 +152,7 @@ function page({ title, description, helmet, body, vals, calculator }, record) {
 <meta name="description" content="${description}">
 ${metadata(record, intro)}
 ${helmet}
-<noscript><style>.deep-body[hidden]{display:block}.deep-state{display:none}</style></noscript>
+<noscript><style>.deep-body[hidden],#main-nav[hidden],#lesson-list[hidden],#toc-list[hidden],.toc-static{display:block}.menu-toggle,.settings-toggle,.toc-toggle{display:none}.deep-state{display:none}</style></noscript>
 </head>
 <body>
 ${html}

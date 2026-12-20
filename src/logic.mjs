@@ -94,7 +94,6 @@ export function startingVals(page) {
     options,
     dd,
     spy,
-    parts: panel('parts'),
     settingsPanel: panel('settings'),
     toc: { expanded: page.tocOpen ? 'true' : 'false', hidden: !page.tocOpen },
     remembers: page.remember !== false,

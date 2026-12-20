@@ -14,6 +14,19 @@
   // The build's own check asks each page whether this ran.
   document.documentElement.setAttribute('data-reader', 'on');
 
+  // Older home links pointed into the full course index.
+  if (
+    document.querySelector('.home-hero') &&
+    /^#(module-|the-modules|four-ideas|what-this-course-is-for|how-each-part-is-laid-out|a-note-on-currency)/.test(
+      location.hash,
+    )
+  ) {
+    location.replace('guide/' + location.hash);
+  }
+  if (location.hash === '#try-a-guided-workflow' && document.getElementById('try-a-guided-workflow')) {
+    location.replace('../../skills/');
+  }
+
   // ---- The reading settings. Each is a class on .reader, as the build wrote
   // it, so choosing one swaps that class and nothing else.
   var KEYS = ['theme', 'size', 'spacing', 'measure', 'font'];
@@ -131,6 +144,10 @@
     var panel = id && document.getElementById(id);
     if (!panel) return;
     var open = button.getAttribute('aria-expanded') !== 'true';
+    if (open && button.closest('.site-header')) {
+      var other = document.querySelector('.site-header [aria-expanded="true"]');
+      if (other) toggleExpanded(other);
+    }
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) panel.removeAttribute('hidden');
     else panel.setAttribute('hidden', '');
@@ -162,7 +179,11 @@
   // Escape shuts a panel and puts the focus back on the button that opened it.
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
-    var open = document.querySelector('.site-header [aria-expanded="true"]');
+    var open =
+      document.querySelector('.settings-toggle[aria-expanded="true"]') ||
+      Array.from(document.querySelectorAll('.menu-toggle,.toc-toggle')).find(function (toggle) {
+        return toggle.offsetWidth && toggle.getAttribute('aria-expanded') === 'true';
+      });
     if (!open) return;
     toggleExpanded(open);
     open.focus();
@@ -177,6 +198,20 @@
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) body.removeAttribute('hidden');
     else body.setAttribute('hidden', '');
+  }
+
+  // Reveal the lesson inside its own scroll area without moving the article.
+  var lessonNav = document.querySelector('.lesson-nav');
+  if (lessonNav) {
+    var currentLesson = lessonNav.querySelector('[aria-current="page"]');
+    function revealLesson() {
+      if (!currentLesson || getComputedStyle(lessonNav).position !== 'sticky') return;
+      var bounds = lessonNav.getBoundingClientRect();
+      var current = currentLesson.getBoundingClientRect();
+      if (current.bottom > bounds.bottom || current.top < bounds.top)
+        lessonNav.scrollTop += current.top - bounds.top - bounds.height / 2;
+    }
+    document.fonts.ready.then(revealLesson);
   }
 
   // ---- The contents follow the reader: the section being read is marked, and
@@ -319,6 +354,49 @@
       status.textContent = '';
     });
   });
+
+  var workflowSearch = document.querySelector('.workflow-search');
+  if (workflowSearch) {
+    var query = workflowSearch.querySelector('input');
+    var category = 'All';
+    var tabs = workflowSearch.querySelectorAll('button');
+    function filterWorkflows() {
+      var words = query.value.trim().toLowerCase().split(/\s+/);
+      var total = 0;
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-pressed', String(tab.textContent === category));
+      });
+      document.querySelectorAll('.workflow-section').forEach(function (group) {
+        var count = 0;
+        group.querySelectorAll('.workflow').forEach(function (item) {
+          var text = (group.dataset.category + ' ' + item.textContent).toLowerCase();
+          item.hidden =
+            (category !== 'All' && category !== group.dataset.category) ||
+            !words.every(function (word) {
+              return text.includes(word);
+            });
+          if (!item.hidden) count++;
+        });
+        total += count;
+        group.hidden = !count;
+      });
+      workflowSearch.querySelector('[role=status]').textContent = total
+        ? total + (total === 1 ? ' workflow' : ' workflows')
+        : 'No matches. Try another word or category.';
+    }
+    workflowSearch.hidden = false;
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        category = tab.textContent;
+        filterWorkflows();
+      });
+    });
+    query.addEventListener('input', filterWorkflows);
+    workflowSearch.addEventListener('submit', function (event) {
+      event.preventDefault();
+    });
+    filterWorkflows();
+  }
 
   // ---- The model directory's search and filters. The table is whole in the
   // HTML, so this only hides rows: a reader without JavaScript still has every

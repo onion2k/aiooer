@@ -76,28 +76,51 @@ try {
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(preview.url(width === 320 ? '' : pages.get('Advanced1')));
-    await page.getByRole('link', { name: 'Skills + Workflows', exact: true }).click();
-    await page.waitForSelector(':target');
-    const destination = page.locator(':target');
-    assert.ok(await destination.evaluate((el) => el.getBoundingClientRect().top < innerHeight));
-    const workflows = await destination.locator('..').evaluate((section) =>
-      [...section.querySelectorAll('a[href$="/SKILL.md"]')].map((link) => ({
-        name: link.href.split('/').at(-2),
-        skill: link.href,
-        lesson: link.closest('tr').querySelector('a').href,
+    if (width === 320) await page.locator('.menu-toggle').click();
+    await page.locator('.header-actions').getByRole('link', { name: 'Skills + Workflows' }).click();
+    assert.equal(page.url(), preview.url(pages.get('Skills')));
+    assert.equal(await page.locator('.workflow-section h2').first().innerText(), 'Everyday workflows');
+    const workflows = await page.locator('.workflow').evaluateAll((items) =>
+      items.map((item) => ({
+        lesson: item.querySelector('.workflow-actions a').href,
+        skill: item.querySelector('[download]').href,
+        id: item.id,
       })),
     );
     const expected = Object.values(PAGE_FILES).filter((key) => key.startsWith('skill-'));
-    assert.deepEqual(workflows.map((w) => 'skill-' + w.name).sort(), expected.sort());
-    for (const { lesson, skill } of workflows) {
+    assert.deepEqual([...new Set(workflows.map((w) => 'skill-' + w.skill.split('/').at(-2)))].sort(), expected.sort());
+    await page.getByRole('button', { name: 'Creative', exact: true }).click();
+    await page.locator('#workflow-query').fill('final crop');
+    assert.equal(await page.locator('.workflow:visible').count(), 1);
+    await page.locator('#workflow-query').fill('unmatched-example');
+    assert.equal(await page.locator('.workflow:visible').count(), 0);
+    await page.locator('#workflow-query').fill('');
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+    assert.equal(await page.locator('.workflow:visible').count(), workflows.length);
+    for (const { lesson, id } of workflows) {
       await page.goto(lesson);
-      const scope = new URL(lesson).hash ? page.locator('section:has(> h2:target)') : page.locator('main');
-      assert.ok(await scope.locator('.assignment').count(), lesson);
-      assert.ok(
-        await scope.locator('a').evaluateAll((links, href) => links.some((a) => a.href === href), skill),
-        lesson,
-      );
+      assert.ok(await page.locator('section:has(> h2:target) .assignment').count(), lesson);
+      assert.equal(await page.locator('.related a[href$="#' + id + '"]').count(), 1);
     }
+    if (width === 1440) {
+      await page.goto(preview.url(pages.get('Media7')));
+      await page.waitForFunction(() => {
+        const box = document.querySelector('.parts-item [aria-current]').getBoundingClientRect();
+        return box.top >= 0 && box.bottom <= innerHeight && window.scrollY === 0;
+      });
+    }
+    await page.goto(preview.url(pages.get('Advanced2')));
+    if (width === 320) await page.locator('.lesson-nav button').click();
+    assert.ok(await page.locator('.parts-group[open] [aria-current=page]').isVisible());
+    await page.locator('.parts-group[open] a').first().click();
+    assert.equal(page.url(), preview.url(pages.get('Advanced1')));
+    if (width === 320) await page.locator('.toc-toggle[aria-controls=toc-list]').click();
+    await page.locator('.toc-list a').nth(1).click();
+    assert.ok(await page.locator('h2:target').isVisible());
+    await page.goto(preview.url(pages.get('Working10') + '#try-a-guided-workflow')).catch((e) => {
+      if (!e.message.includes('ERR_ABORTED')) throw e;
+    });
+    await page.waitForURL(preview.url(pages.get('Skills')));
   }
   assert.deepEqual(errors, []);
   console.log('Checked', pages.size, 'pages and', sections, 'section copies.');

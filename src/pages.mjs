@@ -1,15 +1,17 @@
+import { slugify } from './content.mjs';
 // Assembles whole pages: the home page from the introduction, and a
 // page for each part, each with the shared stylesheet and the values its
 // markup starts at. The build fills the holes and writes the file.
 
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
-import { renderBlocks, sectionHeading } from './render.mjs';
-import { header, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
+import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
+import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
+import { header, lessonNav, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
 import { stylesheet, FONT_LINK } from './styles.mjs';
 import { startingVals } from './logic.mjs';
 import { ICONS } from './icons.mjs';
 import { directory } from './directory.mjs';
-import { decorRails, decorStrip, decorReticle, decorTag } from './decor.mjs';
+import { decorRails, decorStrip, decorTag } from './decor.mjs';
 
 // A section of the introduction, by its heading. The home page is built out
 // of these, so a heading the author renames has to say so plainly rather than
@@ -50,7 +52,7 @@ export function currencyNote(intro) {
 // ---------------------------------------------------------------- part pages
 
 function tools(kind, slug) {
-  const root = kind === 'lesson' ? '../../' : kind === 'home' ? './' : '../';
+  const root = kind === 'lesson' || kind === 'routes' ? '../../' : kind === 'home' ? './' : '../';
   const module = slug
     ? `<a href="${kind === 'lesson' ? '../' : ''}module.md" download="${slug}.md">Download module</a>`
     : '';
@@ -73,7 +75,7 @@ function partHero(part) {
     minutes(meta.time),
   )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="lesson-summary">${esc(part.summary)}</p><div class="outcome"><p class="outcome-label label">${ICONS.outcome}<span>After this part you can</span></p><p class="outcome-text">${esc(
     smartPlain(meta.outcome),
-  )}.</p></div>${tools('lesson', part.moduleSlug)}</div>`;
+  )}.</p></div></div>`;
 }
 
 function partArticle(part, parts) {
@@ -94,19 +96,37 @@ function partArticle(part, parts) {
     .join('');
 }
 
-// The part's number, set huge in the three left columns above the contents,
-// with the reticle registering it underneath. A part has no strip of marks
-// under its hero: the reticle is already in that column, and a second ring
-// directly below the first read as clutter rather than as a drawing.
-// It repeats "Part 3 of 6" for the eye only, so it is hidden from screen readers.
-// parts is the whole course's list; a reference table's bare part numbers mean
-// this part's own module.
-export function partMain(part, parts) {
+export function partMain(part, parts, modules, workflows) {
   const own = parts.filter((p) => p.module === part.module);
-  const number = String(part.n).padStart(2, '0');
-  return `<main id="main" tabindex="-1"><div class="shell layout grid-12"><div class="hero-num" aria-hidden="true"><span class="hero-num-digits">${number}</span>${decorReticle()}</div>${partHero(
-    part,
-  )}${toc(part.sections, part)}<div class="article">${partArticle(part, own)}${pager(part, parts)}</div></div></main>`;
+  const links = workflows.filter((w) => w.key === part.out);
+  if (!links.length) {
+    const companion = {
+      Working1: 'agree-the-brief',
+      Working2: 'agree-the-brief',
+      Working3: 'set-agent-goals',
+      Working5: 'prove-the-check',
+      Working6: 'run-agent-loop',
+      Working7: 'prove-the-check',
+      Working8: 'prepare-cloud-run',
+      Working9: 'resume-the-work',
+      Practical3: 'set-agent-goals',
+      Practical4: 'compare-agent-runs',
+      Practical5: 'run-agent-loop',
+      Practical9: 'prove-the-check',
+      Media1: 'direct-image-generation',
+      Media6: 'direct-image-generation',
+      Media7: 'direct-image-generation',
+      Local4: 'run-agent-loop',
+      Org2: 'coordinate-repos',
+    }[part.out];
+    const match = workflows.find((w) => w.skill === companion);
+    if (match) links.push(match);
+  }
+  const related = `<div class="related"><p class="label">Try a workflow</p>${links.length ? links.map((w) => `<a href="page:Skills#${w.id}">${esc(w.title)}</a>`).join('') : '<a href="page:Skills">Skills + Workflows</a>'}</div>`;
+  return `<main id="main" tabindex="-1"><div class="shell layout grid-12">
+    ${partHero(part)}${lessonNav(modules, part)}
+    <aside class="lesson-rail" aria-label="Lesson tools">${toc(part.sections, related)}${tools('lesson', part.moduleSlug)}</aside>
+    <div class="article">${partArticle(part, own)}${pager(part, parts)}</div></div></main>`;
 }
 
 // ------------------------------------------------------------------ home page
@@ -209,36 +229,56 @@ function courseCount(modules) {
   return `${capital(plural(modules.length, 'module'))}${optional ? `, ${word(optional)} optional` : ''}, ${plural(written, 'part')}${coming ? `, ${word(coming)} more to come` : ''}`;
 }
 
-// The home page on the twelve-column grid: every section is a grid-12, and
-// every set of blocks (a module's parts, the four ideas, the legend, the routes)
-// is a grid-12 of its own whose rows size to the tallest block.
-function homeMain(intro, parts, latest) {
+function homeMain(intro, latest) {
+  const cards = paths
+    .map(
+      ([key, label, about], i) =>
+        `<li class="entry" style="--hue:var(--hue-${intro.parts.find((p) => p.out === key).hue})"><a href="page:${key}"><span class="label">0${i + 1}</span>${esc(label)}${ICONS.arrowRight}</a><p>${esc(about)}</p></li>`,
+    )
+    .join('');
+  const updates = latest.changes
+    .slice(0, 3)
+    .map((c) => `<li><a href="page:${c.page}">${esc(c.title)}</a><p>${esc(c.text)}</p></li>`)
+    .join('');
+  return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${intro.modules.length} modules · ${intro.parts.filter((p) => p.written).length} lessons</p>${decorTag()}<h1 class="home-title">${esc(intro.courseTitle)}</h1><div class="hero-rule"></div><p class="home-lede">${homeIntro}</p><div class="hero-side"><div class="cta-row"><a class="btn-primary" href="page:Working10">Start with the checklist ${ICONS.arrowRight}</a><a class="btn-quiet" href="page:Guide">Browse the guide ${ICONS.book}</a><a class="btn-quiet" href="page:Skills">Try a workflow ${ICONS.workflows}</a></div>${tools('home')}</div>${decorStrip()}</div>
+  <section class="home-section"><div class="shell grid-12"><h2 class="home-h2">What do you want to do?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul></div></section>
+  <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2" id="suggested-routes">Reading routes</h2><div class="split-body"><p>Choose a route for your work or the time you have.</p><div class="quick-links"><a href="page:Intro1">New to AI</a><a href="page:Routes#engineer">Developers</a><a href="page:Routes#non-technical-leader">Leaders</a><a href="page:Routes#one-hour-only">One hour</a><a href="page:Routes">All routes ${ICONS.arrowRight}</a></div></div></div></section>
+  <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">Practical tools</h2><div class="split-body quick-links"><a href="page:Working10">Delegation checklist</a><a href="page:Skills">Skills + Workflows</a><a href="page:Models">Model directory</a><a href="page:Learning">Resources</a></div></div></section>
+  <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">What’s new</h2><div class="split-body"><p class="label">${longDate(latest.date)}</p><ul class="updates" role="list">${updates}</ul><a class="btn-quiet" href="page:Changelog">Changelog ${ICONS.arrowRight}</a></div></div></section></main>`;
+}
+
+function collection(intro, key, title, description, content) {
+  const course = intro.courseTitle;
+  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs(title, key)}${decorTag()}<h1 class="title">${esc(title)}</h1><p class="lesson-summary">${esc(description)}</p>${tools(key === 'Routes' ? 'routes' : 'directory')}</div></div>${content}</main>`;
+  return pageFile({
+    title: `${title} · ${course}`,
+    description,
+    body: `${header(course, key === 'Routes' ? 'lesson' : key)}${main}${footer(intro.modules, currencyNote(intro), course)}`,
+    page: { deepKeys: [] },
+  });
+}
+
+export function routesFile(intro) {
   const S = intro.sections;
-  const purpose = section(intro, 'What this guide is for').blocks.filter((b) => b.type === 'paragraph');
-  const lede = renderInline(purpose[0].tokens);
-  const purposeRest = purpose
-    .slice(1)
-    .map((p) => `<p>${renderInline(p.tokens)}</p>`)
+  const routesTable = S['Suggested routes'].blocks.find((b) => b.type === 'table');
+  const routes = routesTable.rows
+    .map(
+      (r) =>
+        `<li class="route" id="${slugify(plainText(r[0].tokens))}"><h3 class="route-reader">${renderInline(r[0].tokens)}</h3><p>${renderInline(r[1].tokens)}</p></li>`,
+    )
     .join('');
 
-  // A card for each part, three to a row, a grid for each module. A part still
-  // to come has a card too, so a reader sees what the module will hold, but it
-  const moduleBlock = (m) =>
-    `<div class="module" id="module-${m.slug}" style="--hue: var(--hue-${m.hue})"><h3 class="module-title">${
-      m.parts.some((p) => p.written) ? `<a href="page:mod-${m.slug}">${esc(m.name)}</a>` : esc(m.name)
-    }</h3><p class="module-meta label">${esc(moduleMeta(m))}</p><div class="module-notes">${paragraphs(
-      m.notes,
-    )}</div><ol class="part-cards grid-12" role="list">${m.parts.map((p) => card(p)).join('')}</ol></div>`;
-  const written = parts.filter((p) => p.written);
-  // The course starts at its first part that is not in an optional module. A
-  // module a reader may skip gets a quieter way in of its own beside it.
-  const skippable = new Set(intro.modules.filter((m) => m.optional).map((m) => m.name));
-  const first = written.find((p) => !skippable.has(p.module)) || written[0];
-  const primer = written.find((p) => skippable.has(p.module));
-  const primerLink = primer
-    ? `<a class="btn-quiet" href="page:${primer.out}">New to AI? Start with ${esc(primer.module)}</a>`
-    : '';
+  return collection(
+    intro,
+    'Routes',
+    'Reading routes',
+    'Pick a starting point by role or time available. Follow a route through the guide and try the work yourself.',
+    `<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Suggested routes</h2><div class="section-intro">${paragraphs(S['Suggested routes'].blocks)}</div><ul class="routes grid-12" role="list">${routes}</ul></div></section>`,
+  );
+}
 
+export function guideFile(intro) {
+  const S = intro.sections;
   const layoutBlocks = S['How each part is laid out'].blocks;
   const legendList = layoutBlocks.find((b) => b.type === 'list');
   const legend = legendList.items
@@ -251,14 +291,6 @@ function homeMain(intro, parts, latest) {
     })
     .join('');
 
-  const routesTable = S['Suggested routes'].blocks.find((b) => b.type === 'table');
-  const routes = routesTable.rows
-    .map(
-      (r) =>
-        `<li class="route"><h3 class="route-reader">${renderInline(r[0].tokens)}</h3><p>${renderInline(r[1].tokens)}</p></li>`,
-    )
-    .join('');
-
   const ideasList = S['Four ideas that run through everything'].blocks.find((b) => b.type === 'list');
   const ideas = ideasList.items
     .map((item, i) => {
@@ -268,26 +300,49 @@ function homeMain(intro, parts, latest) {
     })
     .join('');
 
-  const kicker = intro.pageTitle.charAt(0) + intro.pageTitle.slice(1).toLowerCase();
-  return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${esc(kicker)}</p>${decorTag()}<h1 class="home-title">${esc(
-    intro.courseTitle,
-  )}</h1><div class="hero-rule"></div><p class="home-lede">${lede}</p><div class="hero-side"><ul class="home-meta label" role="list"><li>${ICONS.book}<span>${esc(courseCount(intro.modules))}</span></li><li>${ICONS.clock}<span>About ${esc(hoursOf(written))} of reading</span></li><li>${ICONS.calendar}<span>Written in September 2026${intro.author ? ` by ${esc(intro.author)}` : ''}</span></li><li>${ICONS.calendar}<a href="page:Changelog">Changelog · ${longDate(latest)}</a></li></ul><div class="cta-row"><a class="btn-primary" href="page:${first.out}"><span>Start with Part ${first.n}: ${esc(
-    first.shortTitle,
-  )}</span>${ICONS.arrowRight}</a>${primerLink}<a class="btn-quiet" href="page:Models">Browse the model directory</a><a class="btn-quiet" href="#suggested-routes">Choose a reading route</a></div>${tools('home')}${decorStrip()}</div></div>
-<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">What this course is for</h2><div class="split-body">${purposeRest}</div></div></section>
-<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="the-modules">The modules</h2><div class="section-intro">${paragraphs(
-    intro.lead,
-  )}</div>${intro.modules.map(moduleBlock).join('')}</div></section>
+  const areas = guideAreas(intro.modules);
+  const index = areas
+    .map(
+      ({ name, about, modules }, i) =>
+        `<section class="home-section"><div class="shell grid-12 split"><div class="area-title"><p class="label">0${i + 1} / 0${areas.length}</p><h2 class="home-h2" id="${slugify(name)}">${name}</h2><p>${about}</p></div><div class="area-modules">${modules
+          .map(
+            (m) =>
+              `<div class="module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})"><h3 class="module-title"><a href="page:mod-${m.slug}">${esc(m.name)}</a></h3><p class="label">${esc(moduleMeta(m))}</p><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></div>`,
+          )
+          .join('')}</div></div></section>`,
+    )
+    .join('');
+  return collection(
+    intro,
+    'Guide',
+    'Guide',
+    `${courseCount(intro.modules)}. Browse by subject or choose a reading route for your role.`,
+    `
+  <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a href="page:Routes">Reading routes</a>${areas.map((a) => `<a href="#${slugify(a.name)}">${a.name}</a>`).join('')}</nav>${index}
+  <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="four-ideas">Four ideas that run through everything</h2><ol class="ideas grid-12" role="list">${ideas}</ol></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each part is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(
-    layoutBlocks,
-  )}</div></div></section>
-<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Suggested routes</h2><div class="section-intro">${paragraphs(
-    S['Suggested routes'].blocks,
-  )}</div><ul class="routes grid-12" role="list">${routes}</ul></div></section>
-<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="a-note-on-currency">A note on currency</h2><div class="split-body currency">${paragraphs(
-    S['A note on currency'].blocks,
-  )}</div></div></section></main>`;
+      layoutBlocks,
+    )}</div></div></section>
+<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="a-note-on-currency">A note on currency</h2><div class="split-body currency">${paragraphs(S['A note on currency'].blocks)}</div></div></section>`,
+  );
+}
+
+export function skillsFile(groups, intro) {
+  const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
+  const sections = groups
+    .map(
+      ({ name, items }) =>
+        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3>${esc(w.title)}</h3><p>${esc(w.about)}</p><div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}</div></div></section>`,
+    )
+    .join('');
+  return collection(
+    intro,
+    'Skills',
+    'Skills + Workflows',
+    skillIntro,
+    `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${filters}</div>${sections}`,
+  );
 }
 
 export function changelogFile(changelog, intro) {
@@ -302,7 +357,7 @@ export function changelogFile(changelog, intro) {
   return pageFile({
     title: `Changelog · ${course}`,
     description: 'New lessons, revised advice and updates to the AI field guide, with links to the pages that changed.',
-    body: `${header(intro.modules, null, course)}${main}${footer(intro.modules, currencyNote(intro), course)}`,
+    body: `${header(course)}${main}${footer(intro.modules, currencyNote(intro), course)}`,
     page: { deepKeys: [] },
   });
 }
@@ -320,7 +375,7 @@ export function directoryFile(dir, intro) {
   }<span>${dir.models.length} models</span></li><li>${ICONS.calendar}<span>Checked ${esc(checked)}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede">${dir.about.map((p) => `<p>${esc(smartPlain(p))}</p>`).join('')}</div>${directory(
     dir,
   )}</div></main>`;
-  const body = `${header(intro.modules, null, course, 'models')}${main}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(course, 'Models')}${main}${footer(intro.modules, currencyNote(intro), course)}`;
   return pageFile({
     title: `Models · ${course}`,
     description: `A directory of ${dir.models.length} AI models, hosted and open-weight, with what each one does, how big it is and when it appeared.`,
@@ -358,16 +413,16 @@ function learnSection(s) {
 // control for nothing, and the list is whole in the HTML either way.
 export function learningFile(dir, intro) {
   const course = intro.courseTitle;
-  const main = `<main id="main" tabindex="-1"><div class="shell learning-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Learning', 'Learning')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title">Learning</h1><ul class="hero-meta label" role="list"><li>${
+  const main = `<main id="main" tabindex="-1"><div class="shell learning-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Resources', 'Learning')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title">Resources</h1><ul class="hero-meta label" role="list"><li>${
     ICONS.learning
   }<span>${dir.count} ${dir.count === 1 ? 'link' : 'links'}</span></li><li>${ICONS.calendar}<span>Checked ${esc(
     longDate(dir.checked),
   )}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede">${dir.about
     .map((p) => `<p>${esc(smartPlain(p))}</p>`)
     .join('')}</div>${dir.sections.map(learnSection).join('')}</div></main>`;
-  const body = `${header(intro.modules, null, course, 'learning')}${main}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(course, 'Learning')}${main}${footer(intro.modules, currencyNote(intro), course)}`;
   return pageFile({
-    title: `Learning · ${course}`,
+    title: `Resources · ${course}`,
     // The counts rather than the sections' names, which would outgrow the
     // description's ceiling as sections are added.
     description: `Hand-picked places to learn more about AI: ${dir.count} links out in ${dir.sections.length} sections, each somebody else's work.`,
@@ -404,7 +459,7 @@ function moduleMain(m, modules) {
 
 export function moduleFile(m, intro) {
   const course = intro.courseTitle;
-  const body = `${header(intro.modules, null, course)}${moduleMain(m, intro.modules)}${footer(
+  const body = `${header(course, 'lesson')}${moduleMain(m, intro.modules)}${footer(
     intro.modules,
     currencyNote(intro),
     course,
@@ -464,7 +519,7 @@ function pageFile({ title, description, body, page }) {
 
 export function homeFile(intro, parts, latest) {
   const course = intro.courseTitle;
-  const body = `${header(intro.modules, null, course, 'home')}${homeMain(intro, parts, latest)}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(course, 'home')}${homeMain(intro, latest)}${footer(intro.modules, currencyNote(intro), course)}`;
   const written = parts.filter((p) => p.written);
   return pageFile({
     title: `${course}: ${sentenceCase(intro.pageTitle)}`,
@@ -477,12 +532,9 @@ export function homeFile(intro, parts, latest) {
   });
 }
 
-export function partFile(part, parts, intro, page) {
+export function partFile(part, parts, intro, workflows) {
   const course = intro.courseTitle;
-  // The header marks the current part by identity, so it needs the
-  // introduction's own record of this part, not the parsed page.
-  const current = parts.find((p) => p.out === part.out);
-  const body = `${header(intro.modules, current, course)}${partMain(part, parts)}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(course, 'lesson')}${partMain(part, parts, intro.modules, workflows)}${footer(intro.modules, currencyNote(intro), course)}`;
   const deepKeys = [];
   for (const s of part.sections) for (const b of s.blocks) if (b.type === 'deep') deepKeys.push(b.key);
   const spyIds = part.sections.map((s) => s.id);
@@ -490,6 +542,6 @@ export function partFile(part, parts, intro, page) {
     title: `${part.module}, part ${part.n}: ${part.shortTitle} · ${course}`,
     description: withSize(`${smartPlain(part.outcome)}.`, `Part ${part.n} of the ${part.module} module.`),
     body,
-    page: { ...page, deepKeys, spyIds, calculator: part.calculator || null },
+    page: { deepKeys, spyIds, calculator: part.calculator || null },
   });
 }

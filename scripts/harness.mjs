@@ -34,7 +34,10 @@ export function pageMap() {
   const map = new Map([
     ['Main', ''],
     ['Changelog', 'changelog/'],
-    ['Learning', 'learning/'],
+    ['Guide', 'guide/'],
+    ['Routes', 'guide/routes/'],
+    ['Skills', 'skills/'],
+    ['Learning', 'resources/'],
     ['Models', 'models/'],
   ]);
   for (const m of c.modules.filter((x) => x.parts.some((p) => p.written))) map.set(`mod-${m.slug}`, m.url);
