@@ -192,7 +192,7 @@ function renderMyth(block) {
       return `<div class="myth-part ${meta.cls}"><dt class="label">${meta.icon}<span>${esc(p.title)}</span></dt><dd>${renderInline(capitaliseTokens(p.tokens))}</dd></div>`;
     })
     .join('');
-  return `<div class="myth"><h3 class="myth-claim" id="${block.id}">${esc(smartPlain(block.question))}</h3><p><strong>Common misconception</strong> ${esc(smartPlain(block.claim))}</p><dl class="myth-parts">${parts}</dl></div>`;
+  return `<div class="myth"><h3 class="myth-claim" id="${block.id}">${esc(smartPlain(block.question))}</h3><details class="more"><summary>Check your answer</summary><p><strong>Common misconception</strong> ${esc(smartPlain(block.claim))}</p><dl class="myth-parts">${parts}</dl></details></div>`;
 }
 
 function renderGlossary(block) {

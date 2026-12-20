@@ -315,6 +315,11 @@ async function open(file, { width = 1440, height = 900 } = {}) {
   const errors = [];
   const page = await openPage(site, file, { width, height, errors });
   if (errors.length) fail('axe', `${file}: page errors ${errors.join('; ')}`);
+  // Exercise full articles for layout and interaction checks. Axe also checks the initial overview.
+  await page.evaluate(() => {
+    if (document.querySelector('.article.skimming')) document.querySelector('.skim').click();
+    document.querySelectorAll('.myth details,.guide-notes').forEach((d) => (d.open = true));
+  });
   await mutate(page);
   return page;
 }
@@ -774,7 +779,8 @@ async function decorClashes(page) {
       if (!el || el.closest('.decor') || el.closest('.sr-only')) continue;
       // The skip link, which a reader tabs to and which lands on top of
       // whatever is under it in a block of its own.
-      if (liftedAbove(el)) continue;
+      // Chromium can report text ranges inside a closed disclosure after it was opened.
+      if (!el.checkVisibility() || liftedAbove(el)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const r of range.getClientRects()) {
@@ -920,6 +926,11 @@ async function auditPage(file) {
     if (theme !== 'paper') {
       await setSetting(page, 'theme', theme);
       await page.locator('button[aria-controls="settings-panel"]').click();
+    }
+    if (await page.locator('.skim').count()) {
+      await page.locator('.skim').click();
+      await runAxe(page, `${file} ${theme} overview`);
+      await page.locator('.skim').click();
     }
     await runAxe(page, `${file} ${theme}`);
     await setSetting(page, 'deep', 'open');
@@ -1394,6 +1405,8 @@ async function auditPage(file) {
     // Bold is wider, so an item that wrapped differently when current would
     // make the whole list below it jump as the reader scrolls past.
     if (width === 1440 && height === 900) {
+      await page.locator('[aria-controls=toc-list]').click();
+      await spyAt(page, 'bottom', count - 1);
       const jumps = await page.evaluate(() =>
         [...document.querySelectorAll('.toc-list > li')].flatMap((li) => {
           const was = li.className;
@@ -1414,6 +1427,8 @@ async function auditPage(file) {
     // link does. The walk never reaches one, since Tab from the top of the
     // page scrolls it back to the first section.
     if (width === 1440 && height === 900) {
+      // Opening the contents with a pointer switched Chromium to mouse input.
+      await page.keyboard.press('Shift');
       const f = await page.evaluate(() => {
         const a = document.querySelector('.toc-list > li.is-past a');
         if (!a) return null;

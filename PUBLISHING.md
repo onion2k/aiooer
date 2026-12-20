@@ -4,11 +4,11 @@ Run `npm run check:quick` to build and validate the site. Run `node scripts/edit
 
 ## Updating the changelog
 
-For changes readers would want to revisit, add a short note to `content/changelog.json`. Group changes under one ISO date per day, newest first. Use a page key from the build (for example `Working10`, `mod-working-with-ai` or `Models`) and a descriptive link title. The first date appears on the home page. The same entries supply the website and Markdown editions.
+For changes readers would want to revisit, add a short note to `content/changelog.json`. Group changes under one ISO date per day, newest first. Use a page key from the build (for example `Working10`, `mod-working-with-ai` or `Models`) and a descriptive link title. The same entries supply the website and Markdown editions.
 
 ## Navigation and workflows
 
-The Guide and lesson sidebar use the same six areas in `src/navigation.mjs`. When adding a module, include its prefix in one area. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label. Each route has three linked steps, separated by arrows. Link to a lesson heading or a workflow using the IDs in `src/inline.mjs`. The route page, step navigation and Markdown edition use the same table.
+The Guide and lesson navigation use the same six areas in `src/navigation.mjs`. When adding a module, include its prefix in one area. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label. Each route has three linked steps, separated by arrows. Link to a lesson heading or a workflow using the IDs in `src/inline.mjs`. Pair each row with three activities in `content/activities.json` under its exact reader label. Each activity has a title, an idea, a task (`try`) and an example. For a copyable prompt, put the message in `try` and add an `instruction` telling the reader where to paste it. The website, search and Markdown edition share these activities. Keep published links such as `#new-to-ai-step-1` stable.
 
 Add one takeaway of up to 175 characters for every numbered section in `content/section-previews.json`. Use the lesson key and the heading ID. Quick read, lesson section indexes and site search share these sentences. Changing a heading may require updating its ID and any route links. Preserve published anchors wherever possible.
 

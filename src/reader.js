@@ -14,6 +14,28 @@
   // The build's own check asks each page whether this ran.
   document.documentElement.setAttribute('data-reader', 'on');
 
+  // Keep the route step shareable and reachable with Back or Forward, including
+  // when the reader arrived at the index from a link to an older section.
+  const routeTitle = document.title;
+  function openFragment() {
+    const target = document.getElementById(location.hash.slice(1));
+    const notes = target?.closest('.guide-notes');
+    if (notes && !notes.open) {
+      notes.open = true;
+      target.scrollIntoView();
+    }
+    if (document.querySelector('.activity')) {
+      const active = target?.matches('.activity');
+      document.title = active ? target.querySelector('.title').textContent + ' · ' + routeTitle : routeTitle;
+      if (active) target.focus({ preventScroll: true });
+      const skip = document.querySelector('.skip-link');
+      skip.hash = active ? target.id : 'main';
+    }
+  }
+  openFragment();
+  window.addEventListener('hashchange', openFragment);
+  document.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', followSoon));
+
   // Older home links pointed into the full course index.
   if (
     document.querySelector('.home-hero') &&
@@ -200,20 +222,6 @@
     else body.setAttribute('hidden', '');
   }
 
-  // Reveal the lesson inside its own scroll area without moving the article.
-  var lessonNav = document.querySelector('.lesson-nav');
-  if (lessonNav) {
-    var currentLesson = lessonNav.querySelector('[aria-current="page"]');
-    function revealLesson() {
-      if (!currentLesson || getComputedStyle(lessonNav).position !== 'sticky') return;
-      var bounds = lessonNav.getBoundingClientRect();
-      var current = currentLesson.getBoundingClientRect();
-      if (current.bottom > bounds.bottom || current.top < bounds.top)
-        lessonNav.scrollTop += current.top - bounds.top - bounds.height / 2;
-    }
-    document.fonts.ready.then(revealLesson);
-  }
-
   // ---- The contents follow the reader: the section being read is marked, and
   // the ones passed are dimmed. The rule is also the build's, so that both
   // sites mark the same section: the last heading to have risen past a line
@@ -336,6 +344,10 @@
       button.hidden = true;
       button.setAttribute('aria-label', 'Read section — ' + items[i].querySelector('.toc-text').dataset.bold);
       button.textContent = 'Read section';
+      if (!s.classList.contains('sec-numbered')) {
+        button.textContent = items[i].querySelector('.toc-text').dataset.bold;
+        button.removeAttribute('aria-label');
+      }
       const close = document.createElement('button');
       close.type = 'button';
       close.className = 'btn-line return-to-skim';
@@ -361,15 +373,26 @@
       followSoon();
     }
     skim.hidden = false;
-    skim.addEventListener('click', () => {
-      const quick = document.querySelector('.article').classList.toggle('skimming');
+    function setOverview(quick) {
+      document.querySelector('.article').classList.toggle('skimming', quick);
       skim.title = quick ? 'Restore the whole lesson' : 'Show one takeaway for each numbered section';
       skim.textContent = quick ? 'Show full lesson' : 'Quick read';
       articles.forEach((s) => showSection(s, !quick));
-    });
+    }
+    skim.addEventListener('click', () =>
+      setOverview(!document.querySelector('.article').classList.contains('skimming')),
+    );
+    // Start with the outline. Leave runnable checklists and linked passages ready to use.
+    if (!document.getElementById('task-list')) {
+      setOverview(true);
+      const initial = document.getElementById(location.hash.slice(1));
+      if (initial?.closest('.sec')) revealPassage(initial);
+    }
     function revealPassage(target) {
       const s = target?.closest('.sec');
       if (s?.classList.contains('condensed')) showSection(s, true);
+      const myth = target?.closest('.myth');
+      if (myth) myth.querySelector('details').open = true;
       if (target?.id === 'toc-title') {
         const toggle = target.querySelector('button');
         if (toggle.offsetWidth && toggle.getAttribute('aria-expanded') === 'false') toggleExpanded(toggle);
@@ -391,7 +414,7 @@
     });
     window.addEventListener('hashchange', () => {
       const target = document.getElementById(location.hash.slice(1));
-      if (target?.closest('.condensed')) {
+      if (target?.closest('.condensed,.myth')) {
         revealPassage(target);
         target.scrollIntoView();
       }
@@ -399,6 +422,7 @@
   }
   var edition;
   async function copyText(button) {
+    if (button.dataset.copy === 'prompt') return button.closest('.practice').querySelector('blockquote').textContent;
     if (button.dataset.copy === 'skill') return button.closest('.skill-panel').querySelector('.skill-text').textContent;
     if (button.dataset.copy === 'citation') return citation;
     if (!edition) {
@@ -418,7 +442,7 @@
   }
   if (navigator.clipboard?.writeText) {
     document.querySelectorAll('[data-copy]').forEach(function (button) {
-      var container = button.closest('.copy-section,.exports,.skill-copy');
+      var container = button.closest('.copy-section,.exports,.skill-copy,.prompt-copy');
       container.hidden = false;
       button.hidden = false;
       var status = container.querySelector('[role=status]');

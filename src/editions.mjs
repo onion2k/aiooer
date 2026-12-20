@@ -198,7 +198,7 @@ export function editions(pages, addresses, intro) {
       );
     else if (page.routes)
       body = join(
-        readingRoutes(intro).map(({ name, links }) =>
+        readingRoutes(intro).map(({ name, links, activities }) =>
           join([
             '## ' + name,
             links
@@ -206,7 +206,14 @@ export function editions(pages, addresses, intro) {
                 const [key, id] = target.split('#');
                 const url = addresses.get(key);
                 const file = url + (id ? 'sections/' + id + '.md' : 'index.md');
-                return i + 1 + '. [' + label + '](' + site + file + ')';
+                const a = activities[i];
+                return join([
+                  '### ' + (i + 1) + '. ' + a.title,
+                  a.idea,
+                  '**Try it** ' + (a.instruction ? a.instruction + '\n\n> ' : '') + a.try,
+                  '**Example** ' + a.example,
+                  '[' + label + '](' + site + file + ')',
+                ]);
               })
               .join('\n'),
           ]),
@@ -321,12 +328,13 @@ export function editions(pages, addresses, intro) {
     else
       body = join([
         homeIntro,
-        '[Start with the basics](' + site + addresses.get('Intro1') + 'sections.md)',
+        '[Try your first conversation](' + site + 'guide/routes/index.md)',
         '[Delegation checklist](' + site + addresses.get('Working10') + 'index.md)',
         '[Reading routes](' + site + 'guide/routes/index.md) · [Skills + Workflows](' + site + 'skills/index.md)',
         list(
           paths.map(
-            ([key, label, about]) => '[' + label + '](' + site + 'guide/routes/#' + slugify(key) + ') — ' + about,
+            ([key, label, about]) =>
+              '[' + label + '](' + site + 'guide/routes/#' + slugify(key) + '-step-1) — ' + about,
           ),
         ),
         '## ' + askGuide.title,
@@ -360,7 +368,7 @@ export function editions(pages, addresses, intro) {
       '# ' + intro.courseTitle,
       '> ' + pages[0].description,
       'For a specific question, follow Sections beside the lesson and open just the passages you need. Each section file ends with “End of section.” and links to the original heading.',
-      'For a practical task, start with a reading route or a workflow. Route steps link directly to the relevant Markdown.',
+      'For a practical task, start with a reading route or a workflow. Offer one activity at a time. Let the reader try it before sharing the example. Follow the links for more detail.',
       list([
         link(pages.find((p) => p.routes)),
         link(pages.find((p) => p.workflows)),

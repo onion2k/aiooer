@@ -101,8 +101,11 @@ export function searchIndex(pages, intro) {
         'model-sizes',
       );
     if (page.routes)
-      for (const { name, id, links } of readingRoutes(intro)) {
+      for (const { name, id, links, activities } of readingRoutes(intro)) {
         add('Route', name, page.name, links.map((step) => step.label).join(' '), id);
+        activities.forEach((a, i) =>
+          add('Route', a.title, name, [a.idea, a.try, a.example].join(' '), id + '-step-' + (i + 1)),
+        );
       }
     for (const m of directory?.models || [])
       add(

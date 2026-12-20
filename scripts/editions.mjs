@@ -111,19 +111,26 @@ try {
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(preview.url(''));
-    await page.locator('.entry a').first().click();
-    await page.locator('.route:target .steps a').first().click();
+    await page.locator('.start').click();
     for (let n = 1; n <= 3; n++) {
-      const progress = page.locator('.sec:has(> h2:target) .route-progress:visible');
-      assert.match(await progress.innerText(), new RegExp('Step ' + n + ' of 3'));
-      if (n < 3) await progress.locator('a').last().click();
+      const activity = page.locator('.activity:target');
+      assert.equal(await page.locator('.activity:visible').count(), 1);
+      assert.equal(await activity.locator('.label').innerText(), 'STEP ' + n + ' OF 3');
+      assert.equal(await page.locator('.routes').isVisible(), false);
+      if (n < 3) {
+        await activity.locator('[data-copy=prompt]').click();
+        await activity.getByText('Copied', { exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => window.copied), await activity.locator('blockquote').textContent());
+      }
+      await activity.locator('.practice summary').click();
+      assert.ok(await activity.locator('.practice details p').isVisible());
+      await activity.locator('.step-actions .btn-primary').click();
     }
-
+    assert.ok(await page.locator('.routes').isVisible());
     await page.goto(preview.url(pages.get('Org2')));
-    await page.locator('.skim').click();
     assert.equal(await page.locator('.takeaway:visible').count(), 11);
     assert.equal(await page.locator('.sec .plain:visible').count(), 0);
-    if (width === 320) await page.locator('.toc-toggle[aria-controls=toc-list]').click();
+    await page.locator('.toc-toggle[aria-controls=toc-list]').click();
     const finder = page.locator('#find-section');
     await finder.fill('unmatched-example');
     assert.equal(await page.locator('.toc-list a:visible').count(), 0);
@@ -214,19 +221,17 @@ try {
         await page.locator('.related a').evaluateAll((links, url) => links.some((a) => a.href === url), detail),
       );
     }
-    if (width === 1440) {
-      await page.goto(preview.url(pages.get('Media7')));
-      await page.waitForFunction(() => {
-        const box = document.querySelector('.parts-item [aria-current]').getBoundingClientRect();
-        return box.top >= 0 && box.bottom <= innerHeight && window.scrollY === 0;
-      });
-    }
+    await page.goto(preview.url(pages.get('Media7')));
+    assert.ok(!(await page.locator('#lesson-list').isVisible()));
+    assert.ok(!(await page.locator('#toc-list').isVisible()));
+    await page.locator('.lesson-nav button').click();
+    assert.ok(await page.locator('.parts-item [aria-current]').isVisible());
     await page.goto(preview.url(pages.get('Advanced2')));
-    if (width === 320) await page.locator('.lesson-nav button').click();
+    await page.locator('.lesson-nav button').click();
     assert.ok(await page.locator('.parts-group[open] [aria-current=page]').isVisible());
     await page.locator('.parts-group[open] a').first().click();
     assert.equal(page.url(), preview.url(pages.get('Advanced1')));
-    if (width === 320) await page.locator('.toc-toggle[aria-controls=toc-list]').click();
+    await page.locator('.toc-toggle[aria-controls=toc-list]').click();
     await page.locator('.toc-list a').nth(1).click();
     assert.ok(await page.locator('h2:target').isVisible());
     await page.goto(preview.url(pages.get('Working10') + '#try-a-guided-workflow')).catch((e) => {

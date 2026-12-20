@@ -254,16 +254,6 @@ html:has(.site-search[open]){overflow:hidden}
 .hero-meta{list-style:none;margin:1.6em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0.6em 1.75em;color:var(--ink-2)}
 .hero-meta li{display:flex;align-items:center;gap:0.45em;margin:0}
 .outcome-text{margin:0;font-size:1.05em}
-@container page (width >= 62em){
-  .layout{row-gap:2.5em}
-  .layout .hero,.layout .article{--start:4;--span:6}
-  .layout .hero{grid-row:1}
-  .layout .title{font-size:3.25em}
-  .lesson-nav,.lesson-rail{grid-row:1 / span 2;--span:3;position:sticky;top:1em;max-height:max(10em,calc(100vh - 8.5em));overflow:auto;margin-top:2.3em;padding:0.25em 0.55em}
-  .lesson-nav{--start:1}
-  .lesson-rail{--start:10}
-  #lesson-list[hidden],#toc-list[hidden]{display:block}
-}
 @container page (width < 62em){
   .title{font-size:3.2em}
   .hero{padding-block:1.2em 2em}
@@ -292,10 +282,6 @@ html:has(.site-search[open]){overflow:hidden}
 .toc-text::after{content:attr(data-bold);font-weight:800;visibility:hidden}
 .reader .toc-list a:hover{background:var(--ink);color:var(--bg)}
 .toc-num{flex:none;min-width:1.6em;font-family:var(--font-mono);font-weight:700;font-size:0.9em}
-@container page (width >= 62em){
-  .toc-static{display:block;padding:0 0 0.7em;border-bottom:var(--bw-heavy) solid var(--ink);margin-bottom:0.2em}
-  .toc-toggle{display:none}
-}
 
 /* The article */
 .article > section{margin-top:4.5em;padding-top:1.2em;border-top:var(--bw-heavy) solid var(--ink)}
@@ -729,11 +715,6 @@ html:has(.site-search[open]){overflow:hidden}
 @container page (width < 48em){.workflows{grid-template-columns:minmax(0,1fr)}.workflow{padding:0.8em}}
 @container page (width < 28em){.workflow .assignment-body{padding:0.35em}}
 
-.home-hero{padding-block:2.4em 1.5em}
-.home-hero + .home-section{padding-top:2em}
-.home-kicker{margin:0 0 1.1em}
-.home-title{margin:0;font-family:var(--font-display);font-weight:900;font-size:6.7em;line-height:0.87;letter-spacing:-0.05em;text-wrap:balance}
-.hero-rule{margin-top:1.3em;border-top:var(--bw-heavy) solid var(--ink)}
 /* A part page's band sits between the breadcrumbs and the eyebrow that names
    its module, so the colour and the words arrive together. */
 .hero .eyebrow::before{content:"";display:block;height:0.5em;margin:0 0 0.9em;background:var(--hue)}
@@ -756,13 +737,6 @@ html:has(.site-search[open]){overflow:hidden}
 .crop-row svg{width:100%;display:block}
 .crop-example p:last-child{margin-bottom:0}
 @container page (width < 36em){.crop-row{grid-template-columns:minmax(0,1fr)}.crop-row svg:last-child{width:96px}.crop-example{padding:0.7em}}
-.home-start{--start:1;--span:7}
-.check-map{display:flex;align-items:start;gap:1em;max-width:32em;margin-top:1.2em}
-.check-map a{display:flex;flex-direction:column;flex:1;align-items:center;text-align:center;font-weight:700;line-height:1.2;gap:0.35em}
-.check-map svg{width:min(100%,4.5em)}
-@container page (width < 40em){.check-map{gap:0.5em;font-size:0.9em}}
-.home-lede{margin:1.4em 0 0;max-width:30em;font-size:1.3em;line-height:1.5}
-.hero-side{--start:9;--span:4;display:flex;flex-direction:column;gap:1.5em;padding-top:1.9em}
 .home-meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.75em;color:var(--ink-2)}
 .home-meta a{display:inline-flex;align-items:center;min-height:44px}
 .home-meta li{display:flex;align-items:center;gap:0.5em;margin:0}
@@ -907,6 +881,113 @@ html:has(.site-search[open]){overflow:hidden}
 .directory-layout:has(+ .jump) .hero,.directory-layout:has(+ .home-section .routes) .hero{padding-block:1em;border:0}
 .home-section:has(.routes){padding-block:1.4em}
 
+/* The first exercise and the optional routes */
+.home-hero{padding-block:3em;align-items:center;row-gap:1em}
+.welcome{--span:6}
+.home-title{margin:0;font:900 4.5em/0.98 var(--font-display);letter-spacing:-0.045em;text-wrap:balance}
+.home-lede{font-size:1.18em;line-height:1.5;max-width:24em;margin:1em 0 1.2em}
+.welcome .quick-links{margin-top:0.55em}
+.coast{--start:7;--span:6;width:100%;max-width:32em;justify-self:center}
+.sketch{width:6em;display:block;margin:0 0 1em}
+.entry{padding:1.3em;border:0;box-shadow:none}
+.entry:hover{outline:2px solid var(--link)}
+.choices{background:var(--sunk)}
+.home-section{border-top:1px solid var(--rule);padding-block:2.4em}
+.home-section .home-h2{font-size:2.25em;line-height:1.1}
+.more summary,.route-reader a,.step-actions a,.activity-head a{cursor:pointer;min-height:44px;font-weight:700;color:var(--link);padding-block:0.55em}
+.more summary:hover{text-decoration:underline}
+.more summary{line-height:1.4}
+.route-reader a,.step-actions a,.activity-head a{display:inline-flex;align-items:center;gap:0.5em}
+.route{border:0;gap:0.2em}
+.route-reader a{display:flex;justify-content:space-between}
+.route .more{font-size:0.9em}
+.routes:has(details[open]){grid-auto-rows:auto;align-items:start}
+.route:has(details[open]){background:var(--surface)}
+.activity{display:none}
+.activity:target{display:block;max-width:40em;padding-block:1em;scroll-margin-top:5em}
+main:has(.activity:target) > .home-section{display:none}
+main:has(.activity:target) > .directory-layout{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
+.activity .title{font-size:2.25em;line-height:1.1;max-width:none}
+.activity .sketch{margin:1.2em auto;width:7em}
+.crossing{display:block;width:100%;margin:1em auto}
+.activity-head,.step-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.2em 1em}
+.step-actions .btn-primary{margin-left:auto}
+.progress-line{display:flex;gap:0.4em;margin-top:0.3em}
+.progress-line span{height:0.3em;flex:1;background:var(--rule)}
+.progress-line .done{background:var(--link)}
+.practice{border-left:0.35em solid var(--hue-4);padding:1em 1.35em;margin:1.2em 0;background:var(--surface)}
+.practice h3{font-size:1.25em;margin:0}
+.practice p{margin:0.4em 0}
+.practice blockquote{margin:0.65em 0;padding:0.75em;background:var(--sunk)}
+.further{margin-top:1.4em;border-top:1px solid var(--rule)}
+@container page (width < 62em){
+  .home-title{font-size:3.45em}
+  .home-hero{padding-block:1.5em}
+  .welcome{--span-md:3}
+  .coast{--span-md:3}
+}
+@container page (width < 40em){
+  .home-hero{row-gap:0.5em}
+  .home-title{font-size:2.6em}
+  .coast{grid-row:1;max-width:17em}
+  .welcome .start{font-size:1em}
+  .home-section .home-h2,.activity .title{font-size:1.8em}
+  .practice{padding:0.7em 1em}
+  .home-lede{font-size:1.08em;margin:0.8em 0}
+  .entry .sketch{width:4em}
+}
+/* One uninterrupted reading column. The index and the other lessons open on demand. */
+.layout{max-width:calc(var(--measure) + var(--margin)*2);row-gap:1em}
+.layout .hero{--start:1;--span:12;border:0;padding-bottom:0}
+.layout .title{max-width:none;font-size:2.8em;line-height:1.05}
+.layout .hero-meta{margin:0.3em 0 0.8em}
+.layout .hero .eyebrow::before{height:0.25em}
+.layout .lesson-summary{margin-top:0.85em}
+.layout .reading-actions{margin-top:1em}
+.layout .toc-toggle{background:transparent;border:0;border-block:1px solid var(--rule);padding-inline:0.25em;color:var(--link)}
+.layout .toc-toggle:hover{background:var(--sunk)}
+.layout .sec-title{font-size:2em;line-height:1.1;max-width:none}
+.layout .sec-num{font-size:0.52em;font-family:var(--font-mono);color:var(--ink-2)}
+.layout .sec-numbered>.sketch{width:5em;margin:0 auto 1em}
+.layout .sec{border-top-width:1px;border-color:var(--rule);margin-top:2.4em;padding-top:2em}
+.layout .sec:first-child{margin-top:0;padding-top:0.6em;border:0}
+.layout .article .condensed{margin-top:1em;padding-top:1em}
+.layout .condensed .sec-title{font-size:1.45em}
+.layout .plain{border:0;border-left:0.4em solid var(--hue);background:var(--surface);color:var(--ink);padding:1em 1.3em;margin-bottom:1.5em}
+.reader .layout .plain a{color:var(--link)}
+.layout .plain-who{border-color:var(--rule);border-width:1px}
+.layout .section-actions{font-size:0.86em}
+.layout .myth{padding:0.9em 1.15em;border:0;margin:0.8em 0}
+.layout .myth-claim{font-size:1.25em;line-height:1.25;margin:0 0 0.3em}
+@container page (width < 40em){
+ .layout .title{font-size:2.1em}
+ .layout .sec-title{font-size:1.65em}
+ .layout .reading-actions{gap:0.35em 1em}
+ .layout .plain{padding:0.85em}
+}
+
+
+.layout .sec-numbered.condensed > .sketch{display:block;float:right;margin:0 0 0.6em 1em;width:4.75em}
+.layout .sec.condensed{display:flow-root}
+.layout .condensed:not(.sec-numbered){margin-top:0.3em;padding:0.1em 0;border:0}
+.layout .condensed:not(.sec-numbered) .sec-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.layout .condensed .read-section{padding-inline:0.2em;border:0;background:transparent;color:var(--link);text-decoration:underline;text-underline-offset:0.18em}
+.layout .read-section::after{content:" ↓"}
+.layout .read-section:hover{background:var(--sunk)}
+.layout .skimming .takeaway{border:0;padding:0;margin-bottom:0.25em}
+.layout .skimming .sec:not(.condensed) .takeaway{display:none}
+.layout:has(.skimming) .skim{background:var(--link);border-color:var(--link);color:var(--on-accent)}
+.layout:has(.skimming) .skim:hover{background:var(--ink);color:var(--bg)}
+.area-card{border:0}
+.area-title .sketch{width:4em}
+.workflow-section .home-h2 .sketch{display:inline-block;width:2em;vertical-align:middle;margin:0 0.55em 0 0}
+.workflow:not([hidden]){border:0}
+.entry .sketch{margin-left:0}
+@container page (width < 30em){
+ .layout .sec-numbered.condensed > .sketch{float:none;width:3.8em;margin:0 0 0.7em}
+}
+@media print{.layout .condensed .sec-title{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}}
 /* Decoration: the technical marks in decor.mjs. Two rules hold it, and the
    audit's decor check holds them both. A mark never sits behind text, so
    nothing here changes what any word is drawn on; and a mark never says

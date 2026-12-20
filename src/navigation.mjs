@@ -18,7 +18,13 @@ export function readingRoutes(intro) {
       .filter((t) => t.type === 'link')
       .map((t) => ({ label: plainText(t.tokens), target: linkTarget(t.href).href.slice(5) }));
     if (links.length !== 3) throw Error('Expected three steps for ' + name);
-    return { name, id: slugify(name), links };
+    const activities = intro.activities[name];
+    if (
+      activities?.length !== links.length ||
+      activities.some((a) => ['title', 'idea', 'try', 'example'].some((k) => !a[k]?.trim()))
+    )
+      throw Error('Missing activities for ' + name);
+    return { name, id: slugify(name), links, activities };
   });
 }
 
@@ -201,18 +207,11 @@ export function workflowGroups(models) {
 }
 
 export const homeIntro =
-  'Learn how AI works or try it on a real task. Start with a conversation, give an agent a job and check what comes back.';
+  'Learn to ask AI for help and check its answers. Start by planning a picnic in three short steps.';
 export const paths = [
-  ['New to AI', 'Try a first conversation', 'Ask a question and check the answer against something you know.'],
-  ['Anyone working with an AI assistant', 'Delegate a task', 'Turn a rough idea into a brief someone else can use.'],
-  ['Working with agents', 'Run an agent', 'Set a goal, decide when to stop and inspect a run.'],
-  [
-    'Designer, marketer or producer making media',
-    'Create media',
-    'Take an idea from a first draft to a usable image, clip or sound.',
-  ],
-  ['Non-technical leader', 'Lead a team', 'Choose a pilot and find out whether it helps people.'],
-  ['How models work', 'Understand a model', 'Follow a word through a language model and see why it makes mistakes.'],
+  ['Anyone working with an AI assistant', 'Delegate a task', 'Turn a weekly report into a clear brief.', 'pencil'],
+  ['Designer, marketer or producer making media', 'Create an image', 'Try a cover at two different sizes.', 'hills'],
+  ['Working with agents', 'Run an agent', 'Give it a goal and decide when to stop.', 'compass'],
 ];
 export const skillIntro =
   'Choose a task, open a brief and copy it into your assistant. Follow the lesson for examples and ways to judge the result.';

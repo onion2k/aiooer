@@ -357,6 +357,7 @@ export function parseIntro(dir) {
     seen.set(p.url, `${p.module} part ${p.n}`);
   }
   return {
+    activities: JSON.parse(fs.readFileSync(path.join(dir, 'activities.json'), 'utf8')),
     courseTitle,
     pageTitle,
     date: byline ? byline.text.slice(0, 10) : null,

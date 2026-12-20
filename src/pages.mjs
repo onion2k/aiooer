@@ -1,4 +1,4 @@
-import { checklistMap } from './illustrations.mjs';
+import { coast, sketch, crossing } from './journey.mjs';
 import { slugify } from './content.mjs';
 // Assembles whole pages: the home page from the introduction, and a
 // page for each part, each with the shared stylesheet and the values its
@@ -14,7 +14,7 @@ import { stylesheet, FONT_LINK } from './styles.mjs';
 import { startingVals } from './logic.mjs';
 import { ICONS } from './icons.mjs';
 import { directory } from './directory.mjs';
-import { decorRails, decorStrip, decorTag } from './decor.mjs';
+import { decorRails, decorTag } from './decor.mjs';
 
 // A section of the introduction, by its heading. The home page is built out
 // of these, so a heading the author renames has to say so plainly rather than
@@ -74,9 +74,9 @@ function partHero(part, routes) {
   const title = part.subtitle
     ? `${esc(part.title)}<span class="sr-only">: </span><span class="title-sub">${esc(part.subtitle)}</span>`
     : esc(part.title);
-  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Part ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
+  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Part ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><p class="lesson-summary">${esc(part.summary)}</p><div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button><details class="outcome"><summary>Time and outcome</summary><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
     minutes(meta.time),
-  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="lesson-summary">${esc(part.summary)}</p><div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button><details class="outcome"><summary>Learning outcome</summary><p class="outcome-text">${esc(
+  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="outcome-text">${esc(
     smartPlain(meta.outcome),
   )}.</p></details></div></div>`;
 }
@@ -89,14 +89,24 @@ function stepHref(target, id) {
 // Only the route the reader followed is shown. All destinations come from the guide.
 function progress(routes, target) {
   return routes
-    .map(({ name, id, links }) => {
+    .map(({ name, id, links, activities }) => {
       const current = links.findIndex((step) => step.target === target);
       if (current < 0) return '';
       const next = links[current + 1];
-      return `<div hidden class="route-progress" data-route="${id}"><a href="page:Routes#${id}">${esc(name)}</a> · Step ${current + 1} of ${links.length}
- ${next ? `<a href="${stepHref(next.target, id)}">Next · ${esc(next.label)} ${ICONS.arrowRight}</a>` : '<a href="page:Routes">Choose another route</a>'}</div>`;
+      return `<div hidden class="route-progress" data-route="${id}"><a href="page:Routes#${id}-step-${current + 1}">Back to ${esc(name)}</a> · Step ${current + 1} of ${links.length}
+ ${next ? `<a href="page:Routes#${id}-step-${current + 2}">Next · ${esc(activities[current + 1].title)} ${ICONS.arrowRight}</a>` : '<a href="page:Routes">Choose another route</a>'}</div>`;
     })
     .join('');
+}
+
+function sectionSketch(heading) {
+  if (/check|test|verif|evaluat|review/i.test(heading)) return 'check';
+  if (/chat|conversation|language|talk|ask|mean/i.test(heading)) return 'chat';
+  if (/goal|plan|agent|decid|choos|journey/i.test(heading)) return 'compass';
+  if (/imag|video|world|media|scene|picture/i.test(heading)) return 'hills';
+  if (/writ|brief|design|prompt/i.test(heading)) return 'pencil';
+  if (/find|measure|evidence|search|read/i.test(heading)) return 'lens';
+  return 'book';
 }
 
 function partArticle(part, parts, routes) {
@@ -108,7 +118,7 @@ function partArticle(part, parts, routes) {
   return part.sections
     .map(
       (s) =>
-        `<section class="sec sec-${s.kind}">${sectionHeading(s)}${s.preview ? `<p class="takeaway">${esc(s.preview)}</p>` : ''}${progress(routes, part.out + '#' + s.id)}${renderBlocks(
+        `<section class="sec sec-${s.kind}">${s.number && s.number % 3 === 1 ? sketch(sectionSketch(s.heading)) : ''}${sectionHeading(s)}${s.preview ? `<p class="takeaway">${esc(s.preview)}</p>` : ''}${progress(routes, part.out + '#' + s.id)}${renderBlocks(
           s.blocks,
           {
             parts,
@@ -148,9 +158,9 @@ export function partMain(part, parts, modules, workflows, routes) {
   }
   const related = `<div class="related"><p class="label">Try a workflow</p>${links.length ? links.map((w) => `<a href="page:${w.page}">${esc(w.title)}</a>`).join('') : '<a href="page:Skills">Skills + Workflows</a>'}</div>`;
   return `<main id="main" tabindex="-1"><div class="shell layout grid-12">
-    ${partHero(part, routes)}${lessonNav(modules, part)}
-    <aside class="lesson-rail" aria-label="Lesson tools">${toc(part.sections, related)}${tools('lesson', part.moduleSlug)}</aside>
-    <div class="article" style="--hue: var(--hue-${part.hue})">${partArticle(part, own, routes)}${pager(part, parts)}</div></div></main>`;
+    ${partHero(part, routes)}
+    <aside class="lesson-rail" aria-label="Lesson tools">${toc(part.sections, related)}</aside>
+    <div class="article" style="--hue: var(--hue-${part.hue})">${partArticle(part, own, routes)}${tools('lesson', part.moduleSlug)}${pager(part, parts)}</div>${lessonNav(modules, part)}</div></main>`;
 }
 
 // ------------------------------------------------------------------ home page
@@ -253,31 +263,30 @@ function courseCount(modules) {
   return `${capital(plural(modules.length, 'module'))}${optional ? `, ${word(optional)} optional` : ''}, ${plural(written, 'part')}${coming ? `, ${word(coming)} more to come` : ''}`;
 }
 
-function homeMain(intro, latest) {
+function homeMain(intro) {
   const cards = paths
     .map(
-      ([key, label, about], i) =>
-        `<li class="entry" style="--hue:var(--hue-${intro.modules[i].hue})"><a href="page:Routes#${slugify(key)}"><span class="label">0${i + 1}</span>${esc(label)}${ICONS.arrowRight}</a><p>${esc(about)}</p></li>`,
+      ([key, label, about, picture]) =>
+        `<li class="entry">${sketch(picture)}<a href="page:Routes#${slugify(key)}-step-1">${esc(label)} ${ICONS.arrowRight}</a><p>${esc(about)}</p></li>`,
     )
     .join('');
-  const updates = latest.changes
-    .slice(0, 3)
-    .map((c) => `<li><a href="page:${c.page}">${esc(c.title)}</a><p>${esc(c.text)}</p></li>`)
-    .join('');
-  return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${intro.modules.length} modules · ${intro.parts.filter((p) => p.written).length} lessons</p>${decorTag()}<h1 class="home-title">${esc(intro.courseTitle)}</h1><div class="hero-rule"></div><div class="home-start"><p class="home-lede">${homeIntro}</p>${checklistMap()}</div><div class="hero-side"><div class="cta-row"><a class="btn-primary" href="page:Intro1">Start with the basics ${ICONS.arrowRight}</a><a class="btn-quiet" href="page:Skills">Skills + Workflows ${ICONS.workflows}</a><a class="btn-quiet" href="#${askGuide.id}">Ask your AI assistant ${ICONS.arrowDown}</a></div></div>${decorStrip()}</div>
-  <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Choose a reading route</h2><ul class="entry-grid grid-12" role="list">${cards}</ul><div class="quick-links"><a href="page:Routes">All routes by role and task ${ICONS.arrowRight}</a><a href="page:Guide">Browse all lessons ${ICONS.book}</a><a href="page:Working10">Full checklist</a></div></div></section>
+  return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12">
+  <div class="welcome"><h1 class="home-title">${esc(intro.courseTitle)}</h1>
+  <p class="home-lede">${homeIntro}</p><a class="btn-primary start" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a>
+  <div class="quick-links"><a href="#${askGuide.id}">Ask your AI assistant</a></div></div>${coast()}</div>
+  <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Already use AI?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
+  <div class="quick-links"><a href="page:Routes">All reading routes ${ICONS.arrowRight}</a><a href="page:Guide">Browse the guide</a><a href="page:Skills">Skills + Workflows</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12">
     <h2 class="home-h2" id="${askGuide.id}">${esc(askGuide.title)}</h2>
     <div class="split-body"><p>${esc(askGuide.intro)}</p>
     ${renderAssignment(askGuide.prompt, false, 'Copy prompt')}
-    <p>${esc(askGuide.offline)}</p>
-    <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div>
-    <h3>Use the guide with an agent</h3>
+    <details class="more"><summary>Using the guide offline</summary><p>${esc(askGuide.offline)}</p>
+    <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div></details>
+    <details class="more"><summary>Use the reference skill with an agent</summary>
     <p>${esc(askGuide.skillHelp)}</p>${skillSummary(reference)}
     <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:Skills#model-sizes">Model sizes explained</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
-    <p>${esc(askGuide.install)}</p>${tools('home')}</div>
-  </div></section>
-  <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">What’s new</h2><div class="split-body"><p class="label">${longDate(latest.date)}</p><ul class="updates" role="list">${updates}</ul><a class="btn-quiet" href="page:Changelog">Changelog ${ICONS.arrowRight}</a></div></div></section></main>`;
+    <p>${esc(askGuide.install)}</p></details>${tools('home')}</div>
+  </div></section></main>`;
 }
 
 function collection(intro, key, title, description, content) {
@@ -291,19 +300,35 @@ function collection(intro, key, title, description, content) {
   });
 }
 
+function activity({ name, id, activities, links }, i) {
+  const a = activities[i],
+    next = activities[i + 1],
+    step = i + 1;
+  const picture = id === 'new-to-ai' ? sketch(['apple', 'basket', 'check'][i]) : crossing(i);
+  return `<article class="activity shell" tabindex="-1" id="${id}-step-${step}">
+ <div class="activity-head"><a href="#${id}">${ICONS.arrowLeft} ${esc(name)}</a><span class="label">Step ${step} of 3</span></div>
+ <div class="progress-line" aria-hidden="true">${activities.map((_, n) => `<span class="${n <= i ? 'done' : ''}"></span>`).join('')}</div>
+ ${picture}<h2 class="title">${esc(a.title)}</h2><p>${esc(a.idea)}</p>
+ <div class="practice"><h3>Try it</h3>${a.instruction ? `<p>${esc(a.instruction)}</p><blockquote>${esc(a.try)}</blockquote><div hidden class="prompt-copy"><button type="button" class="btn-line" data-copy="prompt">Copy prompt</button> <span role="status"></span></div>` : `<p>${esc(a.try)}</p>`}<details class="more"><summary>See an example</summary><p>${esc(a.example)}</p></details></div>
+ <div class="step-actions">${i ? `<a href="#${id}-step-${i}">${ICONS.arrowLeft} Previous</a>` : ''}
+ ${next ? `<a class="btn-primary" href="#${id}-step-${step + 1}">Next · ${esc(next.title)} ${ICONS.arrowRight}</a>` : `<a class="btn-primary" href="#main">Finish and choose another route ${ICONS.arrowRight}</a>`}</div>
+ <details class="more further"><summary>Go deeper</summary><div class="quick-links"><a href="${stepHref(links[i].target, id)}">${esc(links[i].label)}</a><a href="page:Skills">Skills + Workflows</a></div></details>
+ </article>`;
+}
 export function routesFile(intro) {
-  const routes = readingRoutes(intro)
+  const all = readingRoutes(intro);
+  const routes = all
     .map(
-      ({ name, id, links }) =>
-        `<li class="route" id="${id}"><h3 class="route-reader">${esc(name)}</h3><ol class="steps">${links.map(({ label, target }) => `<li><a href="${stepHref(target, id)}">${esc(label)}</a></li>`).join('')}</ol></li>`,
+      ({ name, id, activities }) =>
+        `<li class="route" id="${id}"><h3 class="route-reader"><a href="#${id}-step-1">${esc(name)} ${ICONS.arrowRight}</a></h3><details class="more"><summary>See the three steps</summary><ol class="steps">${activities.map((a, n) => `<li><a href="#${id}-step-${n + 1}">${esc(a.title)}</a></li>`).join('')}</ol></details></li>`,
     )
     .join('');
   return collection(
     intro,
     'Routes',
     'Reading routes',
-    'Choose by task, role or time. Follow all three steps or jump straight to the one you need.',
-    `<section class="home-section"><div class="shell grid-12"><h2 class="sr-only" id="suggested-routes">Suggested routes</h2><ul class="routes grid-12" role="list">${routes}</ul></div></section>`,
+    'Choose a route for three short activities. Try each one yourself or reveal a worked example.',
+    `<section class="home-section"><div class="shell grid-12"><h2 class="sr-only" id="suggested-routes">Suggested routes</h2><ul class="routes grid-12" role="list">${routes}</ul></div></section>${all.map((r) => r.activities.map((_, i) => activity(r, i)).join('')).join('')}`,
   );
 }
 
@@ -334,7 +359,7 @@ export function guideFile(intro) {
   const index = areas
     .map(
       ({ name, about, modules }, i) =>
-        `<section class="area-card"><div class="area-title"><p class="label">0${i + 1} / 0${areas.length}</p><h2 class="home-h2" id="${slugify(name)}">${name}</h2><p>${about}</p></div><div class="area-modules">${modules
+        `<section class="area-card"><div class="area-title">${sketch(['chat', 'pencil', 'check', 'compass', 'book', 'hills'][i])}<h2 class="home-h2" id="${slugify(name)}">${name}</h2><p>${about}</p></div><div class="area-modules">${modules
           .map(
             (m) =>
               `<div class="module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})"><h3 class="module-title"><a href="page:mod-${m.slug}">${esc(m.name)}</a></h3><p class="label">${esc(moduleMeta(m))}</p><details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></div>`,
@@ -346,15 +371,15 @@ export function guideFile(intro) {
     intro,
     'Guide',
     'Guide',
-    `${courseCount(intro.modules)}. Choose a subject to see its lessons, or follow a short reading route.`,
+    `Follow a guided activity or explore the lessons by subject. Each lesson opens with a short overview.`,
     `
-  <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a href="page:Routes">Reading routes</a><a href="page:Working10">Checklist</a>${areas.map((a) => `<a href="#${slugify(a.name)}">${a.name}</a>`).join('')}</nav><div class="shell area-grid grid-12">${index}</div>
-  <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
+  <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a class="btn-primary" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a><a href="page:Routes">All reading routes</a><a href="page:Working10">Delegation checklist</a></nav><div class="shell area-grid grid-12">${index}</div>
+  <details class="guide-notes more"><summary class="shell">About the guide and how to read it</summary><section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="four-ideas">Four ideas that run through everything</h2><ol class="ideas grid-12" role="list">${ideas}</ol></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each part is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(
       layoutBlocks,
     )}</div></div></section>
-<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="a-note-on-currency">A note on currency</h2><div class="split-body currency">${paragraphs(S['A note on currency'].blocks)}</div></div></section>`,
+<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="a-note-on-currency">A note on currency</h2><div class="split-body currency">${paragraphs(S['A note on currency'].blocks)}</div></div></section></details>`,
   );
 }
 
@@ -395,7 +420,7 @@ export function skillsFile(groups, intro) {
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
+        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch({ Everyday: 'pencil', Agentic: 'compass', Development: 'check', Creative: 'hills' }[name])}${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
     )
     .join('');
   return collection(
@@ -634,9 +659,9 @@ function pageFile({ title, description, body, page }) {
   };
 }
 
-export function homeFile(intro, parts, latest) {
+export function homeFile(intro, parts) {
   const course = intro.courseTitle;
-  const body = `${header(course, 'home')}${homeMain(intro, latest)}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(course, 'home')}${homeMain(intro)}${footer(intro.modules, currencyNote(intro), course)}`;
   const written = parts.filter((p) => p.written);
   return pageFile({
     title: `${course}: ${sentenceCase(intro.pageTitle)}`,

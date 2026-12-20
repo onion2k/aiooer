@@ -3,9 +3,14 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Guide",
+        "title": "Read at your own pace",
+        "text": "Most lessons open with a short overview. Expand one section or the whole lesson, and open the contents when you need them."
+      },
+      {
         "page": "Routes",
         "title": "Follow a three-step route",
-        "text": "Choose a task or role and go straight to the relevant passages and workflows. Each step links to the next."
+        "text": "Try one activity at a time, reveal a worked example or open the related lesson. Start with a picnic plan and two prompts you can copy."
       },
       {
         "page": "Org2",

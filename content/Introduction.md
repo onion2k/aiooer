@@ -10,7 +10,7 @@ Try a reading route if you have a task in mind. For example, a team lead can [ch
 
 The guide takes a view on how to use AI. Talk through the problem while there is still room to change your mind. Agree what a good result would look like and which decisions the agent can make. Give it the means to try the work, find faults and put them right. Spend your own time on the questions that need your judgement. One reward is finishing jobs sooner. Another is attempting things you would once have left alone.
 
-For a quick answer, open a lesson and use Quick read to scan its main points. Search within the lesson under On this page. To ask your assistant about a passage, choose Copy section at the end of it or give the assistant the Section Markdown link.
+Most lessons open in Quick read. Scan the main points, then choose Read section or Show full lesson. Search within the lesson under On this page. To ask your assistant about a passage, choose Copy section at the end of it or give the assistant the Section Markdown link.
 
 ## The modules
 
@@ -147,7 +147,7 @@ For a reference you can use on its own, look for Core explanations and Misconcep
 
 ## Suggested routes
 
-Pick a route that fits the job in front of you. Each step opens the relevant passage or exercise. You can start at any step.
+Pick a route that fits the job in front of you. Each route has three short activities. Try each one yourself or reveal an example. Open Go deeper for the related passage or exercise.
 
 | Reader | Route |
 | --- | --- |

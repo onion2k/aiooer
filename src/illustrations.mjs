@@ -40,25 +40,3 @@ export function illustration(name) {
   return `<figure class="figure crop-example"><figcaption class="figure-cap label">Pond · 16:9 banner and 96 pixel crop</figcaption>
   ${[143, 94].map((x, i) => `<div class="crop-row">${pond(x, false)}${pond(x, true)}</div><p>${i ? 'Near the centre, the boat survives both layouts.' : 'At the right edge, the boat disappears from the square.'}</p>`).join('')}</figure>`;
 }
-
-// Three linked stages of the checklist, drawn in the reader’s own palette.
-export function checklistMap() {
-  const drawings = [
-    [
-      'establish-shared-understanding',
-      'Agree the task',
-      '<path fill="var(--hue-1)" d="M9 6h46v26H28L16 40v-8H9Z"/><path d="M17 15h27M17 22h16"/><path fill="var(--surface)" d="M39 24h34v22h-6v7l-11-7H39Z"/><path d="M47 34h18"/>',
-    ],
-    [
-      'enable-autonomous-execution',
-      'Try it',
-      '<path d="M17 18V8h45v11m0 20v10H17V38M56 14l6 6 6-6M11 44l6-6 6 6"/><rect x="6" y="16" width="22" height="18" fill="var(--hue-3)"/><circle cx="62" cy="31" r="10" fill="var(--hue-4)"/><path d="M31 26h16m-5-5 5 5-5 5"/>',
-    ],
-    [
-      'exercise-judgement',
-      'Check the result',
-      '<path fill="var(--hue-5)" d="M13 4h34l11 11v35H13Z"/><path d="M47 4v12h11M21 16h15M21 24h12M21 32h9"/><circle cx="51" cy="31" r="15" fill="var(--surface)"/><path d="M62 42l11 11M43 31l6 5 10-11"/>',
-    ],
-  ];
-  return `<nav class="check-map" aria-label="Delegation checklist">${drawings.map(([id, label, art]) => `<a href="page:Working10#${id}"><svg aria-hidden="true" viewBox="0 0 80 58" fill="none" stroke="var(--ink)" stroke-width="2.5">${art}</svg>${label}</a>`).join('')}</nav>`;
-}

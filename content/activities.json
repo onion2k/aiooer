@@ -1,0 +1,284 @@
+{
+  "New to AI": [
+    {
+      "title": "Plan a picnic",
+      "idea": "You can talk to an AI assistant in everyday language. It uses the words you give it to make a response.",
+      "instruction": "Start a new chat with an AI assistant and paste this message.",
+      "try": "I’m planning a picnic. Group my shopping list by where I’ll find things in the shop. I need bread, apples, cheese, lemonade, grapes and crackers.",
+      "example": "It might group apples and grapes as fruit, bread and crackers as bakery items, cheese as dairy and lemonade as drinks."
+    },
+    {
+      "title": "Make it your picnic",
+      "idea": "The assistant can adapt its answer when you share more about what you need. You can keep the conversation going.",
+      "instruction": "Send this follow-up in the same chat.",
+      "try": "There will be four of us and one guest avoids dairy. Can you adapt the list and suggest quantities?",
+      "example": "Four rolls, hummus, a bag of grapes, four apples, a packet of dairy-free crackers and a large bottle of lemonade."
+    },
+    {
+      "title": "Check before you shop",
+      "idea": "An answer can sound convincing even when it contains a mistake. Check any details that matter to you.",
+      "try": "Read the revised list. Which item would you double-check before buying it for a guest who avoids dairy?",
+      "example": "Check the ingredients on the rolls, hummus and crackers. The assistant cannot see the ingredients of the actual packs in your shop."
+    }
+  ],
+  "Anyone working with an AI assistant": [
+    {
+      "title": "Talk through the job",
+      "idea": "A conversation helps you discover what a useful result looks like. Give an assistant room to ask questions and challenge your assumptions.",
+      "try": "Tell an assistant that your weekly project report takes an hour. Ask it what your colleagues need from the report and what you might remove.",
+      "example": "It might ask which decisions the report supports. Agree together that the report must convey risks, deadlines and requests for decisions."
+    },
+    {
+      "title": "Agree what success looks like",
+      "idea": "Before delegating, agree the outcome, limits and checks. Give the assistant enough room to do the work and decide how you will judge the result.",
+      "try": "Ask the assistant to turn one old report into a shorter draft. Require it to preserve every deadline and decision request and flag any gaps.",
+      "example": "A half-page report with all three deadlines and both decision requests intact. You compare these five facts against the original."
+    },
+    {
+      "title": "Write a brief you can reuse",
+      "idea": "Capture the agreed job in a brief with the information, rules and checks an assistant needs next time.",
+      "try": "Ask it to write a reusable brief for next week's report, including what to keep and how to check the result. Read it and amend anything vague.",
+      "example": "Use the supplied weekly report. Keep every deadline, risk and decision request. Produce half a page, list unclear facts separately and compare the draft with the source."
+    }
+  ],
+  "Working with agents": [
+    {
+      "title": "Give the agent a goal",
+      "idea": "An agent can pursue a goal through several actions. A measurable result helps it tell whether its work is moving in the right direction.",
+      "try": "Imagine an agent is improving search on a recipe website. Choose three queries and write down which recipe should appear first for each.",
+      "example": "For tomato soup, vegan curry and quick pancakes, choose the expected recipes from your catalogue. Success is all three ranking first without breaking other tested queries."
+    },
+    {
+      "title": "Choose when it should stop",
+      "idea": "An agent can use feedback to decide its next action. Set limits on time and attempts, and tell it when to return the result for review.",
+      "try": "Give the recipe search agent five attempts to fix the queries. Decide what it should do if it still fails after five tries.",
+      "example": "Stop when all checks pass or after five attempts. If checks still fail, bring back the remaining failures, likely cause and a proposed next step."
+    },
+    {
+      "title": "Practise a repair loop",
+      "idea": "A repeatable check lets an agent try a repair and see whether it helped. Keep an outside check of your own.",
+      "try": "Ask an agent with file access to make a tiny pretend recipe search with the three queries, break one result and use a repeatable check to repair it.",
+      "example": "The check shows that vegan curry returns chicken curry. The agent changes the matching rule, runs all three checks again and records the passing results for you to inspect."
+    }
+  ],
+  "Designer, marketer or producer making media": [
+    {
+      "title": "Give the image a purpose",
+      "idea": "A good creative brief says who the work is for, where it will appear and what should stand out. This helps you judge each draft.",
+      "try": "Ask an image tool for a poster illustration for a community garden. Use a sunny allotment and a watering can as the main subject, with room for a headline.",
+      "example": "A welcoming illustration for local families. A bright green watering can in a sunlit allotment, viewed from a low angle, with open space above it for the headline."
+    },
+    {
+      "title": "Try the image in two places",
+      "idea": "A strong image needs to work in its intended layouts. Cropping may remove the very thing that gives the image its meaning.",
+      "try": "Place your garden image in a wide poster layout and a square social post. Check that the watering can and headline space survive both crops.",
+      "example": "The can is cut off in the square. Ask for a revised composition with the can near the centre and enough open space for the headline in both shapes."
+    },
+    {
+      "title": "Bring the same idea to life",
+      "idea": "Video adds movement, sound adds timing and 3D adds viewpoints. A new format needs its own instructions.",
+      "try": "Adapt your garden illustration into a five-second video brief. Decide how the scene starts, what moves and how it ends.",
+      "example": "Hold on the garden for a second, then show the watering can gently tipping as water falls onto the plants. Finish with the can in view and open space for the headline."
+    }
+  ],
+  "Non-technical leader": [
+    {
+      "title": "Find a job worth improving",
+      "idea": "Look for a task that people repeat and where they can review the result. Administrative and customer-facing teams are good places to look.",
+      "try": "Imagine your support team answers the same returns questions every Monday. Pick one repeatable part of the task where an assistant could help.",
+      "example": "Let an assistant draft replies using the approved returns policy. A team member checks the facts and tone before sending each reply."
+    },
+    {
+      "title": "Choose a useful measure",
+      "idea": "Measure whether the whole task gets easier or better. Count time spent checking and correcting, as well as time spent creating a draft.",
+      "try": "Time five returns replies written by hand, then five assisted replies. Include review time and count any policy errors that needed correction.",
+      "example": "Manual replies took 35 minutes. Assisted replies took 22 minutes including checks and corrections. Both groups followed the policy, so a larger trial looks worthwhile."
+    },
+    {
+      "title": "Plan a manageable pilot",
+      "idea": "Start with a small, supported trial. Gather feedback, share what works and expand once you have evidence of improvement.",
+      "try": "Write a three-month plan for the returns reply pilot. Decide who owns it, when to review the results and what would justify expanding it.",
+      "example": "Month one, agree the policy and collect baseline measures. Month two, test drafts with two volunteers. Month three, review time and accuracy before sharing the method."
+    }
+  ],
+  "How models work": [
+    {
+      "title": "Spot a confident guess",
+      "idea": "A model can produce a convincing answer from patterns in text even when it lacks a fact needed to answer your question.",
+      "try": "Imagine there is a café called Little Lantern. Ask an assistant what its most popular cake is. What information would you need to check the reply?",
+      "example": "A plausible answer might be lemon cake. The café is invented, so an answer claiming actual sales figures would be unsupported."
+    },
+    {
+      "title": "Break a sentence into pieces",
+      "idea": "A model reads text as tokens. Familiar words may be one token each, while unusual words can be split into several pieces.",
+      "try": "Try splitting 'Little Lantern sells lemon cake' into chunks. Which parts would you keep together if you were making a reusable vocabulary?",
+      "example": "One possible split is 'Little', ' Lantern', ' sells', ' lemon', ' cake'. Real tokenisers may split it differently."
+    },
+    {
+      "title": "Predict the next piece",
+      "idea": "A model gives possible next tokens scores. The sampler uses those scores to select one, then the model repeats the process with the new text.",
+      "try": "Finish 'Little Lantern sells lemon…' in three plausible ways. Which seems most likely? Imagine repeating the prediction with 'sells lemon cake…'.",
+      "example": "Cake, tea and biscuits are plausible next pieces. Picking cake changes what comes next. The model might now predict 'every', 'daily' or a full stop."
+    }
+  ],
+  "One hour only": [
+    {
+      "title": "Give the assistant a small job",
+      "idea": "Choose a contained task with an outcome you can judge. A shorter report is useful if it still lets the team make the same decisions.",
+      "try": "Give an assistant a few fictional order records and ask for a short Monday report showing which overdue orders need attention. Include a cancelled order and one missing a date.",
+      "example": "I need a one-page report for Monday. Show overdue orders that need attention. Separate missing dates and cancelled orders. Flag uncertainty."
+    },
+    {
+      "title": "Make a mistake easy to see",
+      "idea": "A check works best when you agree the expected result before you assess the assistant's work.",
+      "try": "Assume today is 8 June. Make three orders, one due 7 June, one cancelled and due 6 June, and one without a deadline. Write what the report should show.",
+      "example": "The order due 7 June needs attention. The cancelled order is excluded. The missing deadline needs clarification."
+    },
+    {
+      "title": "Try to break your check",
+      "idea": "A useful check catches a plausible mistake. Deliberately introduce one and see whether the check notices.",
+      "try": "Put the cancelled order back into your overdue list and run your check. Try removing the missing-date warning as well.",
+      "example": "The check should reject the cancelled order in the action list and flag the absent date warning. If either slips through, improve the check."
+    }
+  ],
+  "Product or delivery lead": [
+    {
+      "title": "Choose a problem worth solving",
+      "idea": "A conversation can reveal the real problem before you invest in a solution. Agree what the person should be able to do.",
+      "try": "Imagine people struggle to find a game they can play on their phone. Ask an assistant what it needs to know before proposing a better browsing experience.",
+      "example": "Find out where people get stuck, whether the games support touch, how many are available and what a successful selection would look like."
+    },
+    {
+      "title": "Try one journey together",
+      "idea": "A small prototype can answer a product question quickly. Observe someone using it to see where the next change would help.",
+      "try": "Sketch a game list showing device support, a touch filter and three example games. Ask someone to find a phone game within a minute without explaining the controls.",
+      "example": "The player finds the touch filter but cannot tell which games work in portrait mode. That gives you a concrete question for the next iteration."
+    },
+    {
+      "title": "Find where the work waits",
+      "idea": "Making one stage faster matters less when another stage holds up the outcome. Include waiting time when you examine delivery.",
+      "try": "Imagine the game filter took two hours to build, three days awaiting review and one hour to verify. Which delay would you investigate first?",
+      "example": "Review is where most elapsed time sits. Try an agreed review window and clear acceptance examples, then measure time from change to release."
+    }
+  ],
+  "Engineering manager or technical lead": [
+    {
+      "title": "Agree what good looks like",
+      "idea": "A nightly public catalogue needs a higher standard than a private script. Decide how to handle missing evidence and how to recover when a check fails.",
+      "try": "Your catalogue hides games with missing previews. Agree the desired behaviour for a valid JPEG, a missing picture and an unreadable folder.",
+      "example": "Use supported pictures, show a default for missing pictures and keep the last known working entry when the folder is unreadable. Raise an alert."
+    },
+    {
+      "title": "Share a repeatable workflow",
+      "idea": "A skill can preserve the common method and examples that several teams rely on. Each team can supply its own data and constraints.",
+      "try": "Outline a shared skill for checking game previews. Include accepted formats, failure cases, expected evidence and the decision the agent should leave with a person.",
+      "example": "Check supported formats and decoding, report unreadable folders separately, retain the previous catalogue when access fails and ask an owner before changing publishing rules."
+    },
+    {
+      "title": "Make progress visible",
+      "idea": "A useful update distinguishes verified work, unresolved questions and decisions needed from somebody else.",
+      "try": "Imagine previews now pass JPEG and PNG checks but the production storage account is inaccessible. Write an update your team could act on.",
+      "example": "Local preview checks passed for JPEG and PNG. Production checks await storage access. The catalogue owner needs to confirm the default image rule before release."
+    }
+  ],
+  "Engineer": [
+    {
+      "title": "Trace one real behaviour",
+      "idea": "Follow a concrete journey through the code to build a map you can verify against the repository.",
+      "try": "Ask an agent to trace how a game site remembers its Touch filter after opening a game and returning with Back. Request the relevant files, symbols and tests.",
+      "example": "A useful map follows the filter control to stored state, then through the restoration logic and rendered list. Check each cited link in the code yourself."
+    },
+    {
+      "title": "Catch a broken rule",
+      "idea": "Use concrete acceptance examples to check behaviour and prove that your test fails when the rule is broken.",
+      "try": "Write a test for three games, one marked touch true and two false. Select Touch, verify only one game appears, then reverse the predicate to check that the test fails.",
+      "example": "The test expects exactly the touch game. Reversing the predicate returns both other games and fails the assertion. Restore the predicate and run the test again."
+    },
+    {
+      "title": "Plan a compatible release",
+      "idea": "Changes across repositories need a release plan based on the combinations that can meet in production, including older readers.",
+      "try": "A game catalogue adds touchReplay. The website tolerates new fields, but an old kiosk rejects them. Which change should ship first, and how would you test it?",
+      "example": "Update kiosks to accept the optional field first. Test both feeds with both readers. Publish the new feed after old kiosks stop consuming it, then enable the website feature."
+    }
+  ],
+  "Engineer building an AI feature": [
+    {
+      "title": "Find the right source",
+      "idea": "A staff assistant needs current facts from your own documents. Retrieve the relevant passages when an employee asks a question.",
+      "try": "Your staff assistant is asked how much holiday carries over next year. Choose where it should look before answering.",
+      "example": "Search the current holiday policy and give the model the matching passage. It can answer from that text and cite the policy."
+    },
+    {
+      "title": "Follow a wrong answer",
+      "idea": "Inspect the passages sent to the model when an answer is wrong. Missing evidence and misread evidence need different fixes.",
+      "try": "The assistant says staff can carry over ten days, but the current policy allows five. Its log contains only last year's policy. Identify the first fix.",
+      "example": "Update the index and check that searches return the current policy. Repeat the same question before changing the answering instructions."
+    },
+    {
+      "title": "Test before launch",
+      "idea": "Build checks for ordinary questions, missing information and documents a user cannot access. Decide how to handle failures before deployment.",
+      "try": "Write three checks for the holiday assistant, including what should happen when it finds no relevant policy.",
+      "example": "Check that it answers five days with a citation, says it cannot find an answer when the policy is absent, and respects access limits on confidential files."
+    }
+  ],
+  "Anyone who wants a model on their own machine": [
+    {
+      "title": "Make room for a model",
+      "idea": "A model's weights, its working memory and the current conversation all need room. Leave space for your other apps too.",
+      "try": "Imagine an 8 GB machine with 6 GB free. Estimate which model fits more comfortably at roughly 4.5 bits per weight, 4 billion or 14 billion parameters.",
+      "example": "The 4 billion model needs about 2.3 GB for weights, leaving room for the conversation and computation. The 14 billion model needs about 8 GB for weights alone."
+    },
+    {
+      "title": "Decode a model listing",
+      "idea": "The listing tells you the model family, size, quantisation and file format. Check that your local software supports the format and the model's licence fits your use.",
+      "try": "Compare the illustrative names Model-4B-Instruct-Q4_K_M.gguf and Model-14B-Instruct-Q4_K_M.gguf for that machine.",
+      "example": "Both files describe models trained to follow instructions, using GGUF and roughly four-bit quantisation. Start with the smaller 4B model."
+    },
+    {
+      "title": "Try a local chat",
+      "idea": "A supported local model runner loads the weights and manages the conversation. Start with a small context and watch memory use.",
+      "try": "Open a compatible runner, load a 4B model and ask it to turn 'call Jo, buy apples, book train' into a tidy checklist.",
+      "example": "The model returns three items. Check it has preserved every task, and observe its speed and memory use before increasing the context length."
+    }
+  ],
+  "Engineer building a media pipeline": [
+    {
+      "title": "Change one thing",
+      "idea": "Diffusion models start from noise chosen by a seed. Holding the seed and other settings fixed helps you see what a prompt change does.",
+      "try": "Generate a square image of an orange paper boat on a pond. Repeat with 'blue paper boat' using the same seed, model, size and sampling settings.",
+      "example": "You should see related images with the colour change. Save both settings and compare the layout and boat details before deciding which works."
+    },
+    {
+      "title": "Guide the layout",
+      "idea": "A sketch or structural control input can guide where objects appear. The model still generates the fine visual details.",
+      "try": "Sketch your paper boat on the right of the pond with open water on the left. Use the sketch as a structural guide in a compatible image tool.",
+      "example": "Check that the boat stays on the right and the open water remains clear for a title. Adjust the control strength if either requirement is missed."
+    },
+    {
+      "title": "Keep an image record",
+      "idea": "Keep the inputs, generation settings and rights information for each image you intend to use. They help you trace its origin and reproduce the process.",
+      "try": "Create a one-entry production record for your paper boat image with its model version, seed, prompt, sketch origin and intended use.",
+      "example": "Record the version and settings from your saved run, identify the sketch you drew, document the licence terms and note that you intend to use the image as a cover."
+    }
+  ],
+  "Cloud agents": [
+    {
+      "title": "Inspect the other machine",
+      "idea": "A cloud worker runs in its own environment. Local edits, sample files and services may be missing even when it checks out the same revision.",
+      "try": "Your local test suite finds four tests and fails one. A remote job reports three passes on the same revision. Name two environment differences to inspect.",
+      "example": "Compare the exact test commands and list the test cases each discovers. Check whether the local fourth test depends on a fixture absent from the cloud checkout."
+    },
+    {
+      "title": "Ask for evidence first",
+      "idea": "A read-only run helps establish the starting conditions before a worker changes code. Give it a precise observation to make and a place to report it.",
+      "try": "Write a read-only request for a new worker to explain why your fourth test is missing.",
+      "example": "Report the checkout revision, working tree status, exact test command and discovered case names. Inspect missing files and stop after reporting the evidence. Make no changes."
+    },
+    {
+      "title": "Decide when to repair",
+      "idea": "Begin repair once the worker can reproduce the failure in its own environment. Save the investigation results so a fresh worker can resume it.",
+      "try": "The worker discovers the fourth test needs an untracked local sample file. What must happen before you commission a repair?",
+      "example": "Inspect the sample for suitability before sharing it, establish the repeatable fourth test and observe it failing remotely. Preserve the evidence and keep unrelated local edits outside the worker."
+    }
+  ]
+}
