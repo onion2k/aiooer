@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-13",
+  "checked": "2026-12-20",
   "about": [
     "A directory of the models a reader of this guide is most likely to meet: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does.",
     "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. This field moves fast: of the models here, several were retired during 2026, so check the date above and follow the source before relying on anything."
@@ -1780,12 +1780,12 @@
         "code",
         "vision"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "1M tokens",
       "price": "$0.30 / $1.20 per million tokens at peak",
       "cutoff": "Not published",
       "licence": "MIT",
-      "notes": "A post-training update to V4.1 Flash, served under the same API name. DeepSeek reports gains on all eleven benchmarks it lists, faster task completion and shorter outputs. Its Terminal-Bench score was measured with a different harness from the earlier one, so the two are not directly comparable.",
+      "notes": "A post-training update to V4.1 Flash, served under the same API name. DeepSeek reports gains on all eleven benchmarks it lists, faster task completion and shorter outputs. Its Terminal-Bench score was measured with a different harness from the earlier one, so the two are not directly comparable. Passed on 14 December 2026 by the 1214 update, served under the same API name.",
       "source": "https://www.llmreference.com/model/deepseek-v4.1-flash-1017"
     },
     {
@@ -1837,11 +1837,11 @@
       "does": [
         "audio"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "Not published",
       "price": "$0.05 per minute of active voice, $0.02 per minute on standby",
       "cutoff": "Not published",
-      "notes": "A speech to speech model for live voice sessions, which reached OpenAI's API around 19 November 2026 after powering voice in ChatGPT. Against GPT-Live-1 it is reported to transcribe speech more accurately and to hold an accent and a voice more steadily across languages. Sessions are billed by duration, with the model and tool use behind them billed separately, and a cheaper standby rate can be switched on for sessions that sit idle. Figures here come from third-party summaries, as OpenAI's model page could not be fetched.",
+      "notes": "A speech to speech model for live voice sessions, which reached OpenAI's API around 19 November 2026 after powering voice in ChatGPT. Against GPT-Live-1 it is reported to transcribe speech more accurately and to hold an accent and a voice more steadily across languages. Sessions are billed by duration, with the model and tool use behind them billed separately, and a cheaper standby rate can be switched on for sessions that sit idle. Figures here come from third-party summaries, as OpenAI's model page could not be fetched. Passed on 18 December 2026 by GPT-Live-1.2, which adds live video.",
       "source": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
     },
     {
@@ -1987,6 +1987,45 @@
       "cutoff": "Not published",
       "notes": "Meta's small, cheap model for high-volume agent work, released on 8 December 2026 as the successor to Muse Ember. It reads text, images, video, documents and audio and answers in text, with tool calling and structured output. It is offered through Meta's Model API, Muse Code and several gateways, with no weights to download. Price and figures come from third-party listings, not from Meta.",
       "source": "https://www.llmreference.com/model/muse-ember-1.1"
+    },
+    {
+      "name": "GPT-Live-1.2",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "audio",
+        "vision",
+        "video"
+      ],
+      "status": "current",
+      "context": "Not published",
+      "price": "$0.05 per minute of active voice, $0.07 with video shared, $0.02 per minute on standby",
+      "cutoff": "Not published",
+      "notes": "A full-duplex voice model that can listen, speak and watch at once, released on 18 December 2026 as the successor to GPT-Live-1.1. It takes live video from a phone's camera or a shared screen alongside speech, and OpenAI reports better reasoning and instruction following and fifteen new voices. It is the default voice model in paid ChatGPT plans and Codex, with a lighter GPT-Live-1.2 Quip for free users, and is in the API with video. OpenAI warns that it can misread small text or miss quick movements on camera. Sessions are billed by duration, with the model and tools behind them billed separately. Figures here come from launch coverage and third-party summaries, as OpenAI's own pages could not be fetched.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "DeepSeek",
+      "access": "open",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision"
+      ],
+      "status": "current",
+      "context": "1M tokens",
+      "price": "Unchanged from V4.1 Flash: $0.30 / $1.20 per million tokens at peak",
+      "cutoff": "Not published",
+      "licence": "MIT",
+      "notes": "A second post-training update to V4.1 Flash, released on 14 December 2026 and served under the same API name, aimed at long-running agent work. It adds control of a computer's desktop and parallel tool calls, and DeepSeek reports Terminal-Bench 4.1 rising from 39.2 to 61.1 against the 1017 update. It was reportedly trained on Nvidia and Huawei Ascend chips together. Reports disagree on its size, 552B or 763B total, so it is left unstated here; its benchmark figures are DeepSeek's own, and one independent test found it slower in practice despite fewer round trips.",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     }
   ]
 }
