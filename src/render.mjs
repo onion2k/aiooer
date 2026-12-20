@@ -118,17 +118,17 @@ const CODE_LABELS = {
 const PROSE = new Set(['prompt', 'brief', 'file']);
 
 // An assignment's first line names the outcome. Only the brief is copied.
-export function renderAssignment(text) {
+export function renderAssignment(text, open = false) {
   const [title, ...paragraphs] = text.trim().split(/\n\n+/);
   if (!title || !paragraphs.length) throw new Error('An assignment needs a title and a brief');
-  return `<details class="assignment"><summary>${esc(title)}</summary>
+  return `<details class="assignment"${open ? ' open' : ''}><summary>${esc(title)}</summary>
     <div class="assignment-body"><div class="brief">${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     <button type="button" class="btn-line" hidden>Copy brief<span class="sr-only"> for ${esc(title)}</span></button> <span role="status"></span></div>
   </details>`;
 }
 
-function renderCode(block) {
-  if (block.lang === 'assignment') return renderAssignment(block.text);
+function renderCode(block, openBrief) {
+  if (block.lang === 'assignment') return renderAssignment(block.text, openBrief);
   if (block.lang && !CODE_LABELS[block.lang]) throw new Error(`No label for a code block in "${block.lang}"`);
   const body = block.lang === 'python' ? highlightPython(block.text) : esc(block.text);
   const label = block.lang ? CODE_LABELS[block.lang] : 'Formula';
@@ -234,7 +234,7 @@ export function renderBlocks(blocks, ctx) {
         html += renderTable(b, c);
         break;
       case 'code':
-        html += renderCode(b);
+        html += renderCode(b, c.openBrief);
         break;
       case 'diagram':
         html += renderDiagram(b.key);

@@ -46,13 +46,20 @@ try {
     await scope.selectOption('Workflows');
     await input.fill('run-agent-loop');
     await input.press('Enter');
-    await page.waitForSelector('.workflow:target');
+    await page.waitForURL(preview.url(pages.get('workflow-run-a-repair-loop')));
+    for (const file of ['site.mjs', 'check.mjs']) {
+      const [download] = await Promise.all([page.waitForEvent('download'), page.getByText('Download ' + file).click()]);
+      assert.equal(download.suggestedFilename(), file);
+      assert.equal(await download.failure(), null);
+    }
+    await page.goto(preview.url(pages.get('Skills')));
     await page.locator('#workflow-query').fill('unmatched-xyzzy');
     await opener.click();
     await input.fill('final crop');
     await scope.selectOption('Workflows');
     await first.click();
-    await page.waitForSelector('.workflow:target');
+    await page.waitForSelector('.workflow-page .assignment[open]');
+    assert.equal(await page.locator('.assignment').count(), 2);
     await page.goto(preview.url(pages.get('Models')));
     await page.locator('.filter-panel summary').click();
     await page.locator('#model-search').fill('unmatched-xyzzy');

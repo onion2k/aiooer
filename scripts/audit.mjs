@@ -61,7 +61,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { startSite, openPage, setSetting, AXE_PATH, course, sitePages, pageMap, pageFile } from './harness.mjs';
+import {
+  startSite,
+  openPage,
+  setSetting,
+  AXE_PATH,
+  course,
+  sitePages,
+  pageMap,
+  pageFile,
+  workflowPages,
+} from './harness.mjs';
 import { RESULTS, STATIC_SITE, ROOT, CONTENT_DIR } from '../src/paths.mjs';
 import { STORE_KEY, DEFAULTS, SETTINGS } from '../src/logic.mjs';
 import { parseModels, CAPABILITIES } from '../src/models.mjs';
@@ -245,11 +255,13 @@ const LEARNING = parseLearning(CONTENT_DIR);
 const LEARNING_PAGE = 'resources/index.html';
 const GUIDE = 'guide/index.html';
 const ROUTES = 'guide/routes/index.html';
+const workflowTitles = new Map(workflowPages.map((w) => [pageFile(w.path), w.title]));
 const SKILLS = 'skills/index.html';
 const collections = new Map([
   [LEARNING_PAGE, 'Resources'],
   [GUIDE, 'Guide'],
   [ROUTES, 'Reading routes'],
+  ...workflowTitles,
   [SKILLS, 'Skills + Workflows'],
   [CHANGELOG, 'Changelog'],
 ]);
@@ -1068,7 +1080,7 @@ async function auditPage(file) {
       if (!seen.title.startsWith('Models · ')) wrong.push(`page title "${seen.title}"`);
     } else if (collections.has(file) && file !== GUIDE) {
       const name = collections.get(file);
-      const crumbs = ['Home', name];
+      const crumbs = workflowTitles.has(file) ? ['Home', 'Skills + Workflows', name] : ['Home', name];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
       if (seen.h1 !== name) wrong.push(`heading "${seen.h1}"`);
@@ -1680,7 +1692,7 @@ async function auditPage(file) {
             ? 'guide'
             : file === ROUTES
               ? 'routes'
-              : file === DIRECTORY || file === CHANGELOG || file === SKILLS
+              : file === DIRECTORY || file === CHANGELOG || file === SKILLS || workflowTitles.has(file)
                 ? 'directory'
                 : file === LEARNING_PAGE
                   ? 'learning'

@@ -51,10 +51,11 @@ try {
       const examples = document.querySelectorAll('.assignment');
       check(examples.length === briefs.length, 'Missing assignment');
       for (const [i, example] of examples.entries()) {
-        await new Promise((resolve) => {
-          example.addEventListener('toggle', resolve, { once: true });
-          example.querySelector('summary').click();
-        });
+        if (!example.open)
+          await new Promise((resolve) => {
+            example.addEventListener('toggle', resolve, { once: true });
+            example.querySelector('summary').click();
+          });
         check(document.documentElement.scrollWidth <= innerWidth, 'Assignment overflow');
         check((await copy(example.querySelector('button'))) === briefs[i][1], 'Wrong brief');
       }
@@ -82,6 +83,8 @@ try {
     assert.equal(await page.locator('.workflow-section h2').first().innerText(), 'Everyday workflows');
     const workflows = await page.locator('.workflow').evaluateAll((items) =>
       items.map((item) => ({
+        detail: item.querySelector('h3 a').href,
+        title: item.querySelector('h3 a').textContent,
         lesson: item.querySelector('.workflow-actions a').href,
         skill: item.querySelector('[download]').href,
         id: item.id,
@@ -97,10 +100,24 @@ try {
     await page.locator('#workflow-query').fill('');
     await page.getByRole('button', { name: 'All', exact: true }).click();
     assert.equal(await page.locator('.workflow:visible').count(), workflows.length);
-    for (const { lesson, id } of workflows) {
+    for (const { lesson, id, detail, skill, title } of workflows) {
+      await page.goto(detail);
+      assert.equal(await page.locator('h1').textContent(), title);
+      assert.ok(await page.locator('.workflow-page .assignment[open]').count());
+      assert.equal(
+        await page
+          .locator('.workflow-page [download="SKILL.md"]')
+          .first()
+          .evaluate((a) => a.href),
+        skill,
+      );
+      assert.equal(await page.getByText('Read the lesson', { exact: true }).evaluate((a) => a.href), lesson);
+      assert.equal(await page.getByText('All workflows', { exact: true }).evaluate((a) => a.hash), '#' + id);
       await page.goto(lesson);
       assert.ok(await page.locator('section:has(> h2:target) .assignment').count(), lesson);
-      assert.equal(await page.locator('.related a[href$="#' + id + '"]').count(), 1);
+      assert.ok(
+        await page.locator('.related a').evaluateAll((links, url) => links.some((a) => a.href === url), detail),
+      );
     }
     if (width === 1440) {
       await page.goto(preview.url(pages.get('Media7')));

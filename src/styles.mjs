@@ -690,6 +690,13 @@ html:has(.site-search[open]){overflow:hidden}
 .workflows:has(.assignment[open]){align-items:start}
 .workflow:target,.route:target{outline:4px solid var(--link);outline-offset:3px}
 .workflow h3{font:800 1.4em/1.12 var(--font-display);margin:0 0 0.55em}
+.workflow h3 a{display:inline-flex;align-items:center;min-height:44px}
+.workflow-page .workflow-step{padding-block:1.8em}
+.workflow-step .home-h2{font-size:2.2em}
+.workflow-step .assignment-body p{white-space:pre-line}
+.workflow-step .split-body{min-width:0}
+.workflow-step .quick-links a{overflow-wrap:anywhere}
+@container page (width < 28em){.workflow-step .assignment-body{padding:0.55em}}
 .workflow-actions{margin-top:auto}
 .workflow .assignment{margin:1em 0 0}
 .workflow .assignment-body{padding:0.75em}

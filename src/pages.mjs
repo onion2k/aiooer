@@ -52,7 +52,7 @@ export function currencyNote(intro) {
 // ---------------------------------------------------------------- part pages
 
 function tools(kind, slug) {
-  const root = kind === 'lesson' || kind === 'routes' ? '../../' : kind === 'home' ? './' : '../';
+  const root = ['lesson', 'routes', 'workflow'].includes(kind) ? '../../' : kind === 'home' ? './' : '../';
   const module = slug
     ? `<a href="${kind === 'lesson' ? '../' : ''}module.md" download="${slug}.md">Download module</a>`
     : '';
@@ -122,7 +122,7 @@ export function partMain(part, parts, modules, workflows) {
     const match = workflows.find((w) => w.skill === companion);
     if (match) links.push(match);
   }
-  const related = `<div class="related"><p class="label">Try a workflow</p>${links.length ? links.map((w) => `<a href="page:Skills#${w.id}">${esc(w.title)}</a>`).join('') : '<a href="page:Skills">Skills + Workflows</a>'}</div>`;
+  const related = `<div class="related"><p class="label">Try a workflow</p>${links.length ? links.map((w) => `<a href="page:${w.page}">${esc(w.title)}</a>`).join('') : '<a href="page:Skills">Skills + Workflows</a>'}</div>`;
   return `<main id="main" tabindex="-1"><div class="shell layout grid-12">
     ${partHero(part)}${lessonNav(modules, part)}
     <aside class="lesson-rail" aria-label="Lesson tools">${toc(part.sections, related)}${tools('lesson', part.moduleSlug)}</aside>
@@ -333,7 +333,7 @@ export function skillsFile(groups, intro) {
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3>${esc(w.title)}</h3><p>${esc(w.about)}</p><div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}</div></div></section>`,
+        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p><div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}</div></div></section>`,
     )
     .join('');
   return collection(
@@ -343,6 +343,34 @@ export function skillsFile(groups, intro) {
     skillIntro,
     `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${filters}</div>${sections}`,
   );
+}
+
+export function workflowFile(w, intro) {
+  const course = intro.courseTitle;
+  const step = (title, id, content) =>
+    `<section class="home-section workflow-step"><div class="shell grid-12 split"><h2 class="home-h2" id="${id}">${title}</h2><div class="split-body">${content}</div></div></section>`;
+  const downloads = Object.keys(w.files)
+    .map((name) => `<a href="${name}.txt" download="${name}">Download ${name}</a>`)
+    .join('');
+  const setup = downloads ? `<div class="quick-links">${downloads}</div>` : '';
+  const main = `<main id="main" class="workflow-page" tabindex="-1">
+    <div class="shell directory-layout grid-12"><div class="hero directory-hero">
+    ${pageCrumbs(w.title, w.page, true)}
+    <p class="label">${w.category} workflow</p><h1 class="title">${esc(w.title)}</h1>
+    <p class="lesson-summary">${esc(w.about)}</p>
+    <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a></div>
+    ${tools('workflow')}</div></div>
+    ${step('Before you start', 'prepare', `<p>${esc(w.prepare)}</p>${setup}`)}
+    ${step(w.briefs.length > 1 ? 'Try the briefs in order' : 'Try the brief', 'brief', `<p>Copy the brief into your assistant. ${w.briefs.length > 1 ? 'Choose a draft before you use the second brief.' : 'For your own task, replace the example details first.'}</p>${renderBlocks(w.exercise, { headingId: 'brief', openBrief: true })}`)}
+    ${step('Check the result', 'check', renderBlocks(w.check, { headingId: 'check' }))}
+    ${step('Use it again', 'repeat', `<p>${skillHelp}</p><div class="quick-links"><a href="page:skill-${w.skill}" download="SKILL.md">Download ${w.skill} skill</a><a href="page:${w.key}#${w.id}">Read the lesson</a><a href="page:Skills#${w.id}">All workflows</a></div>`)}
+    </main>`;
+  return pageFile({
+    title: `${w.title} · Skills + Workflows · ${course}`,
+    description: withSize(w.about, 'Try the brief, check the result and download the skill.'),
+    body: `${header(course, 'workflow')}${main}${footer(intro.modules, currencyNote(intro), course)}`,
+    page: { deepKeys: [] },
+  });
 }
 
 export function changelogFile(changelog, intro) {

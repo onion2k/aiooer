@@ -95,7 +95,9 @@ export function editions(pages, addresses, intro) {
   const files = new Map();
   const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
   const modules = pages.filter((p) => p.module);
-  const references = pages.filter((p) => p.directory || p.changelog || p.guide || p.routes || p.workflows);
+  const references = pages.filter(
+    (p) => p.directory || p.changelog || p.guide || p.routes || p.workflows || p.workflow,
+  );
   const lessons = (p) => pages.filter((q) => q.lesson?.moduleSlug === p.module.slug);
   function resolve(md) {
     return md.replace(/\]\(file\/([0-9a-f-]+)(#[a-z0-9-]+)?\)/g, (_, id, fragment = '') => {
@@ -153,7 +155,31 @@ export function editions(pages, addresses, intro) {
           .filter((s) => !['The modules', 'Suggested routes'].includes(s.heading))
           .map((s) => join(['## ' + s.heading, source(s.blocks)])),
       ]);
-    else if (page.workflows)
+    else if (page.workflow) {
+      const w = page.workflow;
+      body = join([
+        w.category + ' workflow',
+        w.about,
+        '## Before you start',
+        w.prepare,
+        ...Object.keys(w.files).map((name) => '[Save as ' + name + '](' + site + w.path + name + '.txt)'),
+        '## Try the brief',
+        ...w.exercise.map(block),
+        '## Check the result',
+        ...w.check.map(block),
+        '## Use it again',
+        skillHelp,
+        '[Get skill](' +
+          site +
+          addresses.get('skill-' + w.skill) +
+          ') · [Read lesson](' +
+          site +
+          w.url +
+          ') · [All workflows](' +
+          site +
+          'skills/)',
+      ]);
+    } else if (page.workflows)
       body = join([
         skillIntro,
         skillHelp,
@@ -162,7 +188,7 @@ export function editions(pages, addresses, intro) {
             '## ' + g.name + ' workflows',
             ...g.items.map((w) =>
               join([
-                '### ' + w.title,
+                '### [' + w.title + '](' + site + w.path + ')',
                 w.about,
                 '[Read lesson](' + site + w.url + ') · [Get skill](' + site + addresses.get('skill-' + w.skill) + ')',
                 ...w.briefs.map(block),
@@ -183,7 +209,7 @@ export function editions(pages, addresses, intro) {
             .map((c) => '[' + c.title + '](' + site + addresses.get(c.page) + ') — ' + c.text),
         ),
         '## Reference',
-        list(references.map(link)),
+        list(references.filter((p) => !p.workflow).map(link)),
       ]);
     files.set(url + 'index.md', resolve(join([head, body])) + '\n');
   }

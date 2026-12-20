@@ -23,6 +23,7 @@ import { workflowGroups } from './navigation.mjs';
 import {
   guideFile,
   routesFile,
+  workflowFile,
   skillsFile,
   homeFile,
   changelogFile,
@@ -90,6 +91,12 @@ const pages = [
   { url: 'guide/', name: 'Guide', guide: true, make: () => guideFile(intro) },
   { url: 'guide/routes/', name: 'Reading routes', routes: true, make: () => routesFile(intro) },
   { url: 'skills/', name: 'Skills + Workflows', workflows, make: () => skillsFile(workflows, intro) },
+  ...workflowItems.map((workflow) => ({
+    url: workflow.path,
+    name: workflow.title,
+    workflow,
+    make: () => workflowFile(workflow, intro),
+  })),
   { url: 'changelog/', name: 'Changelog', changelog, make: () => changelogFile(changelog, intro) },
   { url: 'resources/', name: 'Resources', directory: learning, make: () => learningFile(learning, intro) },
   { url: 'models/', name: 'Models', directory: catalogue, make: () => directoryFile(catalogue, intro) },
@@ -112,6 +119,7 @@ for (const key of Object.values(PAGE_FILES)) {
   skills.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8'));
 }
 const addresses = new Map([
+  ...workflowItems.map((w) => [w.page, w.path]),
   ...skillLinks,
   ['Main', ''],
   ['Changelog', 'changelog/'],
@@ -185,6 +193,8 @@ for (const record of pages) {
 }
 
 const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages), ...skills]);
+for (const w of workflowItems)
+  for (const [name, source] of Object.entries(w.files)) assets.set(w.path + name + '.txt', source + '\n');
 assets.set('search.json', JSON.stringify(searchIndex(pages, intro)));
 for (const [file, data] of assets) {
   fs.mkdirSync(path.join(OUT, path.dirname(file)), { recursive: true });

@@ -10,7 +10,7 @@ For changes readers would want to revisit, add a short note to `content/changelo
 
 The Guide and lesson sidebar use the same four areas in `src/navigation.mjs`. When adding a module, include its prefix in one area. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label.
 
-The Skills + Workflows directory takes each brief from its lesson. In `src/navigation.mjs`, choose the lesson key, numbered section, skill folder, optional display title and short description. Use a unique section heading for each workflow because that heading supplies its link. Register new skill files in `PAGE_FILES` in `src/inline.mjs`. Run the editions check to verify the lesson links, skill downloads and copy actions.
+The Skills + Workflows directory takes each brief from its lesson. In `src/navigation.mjs`, choose the lesson key, numbered section, skill folder, optional display title and short description. Add a matching `preparation` entry using the slug of the workflow title. This slug supplies the public URL under `/skills/`, so preserve it when editing. The directory keeps the lesson section ID for existing bookmarks. The workflow page uses the lesson blocks from the first to the last assignment and the checks that follow them. Keep any prerequisites in the preparation text. Register new skill files in `PAGE_FILES` in `src/inline.mjs`. Run the editions check to verify the lesson links, skill downloads and copy actions.
 
 ## Editing a lesson
 

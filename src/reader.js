@@ -360,7 +360,7 @@
     var query = workflowSearch.querySelector('input');
     var category = 'All';
     var tabs = workflowSearch.querySelectorAll('button');
-    var filterWorkflows = function () {
+    function filterWorkflows() {
       var words = query.value.trim().toLowerCase().split(/\s+/);
       var total = 0;
       tabs.forEach(function (tab) {
@@ -383,7 +383,7 @@
       workflowSearch.querySelector('[role=status]').textContent = total
         ? total + (total === 1 ? ' workflow' : ' workflows')
         : 'No matches. Try another word or category.';
-    };
+    }
     workflowSearch.hidden = false;
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
@@ -621,11 +621,6 @@
       // A same-page fragment keeps the current directory filters in place.
       if (link.pathname !== location.pathname || !link.hash) return;
       const target = document.getElementById(link.hash.slice(1));
-      if (target?.hidden && target.matches('.workflow')) {
-        query.value = '';
-        category = 'All';
-        filterWorkflows();
-      }
       if (target?.hidden && target.matches('.model-row')) {
         filterForm.reset();
         sift();

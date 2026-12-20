@@ -17,8 +17,7 @@ export function discovery(pages) {
 const listItems = (items) =>
   items.map(({ name, url }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }));
 function entries(p, intro) {
-  if (p.workflows)
-    return p.workflows.flatMap((g) => g.items.map((w) => ({ name: w.title, url: site + p.url + '#' + w.id })));
+  if (p.workflows) return p.workflows.flatMap((g) => g.items.map((w) => ({ name: w.title, url: site + w.path })));
   if (p.guide) return intro.modules.map((m) => ({ name: m.name, url: site + m.url }));
   if (p.routes)
     return intro.sections['Suggested routes'].blocks
@@ -66,6 +65,17 @@ export function metadata(p, intro) {
         teaches: l.outcome,
         isPartOf: { '@id': parent },
         articleSection: l.module,
+      });
+    } else if (p.workflow) {
+      const parent = site + 'skills/';
+      crumbs.push({ name: 'Skills + Workflows', url: parent });
+      graph.push({
+        '@type': 'LearningResource',
+        '@id': url,
+        ...base,
+        learningResourceType: 'Exercise',
+        isPartOf: { '@id': parent },
+        isBasedOn: site + p.workflow.url,
       });
     } else {
       graph.push({

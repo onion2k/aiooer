@@ -1,3 +1,4 @@
+import { slugify } from './content.mjs';
 // Module keys keep the navigation independent of display titles and URLs.
 const areas = [
   ['Getting started', 'Meet the tools and try a first task in a chat or an app.', ['Intro', 'Practical']],
@@ -103,6 +104,61 @@ const workflows = [
   ],
 ];
 
+// What a reader arriving directly from search needs before copying the exercise.
+const preparation = {
+  'agree-the-brief':
+    'Open a chat and play the person who runs the Monday meeting. Your team needs to decide which orders to chase. Let the assistant ask questions before you suggest a solution.',
+  'prove-the-check':
+    'Use a chat and a scrap of paper. Read the five orders in the brief and write down your own answer first. Keep it separate so you can test the comparison independently.',
+  'resume-the-work':
+    'Start a fresh conversation with no access to the earlier work. The handover below is all the assistant gets. Keep the original report out of the conversation for this trial.',
+  'set-a-goal-for-one-run':
+    'Try this in a chat. A colleague wants to halve the time players take to find a game. Decide what counts as success for a player who gives up before choosing.',
+  'run-a-repair-loop':
+    'Save both starter files in the same empty folder. The partial repair is already in site.mjs. Keep a spare copy of check.mjs outside the folder. Open the folder in a coding agent with Node.js 22 or later.',
+  'prepare-a-cloud-run':
+    'Use the two reports in the brief as a paper exercise. You can investigate the discrepancy in chat without starting a cloud job or uploading any files.',
+  'coordinate-a-change-across-repositories':
+    'Sketch three boxes for the catalogue, kiosk and website. Use the versions in the brief to walk through a release in chat. Keep this a planning exercise.',
+  'compare-agent-runs':
+    'Use a chat or spreadsheet. Write down the time saved and the cost of review separately. Decide which kinds of mistakes would justify a slower review.',
+  'prototype-one-journey':
+    'Give a coding agent a disposable project and a few sample games with different device requirements. Choose someone who can try the prototype without a walkthrough.',
+  'learn-a-codebase':
+    'Open a repository with a saved filter in a coding assistant. Give it read access. If your app uses a different setting, replace Touch with a choice you can observe yourself.',
+  'write-a-ticket':
+    'Bring a bug report, the affected version and a repository the assistant can read. Replace the game example with the journey you observed. Keep the ticket as a draft.',
+  'add-unit-tests':
+    'Use a working copy of a project with eligibility rules and a test runner. Supply the intended rules and run the existing tests once before asking for changes.',
+  'add-end-to-end-tests':
+    'Start the application locally and try the journey by hand. Give your coding agent the browser test command and a repeatable set of sample games, including one that does not support Touch.',
+  'write-a-changelog':
+    'Choose the last release and the version you are describing. Supply the change list, deployment status and a previous entry that shows how you write for this audience.',
+  'write-a-weekly-update':
+    'Choose a reporting week and gather the tickets, changes and rollout notes you can share. Include one unresolved decision so you can check whether it survives the summary.',
+  'direct-an-image-from-brief-to-final-crop':
+    'Use an image tool that can edit a selected draft. Pond is a game about guiding an orange paper boat home. Keep a wide title layout and a square thumbnail handy to test each draft.',
+  'direct-a-single-shot':
+    'Choose a still you can use with an image-to-video tool. It should show one paper boat and a jetty with a visible gap between them. Pick the exact point where the boat should stop.',
+  'make-a-sound-cue':
+    'Use a sound generator and an audio editor. In the game Pond two boats can arrive a quarter of a second apart. You will need to play two copies of the cue at that spacing.',
+  'check-a-generated-3d-prop':
+    'Have a reference image of a paper boat, a 3D generator and a scene where you can import the result. Put a 20 cm reference object in the scene for comparison.',
+};
+
+// The repair workflow starts one edit after the original lesson example.
+function repairFiles(lesson) {
+  const source = lesson.sections.find((s) => Number(s.number) === 2);
+  const files = source.blocks.filter((b) => b.lang === 'js');
+  const original = "let choice = 'All';";
+  if (files.length !== 2 || !files[0].text.includes(original) || !files[1].text.includes("from './site.mjs'"))
+    throw Error('Review the starter files for the repair workflow');
+  return {
+    'site.mjs': files[0].text.replace(original, 'let choice = saved;'),
+    'check.mjs': files[1].text,
+  };
+}
+
 export function workflowGroups(models) {
   return workflows.map(([name, rows]) => ({
     name,
@@ -111,7 +167,20 @@ export function workflowGroups(models) {
       const section = lesson.sections.find((s) => Number(s.number) === n);
       const briefs = section?.blocks.filter((b) => b.lang === 'assignment');
       if (!briefs?.length) throw Error('Missing workflow in ' + key + ' section ' + n);
+      const slug = slugify(title || section.heading);
+      const prepare = preparation[slug];
+      const start = section.blocks.indexOf(briefs[0]);
+      const end = section.blocks.indexOf(briefs.at(-1)) + 1;
+      const check = section.blocks.slice(end).filter((b) => !b.markdown?.startsWith('To repeat this workflow,'));
+      if (!prepare || !check.length) throw Error('Missing setup or check for ' + slug);
       return {
+        page: 'workflow-' + slug,
+        path: 'skills/' + slug + '/',
+        category: name,
+        prepare,
+        files: key === 'Advanced2' ? repairFiles(lesson) : {},
+        exercise: section.blocks.slice(start, end),
+        check,
         key,
         skill,
         title: title || section.heading,

@@ -40,7 +40,7 @@ export function header(course, here = null) {
   const links = destinations
     .map(
       ([key, label]) =>
-        `<a href="page:${key}"${here === key ? ' aria-current="page"' : here === 'lesson' && key === 'Guide' ? ' aria-current="true"' : ''}>${label}</a>`,
+        `<a href="page:${key}"${here === key ? ' aria-current="page"' : (here === 'lesson' && key === 'Guide') || (here === 'workflow' && key === 'Skills') ? ' aria-current="true"' : ''}>${label}</a>`,
     )
     .join('');
   return `<a class="skip-link" href="#main">Skip to main content</a>
@@ -112,9 +112,9 @@ export function crumbs(part) {
 // A page that is not a part: the introduction, then the page itself. The
 // two directories use this, since they sit beside the modules rather than in
 // one.
-export function pageCrumbs(name, key) {
+export function pageCrumbs(name, key, workflow = false) {
   const sep = '<span class="crumb-sep" aria-hidden="true">/</span>';
-  return `<nav class="crumbs label" aria-label="Breadcrumb"><ol role="list"><li><a href="page:Main">Home</a>${sep}</li><li><a href="page:${key}" aria-current="page">${esc(name)}</a></li></ol></nav>`;
+  return `<nav class="crumbs label" aria-label="Breadcrumb"><ol role="list"><li><a href="page:Main">Home</a>${sep}</li>${workflow ? `<li><a href="page:Skills">Skills + Workflows</a>${sep}</li>` : ''}<li><a href="page:${key}" aria-current="page">${esc(name)}</a></li></ol></nav>`;
 }
 
 // A module's own breadcrumb: the introduction, then the module itself.

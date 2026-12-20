@@ -13,7 +13,8 @@ import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { serve } from './serve.mjs';
 import { STATIC_SITE, CONTENT_DIR } from '../src/paths.mjs';
-import { parseIntro } from '../src/content.mjs';
+import { workflowGroups } from '../src/navigation.mjs';
+import { parsePart, parseIntro } from '../src/content.mjs';
 
 const require = createRequire(import.meta.url);
 export const AXE_PATH = require.resolve('axe-core/axe.min.js');
@@ -24,6 +25,11 @@ export const AXE_PATH = require.resolve('axe-core/axe.min.js');
 export function course() {
   return parseIntro(CONTENT_DIR);
 }
+
+const lessons = course()
+  .parts.filter((p) => p.written)
+  .map((p) => parsePart(CONTENT_DIR, p));
+export const workflowPages = workflowGroups(lessons).flatMap((group) => group.items);
 
 // Where each board is served from: the home page at the site's root, and each
 // part in a folder of its own under its module's, so an address says what it
@@ -36,6 +42,7 @@ export function pageMap() {
     ['Changelog', 'changelog/'],
     ['Guide', 'guide/'],
     ['Routes', 'guide/routes/'],
+    ...workflowPages.map((w) => [w.page, w.path]),
     ['Skills', 'skills/'],
     ['Learning', 'resources/'],
     ['Models', 'models/'],

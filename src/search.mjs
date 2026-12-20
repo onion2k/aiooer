@@ -17,7 +17,7 @@ function prose(markdown) {
 export function searchIndex(pages, intro) {
   const entries = [];
   for (const page of pages) {
-    const { url, lesson, workflows, directory } = page;
+    const { url, lesson, workflow, directory } = page;
     function add(type, title, context, text, id = '') {
       entries.push({ type, title, context, text: prose(text), url: url + (id ? '#' + id : '') });
     }
@@ -42,6 +42,13 @@ export function searchIndex(pages, intro) {
             add('Question', b.question, lesson.shortTitle, block(b).split('\n').slice(1).join(' '), b.id);
         }
       }
+    } else if (workflow) {
+      add(
+        'Workflow',
+        workflow.title,
+        workflow.category + ' · Skill ' + workflow.skill,
+        [workflow.about, workflow.prepare, ...workflow.exercise.map(block), ...workflow.check.map(block)].join(' '),
+      );
     } else {
       add(page.module ? 'Module' : 'Page', page.name, '', page.description);
     }
@@ -52,15 +59,6 @@ export function searchIndex(pages, intro) {
         add('Route', title, page.name, plainText(route.tokens), slugify(title));
       }
     }
-    for (const group of workflows || [])
-      for (const w of group.items)
-        add(
-          'Workflow',
-          w.title,
-          group.name + ' · Skill ' + w.skill,
-          [w.about, ...w.briefs.map((b) => b.text)].join(' '),
-          w.id,
-        );
     for (const m of directory?.models || [])
       add(
         'Model',

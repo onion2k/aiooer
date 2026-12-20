@@ -30,6 +30,8 @@ Give me your first idea and one reason it might be wrong. Ask me one question at
 
 If you're trying this without a report of your own, play the person who runs the meeting. The team decides which orders to chase. Ask what would happen if an order had no due date. That was how you lost a customer last winter.
 
+Read the proposed brief as if you were taking over next Monday. Can you tell which orders need attention, who will check the trial and what would make you keep the old report? If the assistant has already built a replacement, it missed the stopping point.
+
 ## 2. Find the example that settles it
 
 "Which columns do you need?" sounds sensible. You'll probably end up listing most of them. Try asking what someone did differently last Monday because they'd seen the report.

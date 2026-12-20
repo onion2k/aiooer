@@ -3,6 +3,11 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Skills",
+        "title": "A page for each workflow",
+        "text": "Open a workflow to see what you need, copy the brief and check the result. Share the page or download its skill to use again."
+      },
+      {
         "page": "Guide",
         "title": "Search the whole site",
         "text": "Use the magnifying glass on any page or press Ctrl+K or Command+K. Jump to a lesson, definition, workflow, model or resource."
