@@ -48,8 +48,15 @@ export function header(course, here = null) {
     <a class="wordmark" href="page:Main"${here === 'home' ? ' aria-current="page"' : ''}>${esc(course)}</a>
     <button class="header-btn menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">${ICONS.parts}Menu</button>
     <nav class="header-actions" aria-label="Main" id="main-nav" hidden>${links}</nav>
-    <button class="header-btn settings-toggle" type="button" aria-label="Reading settings" title="Reading settings" aria-expanded="{{settingsPanel.expanded}}" aria-controls="settings-panel">${ICONS.settings}</button>
-    </div>${settingsPanel()}</header>`;
+    <div class="header-tools"><button class="header-btn search-toggle" type="button" hidden aria-label="Search site" title="Search site (Ctrl or ⌘ + K)" aria-haspopup="dialog">${ICONS.search}</button>
+    <button class="header-btn settings-toggle" type="button" aria-label="Reading settings" title="Reading settings" aria-expanded="{{settingsPanel.expanded}}" aria-controls="settings-panel">${ICONS.settings}</button></div>
+    </div>${settingsPanel()}</header>
+    <dialog class="site-search" aria-labelledby="search-title">
+    <div class="search-head"><h2 class="panel-title" id="search-title">Search site</h2><button type="button" class="header-btn search-close" aria-label="Close search">${ICONS.close}</button></div>
+    <div class="search-fields"><input type="search" aria-label="Search site" placeholder="Try agentic loops or images" maxlength="120" autocomplete="off" autofocus>
+    <select aria-label="Result type"><option value="">All results</option><option>Guide</option><option>Workflows</option><option>Models</option><option>Resources</option></select></div>
+    <p role="status"></p><div class="search-results"></div>
+    </dialog>`;
 }
 
 export function lessonNav(modules, current) {

@@ -43,7 +43,7 @@ function calculator(b) {
   ]);
 }
 
-function block(b) {
+export function block(b) {
   switch (b.type) {
     case 'diagram':
       return diagram(DIAGRAMS[b.key]);

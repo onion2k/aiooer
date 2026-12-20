@@ -23,6 +23,8 @@ The Skills + Workflows directory takes each brief from its lesson. In `src/navig
 
 The root sitemap lists published HTML only. The crawler policy allows all crawlers, including model training crawlers. The Markdown files and complete download use a noindex response header to keep duplicate downloads out of search results. The Markdown links serve plain text for direct browser viewing.
 
+The build writes `search.json` and verifies that every search result points to a published page or an existing anchor. The browser requests the index when someone first opens search. Queries stay on the device. Run `node scripts/search.mjs` after building to exercise search on phone and desktop layouts.
+
 Each page has an `index.md`. Each module has a `module.md` containing its overview and lessons. The guide index is `llms.txt` and the full text is `llms-full.txt`. All include public links. A copied lesson section includes its permanent heading link and a link to the lesson’s sources when available.
 
 ## Verifying a release

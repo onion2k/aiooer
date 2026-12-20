@@ -178,7 +178,7 @@
 
   // Escape shuts a panel and puts the focus back on the button that opened it.
   document.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return;
+    if (event.key !== 'Escape' || dialog?.open) return;
     var open =
       document.querySelector('.settings-toggle[aria-expanded="true"]') ||
       Array.from(document.querySelectorAll('.menu-toggle,.toc-toggle')).find(function (toggle) {
@@ -360,7 +360,7 @@
     var query = workflowSearch.querySelector('input');
     var category = 'All';
     var tabs = workflowSearch.querySelectorAll('button');
-    function filterWorkflows() {
+    var filterWorkflows = function () {
       var words = query.value.trim().toLowerCase().split(/\s+/);
       var total = 0;
       tabs.forEach(function (tab) {
@@ -383,7 +383,7 @@
       workflowSearch.querySelector('[role=status]').textContent = total
         ? total + (total === 1 ? ' workflow' : ' workflows')
         : 'No matches. Try another word or category.';
-    }
+    };
     workflowSearch.hidden = false;
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
@@ -481,6 +481,161 @@
     // The form does nothing on its own; filtering happens as you type.
     filterForm.addEventListener('submit', function (event) {
       event.preventDefault();
+    });
+  }
+
+  // Search is local. Load the index only when the reader opens the dialog.
+  const dialog = document.querySelector('.site-search');
+  if (dialog && dialog.showModal) {
+    const opener = document.querySelector('.search-toggle');
+    const root = document.querySelector('.wordmark').href;
+    const input = dialog.querySelector('input');
+    const scope = dialog.querySelector('select');
+    const results = dialog.querySelector('.search-results');
+    const status = dialog.querySelector('[role=status]');
+    let entries;
+    let loading = false;
+
+    function normalise(text) {
+      return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+    }
+
+    function rank(entry, phrase, words) {
+      const { heading, label, body } = entry;
+      let score = heading === phrase ? 100 : heading.includes(phrase) ? 40 : body.includes(phrase) ? 8 : 0;
+      for (const word of words) {
+        if (heading.includes(word)) score += 12;
+        else if (label.includes(word)) score += 4;
+        else if (!body.includes(word)) return 0;
+      }
+      return score + (entry.type === 'Lesson' ? 3 : 1);
+    }
+
+    function showResults() {
+      if (!entries) return;
+      const phrase = normalise(input.value);
+      results.replaceChildren();
+      if (!phrase) {
+        status.textContent = 'Search lessons, workflows, models and resources.';
+        return;
+      }
+      const words = phrase.split(' ').map((w) => (w.length > 4 ? w.replace(/(?<!s)s$/, '') : w));
+      const matches = [];
+      for (const entry of entries) {
+        if (scope.value && scope.value !== entry.group) continue;
+        const score = rank(entry, phrase, words);
+        if (score) matches.push({ entry, score });
+      }
+      matches.sort((a, b) => b.score - a.score);
+      const total = matches.length;
+      status.textContent = total
+        ? total + (total === 1 ? ' result' : ' results')
+        : 'No matches. Try fewer words or another result type.';
+      let offset = 0;
+      function more() {
+        const previous = offset;
+        const batch = matches.slice(offset, offset + 12);
+        for (const { entry } of batch) {
+          const link = document.createElement('a');
+          link.href = new URL(entry.url, root);
+          const label = document.createElement('span');
+          label.className = 'label';
+          label.textContent = [entry.type, entry.context].filter(Boolean).join(' · ');
+          const title = document.createElement('strong');
+          title.textContent = entry.title;
+          const excerpt = document.createElement('span');
+          const hit = entry.text.toLowerCase().indexOf(words[0]);
+          const start = hit > 45 ? entry.text.lastIndexOf(' ', hit - 45) + 1 : 0;
+          const end = entry.text.length > start + 155 ? entry.text.lastIndexOf(' ', start + 155) : entry.text.length;
+          const stop = end > start ? end : start + 155;
+          excerpt.textContent =
+            (start ? '…' : '') + entry.text.slice(start, stop) + (entry.text.length > stop ? '…' : '');
+          link.append(label, title, excerpt);
+          results.append(link);
+          if (previous && offset === previous) link.focus();
+          offset++;
+        }
+        if (offset < total) {
+          const button = document.createElement('button');
+          button.className = 'btn-line';
+          button.textContent = 'Show more results';
+          button.onclick = () => {
+            button.remove();
+            more();
+          };
+          results.append(button);
+        }
+      }
+      more();
+    }
+
+    async function openSearch() {
+      if (!dialog.open) dialog.showModal();
+      input.focus();
+      input.select();
+      if (entries || loading) return;
+      loading = true;
+      status.textContent = 'Loading search…';
+      try {
+        const response = await fetch(new URL('search.json', root));
+        if (!response.ok) throw Error('Search unavailable');
+        const groups = { Workflow: 'Workflows', Model: 'Models', Resource: 'Resources' };
+        entries = (await response.json()).map((entry) => ({
+          ...entry,
+          group: groups[entry.type] || 'Guide',
+          heading: normalise(entry.title),
+          label: normalise(entry.type + ' ' + entry.context),
+          body: normalise(entry.text),
+        }));
+      } catch {
+        status.textContent = 'Search could not load. Check your connection and reopen search to retry.';
+      } finally {
+        loading = false;
+      }
+      showResults();
+    }
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    });
+    opener.hidden = false;
+    opener.addEventListener('click', openSearch);
+    dialog.querySelector('.search-close').onclick = () => dialog.close();
+    input.addEventListener('input', showResults);
+    scope.addEventListener('change', showResults);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) results.querySelector('a')?.click();
+    });
+    results.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      dialog.close();
+      // A same-page fragment keeps the current directory filters in place.
+      if (link.pathname !== location.pathname || !link.hash) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (target?.hidden && target.matches('.workflow')) {
+        query.value = '';
+        category = 'All';
+        filterWorkflows();
+      }
+      if (target?.hidden && target.matches('.model-row')) {
+        filterForm.reset();
+        sift();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openSearch();
+      }
     });
   }
 

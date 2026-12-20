@@ -391,7 +391,7 @@ export function directoryFile(dir, intro) {
 // without warning loses their place in the guide (3.2.5).
 function learnCard(l) {
   const when = l.published ? ` · ${esc(longMonth(l.published))}` : '';
-  return `<li class="learn-card"><h3 class="learn-title"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(
+  return `<li class="learn-card" id="resource-${slugify(l.title)}"><h3 class="learn-title"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(
     smartPlain(l.title),
   )}<span class="sr-only"> (opens in a new tab)</span></a></h3><p class="learn-by">${esc(smartPlain(l.by))}${when}</p><p class="learn-about">${esc(
     smartPlain(l.about),

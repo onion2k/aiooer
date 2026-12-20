@@ -1,0 +1,84 @@
+// Index published content only, keeping each match attached to its own destination.
+import { slugify } from './content.mjs';
+import { block } from './editions.mjs';
+import { plainText, unescapeEntities } from './inline.mjs';
+import { CAPABILITIES, ACCESS } from './models.mjs';
+
+function prose(markdown) {
+  return unescapeEntities(
+    markdown
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/^```\w*|^#+ |\*\*|`/gm, '')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  );
+}
+
+export function searchIndex(pages, intro) {
+  const entries = [];
+  for (const page of pages) {
+    const { url, lesson, workflows, directory } = page;
+    function add(type, title, context, text, id = '') {
+      entries.push({ type, title, context, text: prose(text), url: url + (id ? '#' + id : '') });
+    }
+    if (lesson) {
+      add('Lesson', lesson.shortTitle, lesson.module, lesson.summary + ' ' + lesson.outcome);
+      for (const s of lesson.sections) {
+        add(
+          'Section',
+          s.heading,
+          lesson.shortTitle,
+          s.blocks
+            .filter((b) => b.type !== 'glossary' && b.type !== 'myth')
+            .map(block)
+            .join(' '),
+          s.id,
+        );
+        for (const b of s.blocks) {
+          if (b.type === 'glossary')
+            for (const e of b.entries)
+              add('Glossary', plainText(e.term.tokens), lesson.shortTitle, plainText(e.meaning.tokens), e.id);
+          if (b.type === 'myth')
+            add('Question', b.question, lesson.shortTitle, block(b).split('\n').slice(1).join(' '), b.id);
+        }
+      }
+    } else {
+      add(page.module ? 'Module' : 'Page', page.name, '', page.description);
+    }
+    if (page.routes) {
+      const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
+      for (const [who, route] of table.rows) {
+        const title = plainText(who.tokens);
+        add('Route', title, page.name, plainText(route.tokens), slugify(title));
+      }
+    }
+    for (const group of workflows || [])
+      for (const w of group.items)
+        add(
+          'Workflow',
+          w.title,
+          group.name + ' · Skill ' + w.skill,
+          [w.about, ...w.briefs.map((b) => b.text)].join(' '),
+          w.id,
+        );
+    for (const m of directory?.models || [])
+      add(
+        'Model',
+        m.name,
+        m.provider,
+        [m.notes, ACCESS[m.access].label, ...m.does.map((k) => CAPABILITIES[k].label)].join(' '),
+        'entry-' + slugify(m.name),
+      );
+    for (const s of directory?.sections || [])
+      for (const l of s.links) add('Resource', l.title, l.by, l.about, 'resource-' + slugify(l.title));
+    for (const entry of page.changelog || [])
+      add(
+        'Update',
+        entry.date,
+        page.name,
+        entry.changes.map((c) => c.title + '. ' + c.text).join(' '),
+        'changes-' + entry.date,
+      );
+  }
+  return entries;
+}

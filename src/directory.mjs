@@ -7,6 +7,7 @@
 // What src/reader.js adds is the searching and filtering, which are a
 // convenience over a list that is already complete.
 
+import { slugify } from './content.mjs';
 import { esc, longDate, longMonth } from './inline.mjs';
 import { ICONS } from './icons.mjs';
 import { CAPABILITIES, ACCESS, STATUS } from './models.mjs';
@@ -78,7 +79,7 @@ function row(m, i, checked) {
   // The panel is open in the markup and shut by src/reader.js on load, so a
   // reader without JavaScript gets every model's notes rather than a button
   // that does nothing.
-  return `<tr class="model-row" data-name="${esc(m.name.toLowerCase())}" data-provider="${esc(
+  return `<tr class="model-row" id="entry-${slugify(m.name)}" data-name="${esc(m.name.toLowerCase())}" data-provider="${esc(
     m.provider.toLowerCase(),
   )}" data-access="${m.access}" data-status="${m.status}" data-does="${esc(m.does.join(' '))}">
 <th scope="row" class="model-name">${label('Model')}<span class="model-name-text">${esc(m.name)}</span></th>

@@ -4,6 +4,11 @@
     "changes": [
       {
         "page": "Guide",
+        "title": "Search the whole site",
+        "text": "Use the magnifying glass on any page or press Ctrl+K or Command+K. Jump to a lesson, definition, workflow, model or resource."
+      },
+      {
+        "page": "Guide",
         "title": "A new way to browse the guide",
         "text": "Explore four subject areas, choose a reading route and switch lessons from the guide beside each article."
       },

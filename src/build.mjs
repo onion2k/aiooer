@@ -9,6 +9,7 @@
 // where a value goes and loops where a list does; logic.mjs says what those
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
+import { searchIndex } from './search.mjs';
 import { checkPublication } from './check-publication.mjs';
 import { editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
@@ -184,6 +185,7 @@ for (const record of pages) {
 }
 
 const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages), ...skills]);
+assets.set('search.json', JSON.stringify(searchIndex(pages, intro)));
 for (const [file, data] of assets) {
   fs.mkdirSync(path.join(OUT, path.dirname(file)), { recursive: true });
   fs.writeFileSync(path.join(OUT, file), data);

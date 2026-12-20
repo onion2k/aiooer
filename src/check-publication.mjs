@@ -7,6 +7,9 @@ import { esc, smartPlain } from './inline.mjs';
 
 // Check what will ship, including the exact boundaries reader.js uses for copy.
 export function checkPublication(pages, assets) {
+  const results = JSON.parse(assets.get('search.json'));
+  assert.equal(new Set(results.map((r) => r.url)).size, results.length, 'Duplicate search destination');
+  const destinations = new Set(results.map((r) => r.url));
   const urls = new Set(pages.map((p) => site + p.url));
   assert.equal(urls.size, pages.length, 'Two pages share a canonical URL');
   const locations = [...assets.get('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -16,6 +19,8 @@ export function checkPublication(pages, assets) {
   const full = assets.get('llms-full.txt');
   for (const { url, lesson, module } of pages) {
     const html = fs.readFileSync(path.join(STATIC_SITE, url, 'index.html'), 'utf8');
+    assert.ok(destinations.delete(url), 'Missing search entry for ' + url);
+    for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) destinations.delete(url + '#' + id);
     const md = assets.get(url + 'index.md');
     const canonical = site + url;
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'), url);
@@ -41,6 +46,7 @@ export function checkPublication(pages, assets) {
       }
     }
   }
+  assert.deepEqual([...destinations], [], 'Missing search targets');
   for (const [name, text] of assets) {
     if (!/\.(md|txt)$/.test(name)) continue;
     assert.doesNotMatch(text, /\]\(file\/|^```(mermaid|calculator)$/m, name);
