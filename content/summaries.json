@@ -22,7 +22,7 @@
   "Working9": "Keep decisions and project knowledge somewhere the next conversation can find them. Give each model the context it needs for its share of the work.",
   "Working10": "Before delegating a task, agree on the need, the approach and the evidence of success. Decide which choices require your judgement.",
   "Org1": "Faster coding shortens only one stage of software delivery. Measure the time from discovery to release to find where AI could make the biggest difference.",
-  "Org2": "When AI speeds up implementation, work can pile up in review and testing. Follow a change through the team to find where it waits.",
+  "Org2": "Find where work waits after AI speeds up coding. See how teams can standardise skills and workflows, test a handover and plan the first 90 days.",
   "Org3": "An AI investment case needs a baseline, a measurable benefit and a full account of the costs and risks. Explain the decision in terms the audience can verify.",
   "Part1": "A large language model (LLM) turns a prompt into tokens and scores possible next tokens. Each token it generates becomes part of the input for the next step.",
   "Part2": "Pretraining teaches a model patterns in data. Later training rewards particular behaviours, which can improve useful skills and also encourage excessive agreement.",

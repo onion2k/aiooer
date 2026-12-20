@@ -13,6 +13,9 @@ const files = [
   'llms.txt',
   `skills/${askGuide.skill}/SKILL.md`,
   'llms-full.txt',
+  'ai-in-the-organisation/2-ai-in-the-team/sections.md',
+  'ai-in-the-organisation/2-ai-in-the-team/sections/standardising-skills-and-workflows-across-teams.md',
+  'ai-in-the-organisation/2-ai-in-the-team/sections/a-90-day-plan.md',
   'practical-ai/module.md',
   'practical-ai/8-retrieval/index.md',
 ];

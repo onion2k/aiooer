@@ -37,7 +37,7 @@ The root sitemap lists published HTML only. The crawler policy allows all crawle
 
 The build writes `search.json` and verifies that every search result points to a published page or an existing anchor. The browser requests the index when someone first opens search. Queries stay on the device. Run `node scripts/search.mjs` after building to exercise search on phone and desktop layouts.
 
-Each page has an `index.md`. Each module has a `module.md` containing its overview and lessons. The guide index is `llms.txt` and the full text is `llms-full.txt`. All include public links. A copied lesson section includes its permanent heading link and a link to the lesson’s sources when available.
+Each page has an `index.md`. Each lesson also publishes a `sections.md` index linking to one `sections/<heading-id>.md` file per section. Standalone sections retain the original heading link and finish with “End of section.” so readers can spot a truncated response. Each module has a `module.md` containing its overview and lessons. The guide index is `llms.txt` and the full text is `llms-full.txt`. All include public links. A copied lesson section includes its permanent heading link and a link to the lesson’s sources when available.
 
 ## Verifying a release
 

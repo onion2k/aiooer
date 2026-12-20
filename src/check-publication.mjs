@@ -59,6 +59,11 @@ export function checkPublication(pages, assets) {
     if (!lesson) continue;
     assert.ok(assets.get(lesson.moduleSlug + '/module.md').includes(md), canonical);
     assert.ok(html.includes(esc(lesson.summary)) && md.includes(lesson.summary), canonical);
+    const directory = assets.get(url + 'sections.md');
+    assert.ok(
+      index.includes('](' + canonical + 'sections.md)') && md.includes('](' + canonical + 'sections.md)'),
+      canonical,
+    );
     const pieces = md.split(/^## (?=\[)/m).slice(1);
     assert.equal(pieces.length, lesson.sections.length, canonical);
     for (const [i, s] of lesson.sections.entries()) {
@@ -67,6 +72,9 @@ export function checkPublication(pages, assets) {
           html.includes('id="' + s.id + '"'),
         canonical + '#' + s.id,
       );
+      const file = url + 'sections/' + s.id + '.md';
+      assert.ok(directory.includes('](' + site + file + ')'), file);
+      assert.ok(assets.get(file)?.endsWith('## ' + pieces[i].trimEnd() + '\n\nEnd of section.\n'), file);
       for (const b of s.blocks.filter((b) => b.type === 'myth')) {
         const q = smartPlain(b.question);
         assert.ok(html.includes(esc(q)) && pieces[i].includes('### ' + q), canonical + '#' + b.id);

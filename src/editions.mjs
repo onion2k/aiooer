@@ -23,7 +23,7 @@ export const askGuide = {
 
 I spend two hours writing a weekly report. How could I test whether a shorter version would help my team make the same decisions?
 
-Use the field guide or lesson I’ve attached or pasted if available. Otherwise, open ${site}llms.txt and follow the links to the most relevant lessons or workflows. If you can’t read them, tell me what to paste.
+Use the guide material I’ve supplied, or open ${site}llms.txt. Follow the relevant lesson’s “Sections” link and read the individual sections you need. You can also open a workflow directly. If a passage is cut off, ask me to paste the missing text before relying on it.
 
 Suggest one small experiment and a way to check the result. Link to the sections you used and distinguish your suggestions from the guide’s advice.`,
   offline:
@@ -147,6 +147,7 @@ export function editions(pages, addresses, intro) {
     '[Download the field guide reference skill](' + site + addresses.get('skill-' + askGuide.skill) + ')';
   const files = new Map();
   const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
+  const sectionIndex = (url) => '[Sections](' + site + url + 'sections.md)';
   const modules = pages.filter((p) => p.module);
   const references = pages.filter(
     (p) => p.directory || p.changelog || p.guide || p.routes || p.workflows || p.workflow,
@@ -166,18 +167,24 @@ export function editions(pages, addresses, intro) {
     const head = join(['# ' + name, page.credit, '[Read online](' + site + url + ')']);
     let body;
     if (lesson) {
-      body = join([
-        lesson.summary,
-        '**Learning outcome** ' + lesson.outcome + '.',
-        ...lesson.sections.map((s) =>
-          join([
-            '## [' + (s.number ? s.number + '. ' : '') + s.heading + '](' + site + url + '#' + s.id + ')',
-            ...s.blocks.map(block),
-          ]),
-        ),
-      ]);
+      // Render once so the short retrieval files and complete lesson agree.
+      const links = [];
+      const sections = lesson.sections.map((s) => {
+        const label = (s.number ? s.number + '. ' : '') + s.heading;
+        const file = url + 'sections/' + s.id + '.md';
+        const text = join(['## [' + label + '](' + site + url + '#' + s.id + ')', ...s.blocks.map(block)]);
+        links.push('[' + label + '](' + site + file + ')');
+        const standalone = join(['# ' + name, page.credit, sectionIndex(url), text, 'End of section.']);
+        files.set(file, resolve(standalone) + '\n');
+        return text;
+      });
+      files.set(url + 'sections.md', join([head, lesson.summary, list(links)]) + '\n');
+      body = join([sectionIndex(url), lesson.summary, '**Learning outcome** ' + lesson.outcome + '.', ...sections]);
     } else if (module) {
-      body = join([source(module.notes), list(lessons(page).map((p) => link(p) + ' — ' + p.lesson.summary))]);
+      body = join([
+        source(module.notes),
+        list(lessons(page).map((p) => link(p) + ' · ' + sectionIndex(p.url) + ' — ' + p.lesson.summary)),
+      ]);
     } else if (page.directory) body = directory(page.directory);
     else if (page.changelog)
       body = join(
@@ -326,6 +333,7 @@ export function editions(pages, addresses, intro) {
     join([
       '# ' + intro.courseTitle,
       '> ' + pages[0].description,
+      'For a specific question, follow Sections beside the lesson and open just the passages you need. Each section file ends with “End of section.” and links to the original heading.',
       list([link(pages[0]), '[Complete guide](' + site + 'llms-full.txt)', referenceSkill]),
       ...modules.map((m) =>
         join([
@@ -333,7 +341,7 @@ export function editions(pages, addresses, intro) {
           list([
             link(m),
             '[Download module](' + site + m.url + 'module.md)',
-            ...lessons(m).map((p) => link(p) + ' — ' + p.lesson.summary),
+            ...lessons(m).map((p) => link(p) + ' · ' + sectionIndex(p.url) + ' — ' + p.lesson.summary),
           ]),
         ]),
       ),

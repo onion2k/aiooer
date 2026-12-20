@@ -62,7 +62,7 @@ function tools(kind, slug) {
     <div class="export-actions">
       <button type="button" class="btn-line" data-copy="page" hidden>Copy as Markdown</button>
       <button type="button" class="btn-line" data-copy="citation" hidden>Copy citation</button>
-      <a href="index.md">View Markdown</a>${module}
+      <a href="index.md">View Markdown</a>${kind === 'lesson' ? '<a href="sections.md">Markdown by section</a>' : ''}${module}
       <a href="${root}llms-full.txt" download="ai-field-guide.md">Download entire guide</a>
     </div><span role="status"></span>
   </details>`;
