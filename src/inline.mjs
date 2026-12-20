@@ -6,6 +6,16 @@
 import { ICONS } from './icons.mjs';
 
 export const PAGE_FILES = {
+  'c03b8f42-a167': 'workflow-agree-the-brief',
+  'c03b8f42-a168': 'workflow-run-a-repair-loop',
+  'c03b8f42-a169': 'workflow-direct-an-image-from-brief-to-final-crop',
+  'c03b8f42-a170': 'workflow-prove-the-check',
+  'c03b8f42-a171': 'workflow-prototype-one-journey',
+  'c03b8f42-a172': 'workflow-write-a-weekly-update',
+  'c03b8f42-a173': 'workflow-learn-a-codebase',
+  'c03b8f42-a174': 'workflow-add-unit-tests',
+  'c03b8f42-a175': 'workflow-coordinate-a-change-across-repositories',
+  'c03b8f42-a176': 'workflow-prepare-a-cloud-run',
   'c03b8f42-9e40': 'Skills',
   'c03b8f42-9e11': 'Working1',
   'c03b8f42-9e12': 'Working2',

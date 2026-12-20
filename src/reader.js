@@ -289,6 +289,114 @@
     .filter(Boolean)
     .join(' · ');
   var sections = Array.from(document.querySelectorAll('.sec-title'));
+  const routeId = new URLSearchParams(location.search).get('route');
+  document.querySelectorAll('.route-progress').forEach((panel) => {
+    panel.hidden = panel.dataset.route !== routeId;
+  });
+  // Keep headings in the reading order without resetting exercises or open deep dives.
+  const skim = document.querySelector('.skim');
+  if (skim) {
+    const filter = document.querySelector('#find-section');
+    const finder = filter.parentElement;
+    finder.hidden = false;
+    const articles = sections.map((h) => h.closest('.sec'));
+    const searchable = articles.map((s) =>
+      Array.from(s.children)
+        .filter((el) => !el.matches('.route-progress,.section-actions'))
+        .map((el) => el.textContent)
+        .join(' ')
+        .toLowerCase()
+        .replace(/\s+/g, ' '),
+    );
+    filter.addEventListener('input', () => {
+      const words = filter.value.toLowerCase().trim().split(/\s+/);
+      let count = 0;
+      items.forEach((item, i) => {
+        item.hidden = !words.every((word) => searchable[i].includes(word));
+        if (!item.hidden) count++;
+      });
+      finder.querySelector('[role=status]').textContent = filter.value.trim()
+        ? count
+          ? count + ' of ' + items.length + ' sections'
+          : 'No sections found. Try a shorter phrase.'
+        : '';
+    });
+    filter.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing)
+        items
+          .find((item) => !item.hidden)
+          ?.querySelector('a')
+          .click();
+      if (event.key === 'Escape' && filter.value) event.stopPropagation();
+    });
+    const buttons = articles.map((s, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn-line read-section';
+      button.hidden = true;
+      button.setAttribute('aria-label', 'Read section — ' + items[i].querySelector('.toc-text').dataset.bold);
+      button.textContent = 'Read section';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'btn-line return-to-skim';
+      close.textContent = 'Back to Quick read';
+      close.addEventListener('click', () => {
+        showSection(s, false);
+        button.focus({ preventScroll: true });
+        sections[i].scrollIntoView();
+      });
+      s.querySelector('.section-actions').prepend(close);
+      (s.querySelector('.takeaway') || sections[i]).after(button);
+      button.addEventListener('click', () => {
+        showSection(s, true);
+        sections[i].focus({ preventScroll: true });
+        sections[i].scrollIntoView();
+      });
+      sections[i].tabIndex = -1;
+      return button;
+    });
+    function showSection(section, open) {
+      section.classList.toggle('condensed', !open);
+      buttons[articles.indexOf(section)].hidden = open;
+      followSoon();
+    }
+    skim.hidden = false;
+    skim.addEventListener('click', () => {
+      const quick = document.querySelector('.article').classList.toggle('skimming');
+      skim.title = quick ? 'Restore the whole lesson' : 'Show one takeaway for each numbered section';
+      skim.textContent = quick ? 'Show full lesson' : 'Quick read';
+      articles.forEach((s) => showSection(s, !quick));
+    });
+    function revealPassage(target) {
+      const s = target?.closest('.sec');
+      if (s?.classList.contains('condensed')) showSection(s, true);
+      if (target?.id === 'toc-title') {
+        const toggle = target.querySelector('button');
+        if (toggle.offsetWidth && toggle.getAttribute('aria-expanded') === 'false') toggleExpanded(toggle);
+        filter.focus({ preventScroll: true });
+      }
+    }
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href]');
+      if (
+        !link?.hash ||
+        link.pathname !== location.pathname ||
+        link.origin !== location.origin ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      )
+        return;
+      revealPassage(document.getElementById(link.hash.slice(1)));
+    });
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest('.condensed')) {
+        revealPassage(target);
+        target.scrollIntoView();
+      }
+    });
+  }
   var edition;
   async function copyText(button) {
     if (button.dataset.copy === 'skill') return button.closest('.skill-panel').querySelector('.skill-text').textContent;

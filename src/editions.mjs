@@ -2,7 +2,7 @@
 // on ordinary prose and replacing interactive figures with text.
 import { slugify } from './content.mjs';
 import { readSkill, skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
-import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
+import { readingRoutes, guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
 import { delivery } from './calculator.mjs';
@@ -16,18 +16,18 @@ export const askGuide = {
   skillHelp: reference.description,
   install: `Save SKILL.md in a folder named ${reference.name} inside your agent’s skills directory. Then ask it to consult the field guide when you have a question.`,
   id: reference.metadata.workflow.split('#')[1],
-  title: 'Use the guide with an LLM',
+  title: 'Ask your AI assistant',
   intro:
-    'Ask your AI assistant to find the advice that fits your task. If it can open web links, paste this prompt into a new chat and replace the first paragraph with your own question.',
+    'If your assistant can open links, copy this prompt into a new chat. Replace the first paragraph with your question.',
   prompt: `Example prompt
 
 I spend two hours writing a weekly report. How could I test whether a shorter version would help my team make the same decisions?
 
-Use the guide material I’ve supplied, or open ${site}llms.txt. Follow the relevant lesson’s “Sections” link and read the individual sections you need. You can also open a workflow directly. If a passage is cut off, ask me to paste the missing text before relying on it.
+Use the guide material I’ve supplied, or open ${site}llms.txt. Use the reading routes or a lesson’s “Sections” link to find the passages you need. Open each passage or workflow before using it. If a passage is cut off, ask me to paste the missing text before relying on it.
 
 Suggest one small experiment and a way to check the result. Link to the sections you used and distinguish your suggestions from the guide’s advice.`,
   offline:
-    'If your assistant can’t open links, attach the full guide before sending the prompt. If the file is too large, open one lesson, choose “Copy or download”, then “Copy as Markdown” and paste it into the chat instead.',
+    'If your assistant can’t open links, choose “Copy section” at the end of a passage and paste it into the chat. For a broader question, attach a lesson or the full guide.',
 };
 const join = (parts) => parts.filter(Boolean).join('\n\n');
 const source = (tokens) => join(tokens.map((t) => t.raw.trim()));
@@ -173,7 +173,8 @@ export function editions(pages, addresses, intro) {
         const label = (s.number ? s.number + '. ' : '') + s.heading;
         const file = url + 'sections/' + s.id + '.md';
         const text = join(['## [' + label + '](' + site + url + '#' + s.id + ')', ...s.blocks.map(block)]);
-        links.push('[' + label + '](' + site + file + ')');
+        const preview = s.preview;
+        links.push('[' + label + '](' + site + file + ')' + (preview ? ' — ' + preview : ''));
         const standalone = join(['# ' + name, page.credit, sectionIndex(url), text, 'End of section.']);
         files.set(file, resolve(standalone) + '\n');
         return text;
@@ -195,18 +196,37 @@ export function editions(pages, addresses, intro) {
           ]),
         ),
       );
-    else if (page.routes) body = source(intro.sections['Suggested routes'].blocks);
+    else if (page.routes)
+      body = join(
+        readingRoutes(intro).map(({ name, links }) =>
+          join([
+            '## ' + name,
+            links
+              .map(({ label, target }, i) => {
+                const [key, id] = target.split('#');
+                const url = addresses.get(key);
+                const file = url + (id ? 'sections/' + id + '.md' : 'index.md');
+                return i + 1 + '. [' + label + '](' + site + file + ')';
+              })
+              .join('\n'),
+          ]),
+        ),
+      );
     else if (page.guide)
       body = join([
-        '[Reading routes](' + site + 'guide/routes/)',
+        '[Reading routes](' + site + 'guide/routes/index.md)',
         ...guideAreas(intro.modules).map((g) =>
           join([
             '## ' + g.name,
             g.about,
             ...g.modules.map((m) =>
               join([
-                '### [' + m.name + '](' + site + m.url + ')',
-                list(m.parts.filter((p) => p.written).map((p) => '[' + p.shortTitle + '](' + site + p.url + ')')),
+                '### [' + m.name + '](' + site + m.url + 'index.md)',
+                list(
+                  m.parts
+                    .filter((p) => p.written)
+                    .map((p) => '[' + p.shortTitle + '](' + site + p.url + 'sections.md)'),
+                ),
               ]),
             ),
           ]),
@@ -278,7 +298,7 @@ export function editions(pages, addresses, intro) {
             '## ' + g.name + ' workflows',
             ...g.items.map((w) =>
               join([
-                '### [' + w.title + '](' + site + w.path + ')',
+                '### [' + w.title + '](' + site + w.path + 'index.md)',
                 w.about,
                 skillByline(w.guide) + ' · ' + w.guide.size + ' model',
                 '[Read lesson](' + site + w.url + ') · [Get skill](' + site + addresses.get('skill-' + w.skill) + ')',
@@ -301,8 +321,14 @@ export function editions(pages, addresses, intro) {
     else
       body = join([
         homeIntro,
-        '[Start with the checklist](' + site + addresses.get('Working10') + ')',
-        list(paths.map(([key, label, about]) => '[' + label + '](' + site + addresses.get(key) + ') — ' + about)),
+        '[Start with the basics](' + site + addresses.get('Intro1') + 'sections.md)',
+        '[Delegation checklist](' + site + addresses.get('Working10') + 'index.md)',
+        '[Reading routes](' + site + 'guide/routes/index.md) · [Skills + Workflows](' + site + 'skills/index.md)',
+        list(
+          paths.map(
+            ([key, label, about]) => '[' + label + '](' + site + 'guide/routes/#' + slugify(key) + ') — ' + about,
+          ),
+        ),
         '## ' + askGuide.title,
         askGuide.intro,
         '```assignment\n' + askGuide.prompt + '\n```',
@@ -334,7 +360,15 @@ export function editions(pages, addresses, intro) {
       '# ' + intro.courseTitle,
       '> ' + pages[0].description,
       'For a specific question, follow Sections beside the lesson and open just the passages you need. Each section file ends with “End of section.” and links to the original heading.',
-      list([link(pages[0]), '[Complete guide](' + site + 'llms-full.txt)', referenceSkill]),
+      'For a practical task, start with a reading route or a workflow. Route steps link directly to the relevant Markdown.',
+      list([
+        link(pages.find((p) => p.routes)),
+        link(pages.find((p) => p.workflows)),
+        link(pages.find((p) => p.guide)),
+        link(pages[0]),
+        '[Complete guide](' + site + 'llms-full.txt)',
+        referenceSkill,
+      ]),
       ...modules.map((m) =>
         join([
           '## ' + m.name,
@@ -346,7 +380,7 @@ export function editions(pages, addresses, intro) {
         ]),
       ),
       '## Reference',
-      list(references.map(link)),
+      list(references.filter((p) => !p.routes && !p.guide && !p.workflows).map(link)),
     ]) + '\n',
   );
   return files;

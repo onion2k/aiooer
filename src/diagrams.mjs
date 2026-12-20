@@ -8,7 +8,13 @@
 import { esc } from './inline.mjs';
 import { ICONS } from './icons.mjs';
 
+import { everydayDiagrams } from './everyday-diagrams.mjs';
+import { technicalDiagrams } from './technical-diagrams.mjs';
+import { creativeDiagrams } from './creative-diagrams.mjs';
 export const DIAGRAMS = {
+  ...creativeDiagrams,
+  ...technicalDiagrams,
+  ...everydayDiagrams,
   'advanced2-1': {
     kind: 'flow',
     layout: 'column',

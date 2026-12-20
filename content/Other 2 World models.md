@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the second of four parts in the other AI models module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 25 minutes.
+Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 The generative media module met world models twice in passing. [Its part 3](file/9a63f5d1-7c40) said that video research is turning towards them, and [its part 5](file/1f7a3b94-e652) said that generated 3D scenes are arriving from the same direction. This part is about what they are. It leans on [part 1 of that module](file/7c41d2a9-1e05) for how a model generates video at all, and can be read without it.
 

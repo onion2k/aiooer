@@ -12,7 +12,7 @@ Take the word "simple". A designer may mean that the person using a feature has 
 
 ### What part 2 gives you
 
-The useful result of a conversation can be a better question, a decision, an example or a piece of work small enough to try. This part shows how to recognise which one is missing. It uses an example that recurs through the module, a site on which people choose a game to play. The conversations are worked examples. The questions a reader asks of the answers matter more than the exact words of the prompts.
+A conversation can produce a better question, a decision, an example or a piece of work small enough to try. The worked conversations in this part use a site on which people choose a game to play. Look for the decisions each question exposes, then try the same method on one of your own tasks.
 
 ## 1. Give the conversation a purpose
 
@@ -24,7 +24,7 @@ Take a request to add recent games to a home page. A competent agent can look up
 
 The person who asked may have meant the games a particular visitor played most recently. The work now involves deciding what constitutes a play, whether to remember it between visits, what happens on a shared computer and whether the feature works across devices. None of those questions arose during the first implementation. The agent had a perfectly workable interpretation of the word "recent".
 
-People working together acquire a great deal of common knowledge incidentally. Somebody who heard the complaint that led to the request knows it was about a child trying to get back to a game played yesterday. An agent that sees only the ticket title cannot recover that conversation by reading more code. In fact, finding a publication date already available makes the wrong interpretation particularly easy to implement.
+Somebody who heard the original complaint knows it was about a child trying to get back to a game played yesterday. The agent needs that context. Finding a publication date in the code makes the wrong interpretation particularly easy to implement.
 
 Give the agent the observation which occasioned the request. "A returning visitor remembers playing a game yesterday, has forgotten the title and cannot find it again." That one sentence rules out a great deal of work. It also leaves open whether to store a history at all. Perhaps the visitor remembers the picture and could pick it out of a gallery.
 
@@ -38,7 +38,7 @@ Give the agent the observation which occasioned the request. "A returning visito
 | Does opening the instructions count as playing? | The reason for offering a way back | That is a decision about the meaning of the feature |
 | How many entries fit on a small screen? | A rendered example with real titles | The answer depends on the design, the words and the reader's settings |
 
-Ask the AI to make this distinction itself. "Look up the things the project can tell you. Bring back the decisions that need an owner. Suggest a cheap trial for anything neither of those can settle." This avoids two common wastes of time. The agent asks you for facts it could have found, or it spends a very long time looking for a decision nobody has made.
+Ask the AI to make this distinction itself. "Look up the things the project can tell you. Bring back the decisions that need an owner. Suggest a cheap trial for anything neither of those can settle." The same questions work for a weekly report. The agent can inspect the sample records, ask the report owner how to handle overdue cancellations, and show a draft to someone who makes decisions from the figures.
 
 ### An example from this guide
 

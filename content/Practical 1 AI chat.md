@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the first of nine parts in the practical AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 30 minutes.
+Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 This is where the guide starts, because nearly everyone reading it already types into a chat window, and doing that well is the quickest thing to get better at. If you do not, the optional [intro to AI module](file/a7f20c15-9d3e) comes first and takes 45 minutes.
 

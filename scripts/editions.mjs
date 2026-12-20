@@ -110,6 +110,45 @@ try {
   }
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 800 });
+    await page.goto(preview.url(''));
+    await page.locator('.entry a').first().click();
+    await page.locator('.route:target .steps a').first().click();
+    for (let n = 1; n <= 3; n++) {
+      const progress = page.locator('.sec:has(> h2:target) .route-progress:visible');
+      assert.match(await progress.innerText(), new RegExp('Step ' + n + ' of 3'));
+      if (n < 3) await progress.locator('a').last().click();
+    }
+
+    await page.goto(preview.url(pages.get('Org2')));
+    await page.locator('.skim').click();
+    assert.equal(await page.locator('.takeaway:visible').count(), 11);
+    assert.equal(await page.locator('.sec .plain:visible').count(), 0);
+    if (width === 320) await page.locator('.toc-toggle[aria-controls=toc-list]').click();
+    const finder = page.locator('#find-section');
+    await finder.fill('unmatched-example');
+    assert.equal(await page.locator('.toc-list a:visible').count(), 0);
+    await finder.fill('standardising skills');
+    await page.locator('.toc-list a[href="#standardising-skills-and-workflows-across-teams"]').click();
+    const section = page.locator('.sec:has(> h2:target)');
+    assert.ok(await section.locator('.plain').isVisible());
+    assert.equal(await page.locator('.sec.condensed').count(), (await page.locator('.sec').count()) - 1);
+    await section.locator('.section-actions a').first().click();
+    assert.ok(await finder.isVisible());
+    await finder.fill('90-day plan');
+    await finder.press('Enter');
+    await page.waitForURL(/#a-90-day-plan$/);
+    assert.ok(await section.locator('.figure').first().isVisible());
+    await page.locator('.skim').click();
+    assert.equal(await page.locator('.sec.condensed').count(), 0);
+
+    await page.goto(preview.url(pages.get('Working10')));
+    const checkbox = page.locator('.task input').first();
+    await checkbox.check();
+    await page.locator('.skim').click();
+    await page.locator('.sec:has(.task) .read-section').first().click();
+    assert.ok((await checkbox.isChecked()) && (await checkbox.isVisible()));
+    await page.locator('.return-to-skim:visible').click();
+    assert.ok(!(await checkbox.isVisible()));
     await page.goto(preview.url(width === 320 ? '' : pages.get('Advanced1')));
     if (width === 320) await page.locator('.menu-toggle').click();
     await page.locator('.header-actions').getByRole('link', { name: 'Skills + Workflows' }).click();

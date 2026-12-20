@@ -12,9 +12,9 @@ Take a developer working on a game, a site to showcase the games and a report fo
 
 ### What part 9 gives you
 
-A conversation, a project and a piece of work have different lifetimes. It is quite possible to spend three weeks in one conversation, solve a dozen problems and leave nothing a new colleague could use to understand the most important decision. It is equally possible to start every morning with a clean conversation and spend the first hour of it explaining yesterday.
+A conversation may span several pieces of work. A project may last much longer than any one conversation. Record decisions as they are made so a new colleague or a fresh session can recover them quickly.
 
-Part 9 looks at what to carry forward, how to divide work between conversations and how to tell whether using more models is saving anybody time. Two reference sections at the end collect the main ideas and the misconceptions from all nine parts.
+Use this part when a conversation has become hard to resume, when projects need shared instructions or when several agents need coordinating. Two reference sections at the end collect the main ideas and misconceptions from all nine parts.
 
 ## 1. Keep the conversation while it's useful
 

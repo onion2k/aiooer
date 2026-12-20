@@ -1,4 +1,5 @@
 // Index published content only, keeping each match attached to its own destination.
+import { readingRoutes } from './navigation.mjs';
 import { sizeGuide } from './skills.mjs';
 import { slugify } from './content.mjs';
 import { askGuide, reference, block } from './editions.mjs';
@@ -42,10 +43,7 @@ export function searchIndex(pages, intro) {
           'Section',
           s.heading,
           lesson.shortTitle,
-          s.blocks
-            .filter((b) => b.type !== 'glossary' && b.type !== 'myth')
-            .map(block)
-            .join(' '),
+          [s.preview, ...s.blocks.filter((b) => b.type !== 'glossary' && b.type !== 'myth').map(block)].join(' '),
           s.id,
         );
         for (const b of s.blocks) {
@@ -102,13 +100,10 @@ export function searchIndex(pages, intro) {
         ].join(' '),
         'model-sizes',
       );
-    if (page.routes) {
-      const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
-      for (const [who, route] of table.rows) {
-        const title = plainText(who.tokens);
-        add('Route', title, page.name, plainText(route.tokens), slugify(title));
+    if (page.routes)
+      for (const { name, id, links } of readingRoutes(intro)) {
+        add('Route', name, page.name, links.map((step) => step.label).join(' '), id);
       }
-    }
     for (const m of directory?.models || [])
       add(
         'Model',

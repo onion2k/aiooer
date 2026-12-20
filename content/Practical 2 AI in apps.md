@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the second of nine parts in the practical AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 25 minutes.
+Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 [Part 1](file/b4e9d0a7-3c81) was about the window you go to. This part is about the AI that comes to you: the summarise button in your mail, the assistant in the corner of your documents, the suggestion in your editor, the reply the support tool drafted before you opened the ticket. Most people in an organisation now meet far more AI this way than in any chat window, and meet it without ever choosing to.
 

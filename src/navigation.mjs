@@ -1,19 +1,26 @@
+import { plainText, linkTarget } from './inline.mjs';
 import { slugify } from './content.mjs';
 // Module keys keep the navigation independent of display titles and URLs.
 const areas = [
-  ['Getting started', 'Meet the tools and try a first task in a chat or an app.', ['Intro', 'Practical']],
-  [
-    'Working with AI',
-    'Delegate a job, check the result and take that practice into a team.',
-    ['Working', 'Advanced', 'Org'],
-  ],
-  ['Understanding AI', 'Look inside a language model and explore other ways machines learn.', ['Part', 'Other']],
-  [
-    'Exploring AI',
-    'Run a model on your own computer or create images, video, sound and 3D objects.',
-    ['Local', 'Media'],
-  ],
+  ['Getting started', 'New to AI? Try a first conversation and learn how to check an answer.', ['Intro']],
+  ['Using AI tools', 'Choose a chat or app, connect your own information and build in checks.', ['Practical']],
+  ['Working with AI', 'Delegate a task, review the result and run agents across projects.', ['Working', 'Advanced']],
+  ['Leading a team', 'Plan a pilot, measure the impact and share what works.', ['Org']],
+  ['Understanding AI', 'See how models learn and why they sometimes get things wrong.', ['Part', 'Other']],
+  ['Exploring AI', 'Run a local model or make images, video, audio and 3D objects.', ['Local', 'Media']],
 ];
+
+export function readingRoutes(intro) {
+  const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
+  return table.rows.map(([who, steps]) => {
+    const name = plainText(who.tokens);
+    const links = steps.tokens
+      .filter((t) => t.type === 'link')
+      .map((t) => ({ label: plainText(t.tokens), target: linkTarget(t.href).href.slice(5) }));
+    if (links.length !== 3) throw Error('Expected three steps for ' + name);
+    return { name, id: slugify(name), links };
+  });
+}
 
 export function guideAreas(modules) {
   const remaining = new Map(modules.map((m) => [m.prefix, m]));
@@ -194,14 +201,18 @@ export function workflowGroups(models) {
 }
 
 export const homeIntro =
-  'Learn how AI works, put it to work on a real task and check what comes back. Start with a short introduction or go straight to a workflow.';
+  'Learn how AI works or try it on a real task. Start with a conversation, give an agent a job and check what comes back.';
 export const paths = [
-  ['Intro1', 'Get started', 'Understand what a model can do and try your first conversation.'],
-  ['Working1', 'Work with AI', 'Decide what to delegate and where your judgement matters.'],
-  ['Part1', 'Understand AI', 'Follow a language model from the first token to the final answer.'],
-  ['Advanced1', 'Use an agent', 'Set a goal, run a feedback loop and work across projects.'],
-  ['Media7', 'Create media', 'Write a brief for an image, a video, a sound or a 3D object.'],
-  ['Local1', 'Run AI locally', 'Choose a model and work out what your computer can run.'],
+  ['New to AI', 'Try a first conversation', 'Ask a question and check the answer against something you know.'],
+  ['Anyone working with an AI assistant', 'Delegate a task', 'Turn a rough idea into a brief someone else can use.'],
+  ['Working with agents', 'Run an agent', 'Set a goal, decide when to stop and inspect a run.'],
+  [
+    'Designer, marketer or producer making media',
+    'Create media',
+    'Take an idea from a first draft to a usable image, clip or sound.',
+  ],
+  ['Non-technical leader', 'Lead a team', 'Choose a pilot and find out whether it helps people.'],
+  ['How models work', 'Understand a model', 'Follow a word through a language model and see why it makes mistakes.'],
 ];
 export const skillIntro =
   'Choose a task, open a brief and copy it into your assistant. Follow the lesson for examples and ways to judge the result.';

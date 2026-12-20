@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the fifth of nine parts in the practical AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 30 minutes.
+Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 [Part 4](file/8d27b5e4-c019) was about the files that extend an agent: skills, agent definitions and the plugins that bundle them. This part is about what happens when one runs. The word "agent" means something different here from the file called `AGENTS.md` in [part 3](file/f3a91c20-6d4e) and from the agent definition in part 4. Here it means the thing itself: a model in a loop, given tools and a goal, working until it decides it is done.
 

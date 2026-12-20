@@ -253,8 +253,6 @@ html:has(.site-search[open]){overflow:hidden}
 .title-sub{display:block;margin-top:0.45em;font-size:0.4em;font-weight:800;line-height:1.15;letter-spacing:-0.01em}
 .hero-meta{list-style:none;margin:1.6em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0.6em 1.75em;color:var(--ink-2)}
 .hero-meta li{display:flex;align-items:center;gap:0.45em;margin:0}
-.outcome{margin:1.8em 0 0;padding:1em 1.2em 1.1em;max-width:calc(var(--measure) + 2.8em);background:var(--surface);border:var(--bw) solid var(--edge)}
-.outcome-label{display:flex;align-items:center;gap:0.5em;margin:0 0 0.45em}
 .outcome-text{margin:0;font-size:1.05em}
 @container page (width >= 62em){
   .layout{row-gap:2.5em}
@@ -314,13 +312,12 @@ html:has(.site-search[open]){overflow:hidden}
 .assignment{max-width:var(--measure);margin:0 0 var(--para);border:var(--bw) solid var(--edge)}
 .lesson-summary{max-width:var(--measure);margin:1.4em 0 0;font-size:1.1em}
 .exports{margin-top:1.2em}
-.hero-side .exports{margin:0}
 .exports summary{cursor:pointer;color:var(--link);font-weight:700;min-height:44px;padding-block:0.6em}
 .exports summary:hover{text-decoration:underline}
 .exports:not([open]) .export-actions{display:none}
 .export-actions{display:flex;flex-wrap:wrap;gap:0.5em 1em;align-items:center}
 .export-actions a{display:inline-flex;align-items:center;min-height:44px}
-.copy-section{margin-top:1.5em}
+
 .exports .btn-line[hidden],.copy-section[hidden]{display:none}
 .exports [role=status]:not(:empty){display:block;margin-top:0.6em}
 @media print{.exports,.copy-section{display:none}}
@@ -668,8 +665,6 @@ html:has(.site-search[open]){overflow:hidden}
 .quick-links,.workflow-actions{display:flex;flex-wrap:wrap;gap:0.6em 1em}
 .quick-links button,.quick-links a,.workflow-actions a,.skill-tools a,.guide-lessons a,.updates a{min-width:44px;display:inline-flex;align-items:center;min-height:44px;gap:0.5em;font-weight:700}
 .jump,.skill-tools{padding-block:1.25em 2em}
-.area-title{--span:4}
-.area-modules{--start:6;--span:7}
 .area-modules .module:first-child{margin-top:0}
 .area-title .home-h2,.area-modules .module-title{margin-bottom:0.5em}
 .guide-lessons{padding-left:1.75em}
@@ -748,7 +743,25 @@ html:has(.site-search[open]){overflow:hidden}
    too quiet to carry a boundary. */
 .reader .pager-link{position:relative;padding-top:1.7em}
 .reader .pager-link::before{content:"";position:absolute;left:0;right:0;top:0;height:0.5em;background:var(--hue)}
-.home-lede{--start:1;--span:7;margin:1.4em 0 0;max-width:30em;font-size:1.3em;line-height:1.5}
+.noise-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:0.7em;line-height:1.2;margin-bottom:1em}
+.noise-strip svg{display:block;width:100%;margin-bottom:0.5em}
+@container page (width < 26em){.noise-strip{grid-template-columns:minmax(0,1fr)}}
+.probabilities ul{padding:0;margin:0 0 1em;list-style:none}
+.probabilities li{display:grid;align-items:center;gap:0.5em;grid-template-columns:4.5em minmax(0,1fr) 3em}
+.probabilities li span[aria-hidden]{background:var(--sunk)}
+.probabilities i{display:block;height:0.85em;background:var(--link)}
+.probabilities p:last-child,.noise-strip + p{margin-bottom:0}
+@container page (width < 28em){.probabilities li{grid-template-columns:1fr auto}.probabilities li span[aria-hidden]{grid-area:2 / 1 / auto / -1}}
+.crop-row{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:1em;margin-bottom:0.5em}
+.crop-row svg{width:100%;display:block}
+.crop-example p:last-child{margin-bottom:0}
+@container page (width < 36em){.crop-row{grid-template-columns:minmax(0,1fr)}.crop-row svg:last-child{width:96px}.crop-example{padding:0.7em}}
+.home-start{--start:1;--span:7}
+.check-map{display:flex;align-items:start;gap:1em;max-width:32em;margin-top:1.2em}
+.check-map a{display:flex;flex-direction:column;flex:1;align-items:center;text-align:center;font-weight:700;line-height:1.2;gap:0.35em}
+.check-map svg{width:min(100%,4.5em)}
+@container page (width < 40em){.check-map{gap:0.5em;font-size:0.9em}}
+.home-lede{margin:1.4em 0 0;max-width:30em;font-size:1.3em;line-height:1.5}
 .hero-side{--start:9;--span:4;display:flex;flex-direction:column;gap:1.5em;padding-top:1.9em}
 .home-meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.75em;color:var(--ink-2)}
 .home-meta a{display:inline-flex;align-items:center;min-height:44px}
@@ -856,6 +869,43 @@ html:has(.site-search[open]){overflow:hidden}
   .home-hero{padding-block:1.6em 1em}
   .home-section{padding-block:2.6em 3.2em}
 }
+
+.route-progress:not([hidden]){margin:1em 0;padding:0.6em 1em;border-left:0.4em solid var(--link);background:var(--sunk)}
+.route-progress a{display:inline-flex;gap:0.4em;align-items:center;min-height:44px;font-weight:700}
+.route-progress a:last-child{display:flex}
+.takeaway{display:none}
+
+.reading-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:0.75em 1.2em;margin-top:1.2em}
+.reading-actions .outcome{flex:1 1 12em}
+.outcome summary,.lesson-links summary{cursor:pointer;color:var(--link);font-weight:700;min-height:44px;padding-block:0.4em}
+.section-actions{margin-top:1.6em;border-top:1px solid var(--rule);padding-top:0.7em;align-items:center}
+.toc-group{display:block;padding:1em 0 0.4em}
+.section-filter label{display:block;font-weight:700;margin:0.6em 0 0.3em}
+.section-filter input{width:100%;font:inherit;padding:0.4em;min-height:44px;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--edge)}
+.section-filter input::placeholder{color:var(--ink-2)}
+.article:not(.skimming) .return-to-skim,.skim[hidden],.read-section[hidden]{display:none}
+.layout:has(.skimming) .skim{background:var(--ink);color:var(--bg)}
+@media screen{
+  .article .condensed > :not(.sec-title,.read-section,.takeaway){display:none}
+  .article > section.condensed{margin-top:1.25em;padding-top:1em;border-top-width:var(--bw)}
+  .condensed .sec-title{font-size:1.5em;line-height:1.1;max-width:none;margin-bottom:0.45em}
+  .condensed .sec-num{display:inline;margin-right:0.6em;font-size:0.7em}
+  .condensed .takeaway{display:block;border:0;border-left:0.4em solid var(--hue);background:transparent;color:var(--ink);padding:0 0 0 0.8em;margin-bottom:0.7em}
+}
+@media print{.reading-actions,.section-actions,.read-section{display:none!important}}
+.area-grid{row-gap:var(--gutter);margin-bottom:2.4em;align-items:start}
+.area-card{--span:4;--span-md:3;padding:1em 1.2em;border:var(--bw) solid var(--edge);background:var(--surface)}
+.area-title .home-h2{font-size:1.8em;line-height:1.06}
+.area-title .label{margin:0 0 0.6em}
+.area-modules .module-title{font-size:1.3em;line-height:1.2;margin:0}
+.area-modules .module .label{margin:0.3em 0}
+.area-modules .module{margin-top:0.8em}
+.steps{margin:0;padding-left:1.6em}
+.steps li{margin:0;border-top:1px solid var(--rule)}
+.steps a{display:flex;align-items:center;min-height:44px;padding:0.45em 0;font-weight:700;line-height:1.35}
+.steps li::marker{font-family:var(--font-mono);font-weight:700}
+.directory-layout:has(+ .jump) .hero,.directory-layout:has(+ .home-section .routes) .hero{padding-block:1em;border:0}
+.home-section:has(.routes){padding-block:1.4em}
 
 /* Decoration: the technical marks in decor.mjs. Two rules hold it, and the
    audit's decor check holds them both. A mark never sits behind text, so

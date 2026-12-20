@@ -4,9 +4,9 @@
 
 ## About this part
 
-This is the third of nine parts in the practical AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 35 minutes.
+Standing instructions save you repeating the same preferences and rules every time you start working with an AI. In a coding project, you can put them in a file such as `AGENTS.md`. In other tools, you may have project instructions in the app itself.
 
-[Parts 1](file/b4e9d0a7-3c81) and [2](file/9f2c5e38-a7b4) were about meeting AI where someone else had written the instructions: a chat window, and the features inside software you already use. This is where you start writing them. The "agents" in its title is `AGENTS.md`, the file of standing instructions most coding tools now read: a file, not a thing that runs. [Part 4](file/8d27b5e4-c019) covers the agent definitions that sit beside it, and [part 5](file/1d8f42a6-b93e) the agents themselves. It is also where the module turns from using AI to building with it, and the diagram in part 1 is the map: this part and [part 4](file/8d27b5e4-c019) cover the instructions that stand in front of every request, the files that are always there and the packages fetched when needed.
+[Part 1](file/b4e9d0a7-3c81) covered chat and [part 2](file/9f2c5e38-a7b4) covered AI inside apps. Here you learn to write the instructions yourself. [Part 4](file/8d27b5e4-c019) covers reusable skill and agent definitions, and [part 5](file/1d8f42a6-b93e) covers the agents that carry out work. See [Introduction](file/0a139f54-ef01) for reading routes. Reading time is about 35 minutes.
 
 The seven things about a model's behaviour that this module leans on are listed in [part 1](file/b4e9d0a7-3c81). It names products and file names throughout, and those date quickly. The ideas under them have held steady for longer.
 

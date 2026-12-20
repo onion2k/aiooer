@@ -217,6 +217,15 @@ export function parsePart(dir, src) {
       myth.parts.push(splitMythPart(tok));
       continue;
     }
+    if (
+      tok.type === 'paragraph' &&
+      tok.tokens.length === 1 &&
+      tok.tokens[0].type === 'image' &&
+      tok.tokens[0].href.startsWith('illustration/')
+    ) {
+      push({ type: 'illustration', name: tok.tokens[0].href.slice('illustration/'.length) }, tok.tokens[0].text);
+      continue;
+    }
     if (tok.type === 'paragraph' && startsWithStrong(tok, 'In plain terms.')) {
       if (deep || myth) throw new Error('In plain terms inside a nested block');
       section.blocks.push({ type: 'plain', markdown: raw, ...splitPlain(tok) });

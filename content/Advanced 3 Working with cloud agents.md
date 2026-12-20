@@ -16,6 +16,22 @@ In [part 2](file/c03b8f42-9e1c) you ran a repair in a folder you could see. Here
 
 There are several places a job can live. You can type in a browser while the commands run on a machine in your office. You can type in a desktop app while the commands run on a machine provisioned for the task. You can also have a scheduled job that starts an agent in a new workspace on each run.
 
+The important distinction is the location of the running process. The model can be the same service in both of these arrangements.
+
+```mermaid
+flowchart TD
+  subgraph L[Local agent]
+    LA[Your laptop: agent and tools] --> M1[Model service]
+    M1 --> LA
+    LA --> LF[Files on your laptop]
+  end
+  subgraph C[Cloud agent]
+    CA[Remote machine: agent and tools] --> M2[Model service]
+    M2 --> CA
+    CA --> CF[Remote checkout and outputs]
+  end
+```
+
 Ask four questions before choosing.
 
 | Question | Why it changes the assignment |

@@ -43,6 +43,7 @@ const READER = path.join(ROOT, 'src', 'reader.js');
 const intro = parseIntro(CONTENT_DIR);
 const parts = intro.parts;
 const models = parts.filter((p) => p.written).map((src) => parsePart(CONTENT_DIR, src));
+const previews = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'section-previews.json'), 'utf8'));
 const summaries = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'summaries.json'), 'utf8'));
 const questions = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'questions.json'), 'utf8'));
 for (const m of models) {
@@ -51,9 +52,16 @@ for (const m of models) {
     b.question = questions[b.id];
     if (!b.question?.endsWith('?')) throw new Error('Missing question for ' + m.out + ' ' + b.id);
   }
+  for (const s of m.sections) {
+    if (!s.number) continue;
+    s.preview = previews[m.out]?.[s.id];
+    if (!s.preview || s.preview.length > 175) throw Error('Missing or long section preview for ' + m.out + ' ' + s.id);
+    delete previews[m.out][s.id];
+  }
   m.summary = summaries[m.out];
   if (!m.summary) throw new Error('Missing summary for ' + m.out);
 }
+if (Object.values(previews).some((entries) => Object.keys(entries).length)) throw Error('Unused section preview');
 const catalogue = parseModels(CONTENT_DIR);
 for (const { model } of sizeGuide.examples) {
   if (!catalogue.models.some((m) => m.name === model && m.does.includes('chat')))
@@ -234,7 +242,7 @@ for (const name of written) {
     if (m) throw new Error(`${name} still holds ${what}: "${m[0]}"`);
   }
   for (const m of html.matchAll(/href="([^"#:]*)(?:#[^"]*)?"/g)) {
-    const href = m[1];
+    const href = m[1].split('?')[0];
     if (!href || /^(https?:)?\/\//.test(href)) continue;
     const landing = path.posix.normalize(path.posix.join(path.posix.dirname(name), href));
     if (assets.has(landing)) continue;

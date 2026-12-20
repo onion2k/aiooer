@@ -1,0 +1,407 @@
+{
+  "Intro1": {
+    "what-people-mean-by-ai-now": "An AI assistant can write, draw or work with files, depending on the model and tools it has.",
+    "what-a-language-model-does": "A language model uses patterns it learnt during training and the text in front of it to predict the next piece of text.",
+    "the-kinds-you-will-meet": "Chat assistants, coding agents, media generators and AI features inside apps share many strengths and weaknesses.",
+    "why-it-is-sometimes-wrong": "Check consequential claims against real sources, since a false answer can sound entirely convincing."
+  },
+  "Intro2": {
+    "a-conversation-not-a-search-box": "Start with the situation and let the assistant help you find the question worth asking.",
+    "asking-well": "Provide the task, audience, material and constraints, then resolve any uncertainties together.",
+    "checking-what-you-get": "Match the depth of your checks to the consequences of an error.",
+    "what-not-to-put-in": "Use approved work tools for sensitive material and keep passwords and credentials out of every AI tool."
+  },
+  "Intro3": {
+    "what-it-does-well": "Use AI for drafts, explanations, summaries of supplied material, coding and brainstorming.",
+    "from-answering-to-doing": "An agent combines a model with tools and a goal, allowing it to work through a task step by step.",
+    "beyond-text": "AI can interpret pictures, sound and video, and specialist tools can generate media from descriptions.",
+    "what-it-cannot-do": "Supply missing context, verify facts and remain responsible for decisions that affect other people.",
+    "where-to-go-next": "Start with the practical guidance, then explore model internals and specialist uses as your work demands."
+  },
+  "Practical1": {
+    "what-the-window-actually-is": "A chat assistant combines a model, hidden instructions, memory, tools and a policy governing your data.",
+    "choosing-the-model-and-the-mode": "Match the mode to the job, using fast answers for routine work and reasoning or research modes for difficult questions.",
+    "getting-good-work-out-of-it": "Use conversation to uncover assumptions and refine the task before asking the assistant to complete it.",
+    "chat-at-work": "Use an organisation-approved account for work and check how the service handles your data.",
+    "when-chat-is-the-wrong-tool": "Move repeated, unattended or auditable jobs into workflows connected to the systems and checks they need."
+  },
+  "Practical2": {
+    "what-an-in-app-feature-is": "An in-app AI button has predefined instructions, a chosen model and access to selected application data.",
+    "why-they-behave-differently": "Specialised AI features work best within their intended task and often give you fewer ways to correct a result.",
+    "what-they-are-good-for": "Choose frequent, small tasks with results you can verify quickly and a low cost of error.",
+    "judging-one": "Measure an AI feature's performance on your own work before paying for it or planning around its promised savings.",
+    "living-with-them": "Track which AI features are enabled, make approved tools easy to use and review features that perform actions."
+  },
+  "Practical3": {
+    "context-engineering": "Supply the facts the assistant cannot find, give it access to evidence it can discover and retain decisions that need human judgement.",
+    "the-layers-of-instruction": "When an assistant behaves unexpectedly, check the instructions supplied by the provider, product, organisation, project and user.",
+    "the-project-instruction-file": "Keep a short AGENTS.md file with repository conventions, build and test commands and the rules every session needs.",
+    "intent-files-and-working-from-a-specification": "Record what you want to build, who needs it and how to judge success in a specification an agent can work from.",
+    "briefing-a-task-and-a-repository-that-helps": "Write a brief with the goal, context, acceptance check, relevant files and boundaries, supported by a well-tested project."
+  },
+  "Practical4": {
+    "skills": "Put reusable procedures in skills that agents can load when needed, with templates and scripts beside the instructions.",
+    "agent-definitions": "Define helpers by their task, model and allowed tools so the main agent can delegate work with limited access.",
+    "plugins-and-what-you-are-installing": "Review plugin instructions, code and permissions before installing a package of extensions into your agent."
+  },
+  "Practical5": {
+    "the-loop": "An agent repeatedly selects an action, observes its result and chooses what to do next until its goal or limits are reached.",
+    "surviving-a-long-task": "Use compact context, external records, delegated work and intermediate checks to keep long agent tasks manageable.",
+    "delegation-and-running-in-parallel": "Give parallel tasks distinct responsibilities and appoint someone to integrate and verify the results.",
+    "where-the-agent-runs": "Choose a local or cloud agent based on workspace access, supervision, persistence and the limits the task needs.",
+    "coding-agents-in-practice": "Give coding agents a verifiable task, let them explore and run tests, then review the resulting change and evidence."
+  },
+  "Practical6": {
+    "what-multi-modal-means": "Check which media a model can understand and which kinds it can generate before choosing one for your task.",
+    "how-a-model-reads-a-picture": "Crop or enlarge relevant image details because vision models divide images into token-sized patches and may lose fine print.",
+    "documents-charts-and-screens": "Verify extracted figures, names and quotations against the original document because vision models can invent plausible details.",
+    "audio-and-video": "Choose audio and video models with suitable sampling and check any important event that may fall between sampled frames.",
+    "what-they-miss": "Independently check counts, positions, small details and instructions embedded in media before acting on a model's answer."
+  },
+  "Practical7": {
+    "structured-output": "Require structured responses for software integration and validate the meaning and values of each result separately.",
+    "tool-use": "Models request tools through software that executes allowed actions and returns evidence to the conversation.",
+    "the-model-context-protocol": "Connect compatible AI applications to shared services using the Model Context Protocol instead of building separate integrations.",
+    "what-a-connection-costs": "Limit connected tools and their credentials to reduce context costs and exposure to untrusted data or unwanted actions.",
+    "tool-server-skill-or-command-line": "Choose a single tool for one action, an MCP server for shared integrations, or a skill for reusable knowledge and procedures."
+  },
+  "Practical8": {
+    "whether-to-retrieve-at-all": "Paste small, stable material directly into context and retrieve relevant passages at question time for large or changing sources.",
+    "the-pipeline": "Split documents into meaningful passages, index them, rank search results and pass relevant evidence to the answering model.",
+    "let-the-model-search": "Let an agent search, read and refine its queries for questions requiring several steps, using existing search where suitable.",
+    "diagnosing-a-bad-answer": "Inspect the passages a model received before fixing a wrong answer, since missing evidence and misread evidence need different remedies.",
+    "permissions-poisoning-and-limits": "Enforce document access permissions at retrieval time and treat instructions found inside retrieved content as untrusted."
+  },
+  "Practical9": {
+    "guardrails": "Limit model permissions, isolate execution, approve risky actions and retain logs so mistakes have bounded consequences.",
+    "system-level-evals": "Use realistic inputs and explicit scoring to measure end-to-end AI feature quality before and after changes.",
+    "a-design-review-checklist": "Bring evidence about instructions, tools, permissions, costs, failure handling and evaluation to each AI design review."
+  },
+  "Working1": {
+    "the-work-that-was-never-commissioned": "Look for neglected tasks that were previously too expensive to automate or improve.",
+    "what-a-prototype-has-to-tell-you": "Try a cheap prototype before committing to the full project.",
+    "design-the-trial-before-asking-for-the-work": "Decide what observation would change your plans before commissioning the experiment.",
+    "finish-while-you-still-care": "Identify the remaining work that prevents someone using the result and delegate those jobs first."
+  },
+  "Working2": {
+    "give-the-conversation-a-purpose": "Explain the problem, give the relevant context and agree which decisions remain open.",
+    "work-through-an-example-together": "Test competing interpretations of your brief against a concrete example, changing one detail at a time.",
+    "make-disagreement-useful": "Invite an independent opinion and ask for the evidence that would change it.",
+    "know-when-to-move-on": "Conclude the conversation with an agreed next step and let a small trial resolve remaining questions."
+  },
+  "Working3": {
+    "get-a-second-approach": "Give the assistant room to propose its own approach before sharing your preferred solution.",
+    "choose-the-first-piece-of-work": "Choose the smallest step that can expose an important mistake or uncertainty.",
+    "read-the-plan-for-decisions": "Review a plan for its assumptions, first useful result and final evidence.",
+    "give-the-model-a-way-to-make-progress": "Give the agent a way to measure progress and agree when it should seek your input.",
+    "turn-the-goal-into-a-working-agreement": "Specify acceptable outcomes, permitted changes and when the agent must stop or report a failure."
+  },
+  "Working4": {
+    "what-research-changes": "Ask for research that could change the proposed solution and find out which findings influenced it.",
+    "find-out-what-makes-a-good-example-work": "Study the specific decisions behind effective examples and try them in your own work.",
+    "use-your-expertise-where-it-counts": "Turn your reaction to an early result into an observation the agent can investigate.",
+    "work-outside-your-discipline": "When work exceeds your expertise, identify the questions and obtain independent evidence where it matters."
+  },
+  "Working5": {
+    "bring-the-outcome-forward": "Build something inspectable early, with examples that expose the awkward cases.",
+    "ask-for-a-journey": "Ask the agent to complete a real user journey, observe each step and repeat it after a repair.",
+    "turn-a-failure-into-a-check": "Create a repeatable check that catches a known failure and retain it for subsequent changes.",
+    "close-the-loop": "Let the agent repair failures and run the checks again, then report any remaining gaps."
+  },
+  "Working6": {
+    "give-the-first-attempt-a-job": "Use the first attempt to discover missing requirements and describe the observed problem before asking for a repair.",
+    "find-the-first-wrong-result": "Trace intermediate results until you find the earliest step that goes wrong.",
+    "notice-what-each-repair-costs": "Periodically inspect the full result and assess the growing cost of successive repairs.",
+    "start-again-without-losing-the-work-that-matters": "Keep useful findings while deciding whether to replace a design, an implementation or a conversation.",
+    "decide-whether-the-next-attempt-is-worthwhile": "Name the improvement another attempt should achieve and stop when further changes add little value."
+  },
+  "Working7": {
+    "say-what-working-means": "Match the required evidence to who depends on the result, its lifetime and the consequences of failure.",
+    "give-the-same-job-three-different-briefs": "Adjust the brief to the lifetime and stakes of a job, especially the parts that protect other people's work.",
+    "preserve-understandability": "Keep the work understandable enough for a future maintainer to diagnose and change it.",
+    "what-to-do-about-technical-debt": "Assess each shortcut by the future work it creates and the likelihood that somebody will need to do it.",
+    "recognise-when-the-purpose-changes": "Review the brief when a personal experiment begins serving other people or running unattended."
+  },
+  "Working8": {
+    "decide-where-you-need-to-be-involved": "Choose the level of oversight by considering how quickly a mistake will be noticed and how hard it is to repair.",
+    "choose-the-point-of-intervention": "Schedule human decisions before dependent actions and let the agent progress on independent work.",
+    "put-extra-effort-where-it-can-change-the-answer": "Add another instruction, tool or agent when you can identify the specific problem it would solve.",
+    "recognise-the-limits-of-your-own-judgement": "Get independent evidence for consequential work beyond your own expertise."
+  },
+  "Working9": {
+    "keep-the-conversation-while-its-useful": "Stay in a useful conversation and preserve the decisions a fresh session will need to resume.",
+    "let-the-project-carry-the-decisions": "Save recurring rules with the project and point to the examples or checks that support them.",
+    "spend-your-attention-on-one-decision-at-a-time": "Prepare concise handovers so you can switch between projects without reconstructing each investigation.",
+    "give-the-planning-model-room-to-delegate": "Keep overall decisions with the planning agent and delegate independently checkable pieces of work.",
+    "a-project-from-first-conversation-to-handover": "Give the agent a checkable outcome and concentrate your own time on the decisions that require human judgement."
+  },
+  "Working10": {
+    "establish-shared-understanding": "Explain the problem, share its context and invite the agent to challenge important assumptions.",
+    "agree-the-approach": "Agree what success looks like, how to check it and which decisions need approval.",
+    "enable-autonomous-execution": "Give the agent a safe working environment, ownership of the outcome and clear stopping conditions.",
+    "exercise-judgement": "Try the original task, examine the evidence and decide whether the work meets the goal.",
+    "preserve-what-matters": "Record decisions, retain repeatable checks and leave a result someone else can use.",
+    "examples-of-delegating-an-outcome": "Adapt a complete assignment for a new design, a repeatable repair or a decision about a report.",
+    "try-a-guided-workflow": "Try a guided workflow for agreeing the brief, checking a result or resuming a task."
+  },
+  "Advanced1": {
+    "what-were-you-going-to-ask-it-to-do-next": "Notice which decisions you repeatedly make for the agent and supply the evidence it needs to make them itself.",
+    "give-the-goal-three-different-lifetimes": "Separate the enduring purpose, the current run's target and the rules that must always hold.",
+    "decide-which-direction-is-better": "Choose a measure that distinguishes progress from failure and test whether it can be gamed.",
+    "set-the-cost-of-finding-out": "Set a budget for the run and stop when further attempts stop testing new explanations.",
+    "hand-over-a-decision": "Give the agent a decision it can make from evidence, with a clear scope and a result you can verify.",
+    "set-a-goal-for-one-run": "Try to game your own success measure before letting an agent optimise it."
+  },
+  "Advanced2": {
+    "watch-who-makes-the-next-decision": "An agentic loop feeds tool results back to a model so it can choose and execute the next action within agreed limits.",
+    "give-an-agent-a-small-world-to-work-in": "Practise on a small reproducible fault with an expected result you control.",
+    "read-a-run-like-an-investigation": "Trace each action and observation in a run to establish which explanation the evidence supports.",
+    "decide-what-makes-the-loop-turn-again": "Repeat the loop when new evidence suggests a useful next action, and stop when attempts merely repeat.",
+    "try-taking-yourself-out-of-one-turn": "Keep one acceptance check to yourself and see whether the agent discovers the case independently.",
+    "run-a-repair-loop": "Give the agent a partially repaired program and ask it to investigate until the original checks pass."
+  },
+  "Advanced3": {
+    "find-out-where-the-work-happens": "Find where the tools run to establish whether an agent will continue working when your laptop closes.",
+    "commission-a-run-that-changes-nothing": "Verify that a remote environment can reproduce a known failure before asking it to repair anything.",
+    "give-the-remote-machine-a-repeatable-start": "Turn the steps a colleague follows from a clean checkout into repeatable setup instructions.",
+    "leave-it-running-and-come-back-to-evidence": "Ask for a retrievable patch and before-and-after evidence, then repeat the checks in a clean workspace.",
+    "choose-the-next-job-to-send-away": "Choose a background job whose files, prerequisites and decisions are all available remotely.",
+    "prepare-a-cloud-run": "Investigate the difference between the local and remote environments before asking for another repair."
+  },
+  "Advanced4": {
+    "follow-one-record-across-the-boundary": "Trace a record between repositories and establish how old and new versions of it may coexist.",
+    "give-each-agent-a-job-it-can-finish": "Assign each agent independent work and make one owner responsible for verifying the combined result.",
+    "test-the-versions-that-will-meet": "Test the old and new producers against the old and new readers before deciding which versions can ship together.",
+    "put-the-changes-into-use-separately": "Plan compatible release combinations, evidence to check after each step and a safe recovery route.",
+    "run-the-two-projects-together": "Practise a coordinated change on two disposable repositories before attempting it on production projects.",
+    "try-it-on-your-own-projects": "Trace a shared field through your own projects and find out when the oldest supported reader can safely lose its old behaviour.",
+    "coordinate-a-change-across-repositories": "Use the actual candidate versions and their compatibility evidence to decide whether either change can ship independently."
+  },
+  "Advanced5": {
+    "find-the-first-point-where-the-run-went-wrong": "Trace an unsuccessful run to its earliest wrong decision and inspect the information available at that point.",
+    "change-one-thing-you-can-name": "Change one instruction or tool and compare the new run against the previous one using the same tasks.",
+    "read-the-individual-results-before-the-average": "Inspect individual outcomes and the time people spent reviewing them before comparing averages.",
+    "spend-the-next-model-call-deliberately": "Give a second agent a question whose answer could materially change the first agent's decision.",
+    "give-a-recurring-job-a-way-to-stop": "Run a recurring agent job alongside human review first, with a clear stop condition and an owner for failures.",
+    "compare-agent-runs": "Compare how a review skill performs on different mixes of work to decide when its cost is justified."
+  },
+  "Advanced6": {
+    "what-would-you-stop-doing": "Before automating a routine job, find out whether a simpler process could produce the same decisions.",
+    "find-the-example-that-settles-it": "Use a small set of examples to expose differences between plausible interpretations of the task.",
+    "write-a-brief-someone-else-can-use": "Record the agreed outcome, rules, worked example and checks in a brief another agent can use.",
+    "keep-the-conversation-you-want-to-repeat": "Keep the reusable decisions and procedure from the conversation in a skill.",
+    "take-the-conversation-apart": "Assign each step to the person, program or model with the best evidence for making that decision.",
+    "rehearse-the-morning-it-goes-wrong": "Rehearse a run with missing or changed input and check when the agent should ask for help."
+  },
+  "Advanced7": {
+    "a-report-that-passes": "Check the actual decisions a report supports, including the identity of each order and its owner.",
+    "give-it-a-bad-answer-on-purpose": "Work out the expected answer independently and deliberately introduce mistakes to prove the check catches them.",
+    "when-the-right-answer-changes": "Repeat the original example unchanged before accepting a difference caused by new input or an agreed rule.",
+    "put-the-check-to-work": "Use the checking skill on a real failure and inspect what the check still cannot establish."
+  },
+  "Advanced8": {
+    "what-can-two-people-do-at-once": "Divide independent tasks between agents, agree the form of their results and assign responsibility for integration.",
+    "try-the-join": "Check the finished result after combining the pieces, from the perspective of the person who will use it.",
+    "leave-enough-to-start-again": "Give the next session the agreed rules, evidence, file locations and next unresolved question.",
+    "decide-what-earns-a-permanent-place": "Trial the proposed change in realistic conditions before deciding which rules, checks and findings to keep."
+  },
+  "Advanced9": {
+    "choose-a-job-you-can-check": "Choose a small software task with an observable outcome and supply the relevant project context.",
+    "prototype-one-journey": "Build the smallest disposable prototype that lets someone try the proposed journey.",
+    "learn-a-codebase": "Trace one real behaviour through an unfamiliar codebase and verify the agent's map against the files.",
+    "write-a-ticket": "Describe the observed problem, reproduction steps and acceptance criteria before committing to a repair.",
+    "add-unit-tests": "Check isolated behaviour with small inputs and prove that the tests catch a representative wrong answer.",
+    "add-end-to-end-tests": "Automate a critical user journey and demonstrate that a known regression causes the expected failure.",
+    "write-a-changelog": "Draft release notes from an explicit range of changes and distinguish released work from work still to ship.",
+    "write-a-weekly-update": "Summarise completed work, evidence, blockers and decisions the team needs to make."
+  },
+  "Org1": {
+    "the-whole-process-not-the-coding-step": "Improve discovery, review, testing and release as well as coding, because speeding up one short stage barely changes overall delivery time.",
+    "discovery": "Use AI to read and compare the available research, then test its conclusions against what customers actually need.",
+    "planning": "Use proposals and prototypes to resolve uncertain decisions while they are still cheap to change.",
+    "building": "Agree the outcome and supply the agent with the tools, context and checks needed to finish it.",
+    "review": "Automate repeatable review checks and reserve human judgement for the quality of evidence and the risk of the change.",
+    "qa-and-testing": "Derive automated tests from the intended behaviour and check that they catch faults in the implementation.",
+    "release-and-operations": "Use AI to gather change history, logs and relevant incidents quickly, leaving operational decisions with the responsible engineer.",
+    "putting-it-together": "Start at the stage with the longest waits or most costly errors, measure the change and move to the next constraint."
+  },
+  "Org2": {
+    "two-ways-to-adopt-ai": "If your team spends longer checking drafts than writing them, try changing who does the checks and how they run.",
+    "where-the-time-goes": "Time how long work spends waiting at each stage to find the delay that holds up delivery.",
+    "verification-at-machine-speed": "Give agents repeatable checks for observable rules and keep people accountable for the rule and its implementation.",
+    "working-patterns-at-ai-pace": "Agree a result with the agent, work in small batches and finish the current job before starting several more.",
+    "doing-what-you-would-not-have-done": "Revisit previously deferred migrations, missing tests and ambitious experiments when the cost of trying them falls.",
+    "quality-and-accountability-at-speed": "Keep the team responsible for understanding and maintaining the software it releases, with checks proportionate to risk.",
+    "measuring-impact": "Track finished work, cycle time, rework and stability against a baseline so that rising AI activity cannot hide stalled delivery.",
+    "people-and-skills": "Develop skills in specifying work, verifying results and supporting junior colleagues whose former learning tasks may now be automated.",
+    "beyond-developers": "Improve product, testing, support and release workflows alongside development so that new bottlenecks can be addressed.",
+    "standardising-skills-and-workflows-across-teams": "Standardise the claims teams can rely on, share tested skills for checking them and maintain local evidence checks with each team.",
+    "a-90-day-plan": "Spend the first month finding the constraint, the second piloting verified workflows and the third spreading the improvements."
+  },
+  "Org3": {
+    "the-landscape": "Keep models, context and workflows portable so that you can change suppliers when performance, price or availability changes.",
+    "build-buy-or-wait": "Buy common capabilities, assemble systems around distinctive data and workflows, and reserve custom model work for compelling cases.",
+    "data-ip-and-legal-risk": "Check supplier training terms, data retention and location, output rights and applicable rules before approving a tool.",
+    "governance-that-does-not-kill-adoption": "Make approved tools easy to obtain and base a short, practical usage policy on the sensitivity of the data.",
+    "the-investment-case": "Fund a measured quarter of adoption and verification work, judging the return by delivery outcomes and valuable new capabilities.",
+    "the-communication-toolkit": "Frame the same evidence around outcomes, risks, costs or practical working concerns depending on the audience.",
+    "staying-current": "Keep a small set of reliable sources, test new tools on your own work and review new possibilities quarterly."
+  },
+  "Part1": {
+    "the-whole-thing-in-one-sentence": "A language model reads the context and repeatedly predicts the next token until its answer is complete.",
+    "tokenisation": "Tokenisers divide text into chunks that determine how input size, output size and pricing are measured.",
+    "embeddings": "Embeddings represent tokens as vectors so the model can learn and use patterns of meaning numerically.",
+    "attention": "Attention helps each token use relevant information from earlier parts of the context, with costs that grow as context lengthens.",
+    "the-transformer-block-and-the-stack": "Transformer blocks refine token representations through repeated attention and other operations governed by learned parameters.",
+    "from-numbers-to-text": "A sampler selects each next token from model probabilities, so identical requests can yield different answers.",
+    "what-falls-out-of-this-design": "A model relies on learned parameters and the context supplied for its current request, making external memory and verification valuable."
+  },
+  "Part2": {
+    "pretraining": "Pretraining repeatedly predicts tokens in large datasets and adjusts parameters to learn language, facts and patterns.",
+    "data": "The composition and quality of training data strongly influence a model's capabilities and weaknesses.",
+    "scaling-laws": "Scaling model size, data and compute improves performance with diminishing returns.",
+    "post-training": "Post-training uses examples and feedback to teach pretrained models to follow instructions and act as assistants.",
+    "reasoning-models": "Reasoning training rewards successful attempts on checkable problems and can encourage longer, more deliberate problem solving.",
+    "distillation-and-model-families": "Distillation transfers behaviour from larger models to smaller ones, which can help balance quality, cost and speed.",
+    "reading-benchmarks-and-release-claims": "Test model performance on representative tasks from your own work before relying on published benchmark scores."
+  },
+  "Part3": {
+    "anatomy-of-a-request": "Requests process the input first and generate the output token by token, so time to first token and generation speed differ.",
+    "the-kv-cache-and-prompt-caching": "KV and prompt caching reuse work on previously processed input, reducing repeated processing costs when the prefix matches.",
+    "context-windows-in-practice": "Keep context relevant and focused, since accuracy can decline as long inputs introduce distracting or hard-to-find details.",
+    "test-time-compute": "Reserve extra reasoning time and compute for problems where it can improve the result enough to justify the cost.",
+    "pricing-and-capacity": "Estimate spending using input, output, cached and batch rates alongside subscriptions and rate limits.",
+    "model-selection-and-hosting": "Evaluate model sizes on your tasks and select hosting based on data requirements, volume, quality and total cost.",
+    "failure-modes-from-first-principles": "Use independent sources, checkable results, current context and controlled tool access to manage predictable model failures."
+  },
+  "Other1": {
+    "what-small-means-and-why-bother": "Use small models for narrow, private or offline tasks when speed and low cost matter more than broad knowledge or reasoning.",
+    "three-ways-to-shrink-a-model": "Compression, imitation of larger models and pruning shrink a model in different ways, with different effects on its abilities.",
+    "the-fourth-way-train-it-small": "Small models trained from scratch on carefully chosen, extensive examples can retain useful skills despite their limited size.",
+    "three-families": "Choose a small model family according to the openness, reasoning ability or constrained device actions your task requires.",
+    "what-a-small-model-is-for": "Give a small model one clear task, supply the relevant facts and verify the result with a dependable check."
+  },
+  "Other2": {
+    "what-a-world-model-is": "A world model is a learned simulator that predicts how a situation changes when you take an action.",
+    "four-kinds-being-built": "World models can produce navigable video, editable 3D scenes, robot training data or predictions in an internal representation.",
+    "what-they-are-for": "Use world models to simulate expensive or dangerous training situations, and explore their value for games and design.",
+    "what-goes-wrong": "Validate learned simulations against real-world observations because convincing generated physics can still be wrong."
+  },
+  "Other3": {
+    "two-ways-to-write": "Diffusion language models fill and revise multiple token positions together, unlike sequential text generation.",
+    "how-it-works-and-what-had-to-be-solved": "Diffusion needs bidirectional attention, variable-length output and different caching techniques to fill text efficiently.",
+    "what-it-trades": "Benchmark faster diffusion models against conventional ones for accuracy, editing quality and support for required integrations.",
+    "where-it-stands-and-when-to-consider-one": "Consider diffusion models for latency-sensitive, well-defined work and measure quality on your own tasks before switching."
+  },
+  "Other4": {
+    "decisions-not-text": "For fixed decisions, typed outputs and calibrated confidence can let software act without extracting answers from generated prose.",
+    "how-jev-works-as-described": "Jev accepts yes-or-no, multiple-choice and scale questions together and returns typed decisions with confidence estimates.",
+    "calibration": "A well-calibrated model is correct at roughly its stated confidence rate across comparable cases, enabling informed escalation of doubtful results.",
+    "what-came-before": "Compare traditional trained classifiers, prompted language models and newer decision models on your data, latency and confidence reliability.",
+    "where-it-fits": "Use a decision model for recurring tasks with fixed answers and send uncertain or complex cases to people or larger models."
+  },
+  "Local1": {
+    "should-you": "Run a model yourself when privacy, repeatability, offline access or predictable high-volume costs justify the hardware and maintenance.",
+    "memory-decides-what-runs": "Estimate model memory from parameter count and quantisation, reserving additional memory for context and the runtime.",
+    "bandwidth-decides-how-fast": "Divide memory bandwidth by model size for a rough upper bound on generation speed.",
+    "the-machines": "Choose hardware by model capacity, memory bandwidth and software support, with dedicated graphics cards favouring speed and unified memory capacity."
+  },
+  "Local2": {
+    "hugging-face": "On Hugging Face, check who published the model, its documentation, files and licence before downloading it.",
+    "reading-a-name": "Read the model name for its family, version, parameter count, active parameters, training purpose and file format.",
+    "reading-the-rest-formats-and-quantisation": "Choose a compatible format such as GGUF or MLX and start around four- or five-bit quantisation for a practical balance.",
+    "licences": "Read the licence attached to the exact model file before using it commercially or distributing it.",
+    "choosing-a-model": "Find a model that fits your memory and benchmark suitable current candidates on the tasks you actually need."
+  },
+  "Local3": {
+    "engines-and-layers": "An app provides the user interface and model management, while the underlying inference engine controls compatibility and speed.",
+    "the-apps": "Start with Ollama for command-line and agent integrations or LM Studio for a graphical model browser and chat.",
+    "the-settings-that-matter": "Check context length, graphics-card allocation and prompt template before judging your local model's performance.",
+    "the-local-server": "Expose a local model through a compatible API so other programs can use the same interface as a hosted service.",
+    "knowing-how-fast-it-is": "Measure prompt processing and output speed separately, then investigate memory allocation if performance is unexpectedly low."
+  },
+  "Local4": {
+    "what-a-harness-is": "An agent harness executes permitted tool requests, returns their results and controls the model's loop through a task.",
+    "why-this-is-hard-for-a-local-model": "Local agents need enough context, reliable tool calls and sustained reasoning across many turns, which smaller models handle less reliably.",
+    "the-harnesses": "Choose a harness with a compact prompt, few appropriate tools and control over which actions need approval.",
+    "keeping-it-contained": "Isolate the agent in a workspace containing only necessary files and restrict the commands, credentials and network access available to it.",
+    "what-works": "Use local agents for small, verifiable or private tasks and reserve stronger models for planning and difficult reasoning."
+  },
+  "Local5": {
+    "calling-it-from-code": "Call a local model using a compatible API client and configure the endpoint so hosted and local models can be selected per task.",
+    "your-own-documents": "Build a private document assistant by retrieving relevant passages and passing them to the local model with the question.",
+    "other-kinds-of-local-model": "Run specialised local models for speech, transcription, images or vision when a language model alone cannot handle the task.",
+    "serving-more-than-one-person": "Use a serving engine designed for concurrent requests if several people share the same model, and account for ongoing server maintenance.",
+    "running-it-responsibly": "Record model versions and settings, verify licences, enforce limits and test upgrades before trusting the results at work.",
+    "when-to-stop": "Use local models for routine, private or offline work and retain hosted options for tasks that need stronger reasoning."
+  },
+  "Media1": {
+    "the-whole-thing-in-one-sentence": "Diffusion models create media by progressively removing noise while the prompt steers the result.",
+    "media-as-numbers": "Pictures, clips, recordings and shapes contain huge arrays of numbers that media models usually process in compressed form.",
+    "learning-to-remove-noise": "Training teaches the denoiser to identify added noise, which it then removes in steps to generate new media.",
+    "working-in-a-compressed-space": "Models generate media in a compact latent representation and decode it into full-sized output at the end.",
+    "how-the-prompt-steers": "A text encoder turns the prompt into numbers that steer generation, and guidance controls how strongly it influences the result.",
+    "samplers-steps-and-seeds": "Keep the seed fixed when comparing prompts, and change the sampler or number of steps only when you have a reason.",
+    "the-other-design-tokens": "Token-based models generate coded media pieces in sequence, often improving long-range structure at the expense of speed.",
+    "what-falls-out-of-this-design": "Check fine details and consistency independently because each generated result is a fresh draw from learned patterns."
+  },
+  "Media2": {
+    "where-images-stand": "Still-image generation is quick, but exact counts, text, placement and consistency across pictures still need checking.",
+    "what-goes-wrong-in-pictures": "Inspect the parts of the image that can look convincing while being wrong, such as hands, lettering and spatial relationships.",
+    "the-model-families": "Choose hosted or open models according to prompt-following needs, available controls and the compatibility of each model family.",
+    "direct-an-image-from-brief-to-final-crop": "Compare compositions in the intended layouts, save the strongest version and repair its flaws without losing what works."
+  },
+  "Media3": {
+    "a-picture-with-time-added": "Many video models generate all the frames of a brief clip together so that they can remain coherent over time.",
+    "why-seconds-are-expensive": "Longer clips and higher resolution require much more memory and computation, which explains the cost of generating a few seconds.",
+    "start-from-an-image": "Settle the framing, subject and lighting in a still image, then describe the motion in a video prompt.",
+    "motion-camera-and-sound": "Describe separately what the camera does, what the subject does and what sound accompanies the shot.",
+    "what-goes-wrong": "Review motion for drifting identities, implausible physics, forgotten objects, unstable detail and unreadable moving text.",
+    "the-model-families": "Choose hosted tools for convenience and strong capabilities or open models when local control is worth the hardware demands.",
+    "working-in-shots": "Plan a sequence as shots, produce consistent stills, animate multiple takes and finish the chosen clips in an editor.",
+    "direct-a-single-shot": "Name the destination and timing of a movement, then compare the subject with a fixed point in the frame."
+  },
+  "Media4": {
+    "sound-as-numbers": "Audio models generate a compressed sequence of coded frames that can be decoded into ordinary recorded sound.",
+    "two-designs-head-to-head": "Token models tend to handle lyrics and long structures well, while diffusion models generate and edit textures quickly.",
+    "songs-sounds-and-speech": "Choose tools and rights checks specifically for songs, sound effects, instrumental pieces or spoken voice.",
+    "working-with-a-song-generator": "Describe the style separately from structured lyrics, select a generation and use editing tools to refine individual passages.",
+    "what-goes-wrong": "Check sung words, long-range musical structure and any exact requirements for tempo, key or chords.",
+    "rights-are-different-here": "Check what your chosen service and plan permit you to do with generated audio, and obtain consent for any real voice you use.",
+    "the-model-families": "Choose a song service for full vocals and arrangements, or consider downloadable models for effects and instrumental beds.",
+    "make-a-sound-cue": "Check a short generated cue at the actual playback rate and listen for distinctions that users need to hear."
+  },
+  "Media5": {
+    "why-3d-is-the-hard-one": "3D generation has less training data and more complex representations than image generation, and must invent unseen surfaces.",
+    "what-a-3d-asset-is": "The choice between editable triangle meshes and representations such as Gaussian splats depends on how the asset will be used.",
+    "three-ways-to-make-a-shape": "3D models can optimise shapes against image views, reconstruct from several views or learn directly from 3D representations.",
+    "start-from-an-image": "Begin with a clean, evenly lit picture of the whole object or provide several consistent views to reduce guesses about hidden sides.",
+    "shape-then-surface": "Separate shape generation from painting so the surface can follow the finished geometry and supply useful material layers.",
+    "what-usable-means": "Inspect the mesh, surface and dimensions against the intended use, particularly for animation, printing or editing.",
+    "the-model-families": "Compare open and hosted tools on shape quality and the time needed for cleanup, rigging and export.",
+    "check-a-generated-3d-prop": "Place a generated prop in its actual scene, turn it around and check how motion and lighting reveal faults."
+  },
+  "Media6": {
+    "the-open-ecosystem": "Open model families support adapted checkpoints and add-ons, which need to match the base model they were made for.",
+    "fine-tunes-and-checkpoints": "A fine-tune is a complete adapted version of a base model, with better performance in its speciality and possible trade-offs elsewhere.",
+    "loras": "Use a small LoRA add-on to teach a compatible model a repeated subject or style, with suitable training images and permission.",
+    "starting-from-an-image": "Use image-to-image, masks or editing instructions to change part of an existing image while preserving useful features.",
+    "controlling-structure": "Supply a pose, outline or depth map when the arrangement of objects matters more than words alone can express.",
+    "style-transfer": "Choose a style description, reference, adapter or training method according to the fidelity and repeatability you need.",
+    "the-ladder-in-other-media": "Apply starting references, structure controls and small add-ons to video, audio and 3D where the tools support them.",
+    "local-or-hosted": "Balance hosted convenience and model quality against the privacy, control, hardware cost and repeatability of running locally.",
+    "rights-likeness-and-provenance": "Check rights and terms for inputs and outputs, obtain consent for likenesses and keep a record of the generation process.",
+    "choosing-the-lightest-tool": "Escalate from prompting to references, editing, controls or training only when you can name the failure each tool addresses."
+  },
+  "Media7": {
+    "the-brief-comes-first": "Define the subject, action, setting, composition, lighting, medium and mood before translating the brief into a prompt.",
+    "why-models-want-different-prompts": "Match the prompt format to the captions or tags your model learned to understand.",
+    "keywords-and-tags": "For keyword-driven models, order the subject and details clearly and use supported weights and negative prompts selectively.",
+    "descriptive-prose": "For prose-driven models, describe the scene in clear sentences, with key details first and exact requested text in quotes.",
+    "structured-and-json-prompts": "Use structured prompts to manage repeatable briefs in software or teamwork, while keeping the descriptions meaningful.",
+    "hosted-services-and-assistants": "Account for prompt rewriting and service-specific controls when directing an image through a chatbot or hosted tool.",
+    "motion-sound-and-shape": "Describe motion and camera for video, style and lyrics for songs, and use clean reference images for 3D objects.",
+    "iterating-with-purpose": "Generate several candidates, compare them with the brief, keep the seed fixed where possible and change one thing at a time.",
+    "the-cheat-sheet": "Choose a prompt style based on the model and plan to use references or editing if words alone cannot fix the result."
+  }
+}

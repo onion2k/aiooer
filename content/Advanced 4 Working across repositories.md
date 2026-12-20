@@ -85,7 +85,18 @@ Return the candidate change, the fixtures, observations and what remains to chec
 
 The product decision comes first. After that, preparing the exporter, building the site against examples and checking how the kiosk reads a file can happen in parallel. The combined check has to wait for both candidates. Turning on the new promise has to wait for the combined check and a decision about coverage.
 
-You can draw that arrangement in a notebook. Put an arrow from one job to another only if the second needs something the first produces. If every job needs the answer from the previous one, a queue of agents buys you very little. If the same person has to review six changes on Friday afternoon, find out whether you have simply moved the queue.
+```mermaid
+flowchart TD
+  D[Agree the new field and examples] --> C[Catalogue: generate candidate export]
+  D --> S[Site: implement new reader]
+  D --> K[Kiosk: check compatibility]
+  C --> T[Test the candidates together]
+  S --> T
+  K --> T
+  T --> R[Decide whether to release]
+```
+
+Draw the dependencies for your next change before starting the agents. Put an arrow between jobs when the second needs something the first produces. If every job needs the answer from the previous one, a queue of agents buys you very little. If the same person has to review six changes on Friday afternoon, find out whether you have simply moved the queue.
 
 ### Deep dive (optional): Who owns a shared file?
 

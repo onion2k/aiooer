@@ -432,7 +432,7 @@ Product managers and analysts can now build working prototypes and small interna
 
 ## 10. Standardising skills and workflows across teams
 
-**In plain terms.** If three teams write release notes, you can probably live with three different ways of writing them. You have a problem if the word "available" means three different things. Start with a decision another team has to make on the strength of your work. Agree what they can rely on, then see how much of the work you can usefully share. **Who should read it:** anyone whose team has a useful way of working with AI and has been asked to roll it out.
+**In plain terms.** Start with a decision another team has to make on the strength of your work. Agree what evidence they can rely on, share the method for checking it, and let each team find that evidence in its own systems. **Who should read it:** anyone whose team has a useful way of working with AI and has been asked to roll it out.
 
 ### The release that went out on Tuesday
 
@@ -455,7 +455,16 @@ A [skill](file/8d27b5e4-c019#skills) gives the agent a method it can use again. 
 | In each team | The web team checks the live release and the switch that enables the change. The app team checks the version offered to that group of players in the app store. |
 | At the handover | Support gets a short account of who has the fix, who is still waiting and whom to ask if the evidence is out of date. |
 
-There is no reason for the web team to learn how to query an app store. There is a very good reason for both teams to distinguish "we haven't checked" from "we checked and it isn't available".
+Both teams need to distinguish "we haven't checked" from "we checked and it isn't available". The same handover can accommodate a website, an app or any other product with its own release process.
+
+```mermaid
+flowchart TD
+  A[Agree the claim support needs to make] --> B[Shared skill checks each claim]
+  C[Web release evidence] --> B
+  D[App store availability evidence] --> B
+  B --> E[Release owner reviews claim and evidence]
+  E --> F[Support advises the player]
+```
 
 ### Try it with a second team
 
@@ -473,7 +482,12 @@ The last case will catch a skill that finds evidence for every sentence and stil
 
 ### Who looks after it?
 
-Keep the shared skill and its test cases together in a repository the teams can read. Link to that copy from the organisation’s catalogue of approved tools. Give it an owner, a version, a short account of what changed and the examples it has to pass. Keep the instructions for finding local evidence with the team that knows when those instructions have gone stale. A team that needs an exception should be able to show the case that needs it and say when it will review the exception.
+Keep the shared skill and its test cases together in a repository the teams can read. Link to it from the organisation's catalogue of approved tools.
+
+- **Owner:** who maintains the shared method and answers questions.
+- **Version:** what changed, which examples it must pass, and which version each team has installed.
+- **Local instructions:** how each team finds its evidence, maintained by that team.
+- **Exceptions:** the case that needs one and a date to review it.
 
 Suppose the app team now releases to one country at a time. Add a case with two countries, one of which has the fix. Try the old and proposed versions on the same examples, using the tools and models the teams actually have. If the shared rule already covers the audience, the app team's check may be all that needs changing. If the handover loses the country, change the handover too.
 
@@ -484,6 +498,13 @@ Measure how often support has to go back to engineering and sample the advice pl
 ## 11. A 90-day plan
 
 **In plain terms.** Three months, in three phases: find out where time really goes, build the checks that let you delegate and try the new ways of working on low-risk work, then spread what worked and find the next constraint. **Who should read it:** everyone who will run or sponsor the change.
+
+```mermaid
+flowchart LR
+  A[Days 1–30: baseline and locate the constraint] --> B[Days 31–60: build checks and pilot]
+  B --> C[Days 61–90: spread what worked]
+  C --> D[Compare with baseline and find next constraint]
+```
 
 ### Days 1 to 30: baseline and find the constraint
 

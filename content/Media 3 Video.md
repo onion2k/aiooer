@@ -144,17 +144,25 @@ Three points matter more than the rows.
 
 **In plain terms.** Plan a sequence as a film-maker would, as a list of shots. Make a still for each shot, get the stills consistent with each other, turn each into a clip, generate several takes, and edit the best together in ordinary editing software. Sound, titles and anything that must be exact go on at the end. **Who should read it:** everyone who will produce more than a single clip.
 
-The workflow that produces usable results looks less like prompting and more like production.
+For a short Pond advert, plan two shots. First a wide shot establishes the jetty, then a close shot shows the paper boat approaching it. Choose the framing and check that the orange boat looks the same in both stills before you spend anything animating them.
 
-1. **Write a shot list.** One action and one camera move per shot, each a few seconds long. This is the unit the model can deliver.
-2. **Make the key stills.** One image for the start of each shot, and for the end where it matters, using part 6's tools to hold characters, products and style constant across them. Most of the creative decisions, and most of the consistency, are settled here.
-3. **Animate each still.** Image-to-video, with a prompt that describes only the motion. Generate several takes of each, since takes are fresh draws and most will have a flaw.
-4. **Review as section 5 describes,** and choose.
-5. **Finish conventionally.** Cut in an editor. Upscale and interpolate frames if needed. Add titles and any exact text as real graphics. Add or replace sound. Colour-grade across shots, which hides a good deal of drift between them.
+```mermaid
+flowchart TD
+  A[Write the shot list] --> B[Make and compare the key stills]
+  B --> C[Animate each still, with several takes]
+  C --> D[Review motion and choose the best takes]
+  D --> E[Edit, grade, add titles and sound]
+```
+
+One action and one camera move per shot, a few seconds long. Use part 6's tools to keep characters, products and style consistent across the stills. Describe the motion in the video prompt. Review the takes as section 5 describes. Upscale or interpolate frames where the edit needs it, add exact text as real graphics and colour-grade across shots to reduce visible drift.
 
 The ratio of generated to used footage is high. Ten takes for one keeper is ordinary, which is why per-second prices understate the real cost of a finished minute, and why fast draft models earn their place.
 
-What this suits today: short social and advertising pieces, b-roll, establishing shots, product and concept visualisation, animated storyboards and pre-visualisation, and backgrounds. What it does not suit: long continuous takes, dialogue scenes that must cut together, precise action, and anything where a real event is being represented.
+| Good starting jobs | Jobs that need other methods |
+| --- | --- |
+| Short social and advertising pieces, b-roll and establishing shots | Long continuous takes and precise action |
+| Product and concept visualisation, backgrounds | Dialogue scenes that must cut together |
+| Animated storyboards and pre-visualisation | Representing a real event accurately |
 
 ### The whiteboard version
 

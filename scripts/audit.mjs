@@ -375,7 +375,7 @@ async function runAxe(page, label) {
 async function longestLine(page) {
   return page.evaluate(() => {
     const blocks = document.querySelectorAll(
-      '.article p, .prose-list > li, .article dd, .plain-summary, .plain-who, .home-section p, .home-lede, .module-lede p, .qa p',
+      '.article p, .prose-list > li, .article dd, .plain-summary, .plain-who, .home-section p, .home-lede, .module-lede p, .lesson-summary, .qa p',
     );
     let max = 0;
     let where = '';
@@ -426,7 +426,7 @@ async function textWidths(page) {
   return page.evaluate(() => {
     const p = [
       ...document.querySelectorAll(
-        '.article > section > p, .split-body > p, .module-lede > p, .workflow > p, .route > p',
+        '.article > section > p, .split-body > p, .module-lede > p, .workflow > p, .directory-layout:has(+ .home-section .routes) .lesson-summary',
       ),
     ].find((e) => e.getClientRects().length);
     if (!p) throw new Error('No running text on this page to measure');

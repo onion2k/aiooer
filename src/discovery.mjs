@@ -1,4 +1,4 @@
-import { slugify } from './content.mjs';
+import { readingRoutes } from './navigation.mjs';
 import { site, askGuide } from './editions.mjs';
 import { esc } from './inline.mjs';
 
@@ -24,10 +24,7 @@ function entries(p, intro) {
       return items;
     });
   if (p.guide) return intro.modules.map((m) => ({ name: m.name, url: site + m.url }));
-  if (p.routes)
-    return intro.sections['Suggested routes'].blocks
-      .find((b) => b.type === 'table')
-      .rows.map((r) => ({ name: r[0].text, url: site + p.url + '#' + slugify(r[0].text) }));
+  if (p.routes) return readingRoutes(intro).map(({ name, id }) => ({ name, url: site + p.url + '#' + id }));
   if (p.changelog) return p.changelog.map(({ date }) => ({ name: date, url: site + p.url + '#changes-' + date }));
   if (p.module) return p.module.parts.filter((x) => x.written).map((x) => ({ name: x.shortTitle, url: site + x.url }));
   if (p.directory.models) return p.directory.models.map((m) => ({ name: m.name, url: m.source }));

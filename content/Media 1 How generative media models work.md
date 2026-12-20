@@ -92,6 +92,8 @@ Take an image from the training set, with its caption. For other media, take a c
 
 That is the whole of training, repeated billions of times. As with a language model, the labels are free: the noise was added by the training code, so the right answer is always known. No person marks anything.
 
+![As noise increases, the folds of the orange paper boat become hard to see. At high noise even the position of the boat is hard to spot.](illustration/noise)
+
 The task changes character with the noise level, and one network learns all of it.
 
 - **At high noise** almost nothing of the picture survives. To guess the noise, the model has to guess what picture could plausibly be underneath, and the caption is most of what it has to go on. This is where it learns composition: what goes where.

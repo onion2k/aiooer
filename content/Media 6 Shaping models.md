@@ -410,6 +410,8 @@ The ladder from the start of this part, as a decision table:
 | A piece of music in our style | A detailed style brief and a reference track | A cover of a rough recording you made | A LoRA on an open model, trained on music you own |
 | A 3D prop | A clean picture of it, then image-to-3D | Several views of it | A modeller, starting from the generated shape |
 
+Take a campaign for Pond with a paper boat in every picture. If the boat has the wrong folds, try a reference image. If the boat is correct but keeps appearing in the wrong part of the cover, give the model a simple layout sketch. If the title is wrong, set it in your layout tool. Each has a different cause and each uses a light tool.
+
 Three rules sit behind the table.
 
 **Move down a rung only when you can say what the rung above failed at.** "It does not look right" is a reason to improve the prompt. "The face changes between images" is a reason for a reference or a LoRA. Naming the failure tells you which tool addresses it.

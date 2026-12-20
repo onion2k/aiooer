@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the eighth of nine parts in the practical AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 25 minutes.
+Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 [Part 3](file/f3a91c20-6d4e) covered the instructions that stand in the context, and [part 7](file/c9146f3b-27a8) the tool results that arrive in it. This part covers the third source: your own documents, found and placed there at the moment of the question. The technique is called retrieval-augmented generation, or RAG. It is how a model comes to know your codebase, your wiki and your tickets without any retraining.
 
@@ -47,6 +47,14 @@ flowchart LR
 ```
 
 The top row runs ahead of time, whenever documents change. The bottom row runs for every question.
+
+Suppose someone asks, "Can I claim a taxi home after a late shift?" Follow the failure through the pipeline.
+
+- If the expense policy never reached the index, fix the source or indexing.
+- If it was indexed but the wrong passage was retrieved, improve search or ranking.
+- If the right paragraph reached the model but it invented a spending limit, investigate the answering instructions and model.
+
+Checking the retrieved passages before changing models saves a great deal of time.
 
 ### The choices that matter
 

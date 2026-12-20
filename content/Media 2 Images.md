@@ -103,6 +103,8 @@ Compare two approaches, one overhead and one low over the water. Keep the subjec
 
 A centred square cut from a 16:9 banner keeps only the middle nine sixteenths of its width. A boat pressed against the right edge will disappear. In a 1600 by 900 picture, the crop starts 350 pixels from the left and ends 350 pixels short of the right edge. Try moving the boat just to the right of centre before making it bigger.
 
+![Pond in two layouts. The boat at the far right disappears in a centred square. Moving it just right of centre keeps it visible in both layouts.](illustration/pond)
+
 ### Repair the winner
 
 Attach the chosen draft for this next step. If you're working in a text chat, take the edit instruction to the tool that made the picture.

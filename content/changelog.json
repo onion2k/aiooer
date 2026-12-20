@@ -3,6 +3,21 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Routes",
+        "title": "Follow a three-step route",
+        "text": "Choose a task or role and go straight to the relevant passages and workflows. Each step links to the next."
+      },
+      {
+        "page": "Org2",
+        "title": "Scan a lesson with Quick read",
+        "text": "Look through the takeaways, search the lesson and open just the sections you need. Your assistant can use the same summaries in the Markdown section index."
+      },
+      {
+        "page": "Media2",
+        "title": "See what a crop leaves out",
+        "text": "Compare two covers for Pond at banner and thumbnail size. The lesson shows how moving the boat changes the result."
+      },
+      {
         "page": "Org2",
         "title": "Sharing skills across teams",
         "text": "Follow a fix from engineering to support and test what one team can safely tell a player on the strength of another team’s release notes."

@@ -58,13 +58,23 @@ not guess.
 [the policy, pasted here]
 ```
 
-The second request makes sense if you have already decided who needs an email. Suppose all you know is that customers keep ringing to ask which returns policy applies. Where did the figure of 30 days come from?
+The second request assumes that customers who bought within the last 30 days need an email. If all you know is that customers keep ringing to ask which policy applies, use the conversation to check that assumption first.
 
 ### Work out who needs to hear from you
 
 Give the assistant the old and new policies and a few examples of the questions customers ask, with identifying details removed. Ask it to find a purchase where the answer depends on which policy applies. It may turn out that the important date is the day the goods arrived. An email based on purchase dates could miss precisely the people who need it.
 
-If the policies leave the date open to interpretation, settle it with the person responsible. The assistant can then draft the email and try it against the examples. Can each customer tell what to do? Read the result before sending it. [Working with AI part 2](file/c03b8f42-9e12) explores how questions like these improve the original idea.
+If the policies leave the date open to interpretation, settle it with the person responsible. Follow the same four steps for a draft email, a meeting summary or a plan.
+
+```mermaid
+flowchart LR
+  A[Explain the problem and share the material] --> B[Agree what would help]
+  B --> C[Draft and try it on examples]
+  C --> D[Read and check before using it]
+  D --> A
+```
+
+Can each customer tell what to do? If a check reveals another gap, return to the brief. [Working with AI part 2](file/c03b8f42-9e12) explores how questions like these improve the original idea.
 
 [Part 3 of the practical AI module](file/f3a91c20-6d4e) turns this into a method, under the name context engineering.
 
@@ -93,7 +103,7 @@ If the policies leave the date open to interpretation, settle it with the person
 
 ## 4. What not to put in
 
-**In plain terms.** Anything you type goes to another company's computers. With a properly approved work tool that is usually fine, because a contract says what they may do with it. With a free consumer app it may not be. Know which tools your organisation has approved, and keep confidential material, personal data and passwords out of everything else. **Who should read it:** everyone.
+**In plain terms.** If you use an online assistant, the material you give it may go to the provider’s computers. A properly approved work tool will have terms covering how that material is handled. Know which tools your organisation has approved, and keep confidential material, personal data and passwords out of everything else. **Who should read it:** everyone.
 
 ### The short list
 

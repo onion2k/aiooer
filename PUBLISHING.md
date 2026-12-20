@@ -8,7 +8,9 @@ For changes readers would want to revisit, add a short note to `content/changelo
 
 ## Navigation and workflows
 
-The Guide and lesson sidebar use the same four areas in `src/navigation.mjs`. When adding a module, include its prefix in one area. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label.
+The Guide and lesson sidebar use the same six areas in `src/navigation.mjs`. When adding a module, include its prefix in one area. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label. Each route has three linked steps, separated by arrows. Link to a lesson heading or a workflow using the IDs in `src/inline.mjs`. The route page, step navigation and Markdown edition use the same table.
+
+Add one takeaway of up to 175 characters for every numbered section in `content/section-previews.json`. Use the lesson key and the heading ID. Quick read, lesson section indexes and site search share these sentences. Changing a heading may require updating its ID and any route links. Preserve published anchors wherever possible.
 
 The homepage reference skill lives in `skills/consult-ai-field-guide/SKILL.md`. The build publishes it separately from the workflow skills and links it from the homepage, its Markdown edition and `llms.txt`.
 

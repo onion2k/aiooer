@@ -5,6 +5,7 @@
 // wired to the page's logic through {{dd.<key>}} holes.
 
 import { renderInline, plainText, esc, smartPlain, unescapeEntities } from './inline.mjs';
+import { illustration } from './illustrations.mjs';
 import { renderDiagram } from './diagrams.mjs';
 import { ICONS } from './icons.mjs';
 import { MAX_DAYS, SAVED_STEP } from './calculator.mjs';
@@ -28,6 +29,20 @@ function cellHtml(cell, ctx, colIndex) {
 
 function renderTable(block, ctx) {
   const headers = block.header.map((h) => plainText(h.tokens).trim());
+  // Keep the distribution chart and the agent's table on the same figures.
+  if (headers.join('|') === 'Context so far|Top candidates|Shape') {
+    return `<figure class="figure probabilities"><figcaption class="figure-cap label">Next token probabilities · illustrative</figcaption>${block.rows
+      .map(([context, values, shape]) => {
+        const bars = values.text.split(', ').map((entry) => {
+          const match = /^(.+) (0\.\d+)$/.exec(entry);
+          if (!match) throw Error('Missing token probability ' + entry);
+          const percent = Math.round(Number(match[2]) * 100);
+          return `<li><span>${esc(match[1])}</span><span aria-hidden="true"><i style="width:${percent}%"></i></span><strong>${percent}%</strong></li>`;
+        });
+        return `<p><strong>${renderInline(context.tokens)}</strong></p><ul role="list">${bars.join('')}</ul><p>${renderInline(shape.tokens)}</p>`;
+      })
+      .join('')}</figure>`;
+  }
   const partColumn = headers.findIndex((h) => h === 'Part');
   const cctx = { ...ctx, partColumn: ctx.sectionKind === 'core' || ctx.sectionKind === 'quickref' ? partColumn : -1 };
   const cls = ['data'];
@@ -235,6 +250,9 @@ export function renderBlocks(blocks, ctx) {
         break;
       case 'code':
         html += renderCode(b, c.openBrief);
+        break;
+      case 'illustration':
+        html += illustration(b.name);
         break;
       case 'diagram':
         html += renderDiagram(b.key);

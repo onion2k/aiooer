@@ -12,7 +12,7 @@ A website built to showcase a collection of games illustrates how much of that w
 
 ### What part 5 gives you
 
-There are four separate jobs in checking a change. Decide what ought to happen, arrange for the agent to observe what actually happens, compare the two and give the result back to whoever can act on it. The checks that make the biggest difference are often quite small. Being able to reproduce a single failure in a second can change the way the agent approaches the whole job.
+Checking a change involves four jobs. Agree the expected result, observe the actual result, compare the two and act on the difference. A small check that reproduces a single failure in a second can change how the agent approaches the whole job.
 
 The examples use a browser. The same decisions arise when an assistant can run a spreadsheet, query a collection of records or inspect a document it has laid out. Wherever there is a gap between what the agent can produce and what it can inspect, somebody has to carry the result across it.
 
@@ -177,7 +177,17 @@ Try a small version of that comparison on a local copy of the games site. Save t
 
 If you're copying error messages out of a terminal and pasting them into a conversation, ask whether the AI could run that check directly in a suitable test environment. Keep the same standard of evidence. You should be able to run the check yourself.
 
-Once the goal is agreed, the agent can make a change, inspect the result, compare it with the goal, correct it and repeat the check. The wider tests still have to pass. The person directing the job should be able to leave during that sequence and return to a demonstration or a question that changes the work.
+Once the goal is agreed, the agent can carry out and repeat the checks.
+
+```mermaid
+flowchart LR
+  A[Make a change] --> B[Run the agreed check]
+  B --> C[Compare with the expected result]
+  C --> D[Record the evidence]
+  D --> A
+```
+
+If the check fails, use the evidence to make the next change. When it passes, run the wider checks before presenting the result. Bring a decision back to the person directing the work if the goal or agreed limits need to change.
 
 ### How to tell whether the agent can work unattended
 

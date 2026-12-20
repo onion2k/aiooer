@@ -60,6 +60,8 @@ A practical arrangement is one primary vendor, a second under contract and teste
 | Build | Fine-tuned or self-hosted models, or an internal AI platform | You have a narrow, very high-volume task, or a hard data constraint. See part 3 of the language models module |
 | Wait | Defer this purchase | The need is modest and the products in that niche are changing every quarter |
 
+A support team might buy a general chat assistant to help draft replies, then assemble a separate application that retrieves its own product documentation and checks the customer's entitlement before suggesting an answer. Training a model from scratch would add a great deal of work to either job.
+
 ### Five questions
 
 1. **Is this a differentiator?** If every competitor can buy the same thing, buy it too and move on. Spend your own engineering where you are different.

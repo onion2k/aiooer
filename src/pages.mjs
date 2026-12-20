@@ -1,3 +1,4 @@
+import { checklistMap } from './illustrations.mjs';
 import { slugify } from './content.mjs';
 // Assembles whole pages: the home page from the introduction, and a
 // page for each part, each with the shared stylesheet and the values its
@@ -6,7 +7,7 @@ import { slugify } from './content.mjs';
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
 import { askGuide, reference, site } from './editions.mjs';
 import { skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
-import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
+import { readingRoutes, guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
 import { header, lessonNav, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
 import { stylesheet, FONT_LINK } from './styles.mjs';
@@ -68,19 +69,37 @@ function tools(kind, slug) {
   </details>`;
 }
 
-function partHero(part) {
+function partHero(part, routes) {
   const meta = part;
   const title = part.subtitle
     ? `${esc(part.title)}<span class="sr-only">: </span><span class="title-sub">${esc(part.subtitle)}</span>`
     : esc(part.title);
-  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}<p class="eyebrow label">${esc(part.module)} · Part ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
+  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Part ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
     minutes(meta.time),
-  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="lesson-summary">${esc(part.summary)}</p><div class="outcome"><p class="outcome-label label">${ICONS.outcome}<span>After this part you can</span></p><p class="outcome-text">${esc(
+  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="lesson-summary">${esc(part.summary)}</p><div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button><details class="outcome"><summary>Learning outcome</summary><p class="outcome-text">${esc(
     smartPlain(meta.outcome),
-  )}.</p></div></div>`;
+  )}.</p></details></div></div>`;
 }
 
-function partArticle(part, parts) {
+function stepHref(target, id) {
+  const [key, section] = target.split('#');
+  return 'page:' + key + '?route=' + id + (section ? '#' + section : '');
+}
+
+// Only the route the reader followed is shown. All destinations come from the guide.
+function progress(routes, target) {
+  return routes
+    .map(({ name, id, links }) => {
+      const current = links.findIndex((step) => step.target === target);
+      if (current < 0) return '';
+      const next = links[current + 1];
+      return `<div hidden class="route-progress" data-route="${id}"><a href="page:Routes#${id}">${esc(name)}</a> · Step ${current + 1} of ${links.length}
+ ${next ? `<a href="${stepHref(next.target, id)}">Next · ${esc(next.label)} ${ICONS.arrowRight}</a>` : '<a href="page:Routes">Choose another route</a>'}</div>`;
+    })
+    .join('');
+}
+
+function partArticle(part, parts, routes) {
   // Leave Reset beside the last checklist item, before any reference material.
   const lastTask = part.sections.findLast((s) =>
     s.blocks.some((b) => b.type === 'list' && b.items.some((i) => i.task)),
@@ -89,16 +108,19 @@ function partArticle(part, parts) {
   return part.sections
     .map(
       (s) =>
-        `<section class="sec sec-${s.kind}">${sectionHeading(s)}${renderBlocks(s.blocks, {
-          parts,
-          sectionKind: s.kind,
-          headingId: s.id,
-        })}${s === lastTask ? reset : ''}<div class="copy-section" hidden><button type="button" class="btn-line" data-copy="section">Copy section<span class="sr-only"> — ${esc(s.heading)}</span></button> <span role="status"></span></div></section>`,
+        `<section class="sec sec-${s.kind}">${sectionHeading(s)}${s.preview ? `<p class="takeaway">${esc(s.preview)}</p>` : ''}${progress(routes, part.out + '#' + s.id)}${renderBlocks(
+          s.blocks,
+          {
+            parts,
+            sectionKind: s.kind,
+            headingId: s.id,
+          },
+        )}${s === lastTask ? reset : ''}<div class="section-actions quick-links"><a href="#toc-title">Contents<span class="sr-only"> for ${esc(part.shortTitle)}</span></a><a href="sections/${s.id}.md">Section Markdown<span class="sr-only"> — ${esc(s.heading)}</span></a><div class="copy-section" hidden><button type="button" class="btn-line" data-copy="section">Copy section<span class="sr-only"> — ${esc(s.heading)}</span></button> <span role="status"></span></div></div></section>`,
     )
     .join('');
 }
 
-export function partMain(part, parts, modules, workflows) {
+export function partMain(part, parts, modules, workflows, routes) {
   const own = parts.filter((p) => p.module === part.module);
   const links = workflows.filter((w) => w.key === part.out);
   if (!links.length) {
@@ -126,9 +148,9 @@ export function partMain(part, parts, modules, workflows) {
   }
   const related = `<div class="related"><p class="label">Try a workflow</p>${links.length ? links.map((w) => `<a href="page:${w.page}">${esc(w.title)}</a>`).join('') : '<a href="page:Skills">Skills + Workflows</a>'}</div>`;
   return `<main id="main" tabindex="-1"><div class="shell layout grid-12">
-    ${partHero(part)}${lessonNav(modules, part)}
+    ${partHero(part, routes)}${lessonNav(modules, part)}
     <aside class="lesson-rail" aria-label="Lesson tools">${toc(part.sections, related)}${tools('lesson', part.moduleSlug)}</aside>
-    <div class="article">${partArticle(part, own)}${pager(part, parts)}</div></div></main>`;
+    <div class="article" style="--hue: var(--hue-${part.hue})">${partArticle(part, own, routes)}${pager(part, parts)}</div></div></main>`;
 }
 
 // ------------------------------------------------------------------ home page
@@ -235,28 +257,26 @@ function homeMain(intro, latest) {
   const cards = paths
     .map(
       ([key, label, about], i) =>
-        `<li class="entry" style="--hue:var(--hue-${intro.parts.find((p) => p.out === key).hue})"><a href="page:${key}"><span class="label">0${i + 1}</span>${esc(label)}${ICONS.arrowRight}</a><p>${esc(about)}</p></li>`,
+        `<li class="entry" style="--hue:var(--hue-${intro.modules[i].hue})"><a href="page:Routes#${slugify(key)}"><span class="label">0${i + 1}</span>${esc(label)}${ICONS.arrowRight}</a><p>${esc(about)}</p></li>`,
     )
     .join('');
   const updates = latest.changes
     .slice(0, 3)
     .map((c) => `<li><a href="page:${c.page}">${esc(c.title)}</a><p>${esc(c.text)}</p></li>`)
     .join('');
-  return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${intro.modules.length} modules · ${intro.parts.filter((p) => p.written).length} lessons</p>${decorTag()}<h1 class="home-title">${esc(intro.courseTitle)}</h1><div class="hero-rule"></div><p class="home-lede">${homeIntro}</p><div class="hero-side"><div class="cta-row"><a class="btn-primary" href="page:Working10">Start with the checklist ${ICONS.arrowRight}</a><a class="btn-quiet" href="page:Guide">Browse the guide ${ICONS.book}</a><a class="btn-quiet" href="page:Skills">Try a workflow ${ICONS.workflows}</a></div>${tools('home')}</div>${decorStrip()}</div>
-  <section class="home-section"><div class="shell grid-12"><h2 class="home-h2">What do you want to do?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul></div></section>
-  <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2" id="suggested-routes">Reading routes</h2><div class="split-body"><p>Choose a route for your work or the time you have.</p><div class="quick-links"><a href="page:Intro1">New to AI</a><a href="page:Routes#engineer">Developers</a><a href="page:Routes#non-technical-leader">Leaders</a><a href="page:Routes#one-hour-only">One hour</a><a href="page:Routes">All routes ${ICONS.arrowRight}</a></div></div></div></section>
+  return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${intro.modules.length} modules · ${intro.parts.filter((p) => p.written).length} lessons</p>${decorTag()}<h1 class="home-title">${esc(intro.courseTitle)}</h1><div class="hero-rule"></div><div class="home-start"><p class="home-lede">${homeIntro}</p>${checklistMap()}</div><div class="hero-side"><div class="cta-row"><a class="btn-primary" href="page:Intro1">Start with the basics ${ICONS.arrowRight}</a><a class="btn-quiet" href="page:Skills">Skills + Workflows ${ICONS.workflows}</a><a class="btn-quiet" href="#${askGuide.id}">Ask your AI assistant ${ICONS.arrowDown}</a></div></div>${decorStrip()}</div>
+  <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Choose a reading route</h2><ul class="entry-grid grid-12" role="list">${cards}</ul><div class="quick-links"><a href="page:Routes">All routes by role and task ${ICONS.arrowRight}</a><a href="page:Guide">Browse all lessons ${ICONS.book}</a><a href="page:Working10">Full checklist</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12">
     <h2 class="home-h2" id="${askGuide.id}">${esc(askGuide.title)}</h2>
     <div class="split-body"><p>${esc(askGuide.intro)}</p>
-    ${renderAssignment(askGuide.prompt, true, 'Copy prompt')}
+    ${renderAssignment(askGuide.prompt, false, 'Copy prompt')}
     <p>${esc(askGuide.offline)}</p>
     <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div>
     <h3>Use the guide with an agent</h3>
     <p>${esc(askGuide.skillHelp)}</p>${skillSummary(reference)}
     <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:Skills#model-sizes">Model sizes explained</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
-    <p>${esc(askGuide.install)}</p></div>
+    <p>${esc(askGuide.install)}</p>${tools('home')}</div>
   </div></section>
-  <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">Practical tools</h2><div class="split-body quick-links"><a href="page:Working10">Delegation checklist</a><a href="page:Skills">Skills + Workflows</a><a href="page:Models">Model directory</a><a href="page:Learning">Resources</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">What’s new</h2><div class="split-body"><p class="label">${longDate(latest.date)}</p><ul class="updates" role="list">${updates}</ul><a class="btn-quiet" href="page:Changelog">Changelog ${ICONS.arrowRight}</a></div></div></section></main>`;
 }
 
@@ -272,21 +292,18 @@ function collection(intro, key, title, description, content) {
 }
 
 export function routesFile(intro) {
-  const S = intro.sections;
-  const routesTable = S['Suggested routes'].blocks.find((b) => b.type === 'table');
-  const routes = routesTable.rows
+  const routes = readingRoutes(intro)
     .map(
-      (r) =>
-        `<li class="route" id="${slugify(plainText(r[0].tokens))}"><h3 class="route-reader">${renderInline(r[0].tokens)}</h3><p>${renderInline(r[1].tokens)}</p></li>`,
+      ({ name, id, links }) =>
+        `<li class="route" id="${id}"><h3 class="route-reader">${esc(name)}</h3><ol class="steps">${links.map(({ label, target }) => `<li><a href="${stepHref(target, id)}">${esc(label)}</a></li>`).join('')}</ol></li>`,
     )
     .join('');
-
   return collection(
     intro,
     'Routes',
     'Reading routes',
-    'Pick a starting point by role or time available. Follow a route through the guide and try the work yourself.',
-    `<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Suggested routes</h2><div class="section-intro">${paragraphs(S['Suggested routes'].blocks)}</div><ul class="routes grid-12" role="list">${routes}</ul></div></section>`,
+    'Choose by task, role or time. Follow all three steps or jump straight to the one you need.',
+    `<section class="home-section"><div class="shell grid-12"><h2 class="sr-only" id="suggested-routes">Suggested routes</h2><ul class="routes grid-12" role="list">${routes}</ul></div></section>`,
   );
 }
 
@@ -317,21 +334,21 @@ export function guideFile(intro) {
   const index = areas
     .map(
       ({ name, about, modules }, i) =>
-        `<section class="home-section"><div class="shell grid-12 split"><div class="area-title"><p class="label">0${i + 1} / 0${areas.length}</p><h2 class="home-h2" id="${slugify(name)}">${name}</h2><p>${about}</p></div><div class="area-modules">${modules
+        `<section class="area-card"><div class="area-title"><p class="label">0${i + 1} / 0${areas.length}</p><h2 class="home-h2" id="${slugify(name)}">${name}</h2><p>${about}</p></div><div class="area-modules">${modules
           .map(
             (m) =>
-              `<div class="module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})"><h3 class="module-title"><a href="page:mod-${m.slug}">${esc(m.name)}</a></h3><p class="label">${esc(moduleMeta(m))}</p><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></div>`,
+              `<div class="module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})"><h3 class="module-title"><a href="page:mod-${m.slug}">${esc(m.name)}</a></h3><p class="label">${esc(moduleMeta(m))}</p><details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></div>`,
           )
-          .join('')}</div></div></section>`,
+          .join('')}</div></section>`,
     )
     .join('');
   return collection(
     intro,
     'Guide',
     'Guide',
-    `${courseCount(intro.modules)}. Browse by subject or choose a reading route for your role.`,
+    `${courseCount(intro.modules)}. Choose a subject to see its lessons, or follow a short reading route.`,
     `
-  <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a href="page:Routes">Reading routes</a>${areas.map((a) => `<a href="#${slugify(a.name)}">${a.name}</a>`).join('')}</nav>${index}
+  <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a href="page:Routes">Reading routes</a><a href="page:Working10">Checklist</a>${areas.map((a) => `<a href="#${slugify(a.name)}">${a.name}</a>`).join('')}</nav><div class="shell area-grid grid-12">${index}</div>
   <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="four-ideas">Four ideas that run through everything</h2><ol class="ideas grid-12" role="list">${ideas}</ol></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each part is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(
@@ -386,7 +403,7 @@ export function skillsFile(groups, intro) {
     'Skills',
     'Skills + Workflows',
     skillIntro,
-    `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}${filters}</div>${sections}`,
+    `<div class="shell skill-tools">${filters}<details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}</div>${sections}`,
   );
 }
 
@@ -427,7 +444,7 @@ export function workflowFile(w, intro) {
   const setup = downloads ? `<div class="quick-links">${downloads}</div>` : '';
   const main = `<main id="main" class="workflow-page" tabindex="-1">
     <div class="shell directory-layout grid-12"><div class="hero directory-hero">
-    ${pageCrumbs(w.title, w.page, true)}
+    ${pageCrumbs(w.title, w.page, true)}${progress(readingRoutes(intro), w.page)}
     <p class="label">${w.category} workflow</p><h1 class="title">${esc(w.title)}</h1>
     <p class="lesson-summary">${esc(w.about)}</p>
     <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a><a href="#repeat">How to use the skill</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a></div>
@@ -589,7 +606,7 @@ export function moduleFile(m, intro) {
 // worse than a long one, which a search engine trims itself.
 const SHORT = 40;
 function opening(blocks) {
-  const text = blocks.find((b) => b.type === 'paragraph')?.text ?? '';
+  const text = plainText(blocks.find((b) => b.type === 'paragraph')?.tokens ?? []);
   const sentences = (text.match(/[^.]+\.(?=\s|$)/g) || [text]).map((x) => x.trim());
   const taken = sentences[0].length < SHORT ? sentences.slice(0, 2) : sentences.slice(0, 1);
   return smartPlain(taken.join(' '));
@@ -634,7 +651,7 @@ export function homeFile(intro, parts, latest) {
 
 export function partFile(part, parts, intro, workflows) {
   const course = intro.courseTitle;
-  const body = `${header(course, 'lesson')}${partMain(part, parts, intro.modules, workflows)}${footer(intro.modules, currencyNote(intro), course)}`;
+  const body = `${header(course, 'lesson')}${partMain(part, parts, intro.modules, workflows, readingRoutes(intro))}${footer(intro.modules, currencyNote(intro), course)}`;
   const deepKeys = [];
   for (const s of part.sections) for (const b of s.blocks) if (b.type === 'deep') deepKeys.push(b.key);
   const spyIds = part.sections.map((s) => s.id);

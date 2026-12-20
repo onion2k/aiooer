@@ -81,7 +81,7 @@ export function lessonNav(modules, current) {
     .join('');
   return `<nav aria-label="Guide lessons" class="lesson-nav">
     <button type="button" class="toc-toggle" aria-controls="lesson-list" aria-expanded="false">Browse lessons ${ICONS.chevron}</button>
-    <div id="lesson-list" hidden><a class="rail-heading" href="page:Guide">Guide ${ICONS.arrowRight}</a>${groups}</div></nav>`;
+    <div id="lesson-list" hidden><a class="rail-heading" href="page:Guide">Guide ${ICONS.arrowRight}</a><a class="rail-heading" href="page:Routes">Reading routes ${ICONS.arrowRight}</a>${groups}</div></nav>`;
 }
 
 // The contents list. Each item carries the spy's state for its section
@@ -96,10 +96,16 @@ export function toc(sections, related) {
           ? `<span class="toc-num" aria-hidden="true">${String(s.number).padStart(2, '0')}</span>`
           : '<span class="toc-num" aria-hidden="true"></span>';
       const label = s.number !== null ? `<span class="sr-only">Section ${s.number}: </span>` : '';
-      return `<li class="is-{{spy.s${i}.state}}"><a href="#${s.id}" aria-current="{{spy.s${i}.current}}">${num}<span class="toc-text" data-bold="${esc(s.heading)}"><span>${label}${esc(s.heading)}</span></span></a></li>`;
+      const group =
+        s.kind === 'numbered' && sections[i - 1]?.kind !== 'numbered'
+          ? 'Lesson'
+          : sections[i - 1]?.kind === 'numbered' && s.kind !== 'numbered'
+            ? 'Reference'
+            : '';
+      return `<li class="is-{{spy.s${i}.state}}">${group ? `<span class="toc-group label">${group}</span>` : ''}<a href="#${s.id}" aria-current="{{spy.s${i}.current}}">${num}<span class="toc-text" data-bold="${esc(s.heading)}"><span>${label}${esc(s.heading)}</span></span></a></li>`;
     })
     .join('');
-  return `<nav class="toc" aria-labelledby="toc-title"><h2 class="toc-title" id="toc-title"><span class="toc-static">On this page</span><button type="button" class="toc-toggle" aria-expanded="{{toc.expanded}}" aria-controls="toc-list">On this page ${ICONS.chevron}</button></h2><div id="toc-list" hidden="{{toc.hidden}}"><ol class="toc-list" role="list">${items}</ol>${related}</div></nav>`;
+  return `<nav class="toc" aria-labelledby="toc-title"><h2 class="toc-title" id="toc-title"><span class="toc-static">On this page</span><button type="button" class="toc-toggle" aria-expanded="{{toc.expanded}}" aria-controls="toc-list">On this page ${ICONS.chevron}</button></h2><div id="toc-list" hidden="{{toc.hidden}}"><div class="section-filter" hidden><label for="find-section">Find a section</label><input id="find-section" type="search" placeholder="Search this lesson"><span role="status"></span></div><ol class="toc-list" role="list">${items}</ol>${related}</div></nav>`;
 }
 
 // Where a part sits: the course, its module, the part. The module's link

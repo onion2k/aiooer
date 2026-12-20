@@ -4,7 +4,7 @@
 
 ## About this part
 
-This is the third of five parts in the running AI locally module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 30 minutes.
+Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 [Part 1](file/a1c4e7f2-5b38) covered the machine and [part 2](file/d92b6a05-8e13) the model file. This part is about the software in between. It describes what each tool is and what to look for, and leaves installation and commands to each tool's own documentation, which changes monthly and will be right when this page is not.
 
@@ -16,7 +16,19 @@ Part 3 builds one idea: there are only two or three engines, and everything else
 
 **In plain terms.** The program that actually runs a model is called an inference engine, and there are only a few. Most people never touch one directly. They use an app that wraps an engine and adds a way to download models and a window to chat in. So "which app" is mostly a question of taste, and "which engine" decides what works. **Who should read it:** everyone.
 
-A useful summary from one 2026 comparison: some of these tools are experience layers, some are engines, and one is a serving system. They are less competitors than different layers of one stack.
+For a local chat, the request moves through these layers on your computer. The app may expose a local server so that a coding agent or another program can use the same engine.
+
+```mermaid
+flowchart TD
+  A[Chat window or agent] --> S[App or local server]
+  S --> E[Inference engine]
+  E --> W[Model weights and context in memory]
+  W --> E
+  E --> S
+  S --> A
+```
+
+The layers help explain why changing the app may leave the model's speed and capabilities much the same.
 
 | Layer | What it does | Examples |
 | --- | --- | --- |

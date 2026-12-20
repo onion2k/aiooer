@@ -6,6 +6,16 @@
 
 Use this checklist to decide where the work needs your attention. One conversation can settle several items. Once the agent has what it needs, let it get on with the job.
 
+```mermaid
+flowchart LR
+  A[Establish the need] --> B[Agree the outcome and limits]
+  B --> C[Delegate and check]
+  C --> D[Judge the evidence]
+  D --> E[Keep the result and decisions]
+```
+
+If the evidence falls short, revisit the agreed approach and run the work again.
+
 - [ ] **Explain the need.** Who is trying to do what, and what gets in the way?
 - [ ] **Share the context.** Give the agent the project, examples and evidence behind the request.
 - [ ] **Invite a challenge.** Hear the agent's proposal before sharing yours. Resolve any assumption that would change the outcome.

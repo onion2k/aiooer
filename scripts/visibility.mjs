@@ -11,6 +11,8 @@ const files = [
   'robots.txt',
   'sitemap.xml',
   'llms.txt',
+  'guide/routes/index.md',
+  'skills/index.md',
   `skills/${askGuide.skill}/SKILL.md`,
   'llms-full.txt',
   'ai-in-the-organisation/2-ai-in-the-team/sections.md',

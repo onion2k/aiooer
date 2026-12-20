@@ -114,17 +114,18 @@ Two things are worth knowing about this stage.
 
 **In plain terms.** A generated object is usually fine as a static prop seen from a distance. It is usually not ready to be animated, edited, put in a mobile game or 3D-printed, because the mesh underneath is a disorderly skin of far too many triangles. Tidying that up is skilled work, and it is where the time goes. **Who should read it:** everyone. This is the section to read before anyone promises a 3D pipeline.
 
-Generators work in cells or fields and convert to a mesh at the end, by an algorithm that wraps a surface of triangles over the result. The output looks right and is built wrong.
+Generators work in cells or fields and wrap a surface of triangles over the result. When checking the asset, look beneath its finished appearance.
 
-- **Topology.** The triangles are small, uniform and arranged without regard to the form. A guide to current tools puts typical output at 20,000 to 300,000 triangles per object, with none of the loops of faces around joints and features that animation needs. A character has to be retopologised, rebuilt as a clean mesh over the generated one, before it can be rigged. Tools automate part of that, and for anything that deforms, a person finishes it.
-- **Triangle budget.** An object that a game would give 5,000 triangles arrives with 200,000. Automatic reduction works for rigid props and damages fine features.
-- **UV maps.** Automatically produced maps are fragmented into hundreds of small islands. They render correctly and are close to impossible for a texture artist to paint on.
-- **One fused lump.** A chair with a cushion, a character with clothes, a vehicle with wheels: all arrive as a single welded surface. Nothing can be removed, swapped or moved separately. This is part 1's flat output in its 3D form.
-- **Thin and fine structure.** Wires, railings, hair, foliage, fingers and lettering come out thickened, merged or missing, since they fall below the resolution of the cells.
-- **Assumed symmetry, and invented backs.** Models lean towards symmetric completions of what they cannot see.
-- **No scale, no units, no pivot.** Size and orientation are arbitrary and must be set by hand.
-- **Not necessarily solid.** Printing needs a closed, watertight surface with sensible wall thickness. Generated meshes often have holes, internal faces and surfaces with no thickness.
-- **Baked lighting.** Section 4's fault: a highlight or shadow painted into the colour map.
+| What to check | What you may find | Why it matters |
+| --- | --- | --- |
+| Topology (the layout of faces) | Small, uniform triangles with no loops around joints | A character needs clean loops before it can bend and be rigged. Retopology rebuilds this mesh. |
+| Triangle count | Typically 20,000 to 300,000 per object, according to a guide to current tools | A game prop budgeted at 5,000 triangles may arrive with 200,000. Reduction can damage fine detail. |
+| UV maps (where the texture goes) | Hundreds of tiny islands | The asset renders correctly and is difficult for a texture artist to paint. |
+| Separate parts | The wheels, clothes or cushions are fused to the main object | Nothing can move or be swapped independently. |
+| Fine structure and unseen sides | Wires, fingers or lettering thicken or disappear. Unseen surfaces may be invented symmetrically. | Look at the silhouette and turn the object all the way round. |
+| Scale and pivot | Arbitrary size, orientation and origin | Measure and position it before using it in a scene. |
+| Closed surfaces | Holes, internal faces or no wall thickness | Printing needs a watertight surface with sensible wall thickness. |
+| Surface colour | Shadows and highlights baked into it | Change the lighting in the renderer and check that the material still looks plausible. |
 
 The same guide gives a fair summary of where that leaves things: static props and environment pieces are usable in production today, and hero characters still need a person's pass on topology.
 

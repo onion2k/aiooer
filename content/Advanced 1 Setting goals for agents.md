@@ -34,6 +34,15 @@ The last entry is different. The team has to decide what promise it makes to a v
 
 **In plain terms.** Keep the reason for the work, the result you want from this run and the rules that must always hold separate. **Who should read it:** anyone setting a goal likely to outlast one conversation.
 
+The games example separates the three decisions. You can use the same pattern for a report, a design or a research task. For instance, a report may help managers plan next quarter (ambition), arrive as a draft supported by the supplied sales figures (goal), and keep customer details confidential (standing rule).
+
+```mermaid
+flowchart TD
+  A[Ambition: play a game on a phone] --> G[This run: make the filter accurate]
+  G --> E[Evidence: test the list after returning]
+  R[Standing rules: preserve classifications and expected results] --> G
+```
+
 ### The ambition
 
 Someone with five minutes and a phone should be able to find a game, play a round and have another go. This is useful to the agent. It explains why being able to dismiss the results screen matters. It's also useful after the work is finished. You can sit beside a player and see whether it actually happened.
