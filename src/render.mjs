@@ -118,12 +118,12 @@ const CODE_LABELS = {
 const PROSE = new Set(['prompt', 'brief', 'file']);
 
 // An assignment's first line names the outcome. Only the brief is copied.
-export function renderAssignment(text, open = false) {
+export function renderAssignment(text, open = false, copyLabel = 'Copy brief') {
   const [title, ...paragraphs] = text.trim().split(/\n\n+/);
   if (!title || !paragraphs.length) throw new Error('An assignment needs a title and a brief');
   return `<details class="assignment"${open ? ' open' : ''}><summary>${esc(title)}</summary>
     <div class="assignment-body"><div class="brief">${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-    <button type="button" class="btn-line" hidden>Copy brief<span class="sr-only"> for ${esc(title)}</span></button> <span role="status"></span></div>
+    <button type="button" class="btn-line" hidden>${esc(copyLabel)}<span class="sr-only"> for ${esc(title)}</span></button> <span role="status"></span></div>
   </details>`;
 }
 

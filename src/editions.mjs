@@ -8,6 +8,21 @@ import { delivery } from './calculator.mjs';
 import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
 
 export const site = 'https://ai.ooer.com/';
+export const askGuide = {
+  id: 'ask-the-guide',
+  title: 'Use the guide with an LLM',
+  intro:
+    'Ask your AI assistant to find the advice that fits your task. If it can open web links, paste this prompt into a new chat and replace the first paragraph with your own question.',
+  prompt: `Example prompt
+
+I spend two hours writing a weekly report. How could I test whether a shorter version would help my team make the same decisions?
+
+Use the field guide or lesson I’ve attached or pasted if available. Otherwise, open ${site}llms.txt and follow the links to the most relevant lessons or workflows. If you can’t read them, tell me what to paste.
+
+Suggest one small experiment and a way to check the result. Link to the sections you used and distinguish your suggestions from the guide’s advice.`,
+  offline:
+    'If your assistant can’t open links, attach the full guide before sending the prompt. If the file is too large, open one lesson, choose “Copy or download”, then “Copy as Markdown” and paste it into the chat instead.',
+};
 const join = (parts) => parts.filter(Boolean).join('\n\n');
 const source = (tokens) => join(tokens.map((t) => t.raw.trim()));
 const list = (items) => items.map((item) => '- ' + item).join('\n');
@@ -226,6 +241,11 @@ export function editions(pages, addresses, intro) {
         homeIntro,
         '[Start with the checklist](' + site + addresses.get('Working10') + ')',
         list(paths.map(([key, label, about]) => '[' + label + '](' + site + addresses.get(key) + ') — ' + about)),
+        '## ' + askGuide.title,
+        askGuide.intro,
+        '```assignment\n' + askGuide.prompt + '\n```',
+        askGuide.offline,
+        '[Open the guide index](' + site + 'llms.txt) · [Download the full guide](' + site + 'llms-full.txt)',
         '## What’s new',
         list(
           page.latest.changes

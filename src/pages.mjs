@@ -4,6 +4,7 @@ import { slugify } from './content.mjs';
 // markup starts at. The build fills the holes and writes the file.
 
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
+import { askGuide } from './editions.mjs';
 import { chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
@@ -244,6 +245,13 @@ function homeMain(intro, latest) {
   return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12"><p class="home-kicker label">${intro.modules.length} modules · ${intro.parts.filter((p) => p.written).length} lessons</p>${decorTag()}<h1 class="home-title">${esc(intro.courseTitle)}</h1><div class="hero-rule"></div><p class="home-lede">${homeIntro}</p><div class="hero-side"><div class="cta-row"><a class="btn-primary" href="page:Working10">Start with the checklist ${ICONS.arrowRight}</a><a class="btn-quiet" href="page:Guide">Browse the guide ${ICONS.book}</a><a class="btn-quiet" href="page:Skills">Try a workflow ${ICONS.workflows}</a></div>${tools('home')}</div>${decorStrip()}</div>
   <section class="home-section"><div class="shell grid-12"><h2 class="home-h2">What do you want to do?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul></div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2" id="suggested-routes">Reading routes</h2><div class="split-body"><p>Choose a route for your work or the time you have.</p><div class="quick-links"><a href="page:Intro1">New to AI</a><a href="page:Routes#engineer">Developers</a><a href="page:Routes#non-technical-leader">Leaders</a><a href="page:Routes#one-hour-only">One hour</a><a href="page:Routes">All routes ${ICONS.arrowRight}</a></div></div></div></section>
+  <section class="home-section"><div class="shell split grid-12">
+    <h2 class="home-h2" id="${askGuide.id}">${esc(askGuide.title)}</h2>
+    <div class="split-body"><p>${esc(askGuide.intro)}</p>
+    ${renderAssignment(askGuide.prompt, true, 'Copy prompt')}
+    <p>${esc(askGuide.offline)}</p>
+    <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div></div>
+  </div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">Practical tools</h2><div class="split-body quick-links"><a href="page:Working10">Delegation checklist</a><a href="page:Skills">Skills + Workflows</a><a href="page:Models">Model directory</a><a href="page:Learning">Resources</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12"><h2 class="home-h2">What’s new</h2><div class="split-body"><p class="label">${longDate(latest.date)}</p><ul class="updates" role="list">${updates}</ul><a class="btn-quiet" href="page:Changelog">Changelog ${ICONS.arrowRight}</a></div></div></section></main>`;
 }

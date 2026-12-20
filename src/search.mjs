@@ -1,6 +1,6 @@
 // Index published content only, keeping each match attached to its own destination.
 import { slugify } from './content.mjs';
-import { block } from './editions.mjs';
+import { askGuide, block } from './editions.mjs';
 import { plainText, unescapeEntities } from './inline.mjs';
 import { CAPABILITIES, ACCESS } from './models.mjs';
 
@@ -61,6 +61,14 @@ export function searchIndex(pages, intro) {
     } else {
       add(page.module ? 'Module' : 'Page', page.name, '', page.description);
     }
+    if (!url)
+      add(
+        'Section',
+        askGuide.title,
+        page.name,
+        [askGuide.intro, askGuide.prompt, askGuide.offline].join(' '),
+        askGuide.id,
+      );
     if (page.routes) {
       const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
       for (const [who, route] of table.rows) {
