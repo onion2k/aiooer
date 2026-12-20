@@ -27,6 +27,10 @@ flowchart LR
 
 The model might propose running a test. The harness can run it in the project directory, capture its exit status and return the failed assertion. A test failure is a perfectly good observation. The model can use it to choose a different action. A tool that only replies "Something went wrong" leaves it guessing.
 
+![A puffin builds a bridge for a toy car. The deck breaks in the middle when the car rolls onto it. The puffin adds a brace and runs the same car across again.](illustration/bridge)
+
+The broken deck tells the puffin where to make a change. Keeping the car the same matters too. If the puffin swapped it for a lighter one, what would a successful crossing tell you about the repair?
+
 There are two decisions about finishing. The model can decide that it has nothing useful left to do. The person or system that commissioned the work can decide whether the result is acceptable. If you want ten unattended runs to mean the same thing, arrange for the second decision to use a check you control.
 
 ## 2. Give an agent a small world to work in

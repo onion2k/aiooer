@@ -252,7 +252,7 @@ export function renderBlocks(blocks, ctx) {
         html += renderCode(b, c.openBrief);
         break;
       case 'illustration':
-        html += illustration(b.name);
+        html += illustration(b.name, b.markdown);
         break;
       case 'diagram':
         html += renderDiagram(b.key);

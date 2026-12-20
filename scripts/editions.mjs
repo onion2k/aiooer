@@ -47,6 +47,10 @@ try {
       check(citation.endsWith(canonical), 'Wrong citation');
       const md = await copy(document.querySelector('[data-copy="page"]'));
       check(md === (await (await fetch('index.md')).text()), 'Wrong Markdown');
+      for (const story of document.querySelectorAll('.storyboard')) {
+        const captions = Array.from(story.querySelectorAll('li'), (li) => li.textContent);
+        check(captions.length === 3 && md.includes(captions.join(' ')), 'Missing illustrated example in Markdown');
+      }
       const briefs = [...md.matchAll(/^```assignment\n[^\n]+\n\n([\s\S]*?)\n```/gm)];
       const examples = document.querySelectorAll('.assignment');
       check(examples.length === briefs.length, 'Missing assignment');

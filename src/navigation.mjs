@@ -210,8 +210,8 @@ export const homeIntro =
   'Learn to ask AI for help and check its answers. Start by planning a picnic in three short steps.';
 export const paths = [
   ['Anyone working with an AI assistant', 'Delegate a task', 'Turn a weekly report into a clear brief.', 'pencil'],
-  ['Designer, marketer or producer making media', 'Create an image', 'Try a cover at two different sizes.', 'hills'],
-  ['Working with agents', 'Run an agent', 'Give it a goal and decide when to stop.', 'compass'],
+  ['Designer, marketer or producer making media', 'Create an image', 'Try a cover at two different sizes.', 'paint'],
+  ['Working with agents', 'Run an agent', 'Give it a goal and decide when to stop.', 'team'],
 ];
 export const skillIntro =
   'Choose a task, open a brief and copy it into your assistant. Follow the lesson for examples and ways to judge the result.';

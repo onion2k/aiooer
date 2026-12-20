@@ -384,6 +384,10 @@ Where a service takes text directly, write exactly this description and let it m
 
 **In plain terms.** Nobody gets the picture first time. The people who get there fastest work like engineers: they look at several attempts and not one, they change one thing at a time with everything else held still, and they keep notes. A language model is a very good assistant for writing image prompts, provided you tell it which model you are writing for. **Who should read it:** everyone. This section matters more than any phrasing trick.
 
+![The puffin paints a red sailboat for a square cover. A square frame shows how much room the sails need. In the final crop you can still see the whole boat and the sun.](illustration/composition)
+
+Try covering the right third of the final picture. If the sun is part of the brief, you now have a specific change to ask for. Bring the sun closer to the sail and leave the boat where it is.
+
 ### The loop
 
 ```mermaid

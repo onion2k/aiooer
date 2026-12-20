@@ -1,4 +1,4 @@
-import { coast, sketch, crossing } from './journey.mjs';
+import { coast, sketch } from './journey.mjs';
 import { slugify } from './content.mjs';
 // Assembles whole pages: the home page from the introduction, and a
 // page for each part, each with the shared stylesheet and the values its
@@ -101,9 +101,9 @@ function progress(routes, target) {
 
 function sectionSketch(heading) {
   if (/check|test|verif|evaluat|review/i.test(heading)) return 'check';
-  if (/chat|conversation|language|talk|ask|mean/i.test(heading)) return 'chat';
-  if (/goal|plan|agent|decid|choos|journey/i.test(heading)) return 'compass';
-  if (/imag|video|world|media|scene|picture/i.test(heading)) return 'hills';
+  if (/chat|conversation|language|talk|ask|mean/i.test(heading)) return 'walk';
+  if (/goal|plan|agent|decid|choos|journey/i.test(heading)) return 'team';
+  if (/imag|video|world|media|scene|picture/i.test(heading)) return 'telescope';
   if (/writ|brief|design|prompt/i.test(heading)) return 'pencil';
   if (/find|measure|evidence|search|read/i.test(heading)) return 'lens';
   return 'book';
@@ -118,7 +118,7 @@ function partArticle(part, parts, routes) {
   return part.sections
     .map(
       (s) =>
-        `<section class="sec sec-${s.kind}">${s.number && s.number % 3 === 1 ? sketch(sectionSketch(s.heading)) : ''}${sectionHeading(s)}${s.preview ? `<p class="takeaway">${esc(s.preview)}</p>` : ''}${progress(routes, part.out + '#' + s.id)}${renderBlocks(
+        `<section class="sec sec-${s.kind}">${s.number === 1 ? sketch(sectionSketch(s.heading)) : ''}${sectionHeading(s)}${s.preview ? `<p class="takeaway">${esc(s.preview)}</p>` : ''}${progress(routes, part.out + '#' + s.id)}${renderBlocks(
           s.blocks,
           {
             parts,
@@ -291,7 +291,7 @@ function homeMain(intro) {
 
 function collection(intro, key, title, description, content) {
   const course = intro.courseTitle;
-  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs(title, key)}${decorTag()}<h1 class="title">${esc(title)}</h1><p class="lesson-summary">${esc(description)}</p>${tools(key === 'Routes' ? 'routes' : 'directory')}</div></div>${content}</main>`;
+  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs(title, key)}${key === 'Routes' ? sketch('walk') : decorTag()}<h1 class="title">${esc(title)}</h1><p class="lesson-summary">${esc(description)}</p>${tools(key === 'Routes' ? 'routes' : 'directory')}</div></div>${content}</main>`;
   return pageFile({
     title: `${title} · ${course}`,
     description,
@@ -304,7 +304,22 @@ function activity({ name, id, activities, links }, i) {
   const a = activities[i],
     next = activities[i + 1],
     step = i + 1;
-  const picture = id === 'new-to-ai' ? sketch(['apple', 'basket', 'check'][i]) : crossing(i);
+  const sequence = {
+    'new-to-ai': ['apple', 'basket', 'check'],
+    'designer-marketer-or-producer-making-media': ['paint', 'frame', 'picture'],
+    'engineer-building-a-media-pipeline': ['paint', 'frame', 'pencil'],
+    'engineer-building-an-ai-feature': ['shelf', 'source', 'check'],
+    'working-with-agents': ['pencil', 'check', 'repair'],
+    'product-or-delivery-lead': ['lens', 'team', 'telescope'],
+    'non-technical-leader': ['team', 'lens', 'pencil'],
+    'engineering-manager-or-technical-lead': ['check', 'team', 'pencil'],
+    engineer: ['lens', 'test', 'repair'],
+    'how-models-work': ['lens', 'book', 'pencil'],
+    'one-hour-only': ['pencil', 'lens', 'test'],
+    'cloud-agents': ['telescope', 'lens', 'repair'],
+    'anyone-working-with-an-ai-assistant': ['team', 'check', 'pencil'],
+  }[id] ?? ['walk', 'book', 'check'];
+  const picture = sketch(sequence[i]);
   return `<article class="activity shell" tabindex="-1" id="${id}-step-${step}">
  <div class="activity-head"><a href="#${id}">${ICONS.arrowLeft} ${esc(name)}</a><span class="label">Step ${step} of 3</span></div>
  <div class="progress-line" aria-hidden="true">${activities.map((_, n) => `<span class="${n <= i ? 'done' : ''}"></span>`).join('')}</div>
@@ -359,7 +374,7 @@ export function guideFile(intro) {
   const index = areas
     .map(
       ({ name, about, modules }, i) =>
-        `<section class="area-card"><div class="area-title">${sketch(['chat', 'pencil', 'check', 'compass', 'book', 'hills'][i])}<h2 class="home-h2" id="${slugify(name)}">${name}</h2><p>${about}</p></div><div class="area-modules">${modules
+        `<section class="area-card"><h2 class="area-title home-h2" id="${slugify(name)}">${sketch(['walk', 'pencil', 'check', 'team', 'book', 'telescope'][i])}<span>${name}</span></h2><p>${about}</p><div class="area-modules">${modules
           .map(
             (m) =>
               `<div class="module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})"><h3 class="module-title"><a href="page:mod-${m.slug}">${esc(m.name)}</a></h3><p class="label">${esc(moduleMeta(m))}</p><details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></div>`,
@@ -410,6 +425,8 @@ function skillFacts(g) {
  <div class="quick-links"><a href="${esc(g.metadata.source)}/tree/main/skills/${g.name}">Skill source on GitHub ${ICONS.external}</a></div></div>`;
 }
 
+const workflowArt = { Everyday: 'pencil', Agentic: 'team', Development: 'check', Creative: 'paint' };
+
 export function skillsFile(groups, intro) {
   const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a skill or workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
   const referenceCard = `<div class="workflow" id="${askGuide.skill}">
@@ -420,7 +437,7 @@ export function skillsFile(groups, intro) {
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch({ Everyday: 'pencil', Agentic: 'compass', Development: 'check', Creative: 'hills' }[name])}${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
+        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch(workflowArt[name])}${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
     )
     .join('');
   return collection(
@@ -469,7 +486,7 @@ export function workflowFile(w, intro) {
   const setup = downloads ? `<div class="quick-links">${downloads}</div>` : '';
   const main = `<main id="main" class="workflow-page" tabindex="-1">
     <div class="shell directory-layout grid-12"><div class="hero directory-hero">
-    ${pageCrumbs(w.title, w.page, true)}${progress(readingRoutes(intro), w.page)}
+    ${pageCrumbs(w.title, w.page, true)}${progress(readingRoutes(intro), w.page)}${sketch(workflowArt[w.category])}
     <p class="label">${w.category} workflow</p><h1 class="title">${esc(w.title)}</h1>
     <p class="lesson-summary">${esc(w.about)}</p>
     <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a><a href="#repeat">How to use the skill</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a></div>
@@ -495,7 +512,7 @@ export function changelogFile(changelog, intro) {
         `<section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2 change-date" id="changes-${date}"><time datetime="${date}">${longDate(date)}</time></h2><div class="split-body">${changes.map((c) => `<p><strong><a href="page:${c.page}">${esc(c.title)}</a>.</strong> ${esc(smartPlain(c.text))}</p>`).join('')}</div></div></section>`,
     )
     .join('');
-  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Changelog', 'Changelog')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title">Changelog</h1>${tools('directory')}</div></div>${entries}</main>`;
+  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Changelog', 'Changelog')}${sketch('pencil')}<p class="eyebrow label">Reference</p><h1 class="title">Changelog</h1>${tools('directory')}</div></div>${entries}</main>`;
   return pageFile({
     title: `Changelog · ${course}`,
     description: 'New lessons, revised advice and updates to the AI field guide, with links to the pages that changed.',
@@ -512,7 +529,7 @@ export function changelogFile(changelog, intro) {
 export function directoryFile(dir, intro) {
   const course = intro.courseTitle;
   const checked = longDate(dir.checked);
-  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Models', 'Models')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title" id="directory-title">Models</h1><ul class="hero-meta label" role="list"><li>${
+  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Models', 'Models')}${sketch('lens')}<p class="eyebrow label">Reference</p><h1 class="title" id="directory-title">Models</h1><ul class="hero-meta label" role="list"><li>${
     ICONS.models
   }<span>${dir.models.length} models</span></li><li>${ICONS.calendar}<span>Checked ${esc(checked)}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede">${dir.about.map((p) => `<p>${esc(smartPlain(p))}</p>`).join('')}</div>${directory(
     dir,
@@ -555,7 +572,7 @@ function learnSection(s) {
 // control for nothing, and the list is whole in the HTML either way.
 export function learningFile(dir, intro) {
   const course = intro.courseTitle;
-  const main = `<main id="main" tabindex="-1"><div class="shell learning-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Resources', 'Learning')}${decorTag()}<p class="eyebrow label">Reference</p><h1 class="title">Resources</h1><ul class="hero-meta label" role="list"><li>${
+  const main = `<main id="main" tabindex="-1"><div class="shell learning-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Resources', 'Learning')}${sketch('shelf')}<p class="eyebrow label">Reference</p><h1 class="title">Resources</h1><ul class="hero-meta label" role="list"><li>${
     ICONS.learning
   }<span>${dir.count} ${dir.count === 1 ? 'link' : 'links'}</span></li><li>${ICONS.calendar}<span>Checked ${esc(
     longDate(dir.checked),
@@ -592,7 +609,7 @@ function moduleMain(m, modules) {
     : '';
   return `<main id="main" tabindex="-1"><div class="shell module-layout grid-12"><div class="hero module-hero" style="--hue: var(--hue-${m.hue})">${moduleCrumbs(
     m,
-  )}${decorTag()}<p class="eyebrow label">${esc(m.name)}</p><h1 class="title">${esc(m.name)}</h1><ul class="hero-meta label" role="list"><li>${ICONS.book}<span>${esc(
+  )}${sketch({ Intro: 'walk', Practical: 'pencil', Working: 'check', Advanced: 'build', Org: 'team', Part: 'book', Other: 'lens', Local: 'telescope', Media: 'paint' }[m.prefix])}<h1 class="title">${esc(m.name)}</h1><ul class="hero-meta label" role="list"><li>${ICONS.book}<span>${esc(
     moduleMeta(m),
   )}</span></li></ul>${tools('module', m.slug)}</div><div class="module-notes module-lede">${notes}</div>${start}<ol class="part-cards grid-12" role="list">${m.parts
     .map((p) => card(p, 'h2'))

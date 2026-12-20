@@ -652,7 +652,7 @@ html:has(.site-search[open]){overflow:hidden}
 .quick-links button,.quick-links a,.workflow-actions a,.skill-tools a,.guide-lessons a,.updates a{min-width:44px;display:inline-flex;align-items:center;min-height:44px;gap:0.5em;font-weight:700}
 .jump,.skill-tools{padding-block:1.25em 2em}
 .area-modules .module:first-child{margin-top:0}
-.area-title .home-h2,.area-modules .module-title{margin-bottom:0.5em}
+.area-modules .module-title{margin-bottom:0.5em}
 .guide-lessons{padding-left:1.75em}
 .guide-lessons li{margin:0;border-bottom:1px solid var(--rule)}
 .guide-lessons li::marker{font-family:var(--font-mono);font-weight:700}
@@ -668,7 +668,9 @@ html:has(.site-search[open]){overflow:hidden}
 .workflow-search [role=status]{display:block;margin-top:1em}
 .workflows{display:grid;gap:var(--gutter);grid-template-columns:repeat(2,minmax(0,1fr))}
 .workflow:not([hidden]){display:flex;flex-direction:column;border:var(--bw) solid var(--ink);background:var(--surface);padding:1.2em;scroll-margin-top:1em}
-.workflows:has(.assignment[open]){align-items:start}
+@container page (width >= 48em){
+  .workflows:not(:has(details[open])){grid-auto-rows:1fr}
+}
 .workflow:target,.route:target{outline:4px solid var(--link);outline-offset:3px}
 .workflow h3{font:800 1.4em/1.12 var(--font-display);margin:0 0 0.55em}
 .workflow h3 a{display:inline-flex;align-items:center;min-height:44px}
@@ -787,17 +789,17 @@ html:has(.site-search[open]){overflow:hidden}
 /* These outrank the home page's paragraph rule, which would otherwise close
    the gap under the module's name and open one under its last paragraph. */
 .home-section .module-meta{margin:1.7em 0 0;color:var(--ink-2)}
-.module-lede{--start:1;--span:9;margin:1.6em 0 0}
+.module-lede{--start:1;--span:9;margin:0.25em 0 0}
 /* The way in sits under the module's explanation and above its parts, on the
    grid with them, with room of its own so it does not butt against the text. */
-.module-cta{--start:1;--span:12;margin:1.8em 0 0.4em}
+.module-cta{align-items:flex-start;--start:1;--span:12;margin:1.8em 0 0.4em}
 .module-lede p{margin:0 0 var(--para);max-width:var(--measure)}
 .module-lede > :last-child{margin-bottom:0}
 .home-section .module-notes{margin-top:1.1em}
 .home-section .module-notes > :last-child{margin-bottom:0}
 .home-section .module .part-cards{margin-top:2.2em}
 @container page (width < 40em){.module-title{font-size:1.6em}}
-.part-num{grid-area:num;font-family:var(--font-display);font-weight:900;font-size:3.8em;line-height:0.8;letter-spacing:-0.06em}
+.part-num{grid-area:num;font-family:var(--font-display);font-weight:900;font-size:2.6em;line-height:0.8;letter-spacing:-0.06em}
 .part-time{grid-area:time;display:flex;align-items:center;gap:0.4em;margin:0;color:inherit}
 .part-title{grid-area:title;margin:1em 0 0.35em;font-family:var(--font-display);font-weight:800;font-size:1.45em;line-height:1.08;letter-spacing:-0.02em}
 .module-title a{display:inline-block;min-height:44px}
@@ -867,10 +869,21 @@ html:has(.site-search[open]){overflow:hidden}
   .condensed .takeaway{display:block;border:0;border-left:0.4em solid var(--hue);background:transparent;color:var(--ink);padding:0 0 0 0.8em;margin-bottom:0.7em}
 }
 @media print{.reading-actions,.section-actions,.read-section{display:none!important}}
-.area-grid{row-gap:var(--gutter);margin-bottom:2.4em;align-items:start}
-.area-card{--span:4;--span-md:3;padding:1em 1.2em;border:var(--bw) solid var(--edge);background:var(--surface)}
-.area-title .home-h2{font-size:1.8em;line-height:1.06}
-.area-title .label{margin:0 0 0.6em}
+.area-grid{row-gap:var(--gutter);margin-bottom:2.4em}
+.area-card{--span:4;--span-md:3;padding:1em 1.2em;background:var(--surface)}
+.area-title.home-h2{display:flex;align-items:center;gap:0.42em;font-size:1.5em;line-height:1.1;text-wrap:balance}
+.area-title span:last-child{min-width:0}
+.area-title .sketch{width:2.5em;flex:none;margin:0}
+.area-card > p{margin:0.75em 0 1em}
+@container page (width >= 40em){
+  .area-grid:not(:has(details[open])){grid-auto-rows:1fr}
+  .area-card{container:area / inline-size}
+  .area-card > p,.area-modules .module .label{min-height:2lh}
+  @container area (width < 17em){
+    .area-card > p{min-height:3lh}
+    .area-title.home-h2{font-size:1.4em}
+  }
+}
 .area-modules .module-title{font-size:1.3em;line-height:1.2;margin:0}
 .area-modules .module .label{margin:0.3em 0}
 .area-modules .module{margin-top:0.8em}
@@ -887,8 +900,41 @@ html:has(.site-search[open]){overflow:hidden}
 .home-title{margin:0;font:900 4.5em/0.98 var(--font-display);letter-spacing:-0.045em;text-wrap:balance}
 .home-lede{font-size:1.18em;line-height:1.5;max-width:24em;margin:1em 0 1.2em}
 .welcome .quick-links{margin-top:0.55em}
-.coast{--start:7;--span:6;width:100%;max-width:32em;justify-self:center}
-.sketch{width:6em;display:block;margin:0 0 1em}
+.coast{height:auto;--start:7;--span:6;width:100%;max-width:32em;justify-self:center}
+.sketch{width:6em;aspect-ratio:1;display:block;margin:0 0 1em;background:url(art/puffins.webp) no-repeat;background-size:300% 300%}
+.sketch.scene{background-image:url(art/stories.webp)}
+.sketch.frame{clip-path:inset(0 0 0 2%)}
+.storyboard{border:0;container:story / inline-size}
+.storyboard ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em;padding:0;margin:0;list-style:none}
+.storyboard li{margin:0;line-height:1.5;font-size:0.92em}
+.storyboard .sketch{width:min(100%,10em);margin:0 auto 0.8em}
+@container story (width < 30em){
+  .storyboard ol{grid-template-columns:1fr}
+  .storyboard li{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:1em}
+  .storyboard .sketch{margin:0}
+}
+@container story (width < 14em){
+  .storyboard li{display:block}
+  .storyboard .sketch{margin:0 auto 0.5em;width:6em}
+}
+.module-hero,.directory-hero{border:0;padding-block:1em 1.5em}
+.module-hero .title,.directory-hero .title{font-size:clamp(2.1em,5.5cqi,3.4em);line-height:1.05;max-width:18em}
+.hero > .sketch{float:right;width:4em;margin:0.5em 0 0.4em 0.6em}
+.hero:has(> .sketch) .eyebrow::before{display:none}
+@container page (width >= 40em){
+  .hero:has(> .sketch){padding-right:25%}
+  .hero > .sketch{position:absolute;top:50%;transform:translateY(-50%);right:3%;width:min(19%,12em);margin:0}
+}
+@container page (width < 40em){
+  .hero > .sketch{float:none;width:3.6em;margin:0;align-self:center;grid-column:2;grid-row:2}
+  .hero:has(> .sketch){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:0.6em}
+  .hero:has(> .sketch) > :not(.sketch){grid-column:1/-1;min-width:0}
+  .hero:has(> .sketch) > .crumbs{grid-row:1}
+  .hero:has(> .sketch) > p.label,.hero:has(> .sketch):not(:has(> p.label)) > .title{grid-column:1;grid-row:2;align-self:center}
+  .hero:has(> .sketch) > .route-progress:not([hidden]){grid-row:3}
+  .hero:has(> .sketch) > p.label{margin:0}
+  .hero:has(> .sketch) > .hero-meta{margin-top:1em}
+}
 .entry{padding:1.3em;border:0;box-shadow:none}
 .entry:hover{outline:2px solid var(--link)}
 .choices{background:var(--sunk)}
@@ -898,10 +944,16 @@ html:has(.site-search[open]){overflow:hidden}
 .more summary:hover{text-decoration:underline}
 .more summary{line-height:1.4}
 .route-reader a,.step-actions a,.activity-head a{display:inline-flex;align-items:center;gap:0.5em}
-.route{border:0;gap:0.2em}
+.route{border:0;gap:0.2em;padding:1em 1.2em}
+.part-card,.learn-card,.workflow:not([hidden]){border:0}
+.module-hero .title{margin-top:0.2em}
+@container page (width >= 40em){
+ .entry-grid{grid-auto-rows:1fr}
+ .route .more{margin-top:auto}
+}
 .route-reader a{display:flex;justify-content:space-between}
 .route .more{font-size:0.9em}
-.routes:has(details[open]){grid-auto-rows:auto;align-items:start}
+.routes:has(details[open]){grid-auto-rows:auto}
 .route:has(details[open]){background:var(--surface)}
 .activity{display:none}
 .activity:target{display:block;max-width:40em;padding-block:1em;scroll-margin-top:5em}
@@ -910,7 +962,6 @@ main:has(.activity:target) > .directory-layout{position:absolute;width:1px;heigh
 main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
 .activity .title{font-size:2.25em;line-height:1.1;max-width:none}
 .activity .sketch{margin:1.2em auto;width:7em}
-.crossing{display:block;width:100%;margin:1em auto}
 .activity-head,.step-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.2em 1em}
 .step-actions .btn-primary{margin-left:auto}
 .progress-line{display:flex;gap:0.4em;margin-top:0.3em}
@@ -949,7 +1000,9 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
 .layout .toc-toggle:hover{background:var(--sunk)}
 .layout .sec-title{font-size:2em;line-height:1.1;max-width:none}
 .layout .sec-num{font-size:0.52em;font-family:var(--font-mono);color:var(--ink-2)}
-.layout .sec-numbered>.sketch{width:5em;margin:0 auto 1em}
+.layout .sec-numbered>.sketch{width:5em;float:right;margin:0 0 0.75em 1em}
+.layout .sec-numbered>.sketch ~ .plain{clear:both}
+.layout .sec-numbered:not(.condensed):has(.storyboard)>.sketch{display:none}
 .layout .sec{border-top-width:1px;border-color:var(--rule);margin-top:2.4em;padding-top:2em}
 .layout .sec:first-child{margin-top:0;padding-top:0.6em;border:0}
 .layout .article .condensed{margin-top:1em;padding-top:1em}
@@ -979,9 +1032,8 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
 .layout .skimming .sec:not(.condensed) .takeaway{display:none}
 .layout:has(.skimming) .skim{background:var(--link);border-color:var(--link);color:var(--on-accent)}
 .layout:has(.skimming) .skim:hover{background:var(--ink);color:var(--bg)}
-.area-card{border:0}
-.area-title .sketch{width:4em}
-.workflow-section .home-h2 .sketch{display:inline-block;width:2em;vertical-align:middle;margin:0 0.55em 0 0}
+.workflow-section .home-h2{display:flex;align-items:center;gap:0.5em}
+.workflow-section .home-h2 .sketch{width:2em;flex:none;margin:0}
 .workflow:not([hidden]){border:0}
 .entry .sketch{margin-left:0}
 @container page (width < 30em){

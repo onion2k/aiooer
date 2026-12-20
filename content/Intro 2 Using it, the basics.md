@@ -20,6 +20,10 @@ A capable new colleague can ask a question that changes your mind about the job.
 
 The assistant can draw on earlier exchanges in the same conversation. The amount it can keep in view is limited. If you open another conversation, what carries over depends on the product's memory and the files you share with it.
 
+![Ask for a picnic list for four people. In the same chat, ask for a version without dairy. Check that the new list still feeds four.](illustration/picnic)
+
+Try sending just the second message in a fresh chat. What does the assistant need to ask you before it can make a useful list?
+
 Two practical consequences follow.
 
 - **Stay with the subject while the history helps.** If you have just agreed which customers a policy applies to, keep that discussion to hand when you write to them.

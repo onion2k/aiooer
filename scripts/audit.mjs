@@ -840,7 +840,7 @@ async function gridSpreads(page, selectors = GRIDS) {
 // kind of page. Each is checked open; the panels' grids with the panel open.
 const TWELVE = {
   home: ['.header-bar', '.home-hero', '.home-section > .shell', '.entry-grid', '.site-footer > .shell'],
-  guide: ['.header-bar', '.directory-layout', '.ideas', '.legend', '.site-footer > .shell'],
+  guide: ['.header-bar', '.directory-layout', '.area-grid', '.ideas', '.legend', '.site-footer > .shell'],
   routes: ['.header-bar', '.directory-layout', '.routes', '.site-footer > .shell'],
   part: ['.header-bar', '.layout', '.site-footer > .shell'],
   module: ['.header-bar', '.module-layout', '.site-footer > .shell'],
@@ -1685,6 +1685,18 @@ async function auditPage(file) {
   for (const width of run('grids') ? [1440, 390] : []) {
     const page = await open(file, { width, height: 900 });
     const spreads = await gridSpreads(page);
+    if (file === GUIDE && width === 1440) {
+      spreads.push(...(await gridSpreads(page, ['.area-grid'])));
+      const misaligned = await page.locator('.area-title').evaluateAll((titles) =>
+        titles
+          .filter((title) => {
+            const [art, text] = [...title.children].map((el) => el.getBoundingClientRect());
+            return !art.width || Math.abs(art.top + art.height / 2 - text.top - text.height / 2) > 1;
+          })
+          .map((title) => title.textContent),
+      );
+      if (misaligned.length) fail('grids', 'Guide illustration alignment ' + misaligned.join(', '));
+    }
     const panelTracks = [];
     await page.locator('button[aria-controls="settings-panel"]').click();
     spreads.push(...(await gridSpreads(page, ['.settings-grid'])));

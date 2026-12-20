@@ -34,6 +34,10 @@ The limits are the ones that part set out. Cost and latency grow with every toke
 
 **In plain terms.** RAG means look it up, then answer. Ahead of time, your documents are cut into passages and indexed. When a question arrives, the system searches the index, picks the best few passages, and puts them in the prompt with an instruction to answer from them and cite them. Quality depends mostly on the search step, not on the model. **Who should read it:** engineers. Others can read the first two paragraphs of "The choices that matter" and move on. Skip the deep dives.
 
+![Which lighthouse has an orange stripe? The puffin finds the striped tower on a page in a coastal guide. The puffin answers “Gull Point” and cites the page.](illustration/retrieval)
+
+Try following the citation yourself. If the page shows three lighthouses, what would you need to see to tell which one the answer refers to?
+
 ```mermaid
 flowchart LR
   D[Documents] --> C[Split into<br/>chunks]

@@ -1,3 +1,21 @@
+import { esc } from './inline.mjs';
+import { sketch } from './journey.mjs';
+
+const stories = {
+  picnic: ['What carries over in a conversation', 'apple', 'basket', 'check'],
+  bridge: ['What a failed check tells you', 'build', 'test', 'repair'],
+  retrieval: ['From a question to a source you can check', 'shelf', 'source', 'cite'],
+  composition: ['Testing a composition', 'paint', 'frame', 'picture'],
+};
+
+// Keep the same three sentences in the website, Markdown and section copies.
+function storyboard(name, text) {
+  const [title, ...poses] = stories[name];
+  const captions = text.split(/(?<=[.?!]) +/);
+  if (captions.length !== poses.length) throw new Error('Expected three captions for ' + name);
+  return `<figure class="figure storyboard"><figcaption class="figure-cap label">${esc(title)}</figcaption><ol role="list">${poses.map((pose, i) => `<li>${sketch(pose)}<span>${esc(captions[i])}</span></li>`).join('')}</ol></figure>`;
+}
+
 // Both frames use the same drawing. The thumbnail changes only the viewport,
 // so the example demonstrates the actual crop, including the missing boat.
 function pond(x, square, noise = 0) {
@@ -26,7 +44,8 @@ function pond(x, square, noise = 0) {
   ${noise ? `<filter id="noise-${noise}" color-interpolation-filters="sRGB"><feTurbulence baseFrequency=".63" seed="5"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2" intercept="-.5"/><feFuncG type="linear" slope="2" intercept="-.5"/><feFuncB type="linear" slope="2" intercept="-.5"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter><rect width="160" height="90" filter="url(#noise-${noise})" opacity="${noise / 100}"/>` : ''}
   </svg>`;
 }
-export function illustration(name) {
+export function illustration(name, text) {
+  if (Object.hasOwn(stories, name)) return storyboard(name, text);
   if (name === 'noise') {
     const stages = [
       [0, 'Original'],

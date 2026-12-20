@@ -183,7 +183,7 @@ function page({ title, description, helmet, body, vals, calculator }, record) {
 <title>${title}</title>
 <meta name="description" content="${description}">
 ${metadata(record, intro)}
-${helmet}
+${helmet.replaceAll('url(art/', `url(${upTo(from)}art/`)}
 <noscript><style>.deep-body[hidden],#main-nav[hidden],#lesson-list[hidden],#toc-list[hidden],.toc-static{display:block}.menu-toggle,.settings-toggle,.toc-toggle{display:none}.deep-state{display:none}</style></noscript>
 </head>
 <body>
@@ -196,6 +196,7 @@ ${calculator ? calcRule : ''}<script src="${upTo(from)}reader.js" defer></script
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
+fs.cpSync(path.join(ROOT, 'src', 'art'), path.join(OUT, 'art'), { recursive: true });
 fs.copyFileSync(READER, path.join(OUT, 'reader.js'));
 
 const written = [];
