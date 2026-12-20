@@ -710,6 +710,11 @@ html:has(.site-search[open]){overflow:hidden}
 .skill-paths p{margin:0.4em 0}
 .skill-paths a{display:inline-block}
 .skill-paths .icon{width:0.9em;height:0.9em}
+.skill-summary{font-weight:700}
+.skill-facts{border-left:var(--bw-heavy) solid var(--link);padding-left:0.85em;margin-block:1em}
+.skill-facts .quick-links a{overflow-wrap:anywhere}
+.skill-setup .skill-facts{margin-inline:0.55em;padding-left:0.35em}
+.skill-setup .skill-facts p{margin-bottom:0.75em}
 .workflow-actions{margin-top:auto}
 .workflow .assignment,.skill-setup{margin:1em 0 0}
 .skill-setup{border:var(--bw) solid var(--edge)}

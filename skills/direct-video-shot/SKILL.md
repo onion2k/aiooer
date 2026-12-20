@@ -1,6 +1,22 @@
 ---
 name: direct-video-shot
-description: Plan, generate or review a short video shot from a still image or concept. Use when motion, timing, continuity or the cut into the next shot matters.
+description: >-
+  Plan, generate or review a short video shot from a still image or concept.
+  Use for image-to-video prompts, motion direction or reviewing a take for continuity. Define the starting frame, action, timing and cut point, then isolate the smallest useful revision.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Creative'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'A video tool to render a shot and access to the frames for visual review. A text assistant can plan the shot.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'A short shot needs consistent motion, timing and a clear final frame.'
+  inputs: 'The starting frame or concept, duration, intended movement and final frame.'
+  result: 'A timed shot plan or take, with a specific revision if movement or continuity breaks.'
+  lesson: 'https://ai.ooer.com/generative-media/3-video/#direct-a-single-shot'
+  workflow: 'https://ai.ooer.com/skills/direct-a-single-shot/'
 ---
 
 # Direct a single shot

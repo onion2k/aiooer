@@ -1,6 +1,23 @@
 ---
 name: agree-the-brief
-description: Guide a conversation that turns a rough idea into a delegable assignment. Use when someone wants help scoping work, challenging an approach or agreeing what an agent can finish independently.
+description: >-
+  Guide a conversation that turns a rough idea into a delegable assignment.
+  Use for a vague request, a proposed solution that needs challenging or a handoff to another agent. Define the outcome, trade-offs, acceptance checks and stopping point before committing to delivery.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Everyday'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'A conversation and any examples or constraints the user can share.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'Weigh competing needs and ask questions that could change the plan.'
+  inputs: 'The problem, who experiences it and any decisions you have already made.'
+  result: 'A brief you can hand to someone else, including a difficult case, limits and a stopping point.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/6-agree-the-brief/#what-would-you-stop-doing'
+  workflow: 'https://ai.ooer.com/skills/agree-the-brief/'
+  related-workflows: 'https://ai.ooer.com/skills/prototype-one-journey/ https://ai.ooer.com/skills/write-a-ticket/'
 ---
 
 # Agree the brief

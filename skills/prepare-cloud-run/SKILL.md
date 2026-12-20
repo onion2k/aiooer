@@ -1,6 +1,22 @@
 ---
 name: prepare-cloud-run
-description: Prepare or diagnose a remote agent assignment by checking the checkout, environment, access, durable evidence and retry conditions. Use before moving a local job to a cloud workspace or resuming an interrupted remote job.
+description: >-
+  Prepare or diagnose a remote agent assignment by checking the checkout, environment, access, durable evidence and retry conditions.
+  Use when moving a local task to a cloud agent, diagnosing different results across environments or recovering an interrupted job. Compare revisions, permissions, commands and evidence before a retry.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Agentic'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'Local and remote setup details. Inspecting an actual run requires access to its logs or workspace.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'Compare revisions, dependencies and test discovery before attributing a failure to the code.'
+  inputs: 'The revision, setup commands, required access and any local or remote logs you can share.'
+  result: 'A launch brief or diagnosis identifying missing prerequisites, evidence to keep and when a retry makes sense.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/3-working-with-cloud-agents/#prepare-a-cloud-run'
+  workflow: 'https://ai.ooer.com/skills/prepare-a-cloud-run/'
 ---
 
 # Prepare a cloud run

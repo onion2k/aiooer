@@ -1,6 +1,22 @@
 ---
 name: design-sound-cue
-description: Design or review a short generated sound effect for a game, interface or video. Use to specify timing, texture, repetition and how the cue fits with existing sound.
+description: >-
+  Design or review a short generated sound effect for a game, interface or video.
+  Use when a game or interface sound must convey an event, repeat cleanly or remain clear in a mix. Specify timing and texture, then test the cue against nearby sounds.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Creative'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'Audio generation or editing tools to create the cue and playback to check it by ear.'
+  recommended-model-size: 'small'
+  model-size-reason: 'One event with a known duration and repeat interval gives the assistant a narrow drafting task.'
+  inputs: 'The event, playback conditions, repeat interval and sounds that need to stay audible.'
+  result: 'A cue brief or take, a listening test and a targeted change for any problem you hear.'
+  lesson: 'https://ai.ooer.com/generative-media/4-music-and-audio/#make-a-sound-cue'
+  workflow: 'https://ai.ooer.com/skills/make-a-sound-cue/'
 ---
 
 # Make a sound cue

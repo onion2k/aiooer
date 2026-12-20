@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { site } from './editions.mjs';
+import { site, reference } from './editions.mjs';
 import { STATIC_SITE } from './paths.mjs';
 import { esc, smartPlain } from './inline.mjs';
 
@@ -17,7 +17,7 @@ export function checkPublication(pages, assets) {
   assert.ok(assets.get('robots.txt').includes('Sitemap: ' + site + 'sitemap.xml'));
   const index = assets.get('llms.txt');
   const full = assets.get('llms-full.txt');
-  for (const { url, lesson, module } of pages) {
+  for (const { url, lesson, module, workflow, workflows } of pages) {
     const html = fs.readFileSync(path.join(STATIC_SITE, url, 'index.html'), 'utf8');
     assert.ok(destinations.delete(url), 'Missing search entry for ' + url);
     for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) destinations.delete(url + '#' + id);
@@ -28,6 +28,33 @@ export function checkPublication(pages, assets) {
     assert.equal(graph[0].url, canonical);
     assert.ok(index.includes('](' + canonical + 'index.md)'), canonical);
     assert.ok(md.includes('[Read online](' + canonical + ')') && full.includes(md), canonical);
+    const skill = workflow?.guide ?? (workflows ? reference : null);
+    if (skill) {
+      const { metadata: m } = skill;
+      for (const value of [
+        skill.description,
+        m.author,
+        'v' + m.version,
+        m.requirements,
+        m.inputs,
+        m.result,
+        skill.reason,
+        m.category + ' skill',
+        m.language,
+      ]) {
+        assert.ok(html.includes(esc(value)) && md.includes(value), url + ' missing skill detail ' + value);
+      }
+      assert.ok(
+        html.includes('— ' + skill.size + '.') && md.includes('— ' + skill.size + '.'),
+        url + ' missing recommended size',
+      );
+      for (const other of skill.related ?? []) {
+        assert.ok(
+          html.includes('href="../../' + other.path + '"') && md.includes(site + other.path),
+          url + ' missing ' + other.path,
+        );
+      }
+    }
     if (module) assert.ok(assets.get(url + 'module.md').includes(md), canonical);
     if (!lesson) continue;
     assert.ok(assets.get(lesson.moduleSlug + '/module.md').includes(md), canonical);

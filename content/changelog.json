@@ -4,6 +4,11 @@
     "changes": [
       {
         "page": "Skills",
+        "title": "Choose a model for a skill",
+        "text": "Each skill now suggests a starting model size and explains why. See its requirements, version and other workflows that use it."
+      },
+      {
+        "page": "Skills",
         "title": "Try a skill in chat or install it",
         "text": "Preview the instructions, copy them into chat or follow the project setup for Codex and Claude Code. Each workflow includes a request to try."
       },

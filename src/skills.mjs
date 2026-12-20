@@ -1,3 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { load, JSON_SCHEMA } from 'js-yaml';
+import { ROOT } from './paths.mjs';
+
 // Shared skills need different examples in different workflows. Each example
 // is also a small first request the reader can use to check the installation.
 const examples = {
@@ -41,57 +46,6 @@ const examples = {
     'Turn this boat reference into an import checklist for a 20 cm prop. Explain what I need to inspect in the scene.',
 };
 
-const guidance = {
-  'agree-the-brief': [
-    'The problem, who experiences it and any decisions you have already made.',
-    'A brief you can hand to someone else, including a difficult case, limits and a stopping point.',
-  ],
-  'prove-the-check': [
-    'An agreed rule, a correct result and a plausible mistake.',
-    'A repeatable test that distinguishes them, with evidence of what it caught and what it missed.',
-  ],
-  'resume-the-work': [
-    'The last handover, the current work and any evidence behind claims of completion.',
-    'A short account of what still holds, what needs checking and who can take the next step.',
-  ],
-  'set-agent-goals': [
-    'The change you want, how things work today and what must stay true.',
-    'An assignment for one run and a counterexample that meets the target while letting the user down.',
-  ],
-  'run-agent-loop': [
-    'A reproducible failure, a check you trust, the files the agent can change and an attempt limit.',
-    'The commands and observations behind the diagnosis, the result of each attempted repair and any remaining uncertainty.',
-  ],
-  'prepare-cloud-run': [
-    'The revision, setup commands, required access and any local or remote logs you can share.',
-    'A launch brief or diagnosis identifying missing prerequisites, evidence to keep and when a retry makes sense.',
-  ],
-  'coordinate-repos': [
-    'A sample record, the projects that write and read it, and the versions still in use.',
-    'A compatibility table, work for each repository and an order for releasing or reversing the changes.',
-  ],
-  'compare-agent-runs': [
-    'Matched tasks, results from both versions and the human effort each took.',
-    'A recommendation on where to use the change, which failures matter most and what would change the recommendation.',
-  ],
-  'direct-image-generation': [
-    'The subject, final sizes, space for text and any reference details to preserve.',
-    'A composition or prompt, the reason for choosing it and a record of which crops still need checking.',
-  ],
-  'direct-video-shot': [
-    'The starting frame or concept, duration, intended movement and final frame.',
-    'A timed shot plan or take, with a specific revision if movement or continuity breaks.',
-  ],
-  'design-sound-cue': [
-    'The event, playback conditions, repeat interval and sounds that need to stay audible.',
-    'A cue brief or take, a listening test and a targeted change for any problem you hear.',
-  ],
-  'review-3d-prop': [
-    'A reference, real dimensions, intended movement and the application that will import the asset.',
-    'A generation brief and checks for scale, geometry and movement, including what still needs testing in the scene.',
-  ],
-};
-
 export const installIntro =
   'Read the instructions first. To use the skill in one project, download the file and create the folders for your tool inside the project root. Save the file as SKILL.md. If a file is already there, compare the two before replacing it.';
 export const installCheck =
@@ -99,20 +53,96 @@ export const installCheck =
 export const chatHelp =
   'For a single conversation, paste the instructions into chat followed by your request. Give the assistant the relevant material. It can only inspect files or run tools it has access to.';
 
-export function skillGuide(workflow, source) {
-  const name = workflow.skill;
-  const example = examples[workflow.page.slice('workflow-'.length)];
-  // The guide publishes a deliberately small format with a one-line description.
-  const match = /^---\nname: (.+)\ndescription: (.+)\n---\n\n(# (.+)\n\n[\s\S]+)$/.exec(source?.trim());
-  if (!match || match[1] !== name || !example || !guidance[name])
-    throw Error('Check skill and example for ' + workflow.page);
+const required = [
+  'author',
+  'version',
+  'category',
+  'source',
+  'homepage',
+  'language',
+  'requirements',
+  'recommended-model-size',
+  'model-size-reason',
+  'inputs',
+  'result',
+  'lesson',
+  'workflow',
+];
+
+export function parseSkill(name, source) {
+  const match = /^---\n([\s\S]*?)\n---\n+([\s\S]+)$/.exec(source.replaceAll('\r\n', '\n').trim());
+  const invalid = (reason) => {
+    throw Error('skills/' + name + '/SKILL.md — ' + reason);
+  };
+  if (!match) invalid('missing frontmatter or instructions');
+  const data = load(match[1], { schema: JSON_SCHEMA });
+  const instructions = match[2];
+  const title = /^# (.+)\n/.exec(instructions)?.[1];
+  if (Object.keys(data ?? {}).some((key) => !['name', 'description', 'metadata', 'license'].includes(key)))
+    invalid('unsupported frontmatter field');
+  if (!title || data?.name !== name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || name.length > 64)
+    invalid('invalid name or heading');
+  const { description, metadata: m } = data;
+  if (typeof description !== 'string' || !description.trim() || description.length > 1024)
+    invalid('invalid description');
+  if (
+    !m ||
+    typeof m !== 'object' ||
+    Array.isArray(m) ||
+    required.some((key) => !Object.hasOwn(m, key)) ||
+    Object.values(m).some((v) => typeof v !== 'string' || !v.trim())
+  )
+    invalid('metadata must include non-empty strings for ' + required.join(', '));
+  const size = m['recommended-model-size'];
+  if (!['small', 'medium', 'large'].includes(size)) invalid('invalid recommended model size');
+  if (!/^\d+\.\d+\.\d+$/.test(m.version)) invalid('invalid version');
+  if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(m.source)) invalid('invalid repository URL');
   return {
-    inputs: guidance[name][0],
-    result: guidance[name][1],
+    name,
+    title,
+    description: description.trim(),
+    instructions,
+    metadata: m,
+    inputs: m.inputs,
+    result: m.result,
+    size,
+    reason: m['model-size-reason'],
+  };
+}
+
+export function readSkill(name) {
+  const source = fs.readFileSync(path.join(ROOT, 'skills', name, 'SKILL.md'), 'utf8');
+  return { ...parseSkill(name, source), source };
+}
+
+export const sizeHelp =
+  'Choose among the language models available in your assistant. The suggested size reflects the task’s complexity. We haven’t benchmarked these skills.';
+export function skillByline(g) {
+  const m = g.metadata;
+  return [m.category + ' skill', 'v' + m.version, m.author, m.language].join(' · ');
+}
+
+export function skillGuide(workflow, skill, workflows, site) {
+  const { name, metadata: m } = skill;
+  const example = examples[workflow.page.slice('workflow-'.length)];
+  const urls = [m.workflow, ...(m['related-workflows']?.split(/\s+/) ?? [])];
+  const linked = urls.map((url) => workflows.find((w) => site + w.path === url && w.skill === name));
+  const primary = linked[0];
+  if (
+    !example ||
+    linked.some((w) => !w) ||
+    !linked.includes(workflow) ||
+    new Set(linked).size !== linked.length ||
+    m.homepage !== site ||
+    m.lesson !== site + primary.url ||
+    m.category !== primary.category
+  )
+    throw Error('Check skill metadata and example for ' + workflow.page);
+  return {
+    ...skill,
     example,
-    description: match[2],
-    instructions: match[3],
-    title: match[4],
+    related: linked.filter((w) => w !== workflow).map((w) => ({ title: w.title, page: w.page, path: w.path })),
+    lesson: primary.key + '#' + primary.id,
     tools: [
       {
         label: 'Codex CLI or IDE',

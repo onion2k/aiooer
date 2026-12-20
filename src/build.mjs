@@ -10,9 +10,9 @@
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
 import { searchIndex } from './search.mjs';
-import { skillGuide } from './skills.mjs';
+import { readSkill, skillGuide } from './skills.mjs';
 import { checkPublication } from './check-publication.mjs';
-import { askGuide, editions } from './editions.mjs';
+import { askGuide, reference, site, editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
 import { PAGE_FILES, unescapeEntities } from './inline.mjs';
 import fs from 'node:fs';
@@ -110,6 +110,13 @@ const pages = [
   })),
 ];
 // Only publish the individual skill files linked from the guide.
+const catalog = new Map();
+if (
+  reference.metadata.homepage !== site ||
+  reference.metadata.workflow !== site + '#ask-the-guide' ||
+  !models.some((l) => l.sections.some((s) => site + l.url + '#' + s.id === reference.metadata.lesson))
+)
+  throw Error('Broken guide reference links');
 const skills = new Map();
 const skillLinks = new Map();
 for (const key of [...Object.values(PAGE_FILES), 'skill-' + askGuide.skill]) {
@@ -117,9 +124,11 @@ for (const key of [...Object.values(PAGE_FILES), 'skill-' + askGuide.skill]) {
   const name = key.slice('skill-'.length);
   const file = `skills/${name}/SKILL.md`;
   skillLinks.set(key, file);
-  skills.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8'));
+  const skill = name === reference.name ? reference : readSkill(name);
+  catalog.set(name, skill);
+  skills.set(file, skill.source);
 }
-for (const w of workflowItems) w.guide = skillGuide(w, skills.get(skillLinks.get('skill-' + w.skill)));
+for (const w of workflowItems) w.guide = skillGuide(w, catalog.get(w.skill), workflowItems, site);
 const addresses = new Map([
   ...workflowItems.map((w) => [w.page, w.path]),
   ...skillLinks,

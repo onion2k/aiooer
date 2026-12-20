@@ -1,6 +1,6 @@
 // Index published content only, keeping each match attached to its own destination.
 import { slugify } from './content.mjs';
-import { askGuide, block } from './editions.mjs';
+import { askGuide, reference, block } from './editions.mjs';
 import { plainText, unescapeEntities } from './inline.mjs';
 import { CAPABILITIES, ACCESS } from './models.mjs';
 
@@ -12,6 +12,19 @@ function prose(markdown) {
       .replace(/\s+/g, ' ')
       .trim(),
   );
+}
+
+function skillKeywords(g) {
+  return [
+    g.description,
+    g.inputs,
+    g.result,
+    g.metadata.category,
+    g.metadata.version,
+    g.size + ' model',
+    g.reason,
+    g.metadata.requirements,
+  ].join(' ');
 }
 
 export function searchIndex(pages, intro) {
@@ -49,9 +62,7 @@ export function searchIndex(pages, intro) {
         workflow.category + ' · Skill ' + workflow.skill,
         [
           workflow.about,
-          workflow.guide.description,
-          workflow.guide.inputs,
-          workflow.guide.result,
+          skillKeywords(workflow.guide),
           workflow.guide.example,
           workflow.prepare,
           ...workflow.exercise.map(block),
@@ -70,7 +81,13 @@ export function searchIndex(pages, intro) {
         askGuide.id,
       );
     if (page.workflows)
-      add('Skill', askGuide.skillTitle, page.name, [askGuide.skillHelp, askGuide.install].join(' '), askGuide.skill);
+      add(
+        'Skill',
+        askGuide.skillTitle,
+        page.name,
+        [skillKeywords(reference), askGuide.install].join(' '),
+        askGuide.skill,
+      );
     if (page.routes) {
       const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
       for (const [who, route] of table.rows) {

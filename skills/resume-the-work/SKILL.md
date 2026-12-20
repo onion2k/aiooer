@@ -1,6 +1,23 @@
 ---
 name: resume-the-work
-description: Prepare a handover or resume an interrupted assignment by reconciling the plan with current work and evidence. Use across sessions or when combining separate contributions.
+description: >-
+  Prepare a handover or resume an interrupted assignment by reconciling the plan with current work and evidence.
+  Use for a fresh session, a status update or a review of contributions from several agents. Verify completion claims, preserve decisions and identify the next authorised action.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Everyday'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'A handover or prior decisions and access to the work being reviewed.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'Reconciling current evidence with earlier decisions takes more judgement than summarising a transcript.'
+  inputs: 'The last handover, the current work and any evidence behind claims of completion.'
+  result: 'A short account of what still holds, what needs checking and who can take the next step.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/8-resume-the-work/#leave-enough-to-start-again'
+  workflow: 'https://ai.ooer.com/skills/resume-the-work/'
+  related-workflows: 'https://ai.ooer.com/skills/learn-a-codebase/ https://ai.ooer.com/skills/write-a-changelog/ https://ai.ooer.com/skills/write-a-weekly-update/'
 ---
 
 # Resume the work

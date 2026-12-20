@@ -1,6 +1,22 @@
 ---
 name: review-3d-prop
-description: Turn a visual reference into a brief and acceptance test for a generated 3D prop. Use when evaluating geometry, scale, materials or whether an asset survives import into its intended scene.
+description: >-
+  Turn a visual reference into a brief and acceptance test for a generated 3D prop.
+  Use to brief a 3D generator or review a prop after import. Check dimensions, pivot, unseen surfaces and material behaviour in the intended scene.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Creative'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'A reference or asset description. Verification requires the asset and a 3D application that can import it.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'The assistant must translate visual clues into separate checks for geometry, scale and movement.'
+  inputs: 'A reference, real dimensions, intended movement and the application that will import the asset.'
+  result: 'A generation brief and checks for scale, geometry and movement, including what still needs testing in the scene.'
+  lesson: 'https://ai.ooer.com/generative-media/5-3d/#check-a-generated-3d-prop'
+  workflow: 'https://ai.ooer.com/skills/check-a-generated-3d-prop/'
 ---
 
 # Check a generated 3D prop

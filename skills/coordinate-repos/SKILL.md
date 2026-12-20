@@ -1,6 +1,22 @@
 ---
 name: coordinate-repos
-description: Plan or carry out a change shared by independently versioned repositories. Use for producer and consumer contracts, mixed-version checks, parallel work, rollout and partial rollback.
+description: >-
+  Plan or carry out a change shared by independently versioned repositories.
+  Use for a shared schema, API or data change with independently deployed producers and consumers. Map ownership, test mixed versions and plan rollout and rollback across repositories.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Agentic'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'Contract examples and version information. Implementation requires access to each affected repository and its checks.'
+  recommended-model-size: 'large'
+  model-size-reason: 'The agent must track mixed versions, dependencies and recovery across several independent releases.'
+  inputs: 'A sample record, the projects that write and read it, and the versions still in use.'
+  result: 'A compatibility table, work for each repository and an order for releasing or reversing the changes.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/4-working-across-repositories/#coordinate-a-change-across-repositories'
+  workflow: 'https://ai.ooer.com/skills/coordinate-a-change-across-repositories/'
 ---
 
 # Coordinate a change across repositories

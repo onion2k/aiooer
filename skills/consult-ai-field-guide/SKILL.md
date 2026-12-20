@@ -1,6 +1,22 @@
 ---
 name: consult-ai-field-guide
-description: Consult The AI field guide at ai.ooer.com to answer a question, check an AI workflow or apply the guide to a task. Use when the user asks for guidance from this source or a project specifies it as a reference.
+description: >-
+  Consult The AI field guide at ai.ooer.com to answer a question, check an AI workflow or apply the guide to a task.
+  Use when the user asks for a reference from the field guide or a project names it as a source. Find and cite the relevant passage, then distinguish the guide’s advice from your own application.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Reference'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'Web access to ai.ooer.com or a supplied copy of the guide, a lesson or an extract.'
+  recommended-model-size: 'small'
+  model-size-reason: 'For a focused question, start with a single relevant passage. Move up a size for conflicting evidence across lessons.'
+  inputs: 'A question and any constraints on which sources to use.'
+  result: 'An answer with links to supporting passages and a clear account of what the guide leaves open.'
+  lesson: 'https://ai.ooer.com/practical-ai/4-skills-agents-and-plugins/#skills'
+  workflow: 'https://ai.ooer.com/#ask-the-guide'
 ---
 
 # Consult The AI field guide

@@ -1,6 +1,22 @@
 ---
 name: compare-agent-runs
-description: Evaluate a change to a skill, model or agent workflow on paired tasks. Use when deciding whether a change improves decisions, saves human effort or introduces regressions.
+description: >-
+  Evaluate a change to a skill, model or agent workflow on paired tasks.
+  Use when deciding whether to adopt a new model, prompt or review skill. Compare matched runs, account for human effort and flag regressions that an average could hide.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Agentic'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'Comparable tasks, run evidence and a measure of review effort or quality.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'The comparison needs to separate changes in the work from changes in the model or skill.'
+  inputs: 'Matched tasks, results from both versions and the human effort each took.'
+  result: 'A recommendation on where to use the change, which failures matter most and what would change the recommendation.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/5-improving-the-way-agents-work/#compare-agent-runs'
+  workflow: 'https://ai.ooer.com/skills/compare-agent-runs/'
 ---
 
 # Compare agent runs

@@ -27,6 +27,7 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.12.0",
+    "js-yaml": "4.3.2",
     "marked": "14.1.4",
     "playwright": "1.63.0",
     "prettier": "^3.9.6"

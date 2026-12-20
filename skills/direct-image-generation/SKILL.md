@@ -1,6 +1,22 @@
 ---
 name: direct-image-generation
-description: Guide image generation and targeted edits for a specific use, such as a cover, thumbnail or banner. Use to plan compositions, compare variants, preserve approved details and check the final crop.
+description: >-
+  Guide image generation and targeted edits for a specific use, such as a cover, thumbnail or banner.
+  Use to plan a cover, banner or thumbnail, compare compositions across crops or repair one part of a selected image. Preserve approved details and check the result at its intended size.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Creative'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'An image tool for generation or editing and visual access to inspect the result. A text assistant can draft the prompt.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'The assistant needs to balance composition, readability and details that edits must preserve.'
+  inputs: 'The subject, final sizes, space for text and any reference details to preserve.'
+  result: 'A composition or prompt, the reason for choosing it and a record of which crops still need checking.'
+  lesson: 'https://ai.ooer.com/generative-media/2-images/#direct-an-image-from-brief-to-final-crop'
+  workflow: 'https://ai.ooer.com/skills/direct-an-image-from-brief-to-final-crop/'
 ---
 
 # Direct an image from brief to final crop

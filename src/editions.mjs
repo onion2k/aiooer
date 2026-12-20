@@ -1,6 +1,6 @@
 // Publish the same parsed blocks as the reader, keeping Markdown formatting
 // on ordinary prose and replacing interactive figures with text.
-import { chatHelp, installIntro, installCheck } from './skills.mjs';
+import { readSkill, skillByline, sizeHelp, chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
@@ -8,14 +8,13 @@ import { delivery } from './calculator.mjs';
 import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
 
 export const site = 'https://ai.ooer.com/';
+export const reference = readSkill('consult-ai-field-guide');
 export const askGuide = {
-  skillTitle: 'Consult the AI field guide',
-  skill: 'consult-ai-field-guide',
-  skillHelp:
-    'For regular use, give your agent the reference skill. It finds relevant passages, cites the guide and explains how the advice applies to your task.',
-  install:
-    'Save SKILL.md in a folder named consult-ai-field-guide inside your agent’s skills directory. Then ask it to consult the field guide when you have a question.',
-  id: 'ask-the-guide',
+  skillTitle: reference.title,
+  skill: reference.name,
+  skillHelp: reference.description,
+  install: `Save SKILL.md in a folder named ${reference.name} inside your agent’s skills directory. Then ask it to consult the field guide when you have a question.`,
+  id: reference.metadata.workflow.split('#')[1],
   title: 'Use the guide with an LLM',
   intro:
     'Ask your AI assistant to find the advice that fits your task. If it can open web links, paste this prompt into a new chat and replace the first paragraph with your own question.',
@@ -32,6 +31,17 @@ Suggest one small experiment and a way to check the result. Link to the sections
 const join = (parts) => parts.filter(Boolean).join('\n\n');
 const source = (tokens) => join(tokens.map((t) => t.raw.trim()));
 const list = (items) => items.map((item) => '- ' + item).join('\n');
+
+function skillFacts(g) {
+  return join([
+    skillByline(g),
+    '**Recommended model size** — ' + g.size + '. ' + g.reason,
+    '**Requirements** — ' + g.metadata.requirements,
+    '**What to supply** — ' + g.inputs,
+    '**What to expect** — ' + g.result,
+    '[Skill source on GitHub](' + g.metadata.source + '/tree/main/skills/' + g.name + ')',
+  ]);
+}
 
 function diagram(d) {
   const lines = ['**' + d.caption + '**'];
@@ -194,8 +204,9 @@ export function editions(pages, addresses, intro) {
         '## Use the skill',
         '### ' + w.guide.title,
         w.guide.description,
-        '**What to supply** — ' + w.guide.inputs,
-        '**What to expect** — ' + w.guide.result,
+        skillFacts(w.guide),
+        sizeHelp,
+        w.guide.metadata.lesson !== site + w.url && '[How the skill works](' + w.guide.metadata.lesson + ')',
         '**Example request** — ' + w.guide.example,
         '### Use in chat',
         chatHelp,
@@ -216,6 +227,11 @@ export function editions(pages, addresses, intro) {
         ),
         '### Check the installation',
         installCheck,
+        w.guide.related.length > 0 &&
+          join([
+            '### Other workflows using this skill',
+            list(w.guide.related.map((r) => '[' + r.title + '](' + site + r.path + ')')),
+          ]),
         '[Get skill](' +
           site +
           addresses.get('skill-' + w.skill) +
@@ -230,6 +246,7 @@ export function editions(pages, addresses, intro) {
       body = join([
         skillIntro,
         skillHelp,
+        sizeHelp,
         ...page.workflows.map((g) =>
           join([
             '## ' + g.name + ' workflows',
@@ -237,6 +254,7 @@ export function editions(pages, addresses, intro) {
               join([
                 '### [' + w.title + '](' + site + w.path + ')',
                 w.about,
+                skillByline(w.guide) + ' · ' + w.guide.size + ' model',
                 '[Read lesson](' + site + w.url + ') · [Get skill](' + site + addresses.get('skill-' + w.skill) + ')',
                 ...w.briefs.map(block),
               ]),
@@ -245,6 +263,8 @@ export function editions(pages, addresses, intro) {
               join([
                 '### ' + askGuide.skillTitle,
                 askGuide.skillHelp,
+                skillFacts(reference),
+                '[How skills work](' + reference.metadata.lesson + ')',
                 referenceSkill,
                 askGuide.install,
                 '[Example prompt](' + site + '#' + askGuide.id + ')',
@@ -264,6 +284,8 @@ export function editions(pages, addresses, intro) {
         '[Open the guide index](' + site + 'llms.txt) · [Download the full guide](' + site + 'llms-full.txt)',
         '### Use the guide with an agent',
         askGuide.skillHelp,
+        skillFacts(reference),
+        sizeHelp,
         referenceSkill,
         askGuide.install,
         '## What’s new',

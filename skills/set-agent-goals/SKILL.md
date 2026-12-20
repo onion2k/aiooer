@@ -1,6 +1,22 @@
 ---
 name: set-agent-goals
-description: Turn a broad ambition into a bounded agent goal with a baseline, acceptance checks and stopping rules. Use when choosing what to optimise or deciding how far an agent can go unsupervised.
+description: >-
+  Turn a broad ambition into a bounded agent goal with a baseline, acceptance checks and stopping rules.
+  Use before delegating an open-ended task or optimising a metric. Define a baseline, acceptance checks, limits and stopping rules, then test the goal against a misleading improvement.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Agentic'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'A description of the intended outcome and any baseline or constraints available.'
+  recommended-model-size: 'medium'
+  model-size-reason: 'A useful goal needs a measurable outcome and a way to spot shortcuts that harm users.'
+  inputs: 'The change you want, how things work today and what must stay true.'
+  result: 'An assignment for one run and a counterexample that meets the target while letting the user down.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/1-setting-goals-for-agents/#set-a-goal-for-one-run'
+  workflow: 'https://ai.ooer.com/skills/set-a-goal-for-one-run/'
 ---
 
 # Set a goal for one run

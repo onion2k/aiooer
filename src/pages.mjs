@@ -4,8 +4,8 @@ import { slugify } from './content.mjs';
 // markup starts at. The build fills the holes and writes the file.
 
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
-import { askGuide } from './editions.mjs';
-import { chatHelp, installIntro, installCheck } from './skills.mjs';
+import { askGuide, reference, site } from './editions.mjs';
+import { skillByline, sizeHelp, chatHelp, installIntro, installCheck } from './skills.mjs';
 import { guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
 import { header, lessonNav, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
@@ -252,7 +252,7 @@ function homeMain(intro, latest) {
     <p>${esc(askGuide.offline)}</p>
     <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div>
     <h3>Use the guide with an agent</h3>
-    <p>${esc(askGuide.skillHelp)}</p>
+    <p>${esc(askGuide.skillHelp)}</p>${skillSummary(reference)}
     <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
     <p>${esc(askGuide.install)}</p></div>
   </div></section>
@@ -341,17 +341,31 @@ export function guideFile(intro) {
   );
 }
 
+function skillSummary(g) {
+  return `<p class="skill-summary">${esc(g.metadata.category)} skill · v${esc(g.metadata.version)} · ${esc(g.size)} model</p>`;
+}
+
+function skillFacts(g) {
+  return `<div class="skill-facts">
+ <p class="label">${esc(skillByline(g))}</p>
+ <p><strong>Recommended model size</strong> — ${esc(g.size)}. ${esc(g.reason)}</p>
+ <p><strong>Requirements</strong> — ${esc(g.metadata.requirements)}</p>
+ <p><strong>What to supply</strong> — ${esc(g.inputs)}</p>
+ <p><strong>What to expect</strong> — ${esc(g.result)}</p>
+ <div class="quick-links"><a href="${esc(g.metadata.source)}/tree/main/skills/${g.name}">Skill source on GitHub ${ICONS.external}</a></div></div>`;
+}
+
 export function skillsFile(groups, intro) {
   const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a skill or workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
-  const reference = `<div class="workflow" id="${askGuide.skill}">
-    <h3><a href="page:Main#${askGuide.id}">${askGuide.skillTitle}</a></h3>
+  const referenceCard = `<div class="workflow" id="${askGuide.skill}">
+    <h3><a href="page:Main#${askGuide.id}">${esc(askGuide.skillTitle)}</a></h3>${skillSummary(reference)}
     <p>${esc(askGuide.skillHelp)}</p>
     <div class="workflow-actions"><a href="page:skill-${askGuide.skill}">Read SKILL.md</a><a href="page:skill-${askGuide.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${askGuide.skill}</span></a></div>
-    <details class="skill-setup"><summary>How to use this skill</summary><p>${esc(askGuide.install)}</p><div class="quick-links"><a href="page:Main#${askGuide.id}">Try the example prompt</a></div></details></div>`;
+    <details class="skill-setup"><summary>How to use this skill</summary>${skillFacts(reference)}<p>${esc(askGuide.install)}</p><div class="quick-links"><a href="page:Main#${askGuide.id}">Try the example prompt</a><a href="../${esc(reference.metadata.lesson.slice(site.length))}">How skills work</a></div></details></div>`;
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p><div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? reference : ''}</div></div></section>`,
+        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
     )
     .join('');
   return collection(
@@ -359,7 +373,7 @@ export function skillsFile(groups, intro) {
     'Skills',
     'Skills + Workflows',
     skillIntro,
-    `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${filters}</div>${sections}`,
+    `<div class="shell skill-tools"><details><summary>How to use a skill</summary><p>${skillHelp}</p><p>${sizeHelp}</p><a href="page:Practical4">How skills work</a></details>${filters}</div>${sections}`,
   );
 }
 
@@ -375,8 +389,8 @@ function skillPanel(w) {
     .join('');
   return `<div class="skill-panel">
     <h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>
-    <p><strong>What to supply</strong> — ${esc(g.inputs)}</p>
-    <p><strong>What to expect</strong> — ${esc(g.result)}</p>
+    ${skillFacts(g)}
+    <p>${sizeHelp}</p>
     <p class="label">Example request</p><p>“${esc(g.example)}”</p>
     <details><summary>Read the skill instructions</summary><div class="skill-text">${esc(g.instructions)}</div></details>
     <h3>Use in chat</h3><p>${chatHelp}</p>
@@ -385,6 +399,8 @@ function skillPanel(w) {
     <div class="quick-links"><a href="page:skill-${w.skill}" download="SKILL.md">Download SKILL.md ${ICONS.arrowDown}</a></div>
     <ul class="skill-paths" role="list">${tools}</ul>
     <h3>Check the installation</h3><p>${installCheck}</p>
+    ${g.related.length ? `<h3>Other workflows using this skill</h3><div class="quick-links">${g.related.map((r) => `<a href="page:${r.page}">${esc(r.title)}</a>`).join('')}</div>` : ''}
+    ${g.metadata.lesson !== site + w.url ? `<div class="quick-links"><a href="page:${g.lesson}">How the skill works</a></div>` : ''}
     <div class="quick-links"><a href="page:${w.key}#${w.id}">Read the lesson</a><a href="page:Skills#${w.id}">All workflows</a></div></div>`;
 }
 

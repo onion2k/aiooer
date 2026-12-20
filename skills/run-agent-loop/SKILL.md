@@ -1,6 +1,22 @@
 ---
 name: run-agent-loop
-description: Carry an authorised repair through reproduction, diagnosis, bounded attempts and independent verification. Use when a runnable task needs repeated tool feedback or a stalled agent needs a change of approach.
+description: >-
+  Carry an authorised repair through reproduction, diagnosis, bounded attempts and independent verification.
+  Use when a coding agent can reproduce a fault, try a change and inspect the result, or when repeated attempts have stalled. Preserve the acceptance check, limit retries and verify a neighbouring case.
+metadata:
+  author: 'Chris Neale'
+  version: '1.0.0'
+  category: 'Agentic'
+  source: 'https://github.com/onion2k/aiooer'
+  homepage: 'https://ai.ooer.com/'
+  language: 'en-GB'
+  requirements: 'A working copy, permission to edit the agreed files and a way to run the original checks.'
+  recommended-model-size: 'large'
+  model-size-reason: 'A repair can require several rounds of diagnosis while preserving earlier evidence and constraints.'
+  inputs: 'A reproducible failure, a check you trust, the files the agent can change and an attempt limit.'
+  result: 'The commands and observations behind the diagnosis, the result of each attempted repair and any remaining uncertainty.'
+  lesson: 'https://ai.ooer.com/working-with-ai-advanced/2-running-an-agentic-loop/#run-a-repair-loop'
+  workflow: 'https://ai.ooer.com/skills/run-a-repair-loop/'
 ---
 
 # Run a repair loop
