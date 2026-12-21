@@ -270,7 +270,7 @@ function homeMain(intro) {
     <div class="quick-links"><a href="llms.txt">Open the guide index</a><a href="llms-full.txt" download="ai-field-guide.md">Download the full guide ${ICONS.arrowDown}</a></div></details>
     <details class="more"><summary>Use the reference skill with an agent</summary>
     <p>${esc(askGuide.skillHelp)}</p>${skillSummary(reference)}
-    <div class="quick-links"><a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:Skills#model-sizes">Model sizes explained</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
+    <div class="quick-links">${installButton(askGuide.skill)}<a href="page:skill-${askGuide.skill}" download="SKILL.md">Download the reference skill ${ICONS.arrowDown}</a><a href="page:Skills#model-sizes">Model sizes explained</a><a href="page:skill-${askGuide.skill}">Read SKILL.md</a></div>
     <p>${esc(askGuide.install)}</p></details>${tools('home')}</div>
   </div></section></main>`;
 }
@@ -492,18 +492,22 @@ const interactiveExamples = [
   ['Local1', 'memory', 'Fit a model into memory'],
   ['Other1', 'quantisation', 'See what quantisation loses'],
 ];
+function installButton(name = '') {
+  return `<button type="button" hidden class="btn-line" data-install="${name}" aria-haspopup="dialog">${name ? 'Install skill' : 'Install multiple skills'}</button>`;
+}
+
 export function skillsFile(groups, intro) {
   const examples = `<details class="skill-examples"><summary>Try ${interactiveExamples.length} interactive examples</summary><ul role="list">${interactiveExamples.map(([page, id, title]) => `<li><a href="page:${page}#try-${id}">${title}</a></li>`).join('')}</ul></details>`;
   const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a skill or workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
   const referenceCard = `<div class="workflow" id="${askGuide.skill}">
     <h3><a href="page:Main#${askGuide.id}">${esc(askGuide.skillTitle)}</a></h3>${skillSummary(reference)}
     <p>${esc(askGuide.skillHelp)}</p>
-    <div class="workflow-actions"><a href="page:skill-${askGuide.skill}">Read SKILL.md</a><a href="page:skill-${askGuide.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${askGuide.skill}</span></a></div>
+    <div class="workflow-actions"><a href="page:skill-${askGuide.skill}">Read SKILL.md</a>${installButton(askGuide.skill)}<a href="page:skill-${askGuide.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${askGuide.skill}</span></a></div>
     <details class="skill-setup"><summary>How to use this skill</summary>${skillFacts(reference)}<p>${esc(askGuide.install)}</p><div class="quick-links"><a href="page:Main#${askGuide.id}">Try the example prompt</a><a href="../${esc(reference.metadata.lesson.slice(site.length))}">How skills work</a></div></details></div>`;
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" id="${slugify(name)}" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch(workflowArt[name])}${name} workflows</h2>${name === 'External' ? '<div class="external-note">' + selectionNote() + '</div>' : ''}<div class="workflows">${items.map((w) => (w.external ? externalCard(w) : `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${renderAssignment(w.guide.template)}</div>`)).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
+        `<section class="home-section workflow-section" id="${slugify(name)}" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch(workflowArt[name])}${name} workflows</h2>${name === 'External' ? '<div class="external-note">' + selectionNote() + '</div>' : ''}<div class="workflows">${items.map((w) => (w.external ? externalCard(w) : `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a>${installButton(w.skill)}<a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${renderAssignment(w.guide.template)}</div>`)).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
     )
     .join('');
   return collection(
@@ -511,7 +515,7 @@ export function skillsFile(groups, intro) {
     'Skills',
     'Skills + Workflows',
     skillIntro,
-    `<div class="shell skill-tools">${filters}${examples}<details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}</div>${sections}`,
+    `<div class="shell skill-tools">${installButton()}${filters}${examples}<details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}</div>${sections}`,
   );
 }
 
@@ -539,7 +543,7 @@ function skillPanel(w) {
     <p><a href="page:policy-${w.skill}" download="openai.yaml">Download openai.yaml ${ICONS.arrowDown}</a> and save it as <code class="is-long">${g.policyPath}</code>.</p>`
         : ''
     }
-    <div class="quick-links"><a href="page:skill-${w.skill}" download="SKILL.md">Download SKILL.md ${ICONS.arrowDown}</a></div>
+    <div class="quick-links">${installButton(w.skill)}<a href="page:skill-${w.skill}" download="SKILL.md">Download SKILL.md ${ICONS.arrowDown}</a></div>
     <ul class="skill-paths" role="list">${tools}</ul>
     <h3>Check the installation</h3><p>${installCheck}</p>
     ${g.related.length ? `<h3>Other workflows using this skill</h3><div class="quick-links">${g.related.map((r) => `<a href="page:${r.page}">${esc(r.title)}</a>`).join('')}</div>` : ''}
@@ -566,7 +570,7 @@ export function workflowFile(w, intro) {
     ${pageCrumbs(w.title, w.page, true)}${progress(readingRoutes(intro), w.page)}${sketch(workflowArt[w.category])}
     <p class="label">${w.category} workflow</p><h1 class="title">${esc(w.title)}</h1>
     <p class="lesson-summary">${esc(w.about)}</p>
-    <div class="quick-links"><a href="#brief">${w.external ? 'Go to the brief' : 'Use your own task'} ${ICONS.arrowDown}</a>${w.external ? `<a href="${w.url}">View skill on skills.sh ${ICONS.external}</a>` : `<a href="#repeat">How to use the skill</a><a href="#prepare">Try an example</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a>`}</div>
+    <div class="quick-links"><a href="#brief">${w.external ? 'Go to the brief' : 'Use your own task'} ${ICONS.arrowDown}</a>${w.external ? `<a href="${w.url}">View skill on skills.sh ${ICONS.external}</a>` : `${installButton(w.skill)}<a href="#repeat">How to use the skill</a><a href="#prepare">Try an example</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a>`}</div>
     ${tools('workflow')}</div></div>
     ${w.external ? externalSteps(w, step) : localSteps()}
     </main>`;

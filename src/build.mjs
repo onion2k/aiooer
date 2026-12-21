@@ -9,6 +9,7 @@
 // where a value goes and loops where a list does; logic.mjs says what those
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
+import { createHash } from 'node:crypto';
 import { compilePaths } from './reading-paths.mjs';
 import { searchIndex } from './search.mjs';
 import { readSkill, skillGuide, sizeGuide } from './skills.mjs';
@@ -152,6 +153,18 @@ for (const key of [...Object.values(PAGE_FILES), 'skill-' + askGuide.skill]) {
   }
 }
 for (const w of workflowItems) if (!w.external) w.guide = skillGuide(w, catalog.get(w.skill), workflowItems, site);
+// One snapshot supplies the browser, ZIP and terminal installers.
+const bundle = JSON.stringify(
+  [...catalog.values()].map(({ name, title, metadata, source, policy }) => ({
+    name,
+    title,
+    version: metadata.version,
+    category: metadata.category,
+    source,
+    policy,
+  })),
+);
+const digest = createHash('sha256').update(bundle).digest('hex');
 const addresses = new Map([
   ...workflowItems.map((w) => [w.page, w.path]),
   ...skillLinks,
@@ -202,6 +215,7 @@ ${helmet.replaceAll('url(art/', `url(${upTo(from)}art/`)}
 <body>
 ${html}
 ${calculator ? calcRule : ''}<script src="${upTo(from)}reader.js" defer></script>
+${html.includes('data-install=') ? `<script src="${upTo(from)}install.js" data-digest="${digest}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -217,6 +231,17 @@ fs.writeFileSync(
     fs.readFileSync(path.join(ROOT, 'src', 'route-reader.js'), 'utf8'),
     fs.readFileSync(READER, 'utf8'),
   ].join('\n'),
+);
+
+fs.copyFileSync(path.join(ROOT, 'src/install.js'), path.join(OUT, 'install.js'));
+fs.writeFileSync(path.join(OUT, 'skills.json'), bundle);
+const zip = path.join(ROOT, 'node_modules/fflate');
+fs.writeFileSync(
+  path.join(OUT, 'zip.js'),
+  '/*\n' +
+    fs.readFileSync(path.join(zip, 'LICENSE'), 'utf8') +
+    '\n*/\n' +
+    fs.readFileSync(path.join(zip, 'umd/index.js'), 'utf8'),
 );
 
 const written = [];

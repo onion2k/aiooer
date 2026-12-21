@@ -187,6 +187,34 @@ ${swatches()}
 }
 
 /* Site search */
+html:has(.installer[open]){overflow:hidden}
+.reader [data-install][hidden],.installer [hidden]{display:none}
+.reader [data-install],.installer .action{background:var(--link);color:var(--on-accent);border-color:var(--link);font-weight:700}
+.reader [data-install]:hover,.installer .action:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.installer{background:var(--bg);color:var(--ink);width:min(38em,96vw);max-width:96vw;max-height:92dvh;margin:auto;border:var(--bw-heavy) solid var(--edge);padding:clamp(.75em,3vw,1.5em);overflow-wrap:anywhere;overscroll-behavior:contain}
+.installer::backdrop{background:rgba(0,0,0,.6)}
+.installer header,.install-options{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;justify-content:space-between}
+.installer h2{font:800 1.6em/1.1 var(--font-display);margin:0;flex:1 1 6em}
+.installer .pick{margin-block:1em;border-block:1px solid var(--rule)}
+.installer summary,.choices-list label{cursor:pointer;min-height:44px;padding:.6em 0;font-weight:700;color:var(--link)}
+.choices-list,.installer .plan,.installer pre{max-height:30dvh;overflow:auto;padding:.35em}
+.installer .pick[open]~*,.installer:has(.pick[open]) [role=status]:empty{display:none}
+.installer .next{margin-block:.65em}
+.installer .choices-list{max-height:42dvh;margin-top:.5em;border-block:1px solid var(--rule)}
+.choices-list h3{font:800 1.05em/1.3 var(--font-display);margin:.65em 0 .2em}
+.choices-list label{display:flex;align-items:center;gap:.65em;color:var(--ink);font-weight:400}
+.choices-list input{accent-color:var(--link);width:1.2em;height:1.2em;flex-shrink:0}
+.install-options label{flex:1 1 12em;min-width:0;font-weight:700}
+.installer select,.installer textarea{display:block;min-height:48px;width:100%;font:inherit;border:var(--bw) solid var(--edge);background:var(--surface);color:var(--ink);padding:.45em;margin-block:.2em}
+.installer .plan:not(:empty){background:var(--sunk);margin-block:.75em;padding:.75em}
+.installer .plan>div+div{border-top:1px solid var(--rule);margin-top:.5em;padding-top:.6em}
+.installer .plan span,.installer [role=status]{font-weight:700}
+.installer pre,.installer textarea,.installer .plan summary{font: .9em/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.installer .plan summary{text-decoration:underline}
+.installer button{max-width:100%;text-align:start}
+.installer button:disabled{cursor:default;color:var(--ink);background:var(--sunk);border-color:var(--rule)}
+.installer p{margin:.8em 0}
+.installer [role=status]:empty{margin:0}
 html:has(.site-search[open]){overflow:hidden}
 .site-search{background:var(--bg);color:var(--ink);border:var(--bw-heavy) solid var(--ink);width:min(38em,96vw);max-width:96vw;max-height:90dvh;padding:clamp(0.75em,3vw,1.5em);margin:5dvh auto auto;overflow-wrap:anywhere}
 .site-search::backdrop{background:rgba(0,0,0,0.6)}

@@ -16,7 +16,7 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "check:quick": "prettier --check . --log-level warn && eslint . && node scripts/contrast.mjs && npm run --silent build",
-    "check": "npm run --silent check:quick && node scripts/search.mjs && node scripts/editions.mjs && node scripts/reading-paths.mjs && node scripts/look.mjs && node scripts/audit.mjs",
+    "check": "npm run --silent check:quick && node scripts/install.mjs && node scripts/search.mjs && node scripts/editions.mjs && node scripts/reading-paths.mjs && node scripts/look.mjs && node scripts/audit.mjs",
     "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "visibility": "node scripts/visibility.mjs"
   },
@@ -26,6 +26,7 @@
     "axe-core": "4.13.0",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
+    "fflate": "^0.8.4",
     "globals": "^17.12.0",
     "js-yaml": "4.3.2",
     "marked": "14.1.4",

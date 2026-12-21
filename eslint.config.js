@@ -21,7 +21,7 @@ export default [
   // src/reader.js is the static site's own script: it runs in a browser, not
   // in Node, and its caught-and-ignored storage errors are deliberate.
   {
-    files: ['src/reader.js', 'src/route-reader.js'],
+    files: ['src/reader.js', 'src/route-reader.js', 'src/install.js'],
     languageOptions: { sourceType: 'script', globals: { ...globals.browser } },
     rules: { 'no-unused-vars': ['error', { caughtErrors: 'none' }] },
   },
