@@ -105,7 +105,7 @@ For long runs of clean, printed text, a conventional OCR or PDF parser is cheape
 
 Models explain charts well: what is plotted, the trend, the outlier, what the author wants you to conclude. Reading exact values off a chart is less reliable, because a value is a position, and position is what the grid blurs. If the numbers matter, get the data behind the chart. If only the picture exists, ask for values with a stated tolerance and check a sample.
 
-![The four bars rise from left to right. How much taller is the last than the first? A closer view can help you see the tops, but it cannot supply a missing scale. Ask for the underlying figures before reporting a percentage.](illustration/chart)
+![The last bar looks twice as tall as the first. That could be a rise from 20 to 40 or from 100 to 120 on a cropped axis. Without the scale, how would you know whether to report a 100% rise or a 20% rise?](illustration/chart)
 
 ### Screens and computer use
 

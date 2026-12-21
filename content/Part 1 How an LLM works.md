@@ -53,6 +53,8 @@ Text becomes token IDs, IDs become vectors, the vectors pass through a deep stac
 
 A model never sees characters or words. It sees integers, each one an index into a fixed vocabulary of text fragments called tokens. The tokeniser is a separate, deterministic piece of code that runs before and after the neural network.
 
+![In this invented vocabulary, Puff and ins are separate tokens. The next token includes the space before swim, shown as ␣. The full stop has its own ID. The model receives 37, 9, 82 and 4. A different tokeniser could split the same sentence differently.](illustration/tokens)
+
 ### Why fragments
 
 Characters would make sequences very long, and every step costs compute. Whole words would need an unbounded vocabulary and would fail on typos, new names and code. Sub-word fragments sit in between: common words are one token, rare words are several, and anything at all can be spelled out from smaller pieces.

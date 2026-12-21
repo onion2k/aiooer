@@ -137,6 +137,59 @@ try {
       await activity.locator('.step-actions .btn-primary').click();
     }
     assert.ok(await page.locator('.routes').isVisible());
+    await page.goto(preview.url(pages.get('Skills')));
+    await page.locator('.skill-examples summary').click();
+    const links = await page.locator('.skill-examples a').evaluateAll((items) => items.map((item) => item.href));
+    assert.equal(links.length, 6);
+    for (const url of links) {
+      await page.goto(url);
+      const figure = page.locator('figure:target');
+      assert.ok(await figure.isVisible(), url);
+      if (url.endsWith('#try-window')) continue;
+      const combinations = await figure.evaluate((el) => {
+        const groups = [...el.querySelectorAll('fieldset')].map((field) => [...field.querySelectorAll('button')]);
+        const choices = groups.reduce(
+          (sets, buttons) => sets.flatMap((set) => buttons.map((button) => [...set, button])),
+          [[]],
+        );
+        return choices.map((buttons) => {
+          buttons.forEach((button) => button.click());
+          const panels = el.querySelectorAll('.outcome-panel:not([hidden])');
+          if (panels.length !== 1 || !buttons.every((button) => button.getAttribute('aria-pressed') === 'true'))
+            throw Error('Incorrect selection');
+          const panel = panels[0];
+          if (el.scrollWidth > el.clientWidth + 1) throw Error(el.id + ' overflow');
+          return [
+            buttons.map((button) => button.textContent),
+            panel.innerText,
+            panel.querySelectorAll('.shown').length,
+          ];
+        });
+      });
+      for (const [[a, b], result, shown] of combinations) {
+        const id = new URL(url).hash;
+        if (id === '#try-review-queue') assert.ok(result.includes(Math.max(0, 5 * (a - b)) + ' waiting on Friday.'));
+        if (id === '#try-memory') assert.ok(result.includes(Number(a) + Number(b) + 2 + ' GB needed'));
+        if (id === '#try-versions') assert.equal(shown, b === 'Filter on' ? Number(a === 'New') : a === 'New' ? 3 : 2);
+        if (id === '#try-chart')
+          assert.ok(
+            result.includes({ 'Hide scale': 'What percentage', 'Start at 0': '100%', 'Start at 80': '20%' }[a]),
+          );
+        if (id === '#try-quantisation') assert.ok(result.includes(a === '16' ? 'distinct values' : 'share a value'));
+      }
+    }
+    await page.goto(links.find((url) => url.endsWith('#try-window')));
+    const windowGuide = page.locator('.shelf');
+    const active = windowGuide.locator('.shelf-step:visible');
+    for (const total of ['3,500', '6,500', '8,500', '7,500']) {
+      assert.equal(await active.locator('.shelf-total b').innerText(), total);
+      assert.equal(await active.locator('.over-budget').count(), total === '8,500' ? 1 : 0);
+      await windowGuide.locator('.btn').click();
+    }
+    assert.equal(await active.locator('.shelf-total b').innerText(), '3,500');
+    await windowGuide.locator('.btn').click();
+    await windowGuide.getByRole('button', { name: 'Back', exact: true }).click();
+    assert.equal(await active.locator('.shelf-total b').innerText(), '3,500');
     await page.goto(preview.url(pages.get('Org2')));
     assert.equal(await page.locator('.takeaway:visible').count(), 11);
     assert.equal(await page.locator('.sec .plain:visible').count(), 0);

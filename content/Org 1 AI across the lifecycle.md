@@ -166,7 +166,7 @@ The next person should be able to run the same examples. Keep the tests with the
 
 Section 1's study is the general case. Agents produce more changes, and each human reviewer has the same number of hours. Part 2 lists review first among the places the bottleneck goes. Whatever is done here decides whether the speed of building reaches the customer.
 
-![Suppose agents open twelve changes a day and the team can review eight. By Friday, twenty changes are still waiting. Before asking the agents to write faster, time how long a change waits for its first review.](illustration/review-queue)
+![Start on Monday with an empty queue. With twelve changes arriving and eight reviewed each day, twenty are waiting by Friday. Try speeding up the writers, then the reviewers. Which change reduces the wait?](illustration/review-queue)
 
 ### The division of labour
 

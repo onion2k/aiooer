@@ -43,6 +43,8 @@ If the check script fails for any other reason, stop and report. Do not work aro
 
 Beside it the folder may hold `scripts/` for code the agent can run, `references/` for longer documents, and `assets/` for templates and data.
 
+![Start with SKILL.md. The release instructions point to a check, a versioning rule and a template. If the check fails and the agent stops, it never needs to open the template.](illustration/skill-folder)
+
 ### Loaded in three stages
 
 The design is called progressive disclosure, and it is what lets an agent have a hundred skills without drowning in them.

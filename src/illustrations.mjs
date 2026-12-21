@@ -1,26 +1,59 @@
+import { visualGuide } from './visual-guides.mjs';
 import { esc } from './inline.mjs';
 import { sketch } from './journey.mjs';
 
 const examples = {
-  'review-queue': 'Where the queue moves',
   standard: 'What should come out the same?',
   pilot: 'What did the pilot prove?',
   'clean-start': 'What travels with the project?',
-  versions: 'Which two pieces have to fit?',
   join: 'Where the two jobs meet',
   reference: 'What would you borrow?',
-  approval: 'Where would you pause?',
   handover: 'Try handing over the map',
   attention: 'Where does the light fall?',
-  window: 'How much room is left?',
-  quantisation: 'What survives rounding?',
-  memory: 'What else has to fit?',
   settings: 'Change one dial',
   gate: 'Who can open the gate?',
-  chart: 'Which answer needs the data?',
   tool: 'Choosing a tool and using it',
   drift: 'How far off course?',
 };
+
+// The blocks and the total use the same counts in units of 500 tokens.
+function contextWindow(text) {
+  const steps = [
+    ['Start with the chat', 3, 0, 0, 'Add interview notes'],
+    ['The notes take up space', 3, 6, 0, 'Request the report'],
+    ['The reply needs room too', 3, 6, 4, 'Summarise the chat'],
+    ['Now the report fits', 1, 6, 4, 'Start again'],
+  ];
+  const captions = text.split(/(?<=\.) +/);
+  if (captions.length !== steps.length) throw new Error('Expected four context window captions');
+  const tokens = (count) => (count * 500).toLocaleString('en-GB');
+  const scenes = steps.map(([title, chat, notes, report, action], i) => {
+    const left = 16 - 4 - chat - notes - report;
+    const blocks = [
+      ['Instructions', 4, 'rules'],
+      [chat === 1 ? 'Summary' : 'Earlier chat', chat, 'chat'],
+      ['Interview notes', notes, 'notes'],
+      ['Report', report, 'report'],
+      ['Free', Math.max(0, left), 'free'],
+    ];
+    const stack = blocks
+      .filter(([, count]) => count)
+      .map(
+        ([label, count, kind]) =>
+          `<div class="budget-${kind}" style="grid-row:span ${count}"><span>${label}</span><b>${tokens(count)}</b></div>`,
+      )
+      .join('');
+    return `<div class="shelf-step" data-action="${action}">
+      <div class="shelf-scene"><img src="art/window/${i + 1}.webp" loading="lazy" width="520" height="438" alt=""><div><span class="label">Step ${i + 1} of 4</span><strong>${title}</strong>${esc(captions[i])}</div></div>
+      <div class="shelf-meter"><div class="shelf-total"><b>${tokens(16 - left)}</b> of 8,000 tokens</div>
+      <div class="budget-stack${left < 0 ? ' over-budget' : ''}">${stack}</div></div>
+    </div>`;
+  });
+  return `<figure id="try-window" class="figure shelf"><figcaption>Can you fit a 2,000-token report?</figcaption>
+    <div class="shelf-steps">${scenes.join('')}</div>
+    <div class="shelf-nav" hidden><button type="button" class="btn-line">Back</button><button type="button" class="btn btn-primary"></button></div>
+    </figure>`;
+}
 
 const stories = {
   picnic: ['What carries over in a conversation', 'apple', 'basket', 'check'],
@@ -66,6 +99,9 @@ function pond(x, square, noise = 0) {
   </svg>`;
 }
 export function illustration(name, text) {
+  const guide = visualGuide(name, text);
+  if (guide) return guide;
+  if (name === 'window') return contextWindow(text);
   if (Object.hasOwn(examples, name)) {
     return `<figure class="figure worked-example"><img loading="lazy" src="art/examples/${name}.webp" width="360" height="360" alt=""><figcaption><strong>${esc(examples[name])}</strong>${esc(text)}</figcaption></figure>`;
   }

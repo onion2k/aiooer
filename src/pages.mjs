@@ -291,7 +291,7 @@ function homeMain(intro) {
 
 function collection(intro, key, title, description, content) {
   const course = intro.courseTitle;
-  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs(title, key)}${key === 'Routes' ? sketch('walk') : decorTag()}<h1 class="title">${esc(title)}</h1><p class="lesson-summary">${esc(description)}</p>${tools(key === 'Routes' ? 'routes' : 'directory')}</div></div>${content}</main>`;
+  const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs(title, key)}${key === 'Routes' ? sketch('walk') : key === 'Skills' ? '<img class="sketch workshop" src="art/workshop.webp" alt="" width="720" height="480">' : decorTag()}<h1 class="title">${esc(title)}</h1><p class="lesson-summary">${esc(description)}</p>${tools(key === 'Routes' ? 'routes' : 'directory')}</div></div>${content}</main>`;
   return pageFile({
     title: `${title} · ${course}`,
     description,
@@ -427,7 +427,16 @@ function skillFacts(g) {
 
 const workflowArt = { Everyday: 'pencil', Agentic: 'team', Development: 'check', Creative: 'paint' };
 
+const interactiveExamples = [
+  ['Part3', 'window', 'Fill a context window'],
+  ['Practical6', 'chart', 'Read a chart with a missing scale'],
+  ['Org1', 'review-queue', 'Balance a review queue'],
+  ['Advanced4', 'versions', 'Test a two-repository release'],
+  ['Local1', 'memory', 'Fit a model into memory'],
+  ['Other1', 'quantisation', 'See what quantisation loses'],
+];
 export function skillsFile(groups, intro) {
+  const examples = `<details class="skill-examples"><summary>Try ${interactiveExamples.length} interactive examples</summary><ul role="list">${interactiveExamples.map(([page, id, title]) => `<li><a href="page:${page}#try-${id}">${title}</a></li>`).join('')}</ul></details>`;
   const filters = `<form class="workflow-search" hidden><label for="workflow-query">Find a skill or workflow</label><input id="workflow-query" type="search" placeholder="Try image, goals or tests"><div class="quick-links">${['All', ...groups.map((g) => g.name)].map((name) => `<button class="btn-line" type="button" aria-pressed="${name === 'All'}">${name}</button>`).join('')}</div><span role="status"></span></form>`;
   const referenceCard = `<div class="workflow" id="${askGuide.skill}">
     <h3><a href="page:Main#${askGuide.id}">${esc(askGuide.skillTitle)}</a></h3>${skillSummary(reference)}
@@ -445,7 +454,7 @@ export function skillsFile(groups, intro) {
     'Skills',
     'Skills + Workflows',
     skillIntro,
-    `<div class="shell skill-tools">${filters}<details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}</div>${sections}`,
+    `<div class="shell skill-tools">${filters}${examples}<details><summary>How to use a skill</summary><p>${skillHelp}</p><a href="page:Practical4">How skills work</a></details>${modelSizeGuide()}</div>${sections}`,
   );
 }
 

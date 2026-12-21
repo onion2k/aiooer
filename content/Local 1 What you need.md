@@ -80,7 +80,7 @@ On top of the weights you need room for three more things.
 - **Working memory** for the computation itself: allow a gigabyte or two.
 - **Everything else on the machine.** On a computer where the model shares memory with the operating system, the browser and the editor, those come out of the same budget.
 
-![Suppose you have 16 GB available and the weights occupy 12 GB. A long conversation needs 3 GB of cache and the runtime needs another 2 GB. The model loaded for a short chat. Why might it struggle when you give it a whole report?](illustration/memory)
+![Suppose the runtime takes 2 GB. With 12 GB of weights and 1 GB of chat cache, the total is 15 GB. Increase the cache to 3 GB and the same model needs 17 GB. Can you keep the longer chat and stay within budget?](illustration/memory)
 
 A workable rule: the weights should take no more than about two thirds to three quarters of the memory available to the model. A 15 GB file is comfortable in 24 GB and will not run usefully in 16 GB.
 

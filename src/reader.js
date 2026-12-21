@@ -14,6 +14,60 @@
   // The build's own check asks each page whether this ran.
   document.documentElement.setAttribute('data-reader', 'on');
 
+  // The buttons select a precomputed combination in the same order as
+  // the fieldsets. With no script, every combination stays readable.
+  document.querySelectorAll('.experiment').forEach((figure) => {
+    const controls = figure.querySelector('.experiment-controls');
+    const outcomes = figure.querySelector('.outcomes');
+    const groups = [...controls.querySelectorAll('fieldset')].map((group) => [...group.querySelectorAll('button')]);
+    const panels = [...outcomes.children];
+    function update() {
+      const index = groups.reduce(
+        (n, buttons) => n * buttons.length + buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true'),
+        0,
+      );
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+      });
+    }
+    groups.forEach((buttons) =>
+      buttons.forEach((button) =>
+        button.addEventListener('click', () => {
+          buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+          update();
+          followSoon();
+        }),
+      ),
+    );
+    update();
+    controls.hidden = false;
+    outcomes.setAttribute('aria-live', 'polite');
+  });
+
+  // All four frames remain in reading order without script and in print.
+  document.querySelectorAll('.figure.shelf').forEach((figure) => {
+    const nav = figure.querySelector('.shelf-nav');
+    const steps = [...figure.querySelectorAll('.shelf-step')];
+    const next = nav.lastElementChild;
+    let current = 0;
+    function select(index) {
+      current = index;
+      steps.forEach((step, i) => {
+        step.hidden = i !== index;
+      });
+      nav.firstElementChild.disabled = index === 0;
+      next.textContent = steps[index].dataset.action;
+    }
+    nav.firstElementChild.addEventListener('click', () => {
+      if (current === 1) next.focus({ preventScroll: true });
+      select(current - 1);
+    });
+    next.addEventListener('click', () => select((current + 1) % steps.length));
+    select(0);
+    nav.hidden = false;
+    figure.querySelector('.shelf-steps').setAttribute('aria-live', 'polite');
+  });
+
   // Keep the route step shareable and reachable with Back or Forward, including
   // when the reader arrived at the index from a link to an older section.
   const routeTitle = document.title;
@@ -359,6 +413,15 @@
       });
       s.querySelector('.section-actions').prepend(close);
       (s.querySelector('.takeaway') || sections[i]).after(button);
+      const figure = s.querySelector('figure[id^="try-"]');
+      if (figure) {
+        const example = document.createElement('a');
+        example.href = '#' + figure.id;
+        example.className = 'try-example';
+        example.textContent = 'Try the example';
+        example.setAttribute('aria-label', 'Try the example — ' + items[i].querySelector('.toc-text').dataset.bold);
+        button.after(example);
+      }
       button.addEventListener('click', () => {
         showSection(s, true);
         sections[i].focus({ preventScroll: true });

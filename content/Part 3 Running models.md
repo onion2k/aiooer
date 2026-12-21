@@ -110,7 +110,7 @@ FlashAttention attacks a different problem. Standard attention builds an n-by-n 
 
 The window holds the system prompt, tool definitions, conversation history, attached documents, tool results, the model's thinking and its output. All of it competes for the same space. A generous set of connected tools can consume tens of thousands of tokens before the user has typed a word.
 
-![Imagine a shared input and output window of 8,000 tokens. Instructions and tool descriptions take 2,000 and the conversation takes 4,500. That leaves 1,500 for the next tool result and the reply together. What would you shorten before asking for a 2,000-token report?](illustration/window)
+![In this 8,000-token window, the instructions and your chat about the report already take up 3,500 tokens. Adding 3,000 tokens of interview notes leaves 1,500 for the reply. The report needs 2,000 tokens, so it would exceed the window by 500. Keep the notes and replace the chat with a 500-token summary of the agreed outline, leaving 500 tokens spare after the report.](illustration/window)
 
 For code, a useful estimate is ten tokens per line. A 200,000-token window therefore holds 15,000 to 20,000 lines with nothing else in it. A mid-sized service fits. A monorepo does not, which is why coding agents search and read selectively.
 

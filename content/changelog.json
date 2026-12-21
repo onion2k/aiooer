@@ -3,6 +3,16 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Skills",
+        "title": "Try six interactive examples",
+        "text": "Fill a context window, change a chart’s scale or see which games disappear when two projects release in the wrong order. Find all six examples on Skills + Workflows."
+      },
+      {
+        "page": "Practical4",
+        "title": "Look inside a skill",
+        "text": "Follow a release skill from its instructions to the files it needs. New diagrams also show how words become tokens and where to pause for approval."
+      },
+      {
         "page": "Org1",
         "title": "Follow the work through the review queue",
         "text": "Try 18 new illustrated examples across the guide. See why reviews pile up, test a change across two repositories or work out how much memory a local model needs."

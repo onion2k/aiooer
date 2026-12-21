@@ -117,7 +117,7 @@ Two repositories give you at least four combinations to consider. In this table 
 
 Ask which row each team's tests exercise. An agent might have checked the last row using its own invented file. The first live combination could be the second row. Try the old reader against the real candidate file. Some readers reject fields they don't recognise. If yours does, arrange a compatible reader first or supply a separately versioned file.
 
-![The new catalogue and the new site fit together. Tonight only the catalogue goes live. Keep the old site running, give it the new file and try opening one of the original three games. What will a visitor see tomorrow morning?](illustration/versions)
+![The old site accepts extra fields. Try releasing the catalogue first, then try the site first. If you enable the verified filter before the new catalogue arrives, the Touch list is empty. Which sequence keeps games available throughout?](illustration/versions)
 
 ### The two green checks that missed each other
 

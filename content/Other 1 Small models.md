@@ -59,7 +59,7 @@ First, the loss falls hardest on small models. A large model has redundancy to s
 
 Second, the floor is being lowered by training, not by rounding. A model quantised after training, as almost all are, degrades quickly below 4 bits. A model trained from the start with its weights held to a few levels does not. Microsoft's BitNet work trained models whose every weight is one of three values, minus one, zero or one, which is about 1.58 bits, and reported results matching a full-precision model of the same size. Needle, in section 4, ships at about 2 bits a weight and was built for it. The technique is called quantisation-aware training, and it is why "2-bit" no longer has to mean "broken".
 
-![Compare a smooth wash of orange with three bands of colour. Two nearby shades now share a band. Quantising weights can give two nearby numbers the same stored value. Try the smaller model on cases where a small distinction changes the answer.](illustration/quantisation)
+![Imagine storing each shade as the nearest of a few evenly spaced values from 0 to 1. With 16 shades you can distinguish 0.42 from 0.48. With four, both round to the same shade. Model weights can lose fine distinctions in much the same way.](illustration/quantisation)
 
 ### Distilling
 
