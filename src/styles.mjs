@@ -189,7 +189,8 @@ ${swatches()}
 /* Site search */
 html:has(.installer[open]){overflow:hidden}
 .reader [data-install][hidden],.installer [hidden]{display:none}
-.reader [data-install],.installer .action{background:var(--link);color:var(--on-accent);border-color:var(--link);font-weight:700}
+.path-card [data-collection]{margin-top:.6em;align-self:flex-start;max-width:100%;text-align:start}
+.reader [data-install]:where(:not([data-collection])),.installer .action{background:var(--link);color:var(--on-accent);border-color:var(--link);font-weight:700}
 .reader [data-install]:hover,.installer .action:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .installer{background:var(--bg);color:var(--ink);width:min(38em,96vw);max-width:96vw;max-height:92dvh;margin:auto;border:var(--bw-heavy) solid var(--edge);padding:clamp(.75em,3vw,1.5em);overflow-wrap:anywhere;overscroll-behavior:contain}
 .installer::backdrop{background:rgba(0,0,0,.6)}

@@ -16,8 +16,30 @@ try {
     const roles = await p.evaluate(() => window.readingPaths.map((path) => path.id));
     assert.equal(roles.length, (await find('.activity').count()) / 3);
     await checkWidth();
+    async function checkInstaller(container, role) {
+      const trigger = container.getByRole('button', { name: /^Install suggested skills/ });
+      const active = await p.evaluate(() => document.querySelector('.path-bar')?.dataset.route ?? null);
+      await trigger.click();
+      const picker = find('.installer .suggestions select');
+      await picker.waitFor();
+      assert.equal(await picker.inputValue(), role);
+      const expected = await p.evaluate(
+        (id) =>
+          window.readingPaths
+            .find((r) => r.id === id)
+            .workflows.map((w) => w.skill)
+            .filter(Boolean),
+        role,
+      );
+      const selected = await find('.installer input:checked').evaluateAll((boxes) => boxes.map((box) => box.value));
+      assert.deepEqual(selected.sort(), [...new Set(expected)].sort());
+      await p.keyboard.press('Escape');
+      assert.ok(await trigger.evaluate((el) => el === document.activeElement));
+      assert.equal(await p.evaluate(() => document.querySelector('.path-bar')?.dataset.route ?? null), active);
+    }
     for (const role of roles) {
       const card = find('.path-card').filter({ has: find('#path-' + role) });
+      await checkInstaller(card, role);
       const quick = await card.locator('.quick-links a').first().getAttribute('href');
       assert.equal(
         await find(quick.replace('-step-1', '-step-3') + ' .step-actions .btn-primary').evaluate((a) =>
@@ -27,6 +49,7 @@ try {
       );
       await find('#path-' + role + ' a').click();
       await find('.path-guide').waitFor();
+      await checkInstaller(find('.path-guide'), role);
       await checkWidth();
       assert.equal(await find('.area-grid').isVisible(), false);
       const route = await p.evaluate((id) => window.readingPaths.find((path) => path.id === id), role);

@@ -326,6 +326,11 @@ function pairedRoutes(intro) {
   });
 }
 
+function routeInstallButton(path) {
+  if (!path.workflows.some((w) => w.skill)) return '';
+  return `<button type="button" hidden class="btn-line" data-install="" data-collection="${path.id}" aria-haspopup="dialog">Install suggested skills<span class="sr-only"> for ${esc(path.title)}</span></button>`;
+}
+
 function pathCards(paths) {
   const groups = [...new Set(paths.map((p) => p.group))];
   const cards = paths.map((p) => {
@@ -334,6 +339,7 @@ function pathCards(paths) {
       <h3 class="module-title" id="path-${p.id}">${sketch(p.picture)}<a href="page:Guide?reading=${p.id}">${esc(p.title)}</a></h3>
       <p>${esc(p.about)}</p><p class="label">${p.lessons.length} lessons · About ${p.minutes} min</p>
       <div class="quick-links"><a href="#${start.id}-step-1">Quick start<span class="sr-only"> for ${esc(p.title)}</span> ${ICONS.arrowRight}</a><a href="${p.id}.md">Markdown<span class="sr-only"> for ${esc(p.title)}</span></a></div>
+      ${routeInstallButton(p)}
       </li>`;
   });
   return `<section class="home-section path-choices" id="suggested-routes"><div class="shell">
@@ -348,7 +354,7 @@ function pathGuide(p) {
   const stages = [...new Set(p.lessons.map((l) => l.stage))];
   return `<template id="guide-${p.id}"><div class="shell path-guide">
  <div class="path-intro">${sketch(p.picture)}<div><p class="label">Reading route · ${p.lessons.length} lessons · About ${p.minutes} minutes</p><h1 class="title">${esc(p.title)}</h1>
- <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a><a href="routes/${p.id}.md">Route in Markdown</a><a href="page:Routes#${p.quickStart}-step-1">Quick start</a></div></div></div>
+ <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a>${routeInstallButton(p)}<a href="routes/${p.id}.md">Route in Markdown</a><a href="page:Routes#${p.quickStart}-step-1">Quick start</a></div></div></div>
  <p class="path-status" role="status"></p>
  <details class="more"><summary>Preview the three Quick start activities</summary><ol class="steps">${start.activities.map((a, i) => `<li><a href="page:Routes#${start.id}-step-${i + 1}">${esc(a.title)}</a></li>`).join('')}</ol></details>
  ${stages

@@ -402,7 +402,8 @@ fs.writeFileSync(dir+"/SKILL.md",s.source,{flag:"wx"});console.log("Installed",d
       dialog.showModal();
       try {
         catalog ??= await load();
-        choose(name ? '' : document.querySelector('.path-bar')?.dataset.route, name);
+        const route = button.dataset.collection ?? document.querySelector('.path-bar')?.dataset.route;
+        choose(name ? '' : route, name);
         pick.open = !name;
         body.hidden = false;
         refresh();
