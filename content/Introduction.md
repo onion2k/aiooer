@@ -147,7 +147,7 @@ For a reference you can use on its own, look for Core explanations and Misconcep
 
 ## Suggested routes
 
-Pick a route that fits the job in front of you. Each route has three short activities. Try each one yourself or reveal an example. Open Go deeper for the related passage or exercise.
+Pick a route to read the sections that fit your goal. Each route also has a Quick start with three short activities. Try each one yourself or reveal an example. Open Go deeper for the related passage or exercise.
 
 | Reader | Route |
 | --- | --- |

@@ -28,7 +28,12 @@ export function compilePaths({ requires, paths }, models, workflows) {
     paths.map((p) => p.id),
     'route',
   );
+  unique(
+    paths.map((p) => p.quickStart),
+    'Quick start',
+  );
   return paths.map((path) => {
+    if (!path.group?.trim() || !path.quickStart) throw Error('Missing group or Quick start for ' + path.id);
     if (!/^[a-z][a-z0-9-]*$/.test(path.id) || path.id === 'all' || !path.title || !path.about || !path.stages.length)
       throw Error('Invalid reading route ' + path.id);
     unique(
@@ -86,6 +91,8 @@ export function compilePaths({ requires, paths }, models, workflows) {
     return {
       id: path.id,
       title: path.title,
+      group: path.group,
+      quickStart: path.quickStart,
       picture: path.picture,
       about: path.about,
       minutes: lessons.reduce((n, l) => n + l.minutes, 0),

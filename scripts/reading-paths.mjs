@@ -1,4 +1,4 @@
-// Exercise both roles against the static site, including shared and excluded sections.
+// Exercise every reading route against the static site, including shared and excluded sections.
 import assert from 'node:assert/strict';
 import { startSite } from './harness.mjs';
 const site = await startSite();
@@ -13,8 +13,19 @@ try {
     const checkWidth = async () =>
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, p.url());
     await p.goto(site.url('guide/routes/'));
-    for (const role of ['engineering-manager', 'engineer']) {
-      await find('#path-' + role + ' h2 a').click();
+    const roles = await p.evaluate(() => window.readingPaths.map((path) => path.id));
+    assert.equal(roles.length, (await find('.activity').count()) / 3);
+    await checkWidth();
+    for (const role of roles) {
+      const card = find('.path-card').filter({ has: find('#path-' + role) });
+      const quick = await card.locator('.quick-links a').first().getAttribute('href');
+      assert.equal(
+        await find(quick.replace('-step-1', '-step-3') + ' .step-actions .btn-primary').evaluate((a) =>
+          new URL(a.href).searchParams.get('reading'),
+        ),
+        role,
+      );
+      await find('#path-' + role + ' a').click();
       await find('.path-guide').waitFor();
       await checkWidth();
       assert.equal(await find('.area-grid').isVisible(), false);
@@ -33,9 +44,14 @@ try {
         assert.deepEqual(ids, lesson.include);
         assert.equal(await find('.toc-list li:not([hidden])').count(), ids.length + lesson.optional.length);
         for (const id of [...ids, ...lesson.optional]) assert.ok(md.includes(lesson.url + 'sections/' + id + '.md'));
+        if (lesson.key === 'Working10') {
+          await find('.sec:not([hidden]) .task input').first().check();
+          await find('#task-list button').click();
+          assert.equal(await find('.task input:checked').count(), 0);
+        }
         if (lesson.key === 'Advanced2') {
           assert.ok(ids.includes('watch-who-makes-the-next-decision'));
-          assert.equal(ids.includes('run-a-repair-loop'), role === 'engineer');
+          assert.equal(ids.includes('run-a-repair-loop'), ['engineer', 'working-with-agents'].includes(role));
           await find('.skim').click();
           assert.equal(await find('.sec.optional:not(.condensed)').count(), 0);
           await find('.sec.optional .read-section').first().click();
@@ -81,7 +97,7 @@ try {
     await p.goto(site.url(loop));
     assert.equal(await find('.path-bar,.sec[hidden]').count(), 0);
     await p.close();
-    console.log('Both reading routes passed at ' + width);
+    console.log(roles.length + ' reading routes passed at ' + width);
   }
   const noScript = await site.browser.newPage({ javaScriptEnabled: false });
   await noScript.route('**/*', (r) => (r.request().url().startsWith(site.url('')) ? r.continue() : r.abort()));

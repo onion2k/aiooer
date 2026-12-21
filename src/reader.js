@@ -447,6 +447,13 @@
         items[i].classList.toggle('optional', optional);
         s.classList.toggle('optional', optional);
       });
+      // The reset form belongs with the last checklist item still in the route.
+      const reset = document.getElementById('task-list');
+      if (reset)
+        articles
+          .findLast((s) => !s.hidden && s.querySelector('.task'))
+          ?.querySelector('.section-actions')
+          .before(reset);
       filter.dispatchEvent(new Event('input'));
       here = -1;
       followSoon();
@@ -465,7 +472,7 @@
         label.textContent = complete ? reading.original.label : selectedLabel;
         toggle.textContent = complete ? 'Return to selected sections' : 'Show complete lesson';
         tailor();
-        setOverview(!complete);
+        setOverview(!complete && !document.getElementById('task-list'));
       });
       skim.after(toggle);
       finder.querySelector('label').textContent = 'Find a visible section';
@@ -499,6 +506,7 @@
       setOverview(!document.querySelector('.article').classList.contains('skimming')),
     );
     // Start with the outline. Leave runnable checklists and linked passages ready to use.
+    if (selection && document.getElementById('task-list')) setOverview(false);
     if (!document.getElementById('task-list')) {
       setOverview(true);
       const initial = document.getElementById(location.hash.slice(1));

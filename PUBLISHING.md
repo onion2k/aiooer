@@ -8,7 +8,7 @@ For changes readers would want to revisit, add a short note to `content/changelo
 
 ## Reading routes
 
-Edit `content/reading-paths.json` to add a role. Give it a stable `id`, a title, a puffin pose, an introduction and an ordered list of stages. Each stage contains lessons in reading order. For each lesson use its key, a short `focus` for this audience and the section IDs from `content/section-previews.json`. Set `include` to an array of IDs or `"all"`. Add `optional` IDs for extra reading. Other sections stay out of the route unless the reader follows a direct link. Glossaries and sources remain available.
+Edit `content/reading-paths.json` to add a route. Give it a stable `id`, a title, a puffin pose, an introduction and an ordered list of stages. Set `group` to the heading it belongs under. Set `quickStart` to the slug of the matching reader label in the Suggested routes table. Keep the pairing unique so each three-step activity finishes with a link to the right guide. Each stage contains lessons in reading order. For each lesson use its key, a short `focus` for this audience and the section IDs from `content/section-previews.json`. Set `include` to an array of IDs or `"all"`. Add `optional` IDs for extra reading. Other sections stay out of the route unless the reader follows a direct link. Glossaries and sources remain available.
 
 Put shared prerequisites under `requires`, keyed by lesson and then section ID. Dependencies must come earlier in the same lesson. The build includes them recursively, keeps the original numbering and estimates time from the selected share of each lesson’s text. Check that examples make sense in isolation. The `workflows` list uses the IDs of the originating sections on Skills + Workflows.
 

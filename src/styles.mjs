@@ -676,7 +676,7 @@ html:has(.site-search[open]){overflow:hidden}
 @container page (width >= 48em){
   .workflows:not(:has(details[open])){grid-auto-rows:1fr}
 }
-.workflow:target,.route:target{outline:4px solid var(--link);outline-offset:3px}
+.workflow:target,.path-card:target,.path-card:has(:target){outline:4px solid var(--link);outline-offset:3px}
 .workflow h3{font:800 1.4em/1.12 var(--font-display);margin:0 0 0.55em}
 .workflow h3 a{display:inline-flex;align-items:center;min-height:44px}
 .workflow-page .workflow-step{padding-block:1.8em}
@@ -828,14 +828,6 @@ html:has(.site-search[open]){overflow:hidden}
 .specimen.is-text{font-family:var(--font-display);font-weight:900;font-size:1.6em;letter-spacing:-0.03em;line-height:1;text-transform:none}
 .spec-true{color:var(--true-ink)}.spec-false{color:var(--false-ink)}.spec-say{color:var(--say-ink)}
 .section-outro{--span:7;--span-md:6}
-.route{--span:6;--span-md:3;margin:0;display:flex;flex-direction:column;gap:0.6em;padding:1.2em 1.3em 1.4em;background:var(--surface);border:var(--bw) solid var(--edge)}
-/* Four routes sit four across. Six sit three and three, since four and two
-   would leave half a row empty, and nine sit three by three, since four, four
-   and one would leave most of one. */
-.routes:has(> :nth-child(6):last-child) > .route,.routes:has(> :nth-child(9):last-child) > .route{--span:4}
-.routes:has(> :nth-child(7):last-child) > .route:nth-child(n+5){--span:4}
-.route-reader{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.3em;line-height:1.12;letter-spacing:-0.015em}
-.home-section .route p{margin:0}
 .currency{padding:1.4em 1.6em;background:var(--sunk);border:var(--bw) solid var(--edge)}
 .home-section .currency p:last-child{margin-bottom:0}
 @container page (width < 62em){
@@ -874,15 +866,22 @@ html:has(.site-search[open]){overflow:hidden}
   .condensed .takeaway{display:block;border:0;border-left:0.4em solid var(--hue);background:transparent;color:var(--ink);padding:0 0 0 0.8em;margin-bottom:0.7em}
 }
 @media print{.reading-actions,.section-actions,.read-section{display:none!important}}
-.path-card{--span:6;--span-md:3;padding:1.4em;display:flex;flex-direction:column;background:var(--surface);border-top:.45em solid var(--hue-5)}
-.path-card + .path-card{border-color:var(--hue-6)}
-.path-card .sketch{width:5em;margin-bottom:.6em}
+.path-choices .home-h2{margin:1.15em 0 .6em}
+.path-choices .routes{margin:0}
+.path-choices .routes:nth-of-type(2){--stripe:var(--hue-6)}
+.path-choices .routes:nth-of-type(3){--stripe:var(--hue-7)}
+.path-card{--span:6;--span-md:3;margin:0;padding:1.2em;display:flex;flex-direction:column;background:var(--surface);border-top:.45em solid var(--stripe,var(--hue-5))}
+.path-card .module-title{display:flex;align-items:center;gap:.5em;text-wrap:balance}
+.path-card .sketch{flex:none;width:2.5em;margin:0}
+.path-card .quick-links{margin-top:.45em;font-size:.9em}
+.path-card .module-title a{min-width:0;overflow-wrap:anywhere}
+@container page (width >= 62em){.path-choices .routes:has(> :nth-child(6):last-child) > .path-card{--span:4}}
+@container page (width < 24em){.path-card .module-title{display:block}.path-card .sketch{margin-bottom:.35em}}
 .path-card .module-title,.path-stage .module-title{font-size:1.55em;line-height:1.15}
 .path-card .module-title a{display:flex;gap:.4em;align-items:center}
-.path-card .module-title svg{flex:none}
 .path-card .module-title + p{margin:.7em 0 1.2em}
 .path-card .label{margin:auto 0 0}
-.path-card > a,.path-bar a,.path-stage a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.path-bar a,.path-stage a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .path-bar{background:var(--sunk);border-bottom:1px solid var(--rule)}
 .path-bar .shell{display:flex;gap:0 1.3em;align-items:center;flex-wrap:wrap;font-size:.9em}
 .path-bar .shell > :nth-child(2){margin-right:auto}
@@ -1120,21 +1119,15 @@ html:has(.site-search[open]){overflow:hidden}
 .choices{background:var(--sunk)}
 .home-section{border-top:1px solid var(--rule);padding-block:2.4em}
 .home-section .home-h2{font-size:2.25em;line-height:1.1}
-.more summary,.route-reader a,.step-actions a,.activity-head a{cursor:pointer;min-height:44px;font-weight:700;color:var(--link);padding-block:0.55em}
+.more summary,.step-actions a,.activity-head a{cursor:pointer;min-height:44px;font-weight:700;color:var(--link);padding-block:0.55em}
 .more summary:hover{text-decoration:underline}
 .more summary{line-height:1.4}
 .route-reader a,.step-actions a,.activity-head a{display:inline-flex;align-items:center;gap:0.5em}
-.route{border:0;gap:0.2em;padding:1em 1.2em}
 .part-card,.learn-card,.workflow:not([hidden]){border:0}
 .module-hero .title{margin-top:0.2em}
 @container page (width >= 40em){
  .entry-grid{grid-auto-rows:1fr}
- .route .more{margin-top:auto}
 }
-.route-reader a{display:flex;justify-content:space-between}
-.route .more{font-size:0.9em}
-.routes:has(details[open]){grid-auto-rows:auto}
-.route:has(details[open]){background:var(--surface)}
 .activity{display:none}
 .activity:target{display:block;max-width:40em;padding-block:1em;scroll-margin-top:5em}
 main:has(.activity:target) > .home-section{display:none}
@@ -1297,7 +1290,7 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
 @media (forced-colors:active){
   .calc-bar-after{background:CanvasText;forced-color-adjust:none}
   .calc-bar-now,.calc-days,.calc-result{border-color:CanvasText}
-  .header-btn,.choice,.btn-line,.toc-toggle,.deep-state,.pager-link,.part-card,.learn-card,.flow-box,.plain,.deep,.myth,.figure,.setting,.parts-item,.route,.legend li{border-color:CanvasText}
+  .header-btn,.choice,.btn-line,.toc-toggle,.deep-state,.pager-link,.part-card,.learn-card,.flow-box,.plain,.deep,.myth,.figure,.setting,.parts-item,.path-card,.legend li{border-color:CanvasText}
   .reader :focus-visible{outline-color:Highlight}
   .seq-step{border-bottom-color:CanvasText}
 }
@@ -1306,10 +1299,10 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
  .path-bar .shell > :first-child{width:100%}
  .path-bar .shell > :nth-child(2){width:100%;min-height:0;margin-bottom:.2em}
  .path-intro .title{font-size:1.45em}
- .path-guide,.path-bar,.path-card,.workflow-section,.entry,.route{overflow-wrap:anywhere}
- .path-stage,.path-card,.route{padding:.7em}
+ .path-guide,.path-bar,.path-card,.workflow-section,.entry{overflow-wrap:anywhere}
+ .path-stage,.path-card{padding:.7em}
  .path-card .module-title,.path-stage .module-title{font-size:1.15em}
- .path-card .module-title a,.path-stage a,.path-guide .quick-links a,.entry a,.route-reader a,.workflow-section .home-h2{display:block}
+ .path-card .module-title a,.path-stage a,.path-guide .quick-links a,.entry a,.workflow-section .home-h2{display:block}
  .workflow-section .home-h2 .sketch{margin-bottom:.4em}
  .hero.directory-hero:has(> .sketch) > .sketch{grid-row:2;grid-column:1/-1}
  .hero.directory-hero:has(> .sketch):not(:has(> p.label)) > .title{grid-row:3;grid-column:1/-1}

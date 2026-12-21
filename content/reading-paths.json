@@ -34,9 +34,599 @@
       "read-the-individual-results-before-the-average": [
         "change-one-thing-you-can-name"
       ]
+    },
+    "Practical8": {
+      "diagnosing-a-bad-answer": [
+        "the-pipeline"
+      ]
+    },
+    "Part1": {
+      "from-numbers-to-text": [
+        "tokenisation"
+      ]
+    },
+    "Media3": {
+      "direct-a-single-shot": [
+        "start-from-an-image"
+      ]
+    },
+    "Media6": {
+      "controlling-structure": [
+        "starting-from-an-image"
+      ]
+    },
+    "Advanced7": {
+      "give-it-a-bad-answer-on-purpose": [
+        "a-report-that-passes"
+      ]
+    },
+    "Advanced3": {
+      "prepare-a-cloud-run": [
+        "find-out-where-the-work-happens",
+        "commission-a-run-that-changes-nothing"
+      ]
+    },
+    "Local2": {
+      "reading-the-rest-formats-and-quantisation": [
+        "reading-a-name"
+      ]
+    },
+    "Working5": {
+      "close-the-loop": [
+        "turn-a-failure-into-a-check"
+      ]
     }
   },
   "paths": [
+    {
+      "id": "new-to-ai",
+      "title": "New to AI",
+      "picture": "apple",
+      "group": "Getting started",
+      "quickStart": "new-to-ai",
+      "about": "Try a first conversation, decide what to share and check the answer before you use it.",
+      "workflows": [
+        "what-would-you-stop-doing",
+        "give-it-a-bad-answer-on-purpose"
+      ],
+      "stages": [
+        {
+          "title": "Meet your assistant",
+          "lessons": [
+            {
+              "key": "Intro1",
+              "include": [
+                "what-people-mean-by-ai-now",
+                "what-a-language-model-does",
+                "why-it-is-sometimes-wrong"
+              ],
+              "focus": "Find out how a model produces an answer and why it can sound certain when it gets a fact wrong.",
+              "optional": [
+                "the-kinds-you-will-meet"
+              ]
+            },
+            {
+              "key": "Intro2",
+              "include": [
+                "a-conversation-not-a-search-box",
+                "asking-well",
+                "checking-what-you-get",
+                "what-not-to-put-in"
+              ],
+              "focus": "Pick a small job, leave out private details and ask a follow-up question. Check one claim against a source you trust."
+            }
+          ]
+        },
+        {
+          "title": "Find a useful first job",
+          "lessons": [
+            {
+              "key": "Intro3",
+              "include": [
+                "what-it-does-well",
+                "from-answering-to-doing",
+                "what-it-cannot-do"
+              ],
+              "focus": "Compare tasks an assistant handles well with decisions you should keep. Notice what changes when it can act for you.",
+              "optional": [
+                "beyond-text"
+              ]
+            },
+            {
+              "key": "Working2",
+              "include": [
+                "give-the-conversation-a-purpose",
+                "work-through-an-example-together"
+              ],
+              "focus": "Bring one real example to the conversation. Use it to see whether you and the assistant mean the same thing.",
+              "optional": [
+                "make-disagreement-useful",
+                "know-when-to-move-on"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-hour-only",
+      "title": "AI in one hour",
+      "picture": "check",
+      "group": "Getting started",
+      "quickStart": "one-hour-only",
+      "about": "Give an assistant a small job and test the result. Spend up to 30 minutes reading and use the rest of the hour to practise.",
+      "workflows": [
+        "what-would-you-stop-doing",
+        "give-it-a-bad-answer-on-purpose"
+      ],
+      "stages": [
+        {
+          "title": "Choose a job and agree the result",
+          "lessons": [
+            {
+              "key": "Working10",
+              "include": [
+                "establish-shared-understanding",
+                "examples-of-delegating-an-outcome"
+              ],
+              "focus": "Choose one of the examples and write down who needs the result. Spend ten minutes agreeing an outcome with your assistant."
+            },
+            {
+              "key": "Working2",
+              "include": [
+                "give-the-conversation-a-purpose",
+                "work-through-an-example-together"
+              ],
+              "focus": "Work through one example together. Spend ten minutes finding a detail that changes what a good answer looks like.",
+              "optional": [
+                "make-disagreement-useful"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Catch a convincing mistake",
+          "lessons": [
+            {
+              "key": "Working5",
+              "include": [
+                "bring-the-outcome-forward",
+                "turn-a-failure-into-a-check"
+              ],
+              "focus": "Bring the outcome forward so you can spot a failure. Turn that failure into a check you can repeat.",
+              "optional": [
+                "close-the-loop"
+              ]
+            },
+            {
+              "key": "Advanced7",
+              "include": [
+                "give-it-a-bad-answer-on-purpose"
+              ],
+              "focus": "Give the check a plausible but wrong report. Spend ten minutes seeing whether the mistake gets through, then fix the check.",
+              "optional": [
+                "when-the-right-answer-changes",
+                "put-the-check-to-work"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-assistant",
+      "title": "Working with an AI assistant",
+      "picture": "pencil",
+      "group": "Getting started",
+      "quickStart": "anyone-working-with-an-ai-assistant",
+      "about": "Turn a conversation into a brief, check the first attempt and leave enough detail to pick up the work tomorrow.",
+      "workflows": [
+        "what-would-you-stop-doing",
+        "give-it-a-bad-answer-on-purpose",
+        "leave-enough-to-start-again"
+      ],
+      "stages": [
+        {
+          "title": "Work out what you need",
+          "lessons": [
+            {
+              "key": "Practical1",
+              "include": [
+                "what-the-window-actually-is",
+                "getting-good-work-out-of-it",
+                "chat-at-work"
+              ],
+              "focus": "Find the controls that matter in a chat window. Decide what work information belongs in this conversation.",
+              "optional": [
+                "choosing-the-model-and-the-mode",
+                "when-chat-is-the-wrong-tool"
+              ]
+            },
+            {
+              "key": "Working2",
+              "include": [
+                "give-the-conversation-a-purpose",
+                "work-through-an-example-together",
+                "make-disagreement-useful",
+                "know-when-to-move-on"
+              ],
+              "focus": "Use an example to uncover assumptions. Ask for a different view before you agree on a plan."
+            }
+          ]
+        },
+        {
+          "title": "Hand over a clear task",
+          "lessons": [
+            {
+              "key": "Advanced6",
+              "include": [
+                "what-would-you-stop-doing",
+                "find-the-example-that-settles-it",
+                "write-a-brief-someone-else-can-use"
+              ],
+              "focus": "Pick a routine job and identify the decision that makes it hard to delegate. Write a brief another person could use.",
+              "optional": [
+                "keep-the-conversation-you-want-to-repeat",
+                "rehearse-the-morning-it-goes-wrong"
+              ]
+            },
+            {
+              "key": "Working10",
+              "include": [
+                "establish-shared-understanding",
+                "agree-the-approach",
+                "enable-autonomous-execution",
+                "exercise-judgement",
+                "preserve-what-matters"
+              ],
+              "focus": "Use the checklist on your brief. Decide how you will judge the result and which decisions to save.",
+              "optional": [
+                "examples-of-delegating-an-outcome"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Review and resume",
+          "lessons": [
+            {
+              "key": "Working6",
+              "include": [
+                "give-the-first-attempt-a-job",
+                "find-the-first-wrong-result",
+                "decide-whether-the-next-attempt-is-worthwhile"
+              ],
+              "focus": "Give the first attempt a specific purpose. Find where it went wrong and decide whether to ask for another pass.",
+              "optional": [
+                "notice-what-each-repair-costs",
+                "start-again-without-losing-the-work-that-matters"
+              ]
+            },
+            {
+              "key": "Advanced8",
+              "include": [
+                "what-can-two-people-do-at-once",
+                "try-the-join",
+                "leave-enough-to-start-again"
+              ],
+              "focus": "Try handing the work to a fresh conversation. See which decisions and examples the next assistant needs.",
+              "optional": [
+                "decide-what-earns-a-permanent-place"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-models-work",
+      "title": "How models work",
+      "picture": "book",
+      "group": "Getting started",
+      "quickStart": "how-models-work",
+      "about": "Follow a sentence through a language model, from the first token to the next word it chooses.",
+      "workflows": [
+        "give-it-a-bad-answer-on-purpose",
+        "compare-agent-runs"
+      ],
+      "stages": [
+        {
+          "title": "Follow a prediction",
+          "lessons": [
+            {
+              "key": "Intro1",
+              "include": [
+                "what-a-language-model-does",
+                "why-it-is-sometimes-wrong"
+              ],
+              "focus": "Start with a confident mistake. Ask what the model was trying to predict and what it could actually know.",
+              "optional": [
+                "what-people-mean-by-ai-now",
+                "the-kinds-you-will-meet"
+              ]
+            },
+            {
+              "key": "Part1",
+              "include": [
+                "the-whole-thing-in-one-sentence",
+                "tokenisation",
+                "embeddings",
+                "attention",
+                "from-numbers-to-text"
+              ],
+              "focus": "Split a sentence into tokens. Follow how their meanings depend on nearby words and see how a model picks what comes next.",
+              "optional": [
+                "the-transformer-block-and-the-stack",
+                "what-falls-out-of-this-design"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Trace the answer back to training",
+          "lessons": [
+            {
+              "key": "Part2",
+              "include": [
+                "pretraining",
+                "data",
+                "post-training",
+                "reading-benchmarks-and-release-claims"
+              ],
+              "focus": "Compare learning from text with learning to follow instructions. Use the distinction to read a benchmark claim critically.",
+              "optional": [
+                "scaling-laws",
+                "reasoning-models",
+                "distillation-and-model-families"
+              ]
+            },
+            {
+              "key": "Part3",
+              "include": [
+                "anatomy-of-a-request",
+                "the-kv-cache-and-prompt-caching",
+                "context-windows-in-practice",
+                "failure-modes-from-first-principles"
+              ],
+              "focus": "Follow a request through the model. Fill the context window and trace a failure back to the way the model uses its inputs.",
+              "optional": [
+                "test-time-compute",
+                "pricing-and-capacity"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Compare other designs",
+          "lessons": [
+            {
+              "key": "Other1",
+              "include": [
+                "what-small-means-and-why-bother",
+                "three-ways-to-shrink-a-model",
+                "what-a-small-model-is-for"
+              ],
+              "focus": "Explore what a smaller model gives up and when it can still do the job.",
+              "optional": [
+                "the-fourth-way-train-it-small",
+                "three-families"
+              ]
+            },
+            {
+              "key": "Other3",
+              "include": [
+                "two-ways-to-write",
+                "what-it-trades"
+              ],
+              "focus": "Compare writing one token at a time with refining a whole draft. Identify where the difference might matter to you.",
+              "optional": [
+                "how-it-works-and-what-had-to-be-solved",
+                "where-it-stands-and-when-to-consider-one"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "non-technical-leader",
+      "title": "Non-technical leader",
+      "picture": "lens",
+      "group": "Work and leadership",
+      "quickStart": "non-technical-leader",
+      "about": "Choose a pilot outside engineering, decide how to measure it and explain the investment to colleagues.",
+      "workflows": [
+        "what-would-you-stop-doing",
+        "give-it-a-bad-answer-on-purpose",
+        "write-a-weekly-update"
+      ],
+      "stages": [
+        {
+          "title": "Find work worth improving",
+          "lessons": [
+            {
+              "key": "Intro3",
+              "include": [
+                "what-it-does-well",
+                "from-answering-to-doing",
+                "what-it-cannot-do"
+              ],
+              "focus": "Separate the jobs where an assistant can help from decisions where a person needs to stay involved.",
+              "optional": [
+                "beyond-text"
+              ]
+            },
+            {
+              "key": "Working1",
+              "include": [
+                "the-work-that-was-never-commissioned",
+                "what-a-prototype-has-to-tell-you",
+                "design-the-trial-before-asking-for-the-work"
+              ],
+              "focus": "Pick an idea that was too expensive to try before. Decide what you need to learn from a small trial.",
+              "optional": [
+                "finish-while-you-still-care"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Plan a responsible pilot",
+          "lessons": [
+            {
+              "key": "Working8",
+              "include": [
+                "decide-where-you-need-to-be-involved",
+                "choose-the-point-of-intervention",
+                "recognise-the-limits-of-your-own-judgement"
+              ],
+              "focus": "Decide which actions need approval and who can tell whether the result is good enough.",
+              "optional": [
+                "put-extra-effort-where-it-can-change-the-answer"
+              ]
+            },
+            {
+              "key": "Org2",
+              "include": [
+                "two-ways-to-adopt-ai",
+                "measuring-impact",
+                "people-and-skills",
+                "beyond-developers",
+                "a-90-day-plan"
+              ],
+              "focus": "Find an example outside software, choose a measure of impact and use the 90-day plan to organise a pilot.",
+              "optional": [
+                "quality-and-accountability-at-speed",
+                "standardising-skills-and-workflows-across-teams"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Make the case",
+          "lessons": [
+            {
+              "key": "Org3",
+              "include": [
+                "data-ip-and-legal-risk",
+                "governance-that-does-not-kill-adoption",
+                "the-investment-case",
+                "the-communication-toolkit"
+              ],
+              "focus": "Identify questions for the people responsible for risk and governance. Build an investment case and explain it to staff.",
+              "optional": [
+                "build-buy-or-wait",
+                "staying-current"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product-or-delivery-lead",
+      "title": "Product or delivery lead",
+      "picture": "basket",
+      "group": "Work and leadership",
+      "quickStart": "product-or-delivery-lead",
+      "about": "Test an idea with a small prototype and find out where the work waits on its way to a customer.",
+      "workflows": [
+        "what-would-you-stop-doing",
+        "prototype-one-journey",
+        "write-a-ticket",
+        "write-a-weekly-update"
+      ],
+      "stages": [
+        {
+          "title": "Frame the decision",
+          "lessons": [
+            {
+              "key": "Working2",
+              "include": [
+                "give-the-conversation-a-purpose",
+                "work-through-an-example-together",
+                "make-disagreement-useful"
+              ],
+              "focus": "Bring a customer example and ask what decision the conversation needs to settle. Invite the assistant to challenge your assumptions.",
+              "optional": [
+                "know-when-to-move-on"
+              ]
+            },
+            {
+              "key": "Working1",
+              "include": [
+                "what-a-prototype-has-to-tell-you",
+                "design-the-trial-before-asking-for-the-work"
+              ],
+              "focus": "Write down what a prototype needs to prove and what evidence would make you abandon the idea.",
+              "optional": [
+                "the-work-that-was-never-commissioned",
+                "finish-while-you-still-care"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Try one journey",
+          "lessons": [
+            {
+              "key": "Advanced9",
+              "include": [
+                "choose-a-job-you-can-check",
+                "prototype-one-journey",
+                "write-a-ticket"
+              ],
+              "focus": "Build the smallest journey someone can try. Turn what you observe into a ticket with a clear acceptance check.",
+              "optional": [
+                "write-a-weekly-update"
+              ]
+            },
+            {
+              "key": "Working5",
+              "include": [
+                "bring-the-outcome-forward",
+                "ask-for-a-journey",
+                "turn-a-failure-into-a-check",
+                "close-the-loop"
+              ],
+              "focus": "Watch a user journey, turn a failure into a repeatable check and run it again after a change."
+            }
+          ]
+        },
+        {
+          "title": "Measure delivery",
+          "lessons": [
+            {
+              "key": "Org1",
+              "include": [
+                "the-whole-process-not-the-coding-step",
+                "discovery",
+                "planning",
+                "review"
+              ],
+              "focus": "Look at discovery, planning and review together. Use the review queue to test what happens when coding gets faster.",
+              "optional": [
+                "qa-and-testing",
+                "release-and-operations",
+                "putting-it-together"
+              ]
+            },
+            {
+              "key": "Org2",
+              "include": [
+                "measuring-impact",
+                "a-90-day-plan"
+              ],
+              "focus": "Locate the wait that matters most. Pick a measure of delivered value and plan when to revisit it.",
+              "optional": [
+                "working-patterns-at-ai-pace",
+                "quality-and-accountability-at-speed"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "engineering-manager",
       "title": "Engineering manager",
@@ -146,6 +736,329 @@
                 "beyond-developers"
               ],
               "focus": "Find where your team loses time, agree how to measure progress and plan the first 90 days. Decide which skills and workflows to share."
+            }
+          ]
+        }
+      ],
+      "group": "Work and leadership",
+      "quickStart": "engineering-manager-or-technical-lead"
+    },
+    {
+      "id": "creative-media",
+      "title": "Designer, marketer or producer",
+      "picture": "paint",
+      "group": "Work and leadership",
+      "quickStart": "designer-marketer-or-producer-making-media",
+      "about": "Take a creative brief through two image crops, then adapt it for motion, sound and 3D.",
+      "workflows": [
+        "direct-an-image-from-brief-to-final-crop",
+        "direct-a-single-shot",
+        "make-a-sound-cue",
+        "check-a-generated-3d-prop"
+      ],
+      "stages": [
+        {
+          "title": "Direct an image",
+          "lessons": [
+            {
+              "key": "Media7",
+              "include": [
+                "the-brief-comes-first",
+                "descriptive-prose",
+                "iterating-with-purpose"
+              ],
+              "focus": "Describe the audience, format and purpose. Write a prompt in plain language and change one decision between attempts.",
+              "optional": [
+                "keywords-and-tags",
+                "structured-and-json-prompts",
+                "hosted-services-and-assistants",
+                "the-cheat-sheet"
+              ]
+            },
+            {
+              "key": "Media2",
+              "include": [
+                "where-images-stand",
+                "what-goes-wrong-in-pictures",
+                "direct-an-image-from-brief-to-final-crop"
+              ],
+              "focus": "Make a cover that works in two sizes. Compare the crops, look for visual mistakes and repair one detail.",
+              "optional": [
+                "the-model-families"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Adapt the idea",
+          "lessons": [
+            {
+              "key": "Media3",
+              "include": [
+                "start-from-an-image",
+                "motion-camera-and-sound",
+                "what-goes-wrong",
+                "direct-a-single-shot"
+              ],
+              "focus": "Choose a starting frame, describe one camera move and check whether the shot ends where you intended.",
+              "optional": [
+                "a-picture-with-time-added",
+                "working-in-shots"
+              ]
+            },
+            {
+              "key": "Media4",
+              "include": [
+                "songs-sounds-and-speech",
+                "what-goes-wrong",
+                "rights-are-different-here",
+                "make-a-sound-cue"
+              ],
+              "focus": "Plan a short sound cue, listen for faults and check what permissions the production needs.",
+              "optional": [
+                "working-with-a-song-generator"
+              ]
+            },
+            {
+              "key": "Media5",
+              "include": [
+                "what-a-3d-asset-is",
+                "start-from-an-image",
+                "what-usable-means",
+                "check-a-generated-3d-prop"
+              ],
+              "focus": "Use a reference image to make a prop and inspect the result from angles the original picture never showed.",
+              "optional": [
+                "why-3d-is-the-hard-one",
+                "shape-then-surface"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Prepare a handover",
+          "lessons": [
+            {
+              "key": "Media6",
+              "include": [
+                "rights-likeness-and-provenance",
+                "choosing-the-lightest-tool"
+              ],
+              "focus": "Record the source material and permissions. Choose the simplest technique that gives the next person the control they need.",
+              "optional": [
+                "starting-from-an-image",
+                "controlling-structure",
+                "style-transfer"
+              ]
+            },
+            {
+              "key": "Working4",
+              "include": [
+                "find-out-what-makes-a-good-example-work",
+                "use-your-expertise-where-it-counts"
+              ],
+              "focus": "Study why a reference works. Use your own judgement to explain which details matter when someone adapts the brief.",
+              "optional": [
+                "work-outside-your-discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "working-with-agents",
+      "title": "Working with agents",
+      "picture": "repair",
+      "group": "Technical practice",
+      "quickStart": "working-with-agents",
+      "about": "Set a measurable goal and run a small repair loop. Learn when another attempt is useful and when to step in.",
+      "workflows": [
+        "set-a-goal-for-one-run",
+        "run-a-repair-loop",
+        "compare-agent-runs"
+      ],
+      "stages": [
+        {
+          "title": "Decide what to delegate",
+          "lessons": [
+            {
+              "key": "Practical5",
+              "include": [
+                "the-loop",
+                "surviving-a-long-task",
+                "where-the-agent-runs"
+              ],
+              "focus": "Trace the loop from a request to a tool call and back. Choose where the agent should run and how to preserve context.",
+              "optional": [
+                "delegation-and-running-in-parallel",
+                "coding-agents-in-practice"
+              ]
+            },
+            {
+              "key": "Working8",
+              "include": [
+                "decide-where-you-need-to-be-involved",
+                "choose-the-point-of-intervention",
+                "put-extra-effort-where-it-can-change-the-answer"
+              ],
+              "focus": "Choose which actions can go ahead on their own and where your judgement would change the outcome.",
+              "optional": [
+                "recognise-the-limits-of-your-own-judgement"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Run a bounded experiment",
+          "lessons": [
+            {
+              "key": "Advanced1",
+              "include": [
+                "what-were-you-going-to-ask-it-to-do-next",
+                "give-the-goal-three-different-lifetimes",
+                "decide-which-direction-is-better",
+                "set-the-cost-of-finding-out",
+                "set-a-goal-for-one-run"
+              ],
+              "focus": "Define a measure, a budget and a stopping rule. Try to meet the measure in a way that would disappoint the user.",
+              "optional": [
+                "hand-over-a-decision"
+              ]
+            },
+            {
+              "key": "Advanced2",
+              "include": [
+                "decide-what-makes-the-loop-turn-again",
+                "run-a-repair-loop"
+              ],
+              "focus": "Run the two-file repair, inspect what the agent learns at each turn and stop when another attempt would repeat the same evidence.",
+              "optional": [
+                "try-taking-yourself-out-of-one-turn"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Improve the next run",
+          "lessons": [
+            {
+              "key": "Advanced5",
+              "include": [
+                "find-the-first-point-where-the-run-went-wrong",
+                "change-one-thing-you-can-name",
+                "read-the-individual-results-before-the-average",
+                "give-a-recurring-job-a-way-to-stop",
+                "compare-agent-runs"
+              ],
+              "focus": "Find the first bad decision and change one instruction. Compare individual runs and give recurring work a way to stop.",
+              "optional": [
+                "spend-the-next-model-call-deliberately"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud-agents",
+      "title": "Cloud agents",
+      "picture": "telescope",
+      "group": "Technical practice",
+      "quickStart": "cloud-agents",
+      "about": "Inspect a remote workspace, commission a read-only run and decide what evidence to bring back.",
+      "workflows": [
+        "prepare-a-cloud-run",
+        "set-a-goal-for-one-run",
+        "compare-agent-runs",
+        "leave-enough-to-start-again"
+      ],
+      "stages": [
+        {
+          "title": "Choose a safe first job",
+          "lessons": [
+            {
+              "key": "Practical5",
+              "include": [
+                "the-loop",
+                "delegation-and-running-in-parallel",
+                "where-the-agent-runs"
+              ],
+              "focus": "Compare local and remote execution. Identify what a second agent can do independently and what it must hand back.",
+              "optional": [
+                "surviving-a-long-task",
+                "coding-agents-in-practice"
+              ]
+            },
+            {
+              "key": "Practical3",
+              "include": [
+                "the-layers-of-instruction",
+                "the-project-instruction-file",
+                "briefing-a-task-and-a-repository-that-helps"
+              ],
+              "focus": "Check which instructions travel with the repository. Give a fresh environment enough information to run the checks.",
+              "optional": [
+                "context-engineering",
+                "intent-files-and-working-from-a-specification"
+              ]
+            },
+            {
+              "key": "Working8",
+              "include": [
+                "decide-where-you-need-to-be-involved",
+                "choose-the-point-of-intervention"
+              ],
+              "focus": "Identify the first action that needs a person’s approval and set the boundary before the run starts.",
+              "optional": [
+                "put-extra-effort-where-it-can-change-the-answer",
+                "recognise-the-limits-of-your-own-judgement"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Commission a remote run",
+          "lessons": [
+            {
+              "key": "Advanced3",
+              "include": [
+                "give-the-remote-machine-a-repeatable-start",
+                "leave-it-running-and-come-back-to-evidence",
+                "choose-the-next-job-to-send-away",
+                "prepare-a-cloud-run"
+              ],
+              "focus": "Inspect the machine, ask for a read-only report and make startup reproducible. Diagnose a failing check using the evidence returned."
+            },
+            {
+              "key": "Advanced5",
+              "include": [
+                "find-the-first-point-where-the-run-went-wrong",
+                "change-one-thing-you-can-name",
+                "give-a-recurring-job-a-way-to-stop"
+              ],
+              "focus": "Find the earliest failure and change one condition. Decide when a recurring job should stop and ask for help.",
+              "optional": [
+                "read-the-individual-results-before-the-average",
+                "spend-the-next-model-call-deliberately"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hand the work back",
+          "lessons": [
+            {
+              "key": "Advanced8",
+              "include": [
+                "what-can-two-people-do-at-once",
+                "try-the-join",
+                "leave-enough-to-start-again"
+              ],
+              "focus": "Test whether independently completed pieces fit together. Save the evidence another session needs to continue.",
+              "optional": [
+                "decide-what-earns-a-permanent-place"
+              ]
             }
           ]
         }
@@ -267,6 +1180,329 @@
                 "spend-the-next-model-call-deliberately"
               ],
               "focus": "Trace a failure to its first wrong turn, change one thing and compare the runs. Give recurring jobs a stopping rule."
+            }
+          ]
+        }
+      ],
+      "group": "Technical practice",
+      "quickStart": "engineer"
+    },
+    {
+      "id": "ai-feature",
+      "title": "Building an AI feature",
+      "picture": "test",
+      "group": "Technical practice",
+      "quickStart": "engineer-building-an-ai-feature",
+      "about": "Choose when to retrieve documents, trace a wrong answer and test permissions and failure cases before launch.",
+      "workflows": [
+        "give-it-a-bad-answer-on-purpose",
+        "add-unit-tests",
+        "add-end-to-end-tests",
+        "compare-agent-runs"
+      ],
+      "stages": [
+        {
+          "title": "Define the boundary",
+          "lessons": [
+            {
+              "key": "Practical3",
+              "include": [
+                "context-engineering",
+                "the-layers-of-instruction",
+                "intent-files-and-working-from-a-specification"
+              ],
+              "focus": "Choose the context the model needs and separate standing instructions from the specification for one task.",
+              "optional": [
+                "the-project-instruction-file",
+                "briefing-a-task-and-a-repository-that-helps"
+              ]
+            },
+            {
+              "key": "Practical7",
+              "include": [
+                "structured-output",
+                "tool-use",
+                "what-a-connection-costs"
+              ],
+              "focus": "Describe the output your software can accept and what each tool may do. Account for the cost of giving a model more connections.",
+              "optional": [
+                "the-model-context-protocol",
+                "tool-server-skill-or-command-line"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ground the answer",
+          "lessons": [
+            {
+              "key": "Practical8",
+              "include": [
+                "whether-to-retrieve-at-all",
+                "the-pipeline",
+                "diagnosing-a-bad-answer",
+                "permissions-poisoning-and-limits"
+              ],
+              "focus": "Decide whether to retrieve at all. Trace a wrong answer through the pipeline and check what information each user may see.",
+              "optional": [
+                "let-the-model-search"
+              ]
+            },
+            {
+              "key": "Part3",
+              "include": [
+                "anatomy-of-a-request",
+                "context-windows-in-practice",
+                "failure-modes-from-first-principles"
+              ],
+              "focus": "Follow the request through the context window. Identify failure modes a longer prompt alone cannot fix.",
+              "optional": [
+                "the-kv-cache-and-prompt-caching",
+                "pricing-and-capacity"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Review before launch",
+          "lessons": [
+            {
+              "key": "Practical9",
+              "include": [
+                "guardrails",
+                "system-level-evals",
+                "a-design-review-checklist"
+              ],
+              "focus": "Choose enforced limits, evaluate the whole system and use the design review checklist to find missing tests."
+            },
+            {
+              "key": "Advanced7",
+              "include": [
+                "give-it-a-bad-answer-on-purpose",
+                "when-the-right-answer-changes",
+                "put-the-check-to-work"
+              ],
+              "focus": "Give a convincing wrong answer to your checks and decide how to maintain them when the correct answer changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-models",
+      "title": "Running AI locally",
+      "picture": "shelf",
+      "group": "Technical practice",
+      "quickStart": "anyone-who-wants-a-model-on-their-own-machine",
+      "about": "Check what fits in memory, read a model listing and run a first chat on your own machine.",
+      "workflows": [
+        "give-it-a-bad-answer-on-purpose",
+        "compare-agent-runs",
+        "leave-enough-to-start-again"
+      ],
+      "stages": [
+        {
+          "title": "Check the machine",
+          "lessons": [
+            {
+              "key": "Local1",
+              "include": [
+                "should-you",
+                "memory-decides-what-runs",
+                "bandwidth-decides-how-fast"
+              ],
+              "focus": "Decide whether local inference is worth trying. Budget memory for the model and its context, then consider speed.",
+              "optional": [
+                "the-machines"
+              ]
+            },
+            {
+              "key": "Local2",
+              "include": [
+                "hugging-face",
+                "reading-the-rest-formats-and-quantisation",
+                "licences",
+                "choosing-a-model"
+              ],
+              "focus": "Read a model name, compare quantised files and check the licence before choosing a download."
+            }
+          ]
+        },
+        {
+          "title": "Run and compare",
+          "lessons": [
+            {
+              "key": "Local3",
+              "include": [
+                "engines-and-layers",
+                "the-apps",
+                "the-settings-that-matter",
+                "knowing-how-fast-it-is"
+              ],
+              "focus": "Choose an app, run a chat and change one setting at a time. Measure how quickly the model responds.",
+              "optional": [
+                "the-local-server"
+              ]
+            },
+            {
+              "key": "Other1",
+              "include": [
+                "what-small-means-and-why-bother",
+                "what-a-small-model-is-for"
+              ],
+              "focus": "Identify a task that fits a small model. Compare its output with a larger model on the same examples.",
+              "optional": [
+                "three-ways-to-shrink-a-model",
+                "the-fourth-way-train-it-small"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Decide how far to go",
+          "lessons": [
+            {
+              "key": "Local4",
+              "include": [
+                "what-a-harness-is",
+                "why-this-is-hard-for-a-local-model",
+                "keeping-it-contained",
+                "what-works"
+              ],
+              "focus": "See why tool use challenges a local model. Decide what the agent may access before trying it on a real task.",
+              "optional": [
+                "the-harnesses"
+              ]
+            },
+            {
+              "key": "Local5",
+              "include": [
+                "running-it-responsibly",
+                "when-to-stop"
+              ],
+              "focus": "Review what you are responsible for when you host a model and decide when a hosted alternative makes more sense.",
+              "optional": [
+                "calling-it-from-code",
+                "your-own-documents",
+                "other-kinds-of-local-model",
+                "serving-more-than-one-person"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-pipeline",
+      "title": "Building a media pipeline",
+      "picture": "frame",
+      "group": "Technical practice",
+      "quickStart": "engineer-building-a-media-pipeline",
+      "about": "Control image generation, compare repeatable runs and keep a record of the assets and permissions behind each result.",
+      "workflows": [
+        "direct-an-image-from-brief-to-final-crop",
+        "direct-a-single-shot",
+        "check-a-generated-3d-prop",
+        "compare-agent-runs"
+      ],
+      "stages": [
+        {
+          "title": "Understand the controls",
+          "lessons": [
+            {
+              "key": "Media1",
+              "include": [
+                "the-whole-thing-in-one-sentence",
+                "learning-to-remove-noise",
+                "working-in-a-compressed-space",
+                "how-the-prompt-steers",
+                "samplers-steps-and-seeds"
+              ],
+              "focus": "Follow an image from noise to a finished sample. Separate the effects of a seed, a sampler and the number of steps.",
+              "optional": [
+                "media-as-numbers",
+                "the-other-design-tokens",
+                "what-falls-out-of-this-design"
+              ]
+            },
+            {
+              "key": "Media7",
+              "include": [
+                "the-brief-comes-first",
+                "why-models-want-different-prompts",
+                "structured-and-json-prompts",
+                "iterating-with-purpose"
+              ],
+              "focus": "Translate the same brief into model-specific instructions. Keep a structured record so you can compare two runs.",
+              "optional": [
+                "keywords-and-tags",
+                "descriptive-prose",
+                "hosted-services-and-assistants",
+                "the-cheat-sheet"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Control the output",
+          "lessons": [
+            {
+              "key": "Media6",
+              "include": [
+                "the-open-ecosystem",
+                "loras",
+                "controlling-structure",
+                "local-or-hosted",
+                "rights-likeness-and-provenance"
+              ],
+              "focus": "Compare a small adaptation with an image-based control. Decide which parts of the process to run locally. Record rights and provenance with the output.",
+              "optional": [
+                "fine-tunes-and-checkpoints",
+                "style-transfer",
+                "the-ladder-in-other-media"
+              ]
+            },
+            {
+              "key": "Media2",
+              "include": [
+                "what-goes-wrong-in-pictures",
+                "direct-an-image-from-brief-to-final-crop"
+              ],
+              "focus": "Test the output at its actual display sizes. Check whether a local repair keeps the rest of the composition intact.",
+              "optional": [
+                "where-images-stand",
+                "the-model-families"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Check the handover",
+          "lessons": [
+            {
+              "key": "Media5",
+              "include": [
+                "what-a-3d-asset-is",
+                "what-usable-means",
+                "check-a-generated-3d-prop"
+              ],
+              "focus": "Inspect the geometry and surface of a generated prop before the next tool in the pipeline receives it.",
+              "optional": [
+                "start-from-an-image",
+                "shape-then-surface"
+              ]
+            },
+            {
+              "key": "Media4",
+              "include": [
+                "what-goes-wrong",
+                "rights-are-different-here",
+                "make-a-sound-cue"
+              ],
+              "focus": "Check the rights and audible quality of a sound asset. Deliver a short cue with a record of how it was made.",
+              "optional": [
+                "songs-sounds-and-speech"
+              ]
             }
           ]
         }

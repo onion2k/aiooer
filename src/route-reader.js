@@ -92,7 +92,7 @@ window.startReadingPath = function (paths) {
         : saved
           ? 'Continue with “' + resume.title + '”.'
           : '';
-    plan.querySelectorAll('li').forEach((li, i) => {
+    plan.querySelectorAll('.path-stage li').forEach((li, i) => {
       if (done.has(lessons[i].key)) li.querySelector('span').prepend('Complete · ');
       else if (saved && resume === lessons[i]) li.classList.add('resume-here');
     });

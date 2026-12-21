@@ -284,7 +284,7 @@ function collection(intro, key, title, description, content) {
   });
 }
 
-function activity({ name, id, activities, links }, i) {
+function activity({ name, id, activities, links }, i, path) {
   const a = activities[i],
     next = activities[i + 1],
     step = i + 1;
@@ -310,20 +310,45 @@ function activity({ name, id, activities, links }, i) {
  ${picture}<h2 class="title">${esc(a.title)}</h2><p>${esc(a.idea)}</p>
  <div class="practice"><h3>Try it</h3>${a.instruction ? `<p>${esc(a.instruction)}</p><blockquote>${esc(a.try)}</blockquote><div hidden class="prompt-copy"><button type="button" class="btn-line" data-copy="prompt">Copy prompt</button> <span role="status"></span></div>` : `<p>${esc(a.try)}</p>`}<details class="more"><summary>See an example</summary><p>${esc(a.example)}</p></details></div>
  <div class="step-actions">${i ? `<a href="#${id}-step-${i}">${ICONS.arrowLeft} Previous</a>` : ''}
- ${next ? `<a class="btn-primary" href="#${id}-step-${step + 1}">Next · ${esc(next.title)} ${ICONS.arrowRight}</a>` : `<a class="btn-primary" href="#main">Finish and choose another route ${ICONS.arrowRight}</a>`}</div>
+ ${next ? `<a class="btn-primary" href="#${id}-step-${step + 1}">Next · ${esc(next.title)} ${ICONS.arrowRight}</a>` : `<a class="btn-primary" href="page:Guide?reading=${path.id}">Read the guide · ${esc(path.title)} ${ICONS.arrowRight}</a>`}</div>
  <details class="more further"><summary>Go deeper</summary><div class="quick-links"><a href="${stepHref(links[i].target, id)}">${esc(links[i].label)}</a><a href="page:Skills">Skills + Workflows</a></div></details>
  </article>`;
 }
+function pairedRoutes(intro) {
+  const starts = readingRoutes(intro);
+  if (starts.length !== intro.paths.length) throw Error('Each Quick start needs a reading route');
+  return intro.paths.map((path) => {
+    const start = starts.find((s) => s.id === path.quickStart);
+    if (!start) throw Error('Missing Quick start for ' + path.id);
+    return { ...path, start };
+  });
+}
+
 function pathCards(paths) {
-  return `<section class="home-section path-choices"><div class="shell grid-12"><noscript><p>Open a route in Markdown for its reading list. The Guide shows every lesson when JavaScript is off.</p></noscript>${paths.map((p) => `<section class="path-card" id="path-${p.id}">${sketch(p.picture)}<h2 class="module-title"><a href="page:Guide?reading=${p.id}">${esc(p.title)} ${ICONS.arrowRight}</a></h2><p>${esc(p.about)}</p><p class="label">${p.lessons.length} lessons · About ${p.minutes} minutes</p><a href="${p.id}.md">Route in Markdown<span class="sr-only"> for ${esc(p.title)}</span></a></section>`).join('')}</div></section>`;
+  const groups = [...new Set(paths.map((p) => p.group))];
+  const cards = paths.map((p) => {
+    const { start } = p;
+    return `<li class="path-card" id="${start.id}">
+      <h3 class="module-title" id="path-${p.id}">${sketch(p.picture)}<a href="page:Guide?reading=${p.id}">${esc(p.title)}</a></h3>
+      <p>${esc(p.about)}</p><p class="label">${p.lessons.length} lessons · About ${p.minutes} min</p>
+      <div class="quick-links"><a href="#${start.id}-step-1">Quick start<span class="sr-only"> for ${esc(p.title)}</span> ${ICONS.arrowRight}</a><a href="${p.id}.md">Markdown<span class="sr-only"> for ${esc(p.title)}</span></a></div>
+      </li>`;
+  });
+  return `<section class="home-section path-choices" id="suggested-routes"><div class="shell">
+    <noscript><p>Open a route in Markdown for its reading list. The Guide shows every lesson when JavaScript is off.</p></noscript>
+    <nav class="quick-links" aria-label="Route groups">${groups.map((g) => `<a href="#${slugify(g)}">${esc(g)}</a>`).join('')}</nav>
+    ${groups.map((g) => `<h2 class="home-h2" id="${slugify(g)}">${esc(g)}</h2><ul class="routes grid-12" role="list">${cards.filter((_, i) => paths[i].group === g).join('')}</ul>`).join('')}
+  </div></section>`;
 }
 
 function pathGuide(p) {
+  const { start } = p;
   const stages = [...new Set(p.lessons.map((l) => l.stage))];
   return `<template id="guide-${p.id}"><div class="shell path-guide">
  <div class="path-intro">${sketch(p.picture)}<div><p class="label">Reading route · ${p.lessons.length} lessons · About ${p.minutes} minutes</p><h1 class="title">${esc(p.title)}</h1>
- <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a><a href="routes/${p.id}.md">Route in Markdown</a></div></div></div>
+ <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a><a href="routes/${p.id}.md">Route in Markdown</a><a href="page:Routes#${p.quickStart}-step-1">Quick start</a></div></div></div>
  <p class="path-status" role="status"></p>
+ <details class="more"><summary>Preview the three Quick start activities</summary><ol class="steps">${start.activities.map((a, i) => `<li><a href="page:Routes#${start.id}-step-${i + 1}">${esc(a.title)}</a></li>`).join('')}</ol></details>
  ${stages
    .map((stage, i) => {
      const lessons = p.lessons.filter((l) => l.stage === stage);
@@ -336,19 +361,14 @@ function pathGuide(p) {
 }
 
 export function routesFile(intro) {
-  const all = readingRoutes(intro);
-  const routes = all
-    .map(
-      ({ name, id, activities }) =>
-        `<li class="route" id="${id}"><h3 class="route-reader"><a href="#${id}-step-1">${esc(name)} ${ICONS.arrowRight}</a></h3><details class="more"><summary>See the three steps</summary><ol class="steps">${activities.map((a, n) => `<li><a href="#${id}-step-${n + 1}">${esc(a.title)}</a></li>`).join('')}</ol></details></li>`,
-    )
-    .join('');
+  const routes = pairedRoutes(intro);
+  const activities = routes.flatMap((p) => p.start.activities.map((_, i) => activity(p.start, i, p))).join('');
   return collection(
     intro,
     'Routes',
     'Reading routes',
-    'Choose your role to read a selection of lessons and sections in order. Switch routes or return to the complete guide at any time.',
-    `${pathCards(intro.paths)}<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Quick starts</h2><p>Try a task in three short steps. Each activity links to further reading.</p><ul class="routes grid-12" role="list">${routes}</ul></div></section>${all.map((r) => r.activities.map((_, i) => activity(r, i)).join('')).join('')}`,
+    'Choose a route to see the lessons and sections that fit your goal. Short on time? Try a Quick start in three steps.',
+    `${pathCards(routes)}${activities}`,
   );
 }
 
@@ -388,9 +408,9 @@ export function guideFile(intro) {
     intro,
     'Guide',
     'Guide',
-    `Choose a reading route for your role or explore the lessons by subject. Each lesson opens with a short overview.`,
+    `Choose a reading route for your role or task, or explore the lessons by subject. Each lesson opens with a short overview.`,
     `
-  ${intro.paths.map(pathGuide).join('')}<nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a class="btn-primary" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a><a href="page:Routes">Reading routes</a><a href="page:Working10">Delegation checklist</a></nav><div class="shell area-grid grid-12">${index}</div>
+  ${pairedRoutes(intro).map(pathGuide).join('')}<nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a class="btn-primary" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a><a href="page:Routes">Reading routes</a><a href="page:Working10">Delegation checklist</a></nav><div class="shell area-grid grid-12">${index}</div>
   <details class="guide-notes more"><summary class="shell">About the guide and how to read it</summary><section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="four-ideas">Four ideas that run through everything</h2><ol class="ideas grid-12" role="list">${ideas}</ol></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each lesson is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(

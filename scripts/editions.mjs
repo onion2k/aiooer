@@ -126,7 +126,7 @@ try {
       const activity = page.locator('.activity:target');
       assert.equal(await page.locator('.activity:visible').count(), 1);
       assert.equal(await activity.locator('.label').innerText(), 'STEP ' + n + ' OF 3');
-      assert.equal(await page.locator('.routes').isVisible(), false);
+      assert.equal(await page.locator('.path-choices').isVisible(), false);
       if (n < 3) {
         await activity.locator('[data-copy=prompt]').click();
         await activity.getByText('Copied', { exact: true }).waitFor();
@@ -136,7 +136,10 @@ try {
       assert.ok(await activity.locator('.practice details p').isVisible());
       await activity.locator('.step-actions .btn-primary').click();
     }
-    assert.ok(await page.locator('.routes').isVisible());
+    await page.locator('.path-guide').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('reading'), 'new-to-ai');
+    await page.locator('.path-bar a').last().click();
+    await page.locator('.area-grid').waitFor();
     await page.goto(preview.url(pages.get('Skills')));
     await page.locator('.skill-examples summary').click();
     const links = await page.locator('.skill-examples a').evaluateAll((items) => items.map((item) => item.href));

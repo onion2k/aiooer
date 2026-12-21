@@ -4,6 +4,11 @@
     "changes": [
       {
         "page": "Routes",
+        "title": "Find a reading route for your goal",
+        "text": "All 14 routes now have a tailored reading list. Choose a subject, follow the selected sections or try the three-step Quick start before you begin."
+      },
+      {
+        "page": "Routes",
         "title": "Read the guide as an engineer or engineering manager",
         "text": "Choose a route to see selected sections, follow the lessons in order and pick up where you left off on this device. The short activities are still available under Quick starts."
       },

@@ -242,7 +242,10 @@ export function editions(pages, addresses, intro) {
       );
     else if (page.routes)
       body = join([
-        list(pathLinks),
+        ...[...new Set(intro.paths.map((p) => p.group))].flatMap((group) => [
+          '## ' + group,
+          list(pathLinks.filter((_, i) => intro.paths[i].group === group)),
+        ]),
         '## Quick starts',
         ...readingRoutes(intro).map(({ name, links, activities }) =>
           join([
@@ -410,7 +413,7 @@ export function editions(pages, addresses, intro) {
       '# ' + intro.courseTitle,
       '> ' + pages[0].description,
       'For a specific question, follow Sections beside the lesson and open just the passages you need. Each section file ends with “End of section.” and links to the original heading.',
-      'For a practical task, start with a reading route or a workflow. Offer one activity at a time. Let the reader try it before sharing the example. Follow the links for more detail.',
+      'For a reading route, follow the selected sections in order and offer optional reading separately. For a short activity, open Quick starts in Reading routes and let the reader try each step before sharing the example.',
       list([
         link(pages.find((p) => p.routes)),
         ...pathLinks,
