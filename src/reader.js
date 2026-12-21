@@ -505,8 +505,8 @@
     skim.addEventListener('click', () =>
       setOverview(!document.querySelector('.article').classList.contains('skimming')),
     );
-    // Routes open on the selected reading. Optional sections stay folded unless linked.
-    setOverview(!selection && !document.getElementById('task-list'));
+    // Open the full reading by default. Route-only optional sections stay folded unless linked.
+    setOverview(false);
     const initial = document.getElementById(location.hash.slice(1));
     if (initial?.closest('.sec')) revealPassage(initial);
     function revealPassage(target) {

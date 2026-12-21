@@ -126,7 +126,13 @@ try {
     await find('.area-grid').waitFor();
     await p.goto(site.url(loop));
     assert.equal(await find('.path-bar,.sec[hidden]').count(), 0);
+    assert.equal(await find('.article.skimming,.sec.condensed').count(), 0);
+    assert.equal(await find('.skim').textContent(), 'Quick read');
+    await find('.skim').click();
     assert.ok(await find('.article.skimming').count());
+    assert.equal(await find('.skim').textContent(), 'Show full lesson');
+    await find('.skim').click();
+    assert.equal(await find('.article.skimming,.sec.condensed').count(), 0);
     await p.close();
     console.log(roles.length + ' reading routes passed at ' + width);
   }
