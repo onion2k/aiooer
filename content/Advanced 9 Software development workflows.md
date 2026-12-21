@@ -11,7 +11,7 @@ Replace the details with your own project. Supply the repository, the relevant i
 | What you need | Start here | A skill to reuse |
 | --- | --- | --- |
 | Decide whether an idea deserves more work | Prototype one journey | [agree-the-brief](file/c03b8f42-9e31) |
-| Understand an unfamiliar repository | Learn a codebase | [resume-the-work](file/c03b8f42-9e33) |
+| Understand an unfamiliar repository | Learn a codebase | [learn-a-codebase](file/c03b8f42-9e3d) |
 | Turn a problem into implementable work | Write a ticket | [agree-the-brief](file/c03b8f42-9e31) |
 | Check a rule in isolation | Add unit tests | [prove-the-check](file/c03b8f42-9e32) |
 | Check a journey through the application | Add end-to-end tests | [prove-the-check](file/c03b8f42-9e32) |

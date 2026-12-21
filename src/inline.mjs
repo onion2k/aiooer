@@ -44,6 +44,7 @@ export const PAGE_FILES = {
   'c03b8f42-9e31': 'skill-agree-the-brief',
   'c03b8f42-9e32': 'skill-prove-the-check',
   'c03b8f42-9e33': 'skill-resume-the-work',
+  'c03b8f42-9e3d': 'skill-learn-a-codebase',
   'c03b8f42-9e34': 'skill-set-agent-goals',
   'c03b8f42-9e35': 'skill-run-agent-loop',
   'c03b8f42-9e36': 'skill-prepare-cloud-run',

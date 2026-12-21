@@ -54,6 +54,9 @@ try {
   await modal.locator('input[value="run-agent-loop"]').check();
   assert.deepEqual(await checked(), ['agree-the-brief', 'run-agent-loop']);
   await modal.getByText('Continue with 2 skills').click();
+  assert.equal(await modal.locator('#method').inputValue(), 'prompt');
+  assert.equal(await action.textContent(), 'Copy prompt');
+  await modal.locator('#method').selectOption('browser');
   await modal.locator('#assistant').selectOption('.agents');
   assert.ok(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth));
   await page.addScriptTag({ path: AXE_PATH });
@@ -134,9 +137,8 @@ try {
   await modal.getByText('Installation incomplete').waitFor();
   assert.ok(await modal.getByText('Use ZIP instead').isVisible());
   await modal.locator('#destination').selectOption('personal');
-  assert.equal(await modal.locator('#method').inputValue(), 'zip');
+  assert.equal(await modal.locator('#method').inputValue(), 'prompt');
   assert.ok(await modal.locator('#method option[value="browser"]').evaluate((option) => option.disabled));
-  await modal.locator('#method').selectOption('prompt');
   const prompt = modal.getByLabel('Installation prompt');
   const bulk = await prompt.inputValue();
   assert.match(bulk, /for Codex across all my projects/);
@@ -199,18 +201,29 @@ try {
   await boxes.first().waitFor();
   assert.equal(await suggestions.inputValue(), 'engineer');
   assert.equal((await checked()).length, 5);
+  assert.ok((await checked()).includes('learn-a-codebase'));
+  assert.ok(!(await checked()).includes('resume-the-work'));
   await page.addScriptTag({ path: AXE_PATH });
   assert.deepEqual(
     await page.evaluate(async () => (await window.axe.run('.installer')).violations.map((v) => v.id)),
     [],
   );
   await page.keyboard.press('Escape');
+  await page.goto(preview.url('skills/learn-a-codebase/'));
+  for (const link of await page.locator('[download="SKILL.md"]').all()) {
+    assert.equal(await link.evaluate((a) => a.href), preview.url('skills/learn-a-codebase/SKILL.md'));
+  }
+  await page.locator('[data-install]').first().click();
+  await modal.locator('.plan summary').first().waitFor();
+  assert.deepEqual(await checked(), ['learn-a-codebase']);
+  assert.equal(await modal.locator('#method').inputValue(), 'prompt');
+  assert.match(await prompt.inputValue(), /skills\/learn-a-codebase\/SKILL.md/);
+  assert.doesNotMatch(await prompt.inputValue(), /resume-the-work/);
   await page.goto(preview.url('skills/run-a-repair-loop/'));
   await page.locator('[data-install]').first().click();
   await modal.locator('.plan summary').first().waitFor();
-  assert.equal(await modal.locator('#method').inputValue(), 'zip');
+  assert.equal(await modal.locator('#method').inputValue(), 'prompt');
   assert.equal(await modal.locator('.plan summary').textContent(), '.claude/skills/run-agent-loop/SKILL.md');
-  await modal.locator('#method').selectOption({ label: 'Install with Prompt' });
   assert.match(await prompt.inputValue(), /skill for Claude Code in the current project/);
   assert.equal((await prompt.inputValue()).split('https://').length - 1, 1);
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));

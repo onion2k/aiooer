@@ -31,10 +31,10 @@
           <option value="personal">All my projects</option>
         </select></label>
         <label>Method<select id="method">
+          <option value="prompt" selected>Install with Prompt</option>
           ${canWrite ? '<option value="browser">Browser</option>' : ''}
           <option value="zip">ZIP download</option>
           <option value="terminal">Terminal</option>
-          <option value="prompt">Install with Prompt</option>
         </select></label>
       </div>
       <p class="support" hidden></p>
@@ -308,7 +308,7 @@ fs.writeFileSync(dir+"/SKILL.md",s.source,{flag:"wx"});console.log("Installed",d
     fallback.hidden = true;
     const browser = method.querySelector('[value="browser"]');
     if (browser) {
-      if (personal() && method.value === 'browser') method.value = 'zip';
+      if (personal() && method.value === 'browser') method.value = 'prompt';
       browser.disabled = personal();
     }
     get('.support').hidden = canWrite && !personal();
@@ -486,6 +486,7 @@ fs.writeFileSync(dir+"/SKILL.md",s.source,{flag:"wx"});console.log("Installed",d
     button.hidden = false;
     button.onclick = async () => {
       const name = button.dataset.install;
+      method.value = 'prompt';
       get('h2').textContent = name ? 'Install skill' : 'Install multiple skills';
       body.hidden = true;
       status.textContent = 'Loading skills…';

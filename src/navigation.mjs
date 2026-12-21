@@ -170,7 +170,7 @@ const workflows = [
     'Development',
     [
       ['Advanced9', 2, 'agree-the-brief', null, 'Build a disposable prototype and watch someone try it.'],
-      ['Advanced9', 3, 'resume-the-work', null, 'Trace one behaviour through an unfamiliar project.'],
+      ['Advanced9', 3, 'learn-a-codebase', null, 'Trace one behaviour through an unfamiliar project.'],
       ['Advanced9', 4, 'agree-the-brief', null, 'Turn a bug report into a ticket with observable acceptance criteria.'],
       ['Advanced9', 5, 'prove-the-check', null, 'Exercise a rule with small examples and a deliberate fault.'],
       ['Advanced9', 6, 'prove-the-check', null, 'Reproduce a broken journey and check the repair in a browser.'],
