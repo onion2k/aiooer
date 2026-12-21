@@ -317,12 +317,16 @@ export function editions(pages, addresses, intro) {
       body = join([
         w.category + ' workflow',
         w.about,
-        '## Before you start',
+        '## Use your own task',
+        'Replace the words in square brackets with your details. You can use this brief in any chat or give it to the installed skill.',
+        '```assignment\n' + w.guide.template + '\n```',
+        '## Check the result',
+        w.guide.verify,
+        '## Practise with an example',
         w.prepare,
         ...Object.keys(w.files).map((name) => '[Save as ' + name + '](' + site + w.path + name + '.txt)'),
-        '## Try the brief',
         ...w.exercise.map(block),
-        '## Check the result',
+        '### Check your practice run',
         ...w.check.map(block),
         '## Use the skill',
         '### ' + w.guide.title,
@@ -330,7 +334,6 @@ export function editions(pages, addresses, intro) {
         skillFacts(w.guide),
         sizeLink,
         w.guide.metadata.lesson !== site + w.url && '[How the skill works](' + w.guide.metadata.lesson + ')',
-        '**Example request** — ' + w.guide.example,
         '### Use in chat',
         chatHelp,
         '[Read the skill instructions](' + site + addresses.get('skill-' + w.skill) + ')',
@@ -396,7 +399,7 @@ export function editions(pages, addresses, intro) {
                       site +
                       addresses.get('skill-' + w.skill) +
                       ')',
-                    ...w.briefs.map(block),
+                    '```assignment\n' + w.guide.template + '\n```',
                   ]),
             ),
             g.name === 'Everyday' &&

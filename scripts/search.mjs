@@ -68,7 +68,7 @@ try {
     await scope.selectOption('Workflows');
     await first.click();
     await page.waitForSelector('.workflow-page .assignment[open]');
-    assert.equal(await page.locator('.assignment').count(), 2);
+    assert.equal(await page.locator('#prepare + .split-body .assignment').count(), 2);
     await page.goto(preview.url(pages.get('Models')));
     await page.locator('.filter-panel summary').click();
     await page.locator('#model-search').fill('unmatched-xyzzy');

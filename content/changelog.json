@@ -4,6 +4,11 @@
     "changes": [
       {
         "page": "Skills",
+        "title": "Start with your own task",
+        "text": "Each of the guide’s 23 workflows now starts with a reusable brief and a way to check your result. The lesson exercises are still available for practice."
+      },
+      {
+        "page": "Skills",
         "title": "Choose when to start a skill",
         "text": "The four self-improvement skills, repair loop, cloud run and multi-repository workflow now wait for you to start them in Claude Code and VS Code. Download the extra settings file for each skill to get the same behaviour in Codex."
       },

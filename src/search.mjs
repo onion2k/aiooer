@@ -69,7 +69,8 @@ export function searchIndex(pages, intro) {
         [
           workflow.about,
           skillKeywords(workflow.guide),
-          workflow.guide.example,
+          workflow.guide.template,
+          workflow.guide.verify,
           workflow.prepare,
           ...workflow.exercise.map(block),
           ...workflow.check.map(block),

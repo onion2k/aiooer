@@ -255,6 +255,7 @@ try {
     const workflows = await page.locator('.workflow:has(.assignment)').evaluateAll((items) =>
       items.map((item) => ({
         detail: item.querySelector('h3 a').href,
+        template: item.querySelector('.brief').textContent,
         title: item.querySelector('h3 a').textContent,
         lesson: item.querySelector('.workflow-actions a').href,
         skill: item.querySelector('[download]').href,
@@ -299,10 +300,12 @@ try {
       assert.ok(await page.locator('#brief + .split-body .assignment[open]').count());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
     }
-    for (const { lesson, id, detail, skill, title } of workflows) {
+    for (const { lesson, id, detail, skill, title, template } of workflows) {
       await page.goto(detail);
       assert.equal(await page.locator('h1').textContent(), title);
-      assert.ok(await page.locator('.workflow-page .assignment[open]').count());
+      assert.match(template, /\[[^\]]+\]/);
+      assert.equal(await page.locator('#brief + .split-body .assignment[open] .brief').textContent(), template);
+      assert.ok(await page.locator('#prepare + .split-body .assignment').count());
       assert.equal(
         await page
           .locator('.workflow-page [download="SKILL.md"]')

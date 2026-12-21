@@ -136,10 +136,34 @@ const workflows = [
         null,
         'Set a useful target and try to beat it in a way that would disappoint the user.',
       ],
-      ['Advanced2', 6, 'run-agent-loop', null, 'Take over a partial repair in the two-file exercise from the lesson.'],
-      ['Advanced3', 6, 'prepare-cloud-run', null, 'Investigate a test that passes remotely and fails on your machine.'],
-      ['Advanced4', 7, 'coordinate-repos', null, 'Plan the release order and recovery for three connected projects.'],
-      ['Advanced5', 6, 'compare-agent-runs', null, 'Work out when a review skill saves time and when to leave it off.'],
+      [
+        'Advanced2',
+        6,
+        'run-agent-loop',
+        null,
+        'Reproduce a fault, test one change at a time and use the evidence to decide when to stop.',
+      ],
+      [
+        'Advanced3',
+        6,
+        'prepare-cloud-run',
+        null,
+        'Prepare a remote task, check the starting conditions and decide when a retry is safe.',
+      ],
+      [
+        'Advanced4',
+        7,
+        'coordinate-repos',
+        null,
+        'Map dependencies and plan how to release or reverse a change across repositories.',
+      ],
+      [
+        'Advanced5',
+        6,
+        'compare-agent-runs',
+        null,
+        'Compare approaches on matched tasks, including the effort it takes to check the work.',
+      ],
     ],
   ],
   [
@@ -162,15 +186,21 @@ const workflows = [
         4,
         'direct-image-generation',
         null,
-        'Compare two compositions and repair one detail of the chosen cover.',
+        'Choose a composition, refine the image and check it at every size you need.',
       ],
-      ['Media3', 8, 'direct-video-shot', null, 'Turn a still into four seconds of motion with a clean ending.'],
+      [
+        'Media3',
+        8,
+        'direct-video-shot',
+        null,
+        'Plan the action, camera movement and ending of a shot. Check continuity in the result.',
+      ],
       [
         'Media4',
         8,
         'design-sound-cue',
         null,
-        'Check whether a listener can distinguish two arrivals in quick succession.',
+        'Design a sound for an event and check how it works in a mix and on repeat.',
       ],
       ['Media5', 8, 'review-3d-prop', null, 'Test a generated object in the scene where it will be used.'],
     ],
@@ -266,7 +296,6 @@ export function workflowGroups(models) {
         skill,
         title: title || section.heading,
         about,
-        briefs,
         id: section.id,
         url: lesson.url + '#' + section.id,
       };
@@ -283,6 +312,6 @@ export const paths = [
   ['Working with agents', 'Run an agent', 'Give it a goal and decide when to stop.', 'team'],
 ];
 export const skillIntro =
-  'Choose a task, practise how you work with AI or try a skill from another publisher. Each workflow gives you a brief and a way to check the result.';
+  'Choose a workflow and replace the words in square brackets with your own details. Open the workflow for checks, installation instructions and a practice exercise.';
 export const skillHelp =
   'To reuse a method, open the skill file and read it. Save it as SKILL.md in a folder named after the skill inside your agent’s skills directory, or paste the instructions into chat.';
