@@ -874,6 +874,8 @@ html:has(.site-search[open]){overflow:hidden}
   .condensed .takeaway{display:block;border:0;border-left:0.4em solid var(--hue);background:transparent;color:var(--ink);padding:0 0 0 0.8em;margin-bottom:0.7em}
 }
 @media print{.reading-actions,.section-actions,.read-section{display:none!important}}
+.guide-feature{background:color-mix(in srgb,var(--hue-1) 65%,var(--surface))}
+.theme-contrast .guide-feature{background:var(--bg);border-block:var(--bw-heavy) solid var(--ink)}
 .guide-feature > .shell{align-items:center}
 .guide-feature .sketch{--span:4;--span-md:2;width:min(100%,12em);justify-self:center;margin:0}
 .guide-intro{--span:7;--span-md:4}

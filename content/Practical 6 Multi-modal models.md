@@ -1,18 +1,18 @@
-# Part 6: Multi-modal Models
+# Lesson 6: Multi-modal Models
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-[Part 3](file/f3a91c20-6d4e) said the model knows only what is in front of it. Until recently that meant text. Most current models also accept pictures, many accept documents as pictures, and some accept sound and video. This part explains how that works, what it costs, and what these models reliably miss.
+[Lesson 3](file/f3a91c20-6d4e) said the model knows only what is in front of it. Until recently that meant text. Most current models also accept pictures, many accept documents as pictures, and some accept sound and video. This lesson explains how that works, what it costs, and what these models reliably miss.
 
 It is about models that take in media. Models that produce media are the subject of the [generative media module](file/7c41d2a9-1e05), and the two are different machines that are easy to confuse, as section 1 explains.
 
-### What part 6 gives you
+### What lesson 6 gives you
 
-Part 6 builds one idea: to the model, a picture or a sound is more tokens. Everything follows from that. It is why an image has a price, why a detail too small for the grid is simply absent, why a model can discuss a chart and still misread a number on it, and why text inside an image can give the model orders. A multi-modal model reads your media. It does not look at it the way you do.
+Lesson 6 builds one idea: to the model, a picture or a sound is more tokens. Everything follows from that. It is why an image has a price, why a detail too small for the grid is simply absent, why a model can discuss a chart and still misread a number on it, and why text inside an image can give the model orders. A multi-modal model reads your media. It does not look at it the way you do.
 
 ## 1. What multi-modal means
 
@@ -25,11 +25,11 @@ A mode is a kind of data: text, image, audio, video. A model has a list of modes
 | Kind of model | Takes in | Gives back | Covered in |
 | --- | --- | --- | --- |
 | Language model | Text | Text | The language models module |
-| Vision-language model | Text and images, often documents | Text | This part |
-| Omni model | Text, images, audio and video | Text, and sometimes speech | This part |
+| Vision-language model | Text and images, often documents | Text | This lesson |
+| Omni model | Text, images, audio and video | Text, and sometimes speech | This lesson |
 | Generative media model | Text, and sometimes media to start from | Images, video, music or 3D | The generative media module |
 
-When a chat product appears to do everything, it is usually a language model with tools. It reads your photograph itself, and when you ask for a picture it writes a prompt and calls an image model, as [part 7](file/c9146f3b-27a8) describes. The join matters when something goes wrong, because the model that understood your request is not the one that drew the result.
+When a chat product appears to do everything, it is usually a language model with tools. It reads your photograph itself, and when you ask for a picture it writes a prompt and calls an image model, as [lesson 7](file/c9146f3b-27a8) describes. The join matters when something goes wrong, because the model that understood your request is not the one that drew the result.
 
 The line is blurring. A few models now generate images or speech from the same network that reads them, and the token-based design described in the generative media module is the route by which that is happening. For practical purposes in 2026, check the two lists for the model in front of you.
 
@@ -49,7 +49,7 @@ The line is blurring. A few models now generate images or speech from the same n
 
 ### From pixels to tokens
 
-Part 1 of the language models module shows text becoming tokens, and each token becoming a vector. An image takes a parallel path to the same place. It is divided into patches, a small network turns each patch into a vector, and those vectors are placed in the sequence beside the vectors for your words. From there on the transformer treats them alike. Attention lets a word in your question look at a patch of the image in the same way it looks at another word.
+Lesson 1 of the language models module shows text becoming tokens, and each token becoming a vector. An image takes a parallel path to the same place. It is divided into patches, a small network turns each patch into a vector, and those vectors are placed in the sequence beside the vectors for your words. From there on the transformer treats them alike. Attention lets a word in your question look at a patch of the image in the same way it looks at another word.
 
 This explains the general shape of what these models can do. They are good at what an image is about, how its parts relate, and what the text in it says, because those survive being turned into a few thousand vectors. They are weaker at exact positions, exact counts and fine detail, because those often do not.
 
@@ -66,7 +66,7 @@ tokens = ceil(width / 28) x ceil(height / 28)
 
 Each model has a ceiling. On the current high-resolution models it is a long edge of 2,576 pixels and 4,784 tokens, and on older ones 1,568 pixels and 1,568 tokens. A larger image is scaled down to fit before the model sees it. So a 4K screenshot costs no more than the ceiling, and its small text may no longer be legible after the shrink.
 
-At a few dollars per million input tokens, a thousand one-megapixel images cost single-digit dollars. That is cheap for a task and adds up in a loop. An agent that takes a screenshot at every step, and resends the conversation each turn, pays for every earlier screenshot again unless the harness clears them, which is one more reason for the compaction in [part 5](file/1d8f42a6-b93e).
+At a few dollars per million input tokens, a thousand one-megapixel images cost single-digit dollars. That is cheap for a task and adds up in a loop. An agent that takes a screenshot at every step, and resends the conversation each turn, pays for every earlier screenshot again unless the harness clears them, which is one more reason for the compaction in [lesson 5](file/1d8f42a6-b93e).
 
 ### Getting a good reading
 
@@ -93,11 +93,11 @@ Either way the practical behaviour is the same: a fixed grid, a token budget for
 
 A PDF may hold real text, pictures of text, or both. Sending only the extracted text loses the tables, the charts and anything scanned. The documented approach for Claude is to do both: each page is converted to an image, the text of the page is extracted, and the model receives the two together. The published estimate is 1,500 to 3,000 tokens a page for the text, plus the image cost from section 2. A hundred-page report can therefore run to several hundred thousand tokens, and dense documents can fill the context before any page limit is reached.
 
-So the questions from [part 8](file/0b8e5d17-f4c2) apply. For one report, put it in the context. For ten thousand, retrieve the pages that matter first.
+So the questions from [lesson 8](file/0b8e5d17-f4c2) apply. For one report, put it in the context. For ten thousand, retrieve the pages that matter first.
 
 ### Extraction
 
-Turning documents into data is the workhorse use. Ask for structured output against a schema, as part 7 describes, and apply two rules from it with extra force. Give every field an honest way out, such as null or "unreadable", because a smudged total will otherwise be given a plausible value. And validate what comes back: totals that should add up, dates that should be dates, identifiers that should match a pattern.
+Turning documents into data is the workhorse use. Ask for structured output against a schema, as lesson 7 describes, and apply two rules from it with extra force. Give every field an honest way out, such as null or "unreadable", because a smudged total will otherwise be given a plausible value. And validate what comes back: totals that should add up, dates that should be dates, identifiers that should match a pattern.
 
 For long runs of clean, printed text, a conventional OCR or PDF parser is cheaper and exact, and the model can work from its output. The model earns its cost where layout carries meaning, where the scan is poor, or where the task needs understanding as well as reading.
 
@@ -149,7 +149,7 @@ The generative media module explains why generated video is short and drifts. Un
 | Calls where tone, speakers or background matter | A model with native audio input |
 | A long recording and one question | Find the relevant minutes first, by transcript, then send that portion |
 | Screen recordings of a bug | Native video at high resolution and a short clip, or a handful of chosen frames as images |
-| A spoken assistant | A speech-in, speech-out model, with the guardrails of part 9 decided before launch |
+| A spoken assistant | A speech-in, speech-out model, with the guardrails of lesson 9 decided before launch |
 
 ## 5. What they miss
 
@@ -170,25 +170,25 @@ Vendors publish these. The list below follows Anthropic's and is typical.
 
 The failure that matters most is quieter. A language model predicts what is likely, and that habit does not switch off when the input is an image. Shown a familiar logo with one letter changed, a clock with its hands in an unusual place, or an animal with an extra leg, models often report the familiar version. Shown a form, a model may fill a blurred field with the value such fields usually hold.
 
-This is hallucination, from part 3 of the language models module, with a picture as the prompt. It is dangerous for the same reason: the output is confident and well formed. In document work it means the rare, unusual value, the one that matters most to an auditor, is the one most likely to be normalised away.
+This is hallucination, from lesson 3 of the language models module, with a picture as the prompt. It is dangerous for the same reason: the output is confident and well formed. In document work it means the rare, unusual value, the one that matters most to an auditor, is the one most likely to be normalised away.
 
 ### Images carry instructions
 
-Part 3 of the language models module describes prompt injection: text the model reads as data is obeyed as an instruction. A model that reads images reads the text in them. Instructions can sit in a screenshot, in a scanned letter, in small pale type on a web page that a person would never notice, or in a frame of a video.
+Lesson 3 of the language models module describes prompt injection: text the model reads as data is obeyed as an instruction. A model that reads images reads the text in them. Instructions can sit in a screenshot, in a scanned letter, in small pale type on a web page that a person would never notice, or in a frame of a video.
 
-For a model that only answers questions, the damage is a wrong answer. For an agent with tools, and above all for computer use, it is the full risk described in [part 9](file/7a3f2c68-91de), with a larger attack surface, since filters built for text do not inspect pixels. Treat every image from outside as untrusted content.
+For a model that only answers questions, the damage is a wrong answer. For an agent with tools, and above all for computer use, it is the full risk described in [lesson 9](file/7a3f2c68-91de), with a larger attack surface, since filters built for text do not inspect pixels. Treat every image from outside as untrusted content.
 
 ### Working with the grain
 
 - Ask for what the model is good at: meaning, structure, text, comparison. Verify what it is weak at: counts, positions, exact values.
 - Where a number matters, have the model quote the text it read, and check that against the source or a second method.
-- Build an eval set of your own documents, including ugly ones, as part 9 describes. Public scores say little about your invoices.
+- Build an eval set of your own documents, including ugly ones, as lesson 9 describes. Public scores say little about your invoices.
 - When the answer is wrong, look at what was sent. Most failures are a detail that did not survive resizing.
 - Keep a person on the cases where a misreading is expensive.
 
 ### A note on choosing
 
-Support for modes is the fastest-changing fact in this module. As of September 2026, in broad terms: all the major hosted model families read images and PDFs; Google's Gemini models also take audio and video directly; OpenAI's take images and audio; and the strongest open-weight options are the Qwen3-VL family for images and video, Qwen3-Omni for audio as well, and Google's Gemma 4, whose smaller models take audio and run on a laptop under an Apache 2.0 licence. [Part 2 of the running AI locally module](file/d92b6a05-8e13) explains how to read those names. Check each model's card for its two lists before you design around it.
+Support for modes is the fastest-changing fact in this module. As of September 2026, in broad terms: all the major hosted model families read images and PDFs; Google's Gemini models also take audio and video directly; OpenAI's take images and audio; and the strongest open-weight options are the Qwen3-VL family for images and video, Qwen3-Omni for audio as well, and Google's Gemma 4, whose smaller models take audio and run on a laptop under an Apache 2.0 licence. [Lesson 2 of the running AI locally module](file/d92b6a05-8e13) explains how to read those names. Check each model's card for its two lists before you design around it.
 
 ### The whiteboard version
 
@@ -234,7 +234,7 @@ Everything becomes tokens. A picture is a grid of patches, a sound is a string o
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in parts 3 and 4 and in the glossaries of the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lessons 3 and 4 and in the glossaries of the language models module.
 
 | Term | Meaning |
 | --- | --- |
@@ -256,7 +256,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 
 ## Sources
 
-Figures and limits in this part come from these documents, read in September 2026. They are one vendor's numbers each, given to show the pattern, and they change with each model. The account of models reporting what they expect to see, and the summary of which families take which modes, rest on the drafter's general knowledge and should be checked against current model cards.
+Figures and limits in this lesson come from these documents, read in September 2026. They are one vendor's numbers each, given to show the pattern, and they change with each model. The account of models reporting what they expect to see, and the summary of which families take which modes, rest on the drafter's general knowledge and should be checked against current model cards.
 
 - [Anthropic: vision](https://platform.claude.com/docs/en/build-with-claude/vision), for the 28-pixel patch, the cost formula, the resolution ceilings, the advice on image order and labelling, the note on metadata, and the list of limitations
 - [Anthropic: PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support), for pages processed as text and image together, and the tokens per page

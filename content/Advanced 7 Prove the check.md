@@ -1,4 +1,4 @@
-# Part 7: Prove the check
+# Lesson 7: Prove the check
 
 2026-12-19 · Chris Neale
 

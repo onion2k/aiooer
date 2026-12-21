@@ -1,18 +1,18 @@
-# Part 1: What You Need: Memory, Bandwidth and the Machine on Your Desk
+# Lesson 1: What You Need: Memory, Bandwidth and the Machine on Your Desk
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
 This module is more practical than the others. It is about running models on hardware you own: what that takes, how to find and choose a model, which software to run it with, what happens when you ask it to act as an agent, and how to build on it. It names products throughout, because there is no other way to be useful, and it moves faster than anything else in the guide. Every table says when it was written. The module explains what the tools do and what to look for, and leaves the commands to each tool's own documentation, which will be right after this page is not.
 
-It leans on [part 3 of the language models module](file/48a4ae01-75ae), which explains quantisation, the KV cache and the economics of self-hosting. You can read this module without it, and it will make more sense with it.
+It leans on [lesson 3 of the language models module](file/48a4ae01-75ae), which explains quantisation, the KV cache and the economics of self-hosting. You can read this module without it, and it will make more sense with it.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
-Part 1 builds one idea: running a model locally is a question about memory. How much memory you have decides which models you can run at all. How fast that memory can be read decides how fast they answer. Processor speed, which is what people look at first, comes a distant third. By the end you should be able to look at a machine's specification and a model's name and say whether it will run, and roughly how fast.
+Lesson 1 builds one idea: running a model locally is a question about memory. How much memory you have decides which models you can run at all. How fast that memory can be read decides how fast they answer. Processor speed, which is what people look at first, comes a distant third. By the end you should be able to look at a machine's specification and a model's name and say whether it will run, and roughly how fast.
 
 ## 1. Should you
 
@@ -30,9 +30,9 @@ The language models module reached a blunt conclusion about self-hosting: for ne
 
 ### What you give up
 
-- **Quality.** The best open models have hundreds of billions to trillions of parameters and need a rack of data-centre GPUs. What fits on a desk is the 4 to 35 billion parameter range, with a few larger exceptions on expensive machines. Those models are very good and they are not the best. The gap is widest on exactly the hard, long, multi-step tasks where a model is most valuable, as part 4 shows.
+- **Quality.** The best open models have hundreds of billions to trillions of parameters and need a rack of data-centre GPUs. What fits on a desk is the 4 to 35 billion parameter range, with a few larger exceptions on expensive machines. Those models are very good and they are not the best. The gap is widest on exactly the hard, long, multi-step tasks where a model is most valuable, as lesson 4 shows.
 - **Speed at the top end.** A hosted service answers from hardware costing hundreds of thousands of dollars. A laptop does not.
-- **Your time.** Choosing, downloading, configuring and updating is work, and the defaults are often wrong in ways part 3 describes.
+- **Your time.** Choosing, downloading, configuring and updating is work, and the defaults are often wrong in ways lesson 3 describes.
 - **Someone else carrying the risk.** No vendor filters the output, indemnifies you or fixes the security hole.
 
 ### When local wins
@@ -54,7 +54,7 @@ For everything else, which is most things, the language models module's advice h
 
 ### The sum
 
-[Part 1 of the language models module](file/590c1ae1-8bf3) describes a model as billions of numbers called weights, and its part 3 describes quantisation: storing each weight in fewer bits, trading a little quality for a lot of memory. Put together, they give the size of the file.
+[Lesson 1 of the language models module](file/590c1ae1-8bf3) describes a model as billions of numbers called weights, and its lesson 3 describes quantisation: storing each weight in fewer bits, trading a little quality for a lot of memory. Put together, they give the size of the file.
 
 ```
 memory for the weights  =  parameters  x  bits per weight  /  8
@@ -70,13 +70,13 @@ memory for the weights  =  parameters  x  bits per weight  /  8
 | 70 billion | 140 GB | 70 GB | 40 GB |
 | 120 billion | 240 GB | 120 GB | 68 GB |
 
-Four to five bits per weight is where most people settle. Part 2 explains the names these compressed versions go by and what each costs in quality.
+Four to five bits per weight is where most people settle. Lesson 2 explains the names these compressed versions go by and what each costs in quality.
 
 ### The weights are not everything
 
 On top of the weights you need room for three more things.
 
-- **The context.** The KV cache, which the language models module explains, holds the conversation so far and grows with every token. For a mid-sized model it is somewhere between 50 and 300 kilobytes per token, so a 32,000-token context can need several gigabytes and a 128,000-token one can need more than the weights. Part 3 shows that this is the setting most often got wrong.
+- **The context.** The KV cache, which the language models module explains, holds the conversation so far and grows with every token. For a mid-sized model it is somewhere between 50 and 300 kilobytes per token, so a 32,000-token context can need several gigabytes and a 128,000-token one can need more than the weights. Lesson 3 shows that this is the setting most often got wrong.
 - **Working memory** for the computation itself: allow a gigabyte or two.
 - **Everything else on the machine.** On a computer where the model shares memory with the operating system, the browser and the editor, those come out of the same budget.
 
@@ -117,7 +117,7 @@ tokens per second, at most  =  memory bandwidth  /  size of the weights read for
 
 For a dense model the weights read for each token are the whole file. For a mixture-of-experts model they are only the active part, which is why such models feel so much faster than their size suggests. Real speeds come in at perhaps half to three quarters of the ceiling, and fall as the context fills.
 
-Reading speed is comfortable from about ten tokens a second. Thirty feels quick. Agents, which part 4 covers, want much more, since they generate a great deal of text nobody reads.
+Reading speed is comfortable from about ten tokens a second. Thirty feels quick. Agents, which lesson 4 covers, want much more, since they generate a great deal of text nobody reads.
 
 ### Two phases, two limits
 
@@ -131,7 +131,7 @@ For chat the first phase hardly matters, since prompts are short. For agents and
 ### What this explains
 
 - **A five-year-old graphics card can beat a new laptop processor,** because its memory is several times faster.
-- **Processor cores, clock speed and "AI TOPS" figures tell you almost nothing** about language model speed. Advertised neural processing units in laptops are, at the time of writing, little used by the software in part 3.
+- **Processor cores, clock speed and "AI TOPS" figures tell you almost nothing** about language model speed. Advertised neural processing units in laptops are, at the time of writing, little used by the software in lesson 3.
 - **Ordinary desktop memory is the slow lane.** A desktop computer's main memory delivers 50 to 100 GB a second, a tenth or less of a good graphics card. A model running from it manages a few tokens a second.
 - **Two graphics cards pool their memory and not their speed.** Software can split a model across two cards, which lets a bigger model fit. Each token still passes through them in turn, so it runs at about the speed of one.
 
@@ -158,20 +158,20 @@ Figures are manufacturers' published specifications as of September 2026.
 
 ### The three platforms
 
-- **NVIDIA.** Everything in part 3 works, first and best. Its programming platform, CUDA, is what nearly all AI software is written for, and new models and techniques arrive here first. The limit is memory per dollar: consumer cards stop at 32 GB.
-- **Apple.** A Mac is the simplest way to get a lot of fast-enough memory, which makes it the common local machine among engineers. Apple's own framework, MLX, is now the fastest way to run models on it, and the main tools use it. It is slower than a graphics card at reading long prompts, and it does not run the server software that part 5 describes for serving a team.
+- **NVIDIA.** Everything in lesson 3 works, first and best. Its programming platform, CUDA, is what nearly all AI software is written for, and new models and techniques arrive here first. The limit is memory per dollar: consumer cards stop at 32 GB.
+- **Apple.** A Mac is the simplest way to get a lot of fast-enough memory, which makes it the common local machine among engineers. Apple's own framework, MLX, is now the fastest way to run models on it, and the main tools use it. It is slower than a graphics card at reading long prompts, and it does not run the server software that lesson 5 describes for serving a team.
 - **AMD.** Its graphics cards and unified-memory machines offer the most memory for the money. Its programming platform, ROCm, works with the main engines on Linux and increasingly on Windows, and a cross-vendor alternative, Vulkan, works nearly everywhere and is slower. Expect to spend more time on setup, and check that the specific tool you want supports the specific card you have.
 
 ### Choosing
 
 Decide what you want to run before you look at machines.
 
-1. **Pick the model size your work needs.** Part 2 helps with this. For private chat, summarising and simple coding help, 8 to 14 billion parameters is enough. For serious coding assistance and agents, the 27 to 35 billion range is where models become dependable.
+1. **Pick the model size your work needs.** Lesson 2 helps with this. For private chat, summarising and simple coding help, 8 to 14 billion parameters is enough. For serious coding assistance and agents, the 27 to 35 billion range is where models become dependable.
 2. **Work out the memory** from section 2, with room for the context you need.
 3. **Decide what speed you can live with** from section 3. Chat is forgiving. Agents are not.
 4. **Then choose the platform** that delivers both within your budget.
 
-And before buying anything, try it. Whatever machine you already have will run a 4 billion parameter model well enough to learn everything in parts 2 and 3, and an hour's rental of a cloud GPU will tell you what a larger one would feel like.
+And before buying anything, try it. Whatever machine you already have will run a 4 billion parameter model well enough to learn everything in lessons 2 and 3, and an hour's rental of a cloud GPU will tell you what a larger one would feel like.
 
 ### The whiteboard version
 
@@ -217,7 +217,7 @@ Three claims come up constantly. Agree with the true part first, then add what i
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order. Terms explained in the language models module are not repeated.
+Every technical term used in this lesson, in plain language and in alphabetical order. Terms explained in the language models module are not repeated.
 
 | Term | Meaning |
 | --- | --- |
@@ -239,7 +239,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-Figures in this part come from these documents, read in September 2026. Hardware specifications are the manufacturers' published figures, from the drafter's knowledge, and should be checked against current listings before a purchase.
+Figures in this lesson come from these documents, read in September 2026. Hardware specifications are the manufacturers' published figures, from the drafter's knowledge, and should be checked against current listings before a purchase.
 
 - [Best hardware for local LLMs in 2026](https://dev.to/macyou/best-hardware-for-local-llms-in-2026-mac-vs-nvidia-vs-amd-one-formula-for-every-row-3jop), for the bandwidth-divided-by-size rule across Apple, NVIDIA and AMD machines
 - [Mac Studio and Mac mini against NVIDIA GPUs for local LLMs](https://bizon-tech.com/blog/mac-studio-mac-mini-vs-nvidia-gpus-llm), for comparative bandwidth figures

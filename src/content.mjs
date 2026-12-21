@@ -121,7 +121,7 @@ export function parsePart(dir, src) {
   const used = new Set(['main', 'top', 'toc-list', 'parts-panel', 'settings-panel', 'toc-title', 'settings-title']);
   const h1 = tokens.find((t) => t.type === 'heading' && t.depth === 1);
   const full = plainText(h1.tokens);
-  const m = /^Part (\d+): (.*)$/.exec(full);
+  const m = /^Lesson (\d+): (.*)$/.exec(full);
   if (!m || Number(m[1]) !== src.n) throw new Error('Unexpected title ' + full);
   const rest = m[2];
   const colon = rest.indexOf(': ');
@@ -162,7 +162,7 @@ export function parsePart(dir, src) {
       const kind = num
         ? 'numbered'
         : {
-            'About this part': 'about',
+            'About this lesson': 'about',
             'Say it two ways': 'twoWays',
             'Misconceptions to correct': 'myths',
             Glossary: 'glossary',
@@ -175,7 +175,8 @@ export function parsePart(dir, src) {
         kind,
         number: num ? Number(num[1]) : null,
         heading,
-        id: uniqueId(slugify(heading), used),
+        // Retain published section URLs, including the downloadable Markdown.
+        id: uniqueId(kind === 'about' ? 'about-this-part' : slugify(heading), used),
         blocks: [],
       };
       sections.push(section);
@@ -205,7 +206,16 @@ export function parsePart(dir, src) {
         };
         section.blocks.push(myth);
       } else {
-        section.blocks.push({ type: 'h3', markdown: raw, id: uniqueId(slugify(text), used), tokens: tok.tokens, text });
+        const anchor = text
+          .replace(/^What lesson (\d+) gives you$/, 'What part $1 gives you')
+          .replace('where this lesson goes', 'where this part goes');
+        section.blocks.push({
+          type: 'h3',
+          markdown: raw,
+          id: uniqueId(slugify(anchor), used),
+          tokens: tok.tokens,
+          text,
+        });
       }
       continue;
     }
@@ -353,8 +363,8 @@ export function parseIntro(dir) {
   const seen = new Map();
   for (const p of parts) {
     const other = seen.get(p.url);
-    if (other) throw new Error(`${other} and ${p.module} part ${p.n} would both be served at /${p.url}; retitle one`);
-    seen.set(p.url, `${p.module} part ${p.n}`);
+    if (other) throw new Error(`${other} and ${p.module} lesson ${p.n} would both be served at /${p.url}; retitle one`);
+    seen.set(p.url, `${p.module} lesson ${p.n}`);
   }
   return {
     activities: JSON.parse(fs.readFileSync(path.join(dir, 'activities.json'), 'utf8')),
@@ -417,7 +427,7 @@ function parseModules(dir, section) {
     if (!m.parts.length) throw new Error(`The module "${m.name}" has no table of parts`);
     m.parts.forEach((p, i) => {
       if (p.n !== i + 1)
-        throw new Error(`${m.name}: part ${p.n} is in place ${i + 1}; parts are numbered from 1 in order`);
+        throw new Error(`${m.name}: lesson ${p.n} is in place ${i + 1}; lessons are numbered from 1 in order`);
       p.of = m.parts.length;
     });
     // A file with this module's prefix that the table does not name.
@@ -433,8 +443,8 @@ function parseModules(dir, section) {
 function parsePartRow(dir, mod, row) {
   const link = row[0].tokens.find((t) => t.type === 'link');
   const label = plainText(row[0].tokens).trim();
-  const mm = /^Part (\d+): (.*)$/.exec(label);
-  if (!mm) throw new Error(`${mod.name}: "${label}" should read "Part <number>: <title>"`);
+  const mm = /^Lesson (\d+): (.*)$/.exec(label);
+  if (!mm) throw new Error(`${mod.name}: "${label}" should read "Lesson <number>: <title>"`);
   const n = Number(mm[1]);
   const out = `${mod.prefix}${n}`;
   // Where the part is served: a folder per module, a folder per part, so an
@@ -444,13 +454,13 @@ function parsePartRow(dir, mod, row) {
   // internal, and readers never see it.
   const url = `${mod.slug}/${n}-${slugify(mm[2])}/`;
   const files = fs.readdirSync(dir).filter((f) => new RegExp(`^${mod.prefix} ${n} .*\\.md$`).test(f));
-  if (files.length > 1) throw new Error(`${mod.name} part ${n} has more than one file: ${files.join(', ')}`);
-  if (link && !files.length) throw new Error(`${mod.name} part ${n} is linked in the introduction but has no file`);
+  if (files.length > 1) throw new Error(`${mod.name} lesson ${n} has more than one file: ${files.join(', ')}`);
+  if (link && !files.length) throw new Error(`${mod.name} lesson ${n} is linked in the introduction but has no file`);
   if (!link && files.length)
-    throw new Error(`${mod.name} part ${n} has the file "${files[0]}" but is not linked in the introduction`);
+    throw new Error(`${mod.name} lesson ${n} has the file "${files[0]}" but is not linked in the introduction`);
   if (link) {
     const id = /^file\/([0-9a-f-]+)$/.exec(link.href)?.[1];
-    if (PAGE_FILES[id] !== out) throw new Error(`${mod.name} part ${n} links to ${link.href}, which is not ${out}`);
+    if (PAGE_FILES[id] !== out) throw new Error(`${mod.name} lesson ${n} links to ${link.href}, which is not ${out}`);
   }
   return {
     module: mod.name,

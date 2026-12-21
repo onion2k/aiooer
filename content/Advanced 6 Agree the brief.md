@@ -1,14 +1,14 @@
-# Part 6: Agree the brief
+# Lesson 6: Agree the brief
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 The first time you delegate a job you can sit beside the agent and explain what you meant. The twentieth time you may be asleep when it starts. Which of the things you said on the first morning will still be true?
 
-In [Working with AI part 3](file/c03b8f42-9e13) you agreed an outcome with an agent. Here you'll take a job that's gone well once and decide how much of the conversation you can safely take out of it. You'll have a go at breaking your own brief, decide which work belongs in ordinary software and give an agent a way to deal with the cases you couldn't anticipate.
+In [Working with AI lesson 3](file/c03b8f42-9e13) you agreed an outcome with an agent. Here you'll take a job that's gone well once and decide how much of the conversation you can safely take out of it. You'll have a go at breaking your own brief, decide which work belongs in ordinary software and give an agent a way to deal with the cases you couldn't anticipate.
 
-The orders in this part are invented. You can do the exercises in a chat window. For a second opinion, open a fresh conversation and give it just the material specified in the exercise. If it can see your earlier answers through shared files or memory, allow for that when you judge how much it managed to work out.
+The orders in this lesson are invented. You can do the exercises in a chat window. For a second opinion, open a fresh conversation and give it just the material specified in the exercise. If it can see your earlier answers through shared files or memory, allow for that when you judge how much it managed to work out.
 
 ## 1. What would you stop doing?
 
@@ -150,7 +150,7 @@ Ask the agent to show you where, in the actual process, it can tell an empty lis
 
 Take the note about blue lids and run it through another model or a clean session with the same materials. Compare the decisions you'd take from the results. Two summaries may share hardly a word and be equally useful. Both should preserve the uncertainty about the parts. Neither should quietly add G03 to the work.
 
-Now remove the example from the instructions and try a different set of notes. If the only reason the model grouped those orders was that you told it to look for blue lids, the trial has taught you very little about next week's shortages. [Part 5](file/c03b8f42-9e1f) shows how to compare two versions of the instructions without giving away the answers.
+Now remove the example from the instructions and try a different set of notes. If the only reason the model grouped those orders was that you told it to look for blue lids, the trial has taught you very little about next week's shortages. [Lesson 5](file/c03b8f42-9e1f) shows how to compare two versions of the instructions without giving away the answers.
 
 ## Say it two ways
 

@@ -1,4 +1,4 @@
-# Part 10: A short checklist
+# Lesson 10: A short checklist
 
 2026-12-19 · Chris Neale
 

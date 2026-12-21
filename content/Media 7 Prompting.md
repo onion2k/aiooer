@@ -1,22 +1,22 @@
-# Part 7: Prompting: One Brief, Many Dialects
+# Lesson 7: Prompting: One Brief, Many Dialects
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the last of seven parts in the generative media module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 45 minutes.
+This is the last of seven lessons in the generative media module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 45 minutes.
 
-[Part 1](file/7c41d2a9-1e05) explained that an image model does not read your prompt itself: a separate text encoder does, and encoders differ enormously. [Part 6](file/2f9be6c3-5a17) covered everything that shapes an output other than words. This part is about the words.
+[Lesson 1](file/7c41d2a9-1e05) explained that an image model does not read your prompt itself: a separate text encoder does, and encoders differ enormously. [Lesson 6](file/2f9be6c3-5a17) covered everything that shapes an output other than words. This lesson is about the words.
 
-Most of it is about prompting for still images, for two reasons. Images are where the dialects differ most and where most readers will start. And parts 3 and 5 showed that the best route to a video clip or a 3D object is a good still, so image prompting is the larger part of prompting for those too. Section 7 covers what is particular to motion, sound and shape.
+Most of it is about prompting for still images, for two reasons. Images are where the dialects differ most and where most readers will start. And lessons 3 and 5 showed that the best route to a video clip or a 3D object is a good still, so image prompting is the larger part of prompting for those too. Section 7 covers what is particular to motion, sound and shape.
 
-### What part 7 gives you
+### What lesson 7 gives you
 
-Part 7 builds one idea: a good prompt is a good brief, written in the dialect the model in front of you was trained to read. The brief is the same everywhere. The dialect changes with the model, and there are four: keywords and tags, descriptive prose, structured data, and conversation.
+Lesson 7 builds one idea: a good prompt is a good brief, written in the dialect the model in front of you was trained to read. The brief is the same everywhere. The dialect changes with the model, and there are four: keywords and tags, descriptive prose, structured data, and conversation.
 
 Most bad results come from one of two mistakes. Either the brief is missing something, so the model fills the gap with its defaults, or the brief is fine and written in the wrong dialect, so half of it is never read. Sections 1 and 2 deal with each in turn. Sections 3 to 6 take the dialects one at a time. Section 7 covers video, music and 3D. Section 8 is the method for improving a prompt, and section 9 is the summary to keep.
 
-One scene runs through the whole part, so that the dialects can be compared: a woman repairing a bicycle in a small workshop in the evening.
+One scene runs through the whole lesson, so that the dialects can be compared: a woman repairing a bicycle in a small workshop in the evening.
 
 ## 1. The brief comes first
 
@@ -36,7 +36,7 @@ A complete brief answers seven questions. They are the same questions an art dir
 | Medium and style | Is it a photograph, a painting, a diagram? In what manner? | Documentary photograph, 35mm lens, shallow depth of field, slight film grain |
 | Mood and colour | What should it feel like? | Quiet concentration. Amber and teal |
 
-Part 1 showed why this matters. An underspecified prompt is completed with whatever was most common in the training data. Ask only for "a woman repairing a bicycle" and you will get a young woman, outdoors, in daylight, centred, smiling at the camera, holding a spanner near a bicycle that needs no repair. Every one of those is a default you did not choose.
+Lesson 1 showed why this matters. An underspecified prompt is completed with whatever was most common in the training data. Ask only for "a woman repairing a bicycle" and you will get a young woman, outdoors, in daylight, centred, smiling at the camera, holding a spanner near a bicycle that needs no repair. Every one of those is a default you did not choose.
 
 You do not have to fill every slot every time. You do have to know which ones you left empty, because those are the ones the model decided.
 
@@ -54,7 +54,7 @@ A useful habit for anyone who does this often is to collect the terms that relia
 
 ### Describe the style, not the artist
 
-Naming a living artist is the fastest way to a style and the one to avoid, for the reasons part 6 gave. It is also less controllable than it looks: a name brings the artist's subjects and compositions along with the manner. Describing the manner, as "loose gouache, visible brush strokes, flat shapes, limited earthy palette", travels between models and leaves no one's name in your working files.
+Naming a living artist is the fastest way to a style and the one to avoid, for the reasons lesson 6 gave. It is also less controllable than it looks: a name brings the artist's subjects and compositions along with the manner. Describing the manner, as "loose gouache, visible brush strokes, flat shapes, limited earthy palette", travels between models and leaves no one's name in your working files.
 
 ### People, specifically
 
@@ -62,9 +62,9 @@ If a picture contains people, the defaults are where bias lives. Say who is in t
 
 ## 2. Why models want different prompts
 
-**In plain terms.** A model can only read prompts that look like the captions it was trained on. Early models learned from keyword-like web captions, so they read keywords. Newer ones learned from full written descriptions, so they read sentences. Some were trained on tagging systems from image boards and read those tags. The newest are language models and read almost anything. Writing in the wrong style does not break anything. It just wastes most of what you wrote. **Who should read it:** everyone. The table is the key to the rest of the part.
+**In plain terms.** A model can only read prompts that look like the captions it was trained on. Early models learned from keyword-like web captions, so they read keywords. Newer ones learned from full written descriptions, so they read sentences. Some were trained on tagging systems from image boards and read those tags. The newest are language models and read almost anything. Writing in the wrong style does not break anything. It just wastes most of what you wrote. **Who should read it:** everyone. The table is the key to the rest of the lesson.
 
-Two facts from part 1 decide what a model can read.
+Two facts from lesson 1 decide what a model can read.
 
 The first is its text encoder. CLIP treats a prompt as something close to a bag of concepts, with a hard limit of 75 usable tokens. A T5 encoder or a full language model reads sentences and keeps track of which adjective belongs to which noun.
 
@@ -82,7 +82,7 @@ The second is the captions the model was trained on. A model trained on web alt 
 
 For a hosted service, read the prompting guide. For an open model, the model card names its text encoders, and a community fine-tune's page nearly always shows example prompts. Those examples are the most reliable evidence there is: they show the dialect the fine-tune was trained in.
 
-Failing that, test it. Take one brief, write it as keywords and as two sentences of prose, fix the seed as part 1 described, and generate both. Then add a relationship that keywords cannot express, such as "the lamp is on her right and the window is behind her". A model that gets the relationship right from prose is a prose model.
+Failing that, test it. Take one brief, write it as keywords and as two sentences of prose, fix the seed as lesson 1 described, and generate both. Then add a relationship that keywords cannot express, such as "the lamp is on her right and the window is behind her". A model that gets the relationship right from prose is a prose model.
 
 ### The cost of the wrong dialect
 
@@ -114,7 +114,7 @@ The rules behind it are few.
 - **Order is priority.** Earlier tokens carry more weight. Lead with the medium and the subject, and put finish and colour last.
 - **Stay inside the window.** CLIP reads 75 tokens at a time. Tools accept longer prompts by cutting them into chunks of 75 and encoding each separately, so a phrase that straddles a boundary is split in two. Keep a prompt to one chunk where you can. Where you cannot, most tools have a keyword that forces a chunk break, so that you choose where the cut falls.
 - **No grammar, no negation.** "Without a helmet" contains the word helmet. Anything unwanted goes in the negative prompt.
-- **One concept per phrase.** "Red scarf, green coat" leaks colour between the two less than a long clause does, though part 2 explained why it still leaks.
+- **One concept per phrase.** "Red scarf, green coat" leaks colour between the two less than a long clause does, though lesson 2 explained why it still leaks.
 
 ### Weights
 
@@ -130,9 +130,9 @@ Weights are a feature of the tool, not the model. They work by scaling the encod
 
 ### What goes in the negative prompt
 
-Part 1 explained what a negative prompt is: the thing guidance pushes away from. That makes it a steering tool, not a bin for anxieties. Long boilerplate negatives copied from galleries are mostly superstition, and every token in them pulls the image away from something, often something harmless.
+Lesson 1 explained what a negative prompt is: the thing guidance pushes away from. That makes it a steering tool, not a bin for anxieties. Long boilerplate negatives copied from galleries are mostly superstition, and every token in them pulls the image away from something, often something harmless.
 
-Use it for three things: the defaults you know the model will reach for (smiling, looking at camera), the wrong medium (cartoon, 3D render, when you want a photograph), and known defects of that model. Keep it short, and remember from part 1 that few-step and guidance-distilled models ignore it entirely.
+Use it for three things: the defaults you know the model will reach for (smiling, looking at camera), the wrong medium (cartoon, 3D render, when you want a photograph), and known defects of that model. Keep it short, and remember from lesson 1 that few-step and guidance-distilled models ignore it entirely.
 
 ### Quality words
 
@@ -154,7 +154,7 @@ Three points are specific to this dialect.
 
 - **Quality tags are real here.** These models were trained with tags marking how highly each image was rated, so "masterpiece, best quality" or a model's own rating tags genuinely select for its better training images. The model's page says which tags it expects, and using another model's will not work.
 - **Use the exact tag.** "Ponytail" is a tag. "Hair tied back" is not. The tag for one female subject is "1girl" whatever her age, which is why "mature female" follows it. Tools offer tag auto-completion for this reason.
-- **The tags are the limits.** Anything the vocabulary has no tag for is hard to get. Composition and relationships between two characters are the usual casualties, and part 6's control images are the usual answer.
+- **The tags are the limits.** Anything the vocabulary has no tag for is hard to get. Composition and relationships between two characters are the usual casualties, and lesson 6's control images are the usual answer.
 
 ### Deep dive (optional): prompt scheduling
 
@@ -194,7 +194,7 @@ It carries the same seven slots as the keyword version. The difference is that i
 ### What prose models do not do
 
 - **Negation.** "No people in the background" still risks adding people. Describe what is there: "the background is an empty brick wall".
-- **Negative prompts, often.** Many current models have none. One major publisher's guide says flatly that its model does not support them, and to describe what you want. Where a tool still shows the box, part 1 explained how to tell whether it does anything.
+- **Negative prompts, often.** Many current models have none. One major publisher's guide says flatly that its model does not support them, and to describe what you want. Where a tool still shows the box, lesson 1 explained how to tell whether it does anything.
 - **Bracket weights.** Emphasis is given the way a writer gives it: by putting a thing first, giving it more words, or saying "the main focus of the image is".
 
 ### Lettering
@@ -205,7 +205,7 @@ Current prose models letter short text well, and the conventions are consistent 
 A hand-painted wooden sign above the workshop door reads "MARLOWE CYCLES" in cream serif capitals on dark green, with "Repairs while you wait" in smaller script beneath it.
 ```
 
-Keep it short, check every letter, and expect part 2's advice to hold: for anything that matters, add real type afterwards in a design tool.
+Keep it short, check every letter, and expect lesson 2's advice to hold: for anything that matters, add real type afterwards in a design tool.
 
 ### Exact colours
 
@@ -253,7 +253,7 @@ The benefits are real, and they are engineering benefits.
 
 - **Fields keep attributes apart.** Two subjects, each with its own description, position and action, are less likely to swap clothes and colours than the same content in one paragraph.
 - **Templates become trivial.** A brand's lighting, camera, style and palette are fixed fields. Only the subject and scene change per image. Software fills the slots.
-- **Changes are reviewable.** A difference between two versions of a JSON prompt shows exactly which field changed. That is the discipline of treating prompts as code, which [part 3 of the practical AI module](file/f3a91c20-6d4e) covers.
+- **Changes are reviewable.** A difference between two versions of a JSON prompt shows exactly which field changed. That is the discipline of treating prompts as code, which [lesson 3 of the practical AI module](file/f3a91c20-6d4e) covers.
 - **Iteration is cleaner.** Section 8's rule is to change one thing at a time. With fields, one thing is one field.
 - **It forces a complete brief.** An empty "lighting" field is visible in a way that a missing sentence is not. For many people this is the largest benefit, and a checklist would achieve the same.
 
@@ -282,7 +282,7 @@ Most prose models handle this well. Keep the structured version in your own syst
 
 ### Someone else writes your prompt
 
-Part 1 mentioned that some assistants rewrite your prompt. The practice began when one vendor found that its image model, trained on long machine-written captions, performed far better on long detailed prompts than on the short ones people actually type. So a language model was placed in front to expand every request.
+Lesson 1 mentioned that some assistants rewrite your prompt. The practice began when one vendor found that its image model, trained on long machine-written captions, performed far better on long detailed prompts than on the short ones people actually type. So a language model was placed in front to expand every request.
 
 The consequences are worth knowing.
 
@@ -294,22 +294,22 @@ The consequences are worth knowing.
 
 Where the image model is itself a language model, or is tightly coupled to one, the prompt is a conversation, and the conversation can include pictures.
 
-- **Ask, then correct.** "Make the lamp the only light source" and "move her to the left" are instructions a keyword model could never follow. Part 6 explained the editing models that make this work.
+- **Ask, then correct.** "Make the lamp the only light source" and "move her to the left" are instructions a keyword model could never follow. Lesson 6 explained the editing models that make this work.
 - **Show it things.** Upload a reference for the style, a photograph of the product, a sketch of the layout, and say what role each plays: "use the first image for the colour palette only".
 - **Expect drift.** Each edit regenerates the image, and small things change that you did not mention. After three or four rounds, details from the first version have usually gone. When a conversation has established what you want, write it out as one complete prompt and start again from that.
-- **It is slow and hard to repeat.** There is rarely a seed to fix, and the model behind the service changes without notice. Part 6's comparison of hosted and local applies in full.
+- **It is slow and hard to repeat.** There is rarely a seed to fix, and the model behind the service changes without notice. Lesson 6's comparison of hosted and local applies in full.
 
 ### Services with a house style
 
 Some hosted services are tuned hard towards an attractive, recognisable look, and are controlled less by description than by a handful of switches. The names differ. The switches are nearly always the same.
 
-| Switch | What it controls | In part 1's terms |
+| Switch | What it controls | In lesson 1's terms |
 | --- | --- | --- |
 | Aspect ratio | The shape of the image | Size. It also changes composition: tall frames favour standing figures, wide ones favour landscapes |
 | Stylisation | How far the service's own taste overrides your description | A house-style fine-tune or guidance, turned up or down |
 | Variety, sometimes called chaos | How different the images in one batch are from each other | How widely the starting noise and interpretation vary |
 | Exclusion | Things to leave out | A negative prompt |
-| Style reference, character reference | An image to take the look, or the person, from | Part 6's image prompt adapters |
+| Style reference, character reference | An image to take the look, or the person, from | Lesson 6's image prompt adapters |
 | Seed | Which starting noise | The seed, where the service exposes it |
 
 On these services a short, evocative prompt often beats a long specification, because the house style fills the gaps attractively and a long prompt fights it. One well-known service, for example, takes its switches as flags typed after the prompt. When the house look is what you want, lean on it. When it is not, turn stylisation down before you write more words.
@@ -320,7 +320,7 @@ On these services a short, evocative prompt often beats a long specification, be
 
 ### Video
 
-Parts 3 and 6 recommend starting every shot from a still. When you do, the still has already answered most of the seven slots, and the prompt has a different job: it describes change. Repeating what the picture shows wastes the prompt and can fight the image.
+Lessons 3 and 6 recommend starting every shot from a still. When you do, the still has already answered most of the seven slots, and the prompt has a different job: it describes change. Repeating what the picture shows wastes the prompt and can fight the image.
 
 A video brief has four slots of its own.
 
@@ -335,16 +335,16 @@ A video brief has four slots of its own.
 She spins the wheel slowly with her left hand and watches the rim pass the gauge. The camera dollies in slowly from a medium shot to a close-up of her hands and the rim. Steady, unhurried movement. The shot ends with the wheel still turning. Sound: the tick of the freewheel, a radio playing quietly in the background, rain on the window.
 ```
 
-- **One action and one camera move per shot.** A sequence of actions is a sequence of shots, as part 3 explained.
+- **One action and one camera move per shot.** A sequence of actions is a sequence of shots, as lesson 3 explained.
 - **Use film language.** Static shot, pan, tilt, dolly, tracking shot, orbit, crane, handheld, rack focus. These are the words in the training descriptions.
 - **Say what stays still.** "The camera is locked off" and "she stays seated" prevent the default drift and wander.
-- **Prefer motion that footage is full of.** Walking, turning, pouring, weather, traffic, cloth and hair. Part 3 listed what goes wrong: precise interactions, sequences, anything with an exact outcome.
+- **Prefer motion that footage is full of.** Walking, turning, pouring, weather, traffic, cloth and hair. Lesson 3 listed what goes wrong: precise interactions, sequences, anything with an exact outcome.
 - **Dialogue goes in quotation marks,** with who says it and how, on models that generate speech. Keep it to a short line per shot.
 - **Text-to-video, when you must,** needs the full seven-slot brief and the four above, in prose, in that order. Video models are all prose models, since they arrived after the change in text encoders.
 
 ### Music
 
-A song generator takes two prompts, as part 4 explained, and they are written differently.
+A song generator takes two prompts, as lesson 4 explained, and they are written differently.
 
 The style prompt is a brief in keywords or a short sentence. Its slots are genre and era, tempo, mood, instrumentation, the kind of voice, and production. It is a keyword dialect even on current services, since that is how music is catalogued and described.
 
@@ -355,16 +355,16 @@ Late-1970s British folk rock, 96 bpm, warm and unhurried. Fingerpicked acoustic 
 The lyrics are performed and not interpreted, so they are written as lyrics, with the structure marked by tags on their own lines: intro, verse, chorus, bridge, outro, and instrumental breaks. The tags are the main control over a song's shape.
 
 - **Name the instruments you want and the ones you do not.** "No synths" and "no drums" work better here than negation does in images, because style prompts are short and services handle exclusions.
-- **Tempo and key are hints.** Part 4 explained that the model has no notion of either. State them, then check.
+- **Tempo and key are hints.** Lesson 4 explained that the model has no notion of either. State them, then check.
 - **Write singable words.** Regular line lengths, natural stresses, and no tongue-twisters or unusual names. Spell a name the way it sounds if it is being mispronounced.
 - **Keep it short.** A three-minute song is about 200 to 300 words of lyric. More than that is crammed or dropped.
-- **Avoid naming artists.** Describe the sound, for the reasons part 6 gave, which apply with more force in music. Many services block artist names in any case.
+- **Avoid naming artists.** Describe the sound, for the reasons lesson 6 gave, which apply with more force in music. Many services block artist names in any case.
 
 For sound effects and instrumental beds the brief is a plain description of the sound, its source, the space it is in and its length: "heavy rain on a tin roof, close, interior, steady, 60 seconds, loopable".
 
 ### 3D
 
-Part 5 explained that the real input to a 3D model is a picture. So prompting for 3D is prompting an image model for a very particular kind of image, and the slots are constraints and not creative choices.
+Lesson 5 explained that the real input to a 3D model is a picture. So prompting for 3D is prompting an image model for a very particular kind of image, and the slots are constraints and not creative choices.
 
 ```prompt
 A single vintage steel bicycle repair stand, whole object visible and centred, on a plain light grey background. Three-quarter view from slightly above. Soft, even studio lighting with no strong shadows or highlights. Matte painted steel, worn rubber clamp pads. Product reference photograph, sharp focus throughout.
@@ -372,8 +372,8 @@ A single vintage steel bicycle repair stand, whole object visible and centred, o
 
 - **One object, whole, centred, nothing cropped.**
 - **Plain background.**
-- **Flat, even lighting.** Anything dramatic is baked into the surface, as part 5 described.
-- **Three-quarter view,** or a matched set of front, side and back views using part 6's reference techniques.
+- **Flat, even lighting.** Anything dramatic is baked into the surface, as lesson 5 described.
+- **Three-quarter view,** or a matched set of front, side and back views using lesson 6's reference techniques.
 - **Characters in a neutral pose,** arms away from the body.
 - **Describe materials plainly.** "Brushed steel", "matte rubber", "oiled oak". The painting stage turns these into material maps.
 - **Avoid what 3D cannot hold.** Hair in wisps, foliage, wires, glass, smoke, and fine lettering.
@@ -400,22 +400,22 @@ flowchart LR
   F -->|until it is right| E
 ```
 
-Part 1 gave the two modes. Exploring means one prompt and many seeds, because the seed mostly decides composition. Refining means one seed and one change at a time, because only then is the difference between two images caused by what you changed.
+Lesson 1 gave the two modes. Exploring means one prompt and many seeds, because the seed mostly decides composition. Refining means one seed and one change at a time, because only then is the difference between two images caused by what you changed.
 
 Three habits turn that into a method.
 
 - **Judge batches.** Generate four to eight images before you touch the prompt. If one in eight is right, the prompt is nearly right and you need more seeds. If none is, the prompt is wrong and more seeds will not help.
 - **Change one thing.** Rewriting the whole prompt after each disappointment tells you nothing. If three changes are needed, make them in three steps and keep the ones that helped.
-- **Write it down.** Keep the prompt, seed and settings with each image you might return to. Tools for open models do this in the file itself, as part 6 described.
+- **Write it down.** Keep the prompt, seed and settings with each image you might return to. Tools for open models do this in the file itself, as lesson 6 described.
 
 ### Diagnosing a bad result
 
 | Symptom | Likely cause | First thing to try |
 | --- | --- | --- |
 | Generic, stock-looking image | Empty slots in the brief, filled with defaults | Add lighting, framing and medium |
-| Right content, wrong layout | Composition is set by the seed more than the words | More seeds. Then a sketch or a control image, from part 6 |
+| Right content, wrong layout | Composition is set by the seed more than the words | More seeds. Then a sketch or a control image, from lesson 6 |
 | Part of the prompt ignored | It fell outside the token window, came too late, or was written in the wrong dialect | Move it earlier, shorten the rest, check the dialect |
-| Colours or clothes on the wrong person | Attribute leakage | One sentence or field per subject. Then inpainting, from part 6 |
+| Colours or clothes on the wrong person | Attribute leakage | One sentence or field per subject. Then inpainting, from lesson 6 |
 | The thing you said you did not want | Negation in the main prompt | Remove the mention. Describe what is there instead |
 | Harsh, oversaturated, overcooked | Guidance or weights too high | Lower guidance. Remove weights above 1.3 |
 | Garbled lettering | Too much text, or a model that cannot letter | Shorter text in quotation marks. Otherwise add type afterwards |
@@ -434,7 +434,7 @@ Turning a brief into a fluent prompt in a particular dialect is a translation ta
 
 ### Prompts as shared tooling
 
-For a team, the unit of reuse is not a prompt but a template: fixed text for the things that define the brand's look, which are usually medium, lighting, palette and finish, and named slots for what varies. Store it with the model and version it was tuned for, the settings, any LoRA and its strength, and a few reference outputs that show what good looks like. When the model changes, regenerate the reference outputs and compare, which is a small version of the evaluation discipline in [part 9 of the practical AI module](file/7a3f2c68-91de).
+For a team, the unit of reuse is not a prompt but a template: fixed text for the things that define the brand's look, which are usually medium, lighting, palette and finish, and named slots for what varies. Store it with the model and version it was tuned for, the settings, any LoRA and its strength, and a few reference outputs that show what good looks like. When the model changes, regenerate the reference outputs and compare, which is a small version of the evaluation discipline in [lesson 9 of the practical AI module](file/7a3f2c68-91de).
 
 A prompt tuned on one model rarely transfers unchanged, even within a dialect. Budget time to re-tune templates whenever the model behind them changes, including when a hosted service changes it for you.
 
@@ -463,7 +463,7 @@ Whatever the model or the medium, four rules hold.
 
 **Say what is in the picture, not what is not.** Negation fails in every dialect except a true negative prompt.
 
-**When words stop working, stop using words.** Layout wants a sketch or a control image. A consistent character wants a reference or a LoRA. One wrong detail wants inpainting. A video shot wants a still to start from, and a 3D object wants a picture. All of those are in part 6, and knowing when to reach for them is the larger part of prompting skill.
+**When words stop working, stop using words.** Layout wants a sketch or a control image. A consistent character wants a reference or a LoRA. One wrong detail wants inpainting. A video shot wants a still to start from, and a 3D object wants a picture. All of those are in lesson 6, and knowing when to reach for them is the larger part of prompting skill.
 
 ### The whiteboard version
 
@@ -520,9 +520,9 @@ Four claims come up constantly. Each contains something true, which is why flat 
 
 ## Misconceptions quick reference
 
-All twenty-two misconceptions from the generative media module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in each part.
+All twenty-two misconceptions from the generative media module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in each lesson.
 
-| Claim | Short response | Part |
+| Claim | Short response | Lesson |
 | --- | --- | --- |
 | "It stitches together pieces of existing work" | It learned from existing work and keeps no copies. It can come too close to something famous, so we check final results | 1 |
 | "It understands my prompt like a chatbot does" | It is a brief handed to someone who cannot ask questions. Say what is wanted, in the style this model reads | 1 |
@@ -549,7 +549,7 @@ All twenty-two misconceptions from the generative media module, each with a one-
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order.
+Every technical term used in this lesson, in plain language and in alphabetical order.
 
 | Term | Meaning |
 | --- | --- |
@@ -562,7 +562,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 | House style | The recognisable look a hosted service is tuned to produce by default |
 | JSON | A common text format for structured data, made of named fields and values |
 | Keyword prompt | A prompt written as comma-separated phrases with no grammar |
-| Negative prompt | A description of what to steer away from. It works only in models that use guidance in the way part 1 describes |
+| Negative prompt | A description of what to steer away from. It works only in models that use guidance in the way lesson 1 describes |
 | Prompt rewriting | A language model expanding a short request into a long prompt before the image model sees it |
 | Prompt scheduling | Changing part of the prompt part way through the steps |
 | Prompt template | A reusable prompt with fixed text for a consistent look and named slots for what varies |
@@ -577,7 +577,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-The mechanics and guidance quoted in this part come from these documents, as they stood in September 2026. Prompting conventions change with every model release, so check the publisher's current guide for the model you use.
+The mechanics and guidance quoted in this lesson come from these documents, as they stood in September 2026. Prompting conventions change with every model release, so check the publisher's current guide for the model you use.
 
 - [Stable Diffusion web UI: Features](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features), for bracket weights and their 1.1 default, 75-token chunks and the break keyword, prompt editing, and the negative prompt taking the place of the empty prompt
 - [FLUX.2 prompting guide](https://docs.bfl.ai/guides/prompting_guide_flux2), Black Forest Labs, for word order and its priority, the 30 to 80 word guidance, the absence of negative prompts, text in quotation marks, colour codes, the JSON schema, and the statement that the model understands prose and JSON equally well

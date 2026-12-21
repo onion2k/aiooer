@@ -1,18 +1,18 @@
-# Part 2: Start with a conversation
+# Lesson 2: Start with a conversation
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the second of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the second of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
-[Part 1](file/c03b8f42-9e11) used a prototype to answer a question about an idea. An even cheaper way to discover what needs settling is to explain the idea to someone else. An AI assistant can ask about the parts you have left out, including the ones you had not realised needed a decision.
+[Lesson 1](file/c03b8f42-9e11) used a prototype to answer a question about an idea. An even cheaper way to discover what needs settling is to explain the idea to someone else. An AI assistant can ask about the parts you have left out, including the ones you had not realised needed a decision.
 
 Take the word "simple". A designer may mean that the person using a feature has very few choices to make. A developer may mean that the feature takes very little code to implement. Both can agree on a simple solution and discover only when they see it that they meant different things.
 
-### What part 2 gives you
+### What lesson 2 gives you
 
-A conversation can produce a better question, a decision, an example or a piece of work small enough to try. The worked conversations in this part use a site on which people choose a game to play. Look for the decisions each question exposes, then try the same method on one of your own tasks.
+A conversation can produce a better question, a decision, an example or a piece of work small enough to try. The worked conversations in this lesson use a site on which people choose a game to play. Look for the decisions each question exposes, then try the same method on one of your own tasks.
 
 ## 1. Give the conversation a purpose
 
@@ -46,7 +46,7 @@ The request that started this module can be paraphrased in two sentences.
 
 "Add a section about working with AI to this guide. Read the code first, then discuss what the section should cover before making changes."
 
-Reading the existing material matters. The guide already has parts on [AI chat](file/b4e9d0a7-3c81), [agentic work](file/1d8f42a6-b93e) and [AI in a team](file/3e89a4fc-a0bc). A reasonable interpretation of the request would have covered all three again.
+Reading the existing material matters. The guide already has lessons on [AI chat](file/b4e9d0a7-3c81), [agentic work](file/1d8f42a6-b93e) and [AI in a team](file/3e89a4fc-a0bc). A reasonable interpretation of the request would have covered all three again.
 
 The first question was whether the new material belonged in Practical AI or in a module of its own. The answer settled both the scope and the approach. The new module would draw on experience of doing the work, leaving the explanations of the tools to Practical AI.
 
@@ -200,7 +200,7 @@ A good reason to end a discussion is that the next disagreement can be settled m
 
 Describe a recent complaint in two sentences. Give the agent access to the current work and leave it to establish the facts. Discuss the choice that would make the greatest difference to the result. Let it challenge the proposed solution.
 
-Ask the agent to describe the outcome, a case it can resolve independently and a decision it would bring back. If its account surprises you, look for the missing fact or disagreement. When you can both recognise success, [part 3](file/c03b8f42-9e13) shows how to agree the approach.
+Ask the agent to describe the outcome, a case it can resolve independently and a decision it would bring back. If its account surprises you, look for the missing fact or disagreement. When you can both recognise success, [lesson 3](file/c03b8f42-9e13) shows how to agree the approach.
 
 ## Say it two ways
 

@@ -1,18 +1,18 @@
-# Part 3: Intent, AGENTS.md and Other Instruction Files
+# Lesson 3: Intent, AGENTS.md and Other Instruction Files
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Standing instructions save you repeating the same preferences and rules every time you start working with an AI. In a coding project, you can put them in a file such as `AGENTS.md`. In other tools, you may have project instructions in the app itself.
 
-[Part 1](file/b4e9d0a7-3c81) covered chat and [part 2](file/9f2c5e38-a7b4) covered AI inside apps. Here you learn to write the instructions yourself. [Part 4](file/8d27b5e4-c019) covers reusable skill and agent definitions, and [part 5](file/1d8f42a6-b93e) covers the agents that carry out work. See [Introduction](file/0a139f54-ef01) for reading routes. Reading time is about 35 minutes.
+[Lesson 1](file/b4e9d0a7-3c81) covered chat and [lesson 2](file/9f2c5e38-a7b4) covered AI inside apps. Here you learn to write the instructions yourself. [Lesson 4](file/8d27b5e4-c019) covers reusable skill and agent definitions, and [lesson 5](file/1d8f42a6-b93e) covers the agents that carry out work. See [Introduction](file/0a139f54-ef01) for reading routes. Reading time is about 35 minutes.
 
-The seven things about a model's behaviour that this module leans on are listed in [part 1](file/b4e9d0a7-3c81). It names products and file names throughout, and those date quickly. The ideas under them have held steady for longer.
+The seven things about a model's behaviour that this module leans on are listed in [lesson 1](file/b4e9d0a7-3c81). It names products and file names throughout, and those date quickly. The ideas under them have held steady for longer.
 
-### What part 3 gives you
+### What lesson 3 gives you
 
-Part 3 builds one idea: the model knows only what is in front of it, so the most valuable thing a team writes is the standing text that is put in front of it every time. That text now lives in files with names, and the names have multiplied. This part says what each file is for, what belongs in it, what the evidence says about whether it helps, and where a file stops being enough.
+Lesson 3 builds one idea: the model knows only what is in front of it, so the most valuable thing a team writes is the standing text that is put in front of it every time. That text now lives in files with names, and the names have multiplied. This lesson says what each file is for, what belongs in it, what the evidence says about whether it helps, and where a file stops being enough.
 
 ## 1. Context engineering
 
@@ -36,15 +36,15 @@ Imagine a capable contractor joining the team today. Which questions could they 
 
 - Say what to do, not only what to avoid. "Write in plain paragraphs" works better than "no bullet points".
 - Separate instructions from material with clear delimiters, such as tagged sections or headings, so the model can tell a document from a directive.
-- Put long documents first and the question last, as part 3 of the language models module advises.
+- Put long documents first and the question last, as lesson 3 of the language models module advises.
 - Ask what evidence supports a conclusion and what might overturn it. Try the example that would settle the question.
 - Find out why a result is wrong before adding instructions. If the agent read an old price list, fix the link. If it calculated the total wrongly, give it a calculation it can run and check.
 
 ### Prompts are code
 
-A prompt that runs in production is part of the system. Keep it in version control. Review changes to it. Test it with the evals from part 9 before release. Pin the model version it was tuned for, because a prompt tuned on one model often behaves differently on the next.
+A prompt that runs in production is part of the system. Keep it in version control. Review changes to it. Test it with the evals from lesson 9 before release. Pin the model version it was tuned for, because a prompt tuned on one model often behaves differently on the next.
 
-Shared prompts and instruction files are team assets. A good project instruction file improves every session for every engineer who uses it. The rest of this part is about those files.
+Shared prompts and instruction files are team assets. A good project instruction file improves every session for every engineer who uses it. The rest of this lesson is about those files.
 
 ## 2. The layers of instruction
 
@@ -60,23 +60,23 @@ Shared prompts and instruction files are team assets. A good project instruction
 | Personal instructions | You | Every session, in every project | Yes |
 | Project instruction file | The team | Every session in that repository | Yes, and you should review it like code |
 | Scoped rules | The team | When the agent works on matching files | Yes |
-| Skills | Anyone | When a task calls for one. Part 4 covers them | Yes |
+| Skills | Anyone | When a task calls for one. Lesson 4 covers them | Yes |
 | The message | You | Now | Yes |
-| Tool results | Whatever the tool read | As they arrive | No, and they are not to be trusted. Part 7 explains |
+| Tool results | Whatever the tool read | As they arrive | No, and they are not to be trusted. Lesson 7 explains |
 
 Teams control the middle of the table, and that is where their effort belongs. The layers are additive: a tool that reads several of these files puts all of them into the context at once. When two layers disagree, no rule in the software settles it. The model reads both and uses its judgement, usually favouring the more specific instruction. That is one reason contradictions between an organisation's rules and a project's file are worth hunting down.
 
 ### Always there, or fetched when needed
 
-The most useful way to sort the layers is by when they load. Anything loaded in every session costs context in every session, whether the task needs it or not. Part 3 of the language models module shows that a filling context costs money and quality. So each layer has a budget.
+The most useful way to sort the layers is by when they load. Anything loaded in every session costs context in every session, whether the task needs it or not. Lesson 3 of the language models module shows that a filling context costs money and quality. So each layer has a budget.
 
-Standing instructions should be short and should hold what is always true: the commands, the conventions, the things never to do. Reference material that is needed sometimes, such as the full API style guide or the release procedure, belongs in something fetched on demand. That is the job of scoped rules and of the skills in part 4. One vendor's documentation puts the dividing line plainly: put it in the standing file if the agent should always know it, and in a skill if it needs it sometimes.
+Standing instructions should be short and should hold what is always true: the commands, the conventions, the things never to do. Reference material that is needed sometimes, such as the full API style guide or the release procedure, belongs in something fetched on demand. That is the job of scoped rules and of the skills in lesson 4. One vendor's documentation puts the dividing line plainly: put it in the standing file if the agent should always know it, and in a skill if it needs it sometimes.
 
 ### A request, not a guarantee
 
 Every layer in the table is text the model reads. None of them is enforced. A line saying "never edit the generated files" makes that edit much less likely. It does not make it impossible, and an agent deep in a long task can lose track of a line it read at the start.
 
-If a rule must hold every time, it needs a mechanism that does not depend on the model: a file permission, a pre-commit check, a hook in the harness that blocks the action, a credential the agent was never given. Part 9 builds on this. The instruction file is for shaping behaviour. It is the wrong tool for preventing harm.
+If a rule must hold every time, it needs a mechanism that does not depend on the model: a file permission, a pre-commit check, a hook in the harness that blocks the action, a credential the agent was never given. Lesson 9 builds on this. The instruction file is for shaping behaviour. It is the wrong tool for preventing harm.
 
 ## 3. The project instruction file
 
@@ -84,7 +84,7 @@ If a rule must hold every time, it needs a mechanism that does not depend on the
 
 ### One file, many names
 
-Every coding tool invented its own file, and for a while a repository that wanted to serve them all carried five copies of the same advice. In August 2025 OpenAI and others proposed a common one: `AGENTS.md`, plain Markdown at the repository root, with no required structure. Its own site calls it a README for agents. It is now stewarded by the Agentic AI Foundation under the Linux Foundation, the same body that looks after the Model Context Protocol from part 7. The site says more than 60,000 open-source projects use it and lists more than thirty tools that read it.
+Every coding tool invented its own file, and for a while a repository that wanted to serve them all carried five copies of the same advice. In August 2025 OpenAI and others proposed a common one: `AGENTS.md`, plain Markdown at the repository root, with no required structure. Its own site calls it a README for agents. It is now stewarded by the Agentic AI Foundation under the Linux Foundation, the same body that looks after the Model Context Protocol from lesson 7. The site says more than 60,000 open-source projects use it and lists more than thirty tools that read it.
 
 | File | Read by | Notes |
 | --- | --- | --- |
@@ -179,7 +179,7 @@ One way to organise a substantial change is to agree the intent, write a specifi
 - **A specification per feature.** Behaviour, acceptance criteria and what is out of scope, written before any code. Toolkits such as GitHub's Spec Kit, OpenSpec and Amazon's Kiro generate the files and walk the agent through the stages.
 - **A plan.** The agent's own proposal for how to meet the specification, written down so that a person can correct it while correction is cheap.
 
-This part names those tools and does not recommend one, because the formats compete and change. At the time of writing there are at least three published layouts for an intent file alone, from different authors, none with the standing of `AGENTS.md`. Choosing a format matters much less than having the content.
+This lesson names those tools and does not recommend one, because the formats compete and change. At the time of writing there are at least three published layouts for an intent file alone, from different authors, none with the standing of `AGENTS.md`. Choosing a format matters much less than having the content.
 
 ### Why it works
 
@@ -220,7 +220,7 @@ and the same person approving twice. Leave the tests and the change
 for the finance team's review. Do not send invoices or deploy the change.
 ```
 
-The agent can choose how to implement the rule. The team has kept the decision about who can authorise a payment. [Working with AI part 3](file/c03b8f42-9e13) looks at how much to agree in advance.
+The agent can choose how to implement the rule. The team has kept the decision about who can authorise a payment. [Working with AI lesson 3](file/c03b8f42-9e13) looks at how much to agree in advance.
 
 ### What makes a repository agent-friendly
 
@@ -280,7 +280,7 @@ Standing instructions say how the team works. A statement of intent says who nee
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Terms from the language models module are defined in its glossaries.
+Terms introduced in this lesson, in plain language and in alphabetical order. Terms from the language models module are defined in its glossaries.
 
 | Term | Meaning |
 | --- | --- |
@@ -301,7 +301,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Term
 
 ## Sources
 
-File names, behaviours and figures in this part come from these documents, read in September 2026. Tools change monthly, so check each one's current documentation.
+File names, behaviours and figures in this lesson come from these documents, read in September 2026. Tools change monthly, so check each one's current documentation.
 
 - [AGENTS.md](https://agents.md/), for the format, the nearest-file rule, its stewardship by the Agentic AI Foundation, the count of projects and the list of tools
 - [Claude Code: how Claude remembers your project](https://code.claude.com/docs/en/memory), for where instruction files are read from, imports, scoped rules, the 200-line target, when `AGENTS.md` is read, and the note that instructions are context and not enforced configuration

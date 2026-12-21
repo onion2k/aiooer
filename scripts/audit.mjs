@@ -108,7 +108,7 @@ const MUTATIONS = {
   modulelabel: {
     js: () => {
       const e = document.querySelector('.eyebrow');
-      if (e) e.textContent = 'Some other module · Part 1 of 3';
+      if (e) e.textContent = 'Some other module · Lesson 1 of 3';
     },
   },
   pagerchain: {
@@ -1049,6 +1049,9 @@ async function auditPage(file) {
       home: [...document.querySelectorAll('.area-card')].map((m) => ({
         name: m.querySelector('.module-title')?.textContent.trim(),
         level: m.querySelector('.module-title')?.tagName,
+        numericMeta:
+          /\b\d+ lessons?\s+· about \d+(?:\.5)? (?:hours?|minutes?)$/.test(m.querySelector('.label')?.textContent) ||
+          !m.querySelector('.guide-lessons a'),
         cards: m.querySelectorAll('.guide-lessons li').length,
         coming: m.querySelectorAll('.part-card.is-coming').length,
         comingLinks: m.querySelectorAll('.part-card.is-coming a').length,
@@ -1077,12 +1080,12 @@ async function auditPage(file) {
       );
     if (part) {
       const i = written.indexOf(part);
-      const label = `${part.module} · Part ${part.n} of ${part.of}`;
+      const label = `${part.module} · Lesson ${part.n} of ${part.of}`;
       if (seen.label !== label) wrong.push(`label "${seen.label}", wanted "${label}"`);
-      const crumbs = ['Home', 'Guide', part.module, `Part ${part.n}: ${part.shortTitle}`];
+      const crumbs = ['Home', 'Guide', part.module, `Lesson ${part.n}: ${part.shortTitle}`];
       if (JSON.stringify(seen.crumbs) !== JSON.stringify(crumbs))
         wrong.push(`breadcrumb ${JSON.stringify(seen.crumbs)}`);
-      if (!seen.title.includes(`${part.module}, part ${part.n}: `)) wrong.push(`page title "${seen.title}"`);
+      if (!seen.title.includes(`${part.module}, lesson ${part.n}: `)) wrong.push(`page title "${seen.title}"`);
       const next = fileOf(written[i + 1]?.out ?? 'Main');
       const prev = fileOf(written[i - 1]?.out ?? 'Main');
       const went = (h) => (h ? landing(new URL(h).pathname) : null);
@@ -1133,7 +1136,7 @@ async function auditPage(file) {
         wrong.push('Guide heading or breadcrumb missing');
       const wantHome = COURSE.modules.map((m) => {
         const coming = m.parts.filter((p) => !p.written).length;
-        return { name: m.name, level: 'H2', cards: m.parts.length, coming, comingLinks: 0 };
+        return { name: m.name, level: 'H2', numericMeta: true, cards: m.parts.length, coming, comingLinks: 0 };
       });
       wantHome.sort((a, b) => a.name.localeCompare(b.name));
       seen.home.sort((a, b) => a.name.localeCompare(b.name));
@@ -1147,7 +1150,7 @@ async function auditPage(file) {
       pass(
         'modules',
         part
-          ? `${file}: ${part.module}, part ${part.n} of ${part.of}, in its label, breadcrumb and title; ways on and back right`
+          ? `${file}: ${part.module}, lesson ${part.n} of ${part.of}, in its label, breadcrumb and title; ways on and back right`
           : file === DIRECTORY || file === LEARNING_PAGE || file === CHANGELOG
             ? `${file}: ${seen.h1}, named in its breadcrumb, heading and title; no dead links`
             : MODULE_PAGES.has(file)

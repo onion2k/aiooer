@@ -1,16 +1,16 @@
-# Part 1: What AI Is
+# Lesson 1: What AI Is
 
 2026-09-20 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the first of three parts in the intro to AI module. The module is optional. It is for anyone who has come to the guide without much experience of AI, or who uses it a little and has never been told what it is. If you use an AI assistant most days, skip to [part 1 of the practical AI module](file/b4e9d0a7-3c81), which is where the guide proper begins. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 15 minutes.
+This is the first of three lessons in the intro to AI module. The module is optional. It is for anyone who has come to the guide without much experience of AI, or who uses it a little and has never been told what it is. If you use an AI assistant most days, skip to [lesson 1 of the practical AI module](file/b4e9d0a7-3c81), which is where the guide proper begins. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 15 minutes.
 
-The three parts answer three questions. What is this thing? How do I use it without getting into trouble? What can it actually do? None of them needs any technical background.
+The three lessons answer three questions. What is this thing? How do I use it without getting into trouble? What can it actually do? None of them needs any technical background.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
-Part 1 builds one idea: today's AI is software that has learned patterns from an enormous amount of human writing, and produces new writing that fits those patterns. That single fact explains why it is so capable, why it sounds so sure of itself, and why it is sometimes confidently wrong.
+Lesson 1 builds one idea: today's AI is software that has learned patterns from an enormous amount of human writing, and produces new writing that fits those patterns. That single fact explains why it is so capable, why it sounds so sure of itself, and why it is sometimes confidently wrong.
 
 ## 1. What people mean by AI now
 
@@ -50,7 +50,7 @@ This is the most useful thing to hold on to.
 - **What it absorbed in training.** Broad, and fuzzy at the edges, like your memory of a book you read years ago. It also stops at a date, some months before the model was released. It knows nothing that happened after.
 - **What is in front of it now.** Your message, anything you paste or attach, and the conversation so far. This it knows exactly.
 
-It knows nothing about you, your company or your work unless it is in that second category. Most of the skill in using AI well is about putting the right things in front of it, and [part 2](file/4c8be1d6-27fa) starts there.
+It knows nothing about you, your company or your work unless it is in that second category. Most of the skill in using AI well is about putting the right things in front of it, and [lesson 2](file/4c8be1d6-27fa) starts there.
 
 ### What it is not
 
@@ -68,7 +68,7 @@ The [language models module](file/590c1ae1-8bf3) explains all of this properly, 
 | Kind | What it does | Where the guide covers it |
 | --- | --- | --- |
 | Chat assistant | Answers questions, drafts and rewrites text, explains, summarises, translates, talks through problems | The practical AI module |
-| Coding assistant or agent | Suggests code as you type, or takes a task and carries it out: reading files, making changes, running tests | [Part 5 of the practical AI module](file/1d8f42a6-b93e) |
+| Coding assistant or agent | Suggests code as you type, or takes a task and carries it out: reading files, making changes, running tests | [Lesson 5 of the practical AI module](file/1d8f42a6-b93e) |
 | AI inside other products | Summaries in your email, search in your documents, replies in a support window | The practical AI module, on connecting AI to your own systems |
 | Image, video, music and 3D generators | Make media from a description | The generative media module |
 | Models you run yourself | Smaller models that run on your own computer, with nothing sent anywhere | The running AI locally module |
@@ -87,7 +87,7 @@ An **agent** is worth a word, since you will hear it often. A chat assistant ans
 - **It varies.** Ask the same thing twice and you may get two different answers.
 - **It can be led astray by what it reads.** If it reads a web page or a document that contains instructions, it may follow them, as if you had given them.
 
-None of this makes it useless, any more than a brilliant, well-read colleague who sometimes misremembers is useless. It makes it something to work with knowingly. [Part 2](file/4c8be1d6-27fa) covers how.
+None of this makes it useless, any more than a brilliant, well-read colleague who sometimes misremembers is useless. It makes it something to work with knowingly. [Lesson 2](file/4c8be1d6-27fa) covers how.
 
 ### The whiteboard version
 
@@ -131,7 +131,7 @@ Today's AI is a language model: software that learned the patterns of human writ
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order.
+Terms introduced in this lesson, in plain language and in alphabetical order.
 
 | Term | Meaning |
 | --- | --- |

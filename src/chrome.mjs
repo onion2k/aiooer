@@ -112,7 +112,7 @@ export function toc(sections, related) {
 // goes to its own overview and list of lessons.
 export function crumbs(part) {
   const sep = '<span class="crumb-sep" aria-hidden="true">/</span>';
-  return `<nav class="crumbs label" aria-label="Breadcrumb"><ol role="list"><li><a href="page:Main">Home</a>${sep}</li><li><a href="page:Guide">Guide</a>${sep}</li><li><a href="page:mod-${part.moduleSlug}">${esc(part.module)}</a>${sep}</li><li><a href="page:${part.out}" aria-current="page">Part ${part.n}: ${esc(part.shortTitle)}</a></li></ol></nav>`;
+  return `<nav class="crumbs label" aria-label="Breadcrumb"><ol role="list"><li><a href="page:Main">Home</a>${sep}</li><li><a href="page:Guide">Guide</a>${sep}</li><li><a href="page:mod-${part.moduleSlug}">${esc(part.module)}</a>${sep}</li><li><a href="page:${part.out}" aria-current="page">Lesson ${part.n}: ${esc(part.shortTitle)}</a></li></ol></nav>`;
 }
 
 // A page that is not a part: the introduction, then the page itself. The
@@ -150,7 +150,7 @@ export function modulePager(m, modules) {
 export function pager(part, parts) {
   const written = parts.filter((p) => p.written);
   const i = written.findIndex((p) => p.out === part.out);
-  const name = (p) => `${p.module === part.module ? '' : p.module + ', '}Part ${p.n}: ${p.shortTitle}`;
+  const name = (p) => `${p.module === part.module ? '' : p.module + ', '}Lesson ${p.n}: ${p.shortTitle}`;
   const before = written[i - 1];
   const after = written[i + 1];
   const prev = before

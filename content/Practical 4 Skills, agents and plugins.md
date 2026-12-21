@@ -1,18 +1,18 @@
-# Part 4: Skills, Agents and Plugins
+# Lesson 4: Skills, Agents and Plugins
 
 2026-09-20 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-[Part 3](file/f3a91c20-6d4e) covered the instruction file that is loaded in every session. This part covers the three things a team writes to extend an agent beyond it, all of them files in a folder the harness reads: a **skill**, which is know-how fetched when a job calls for it; an **agent**, which is a definition of a helper the main agent can hand work to; and a **plugin**, which bundles both, and hooks, so a whole team installs the same set at once.
+[Lesson 3](file/f3a91c20-6d4e) covered the instruction file that is loaded in every session. This lesson covers the three things a team writes to extend an agent beyond it, all of them files in a folder the harness reads: a **skill**, which is know-how fetched when a job calls for it; an **agent**, which is a definition of a helper the main agent can hand work to; and a **plugin**, which bundles both, and hooks, so a whole team installs the same set at once.
 
-"Agent" is a word this guide uses three ways, and they are worth keeping apart. In part 3 it is `AGENTS.md`, the file of standing instructions. Here it is an agent definition: a short file declaring a helper's prompt, its tools and its model. In [part 5](file/1d8f42a6-b93e) it is the thing itself, a model running in a loop. This part is about the files. Part 5 is about what happens when one runs.
+"Agent" is a word this guide uses three ways, and they are worth keeping apart. In lesson 3 it is `AGENTS.md`, the file of standing instructions. Here it is an agent definition: a short file declaring a helper's prompt, its tools and its model. In [lesson 5](file/1d8f42a6-b93e) it is the thing itself, a model running in a loop. This lesson is about the files. Lesson 5 is about what happens when one runs.
 
-### What part 4 gives you
+### What lesson 4 gives you
 
-Part 4 builds one idea: these are three answers to one question, which is how a team's know-how reaches an agent without being pasted into every conversation. A skill is something the agent knows. An agent definition is somewhere it can send work. A plugin is the box either ships in. Each spends the context differently, and each is also a way for someone else's text and code to reach your machine.
+Lesson 4 builds one idea: these are three answers to one question, which is how a team's know-how reaches an agent without being pasted into every conversation. A skill is something the agent knows. An agent definition is somewhere it can send work. A plugin is the box either ships in. Each spends the context differently, and each is also a way for someone else's text and code to reach your machine.
 
 ## 1. Skills
 
@@ -20,7 +20,7 @@ Part 4 builds one idea: these are three answers to one question, which is how a 
 
 ### What a skill is
 
-Part 3 drew a line between what an agent should always know and what it needs sometimes. The instruction file holds the first. Skills hold the second.
+Lesson 3 drew a line between what an agent should always know and what it needs sometimes. The instruction file holds the first. Skills hold the second.
 
 The format is an open one. Anthropic published it as Agent Skills in December 2025, it is maintained at agentskills.io, and dozens of agents and editors from other vendors now read it. A skill is a directory with one required file, `SKILL.md`. That file opens with a short header giving a name and a description, and the rest is Markdown instructions in whatever form helps.
 
@@ -59,7 +59,7 @@ A script is the extreme case. The agent runs it and reads its output, and the co
 
 ### The description is a prompt
 
-The agent chooses a skill by matching the task against the descriptions, in the same way that part 7 will show it choosing a tool. So the description decides whether the skill is ever used. The specification asks for it to say both what the skill does and when to use it, with the words a person would use when asking. "Helps with PDFs" will rarely be picked. "Extracts text and tables from PDF files, fills PDF forms and merges PDFs. Use when the user mentions PDFs, forms or document extraction" will.
+The agent chooses a skill by matching the task against the descriptions, in the same way that lesson 7 will show it choosing a tool. So the description decides whether the skill is ever used. The specification asks for it to say both what the skill does and when to use it, with the words a person would use when asking. "Helps with PDFs" will rarely be picked. "Extracts text and tables from PDF files, fills PDF forms and merges PDFs. Use when the user mentions PDFs, forms or document extraction" will.
 
 Two failure modes follow. Vague descriptions mean a useful skill is ignored. Overlapping descriptions mean the wrong one is loaded. When a skill "does not work", check first whether it was loaded at all.
 
@@ -79,13 +79,13 @@ Some harnesses let a skill be marked so that only a person can invoke it, typica
 | --- | --- | --- |
 | Always follow a convention | The instruction file | It must be present in every session |
 | Follow a procedure when the job comes up | A skill | It costs a line until it is needed |
-| Reach a system it cannot reach | A tool or an MCP server, from part 7 | Skills add knowledge, not access |
+| Reach a system it cannot reach | A tool or an MCP server, from lesson 7 | Skills add knowledge, not access |
 | Use that system the way your team does | A skill alongside the tool | Access and know-how are separate, and a useful integration needs both |
-| Be unable to do something | A hook or a permission, from part 9 | Instructions are requests |
+| Be unable to do something | A hook or a permission, from lesson 9 | Instructions are requests |
 
 ## 2. Agent definitions
 
-**In plain terms.** An agent definition describes a job the main agent can hand to a helper, which tools the helper may use and which model it runs on. A team might want a helper to read logs without being able to change the service. [Part 5](file/1d8f42a6-b93e) covers what happens when it runs. **Who should read it:** engineers.
+**In plain terms.** An agent definition describes a job the main agent can hand to a helper, which tools the helper may use and which model it runs on. A team might want a helper to read logs without being able to change the service. [Lesson 5](file/1d8f42a6-b93e) covers what happens when it runs. **Who should read it:** engineers.
 
 ### What the file declares
 
@@ -101,7 +101,7 @@ A definition is Markdown with a short header, kept beside the skills in the same
 ### Why write one
 
 - **Isolation.** Work that produces a lot of output nobody will refer to again: searching a codebase, reading logs, surveying documentation.
-- **Narrower permissions,** as above, which is one of the defences in [part 9](file/7a3f2c68-91de).
+- **Narrower permissions,** as above, which is one of the defences in [lesson 9](file/7a3f2c68-91de).
 - **A second opinion.** Give the helper a question the first investigation left open. Can it find an invoice in the sample that the proposed rule would wrongly exclude? Ask for the record and the reason so the main agent can try it.
 - **A recurring job.** When the same investigation needs the same limited access and the same procedure each week, a definition can bring them together.
 
@@ -131,9 +131,9 @@ The test for whether you need one is simple. Start with loose files in one proje
 
 ### Hooks are the enforcing part
 
-Hooks deserve a note of their own because they are different in kind from everything else in this part. A skill is text the model interprets. A hook is code the harness runs, every time, whatever the model thinks. A hook that runs the formatter after every edit always runs. A hook that refuses any command touching the production configuration always refuses.
+Hooks deserve a note of their own because they are different in kind from everything else in this lesson. A skill is text the model interprets. A hook is code the harness runs, every time, whatever the model thinks. A hook that runs the formatter after every edit always runs. A hook that refuses any command touching the production configuration always refuses.
 
-This is the mechanism part 3 pointed to when it said an instruction is a request and not a guarantee. If a rule must hold, put it in a hook.
+This is the mechanism lesson 3 pointed to when it said an instruction is a request and not a guarantee. If a rule must hold, put it in a hook.
 
 ### A supply chain
 
@@ -148,7 +148,7 @@ The response is the one used for any dependency, with one addition.
 - Install from sources you would accept code from. Prefer a private marketplace with reviewed contents.
 - Read what you install. A skill is short, and that is the point of the format.
 - Pin versions, and review updates as changes to code.
-- Assume a skill can do whatever the agent can do, and limit the agent accordingly. Part 9 covers how.
+- Assume a skill can do whatever the agent can do, and limit the agent accordingly. Lesson 9 covers how.
 - The addition: read the prose as carefully as the scripts. In this supply chain, a paragraph is executable.
 
 ### The whiteboard version
@@ -194,7 +194,7 @@ The model is the engine. The harness is the vehicle. Instruction files are what 
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in part 3 and in the glossaries of the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lesson 3 and in the glossaries of the language models module.
 
 | Term | Meaning |
 | --- | --- |
@@ -210,7 +210,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 
 ## Sources
 
-Formats, behaviours and figures in this part come from these documents, read in September 2026. The harnesses change monthly, so check each one's current documentation.
+Formats, behaviours and figures in this lesson come from these documents, read in September 2026. The harnesses change monthly, so check each one's current documentation.
 
 - [Agent Skills: specification](https://agentskills.io/specification), for the directory layout, the header fields, the three stages of loading and the recommended sizes
 - [Claude Code: extend Claude Code](https://code.claude.com/docs/en/features-overview), for how skills, sub-agents, hooks and plugins differ, when each loads and what each costs in context

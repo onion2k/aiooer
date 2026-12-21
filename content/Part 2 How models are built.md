@@ -1,10 +1,10 @@
-# Part 2: How Models Are Built and Why They Behave as They Do
+# Lesson 2: How Models Are Built and Why They Behave as They Do
 
 2026-09-18 · Chris Neale
 
-## About this part
+## About this lesson
 
-Part 2 explains where a model's abilities and habits come from. Part 1 described the machine. This part describes how its billions of weights get their values, in stages, and why each stage leaves a visible mark on behaviour.
+Lesson 2 explains where a model's abilities and habits come from. Lesson 1 described the machine. This lesson describes how its billions of weights get their values, in stages, and why each stage leaves a visible mark on behaviour.
 
 ```mermaid
 flowchart LR
@@ -18,11 +18,11 @@ flowchart LR
   H --> I[Distilled<br/>smaller models]
 ```
 
-Pretraining supplies knowledge and raw capability. The three post-training stages supply the assistant behaviour, the tone and the reasoning habits. By the end of this part you should be able to explain why models flatter, why they are unusually good at code, why releases jump the way they do, and how to read a launch announcement with a cool head.
+Pretraining supplies knowledge and raw capability. The three post-training stages supply the assistant behaviour, the tone and the reasoning habits. By the end of this lesson you should be able to explain why models flatter, why they are unusually good at code, why releases jump the way they do, and how to read a launch announcement with a cool head.
 
 This matters for the guide's main argument. Knowing which behaviours were trained in, and how, tells you what can be handed over and left to run, and what needs an automatic check around it. A model that is strongest where success is checkable, and that sometimes games the check, tells you exactly where to invest: in checks that are hard to game.
 
-The format matches part 1: each numbered section opens with **In plain terms**, deep dives are optional, and a glossary closes the part. Reading time is about 35 minutes.
+The format matches lesson 1: each numbered section opens with **In plain terms**, deep dives are optional, and a glossary closes the lesson. Reading time is about 35 minutes.
 
 ## 1. Pretraining
 
@@ -32,7 +32,7 @@ The format matches part 1: each numbered section opens with **In plain terms**, 
 
 Take a document from the corpus. At every position, have the model predict the next token. Compare its probabilities with the token that actually came next, and compute an error score called the loss. Then adjust every weight a tiny amount in the direction that would have made the right token more likely. Repeat, trillions of times.
 
-Two properties make this practical at scale. First, it needs no human labelling: the text is its own answer key. Second, causal masking from part 1 means one 8,000-token document yields 8,000 prediction exercises in a single pass.
+Two properties make this practical at scale. First, it needs no human labelling: the text is its own answer key. Second, causal masking from lesson 1 means one 8,000-token document yields 8,000 prediction exercises in a single pass.
 
 The scale is hard to picture. The largest models are trained on well over ten trillion tokens. One openly documented model with 405 billion parameters used about 15 trillion tokens and 16,000 GPUs running for months. Publicly reported compute costs for a single run at that scale range from tens to hundreds of millions of dollars.
 
@@ -40,7 +40,7 @@ The scale is hard to picture. The largest models are trained on well over ten tr
 
 The objective is simple. What it takes to do well at it is not. To predict the next line of a function, it helps to track what type each variable holds. To predict the next move in a recorded chess game, it helps to hold the board position. To predict the answer that follows a question, it helps to know the fact.
 
-Nobody programs these skills in. They are the cheapest way for the network to reduce its error across a corpus that contains most of what people have written down. This is the fuller answer to "it's just autocomplete" from part 1.
+Nobody programs these skills in. They are the cheapest way for the network to reduce its error across a corpus that contains most of what people have written down. This is the fuller answer to "it's just autocomplete" from lesson 1.
 
 ### What a base model is
 
@@ -92,12 +92,12 @@ Synthetic data means text written by models for training models. Common forms ar
 
 The known risk is a feedback loop. A model trained carelessly on model output loses variety and drifts, an effect called model collapse. Filtering, verification and mixing with real data keep it under control in practice.
 
-The legal position on training data remains contested, with lawsuits, licensing deals and opt-out schemes all in progress. [Part 3 of the AI in the organisation module](file/bbb9efdd-e221) covers what this means for you as a buyer.
+The legal position on training data remains contested, with lawsuits, licensing deals and opt-out schemes all in progress. [Lesson 3 of the AI in the organisation module](file/bbb9efdd-e221) covers what this means for you as a buyer.
 
 ### What this explains
 
 - **Strength follows popularity.** Models are excellent at Python, JavaScript, SQL and mainstream frameworks because the internet is full of them. They are weaker with niche languages, older versions and anything proprietary. Your in-house framework is invisible to them until you put it in the context.
-- **English first.** Most of the data is English, so quality in other languages trails, on top of the token cost noted in part 1.
+- **English first.** Most of the data is English, so quality in other languages trails, on top of the token cost noted in lesson 1.
 - **Inherited slant.** Biases, blind spots and popular mistakes in the source text reappear in the model unless later training corrects them.
 - **Why vendors differ.** Two labs with near-identical designs ship models with different strengths, because they made different data choices.
 
@@ -123,7 +123,7 @@ Scaling today happens along three separate axes:
 
 - **Pretraining compute:** bigger runs on more data. Still works, with diminishing returns and a looming data limit.
 - **Post-training compute:** far more reinforcement learning after pretraining. Section 5 covers this.
-- **Test-time compute:** letting the model think for longer on each request. Part 3 covers the cost side.
+- **Test-time compute:** letting the model think for longer on each request. Lesson 3 covers the cost side.
 
 When you hear that "scaling has hit a wall", it usually refers to the first axis only. Most of the recent progress has come from the other two.
 
@@ -132,7 +132,7 @@ When you hear that "scaling has hit a wall", it usually refers to the first axis
 - **Capability arrives in steps.** Each generation is one large, planned training run lasting months. Between generations you get smaller refreshes from improved post-training.
 - **The price of a given capability keeps falling.** Better data, over-trained small models and distillation push the quality of last year's best models into this year's cheap tier. Several analyses put the fall at around tenfold per year for a fixed level of quality.
 - **Few companies can play at the top.** The capital needed to train the largest models limits that end of the field to a handful of labs.
-- **Do not over-build around today's weaknesses.** Elaborate workarounds for a current limitation may be obsolete within a year. Keep them light, and keep a test suite that tells you when a newer model no longer needs them. [Part 9 of the practical AI module](file/7a3f2c68-91de) shows how.
+- **Do not over-build around today's weaknesses.** Elaborate workarounds for a current limitation may be obsolete within a year. Keep them light, and keep a test suite that tells you when a newer model no longer needs them. [Lesson 9 of the practical AI module](file/7a3f2c68-91de) shows how.
 
 There is a further consequence for how you organise work. The set of tasks that can safely be delegated grows with every model generation. A team that settled its habits around last year's model, including how much it reads and reviews by hand, is carrying a cost that may no longer buy anything. Revisit those habits as often as you revisit the tools.
 
@@ -158,7 +158,7 @@ A 2023 rebuttal argued that much of the sharpness comes from the scoring. If a t
 
 Both views are useful. Underlying competence improves smoothly. Practical usefulness has thresholds. A task that needs ten consecutive correct steps succeeds 35% of the time at 90% per-step reliability, and 90% of the time at 99%. From the user's seat, the ability switched on.
 
-The management lesson is to re-test. Something that failed with last year's model may work now, and multi-step agent tasks, covered in [part 5 of the practical AI module](file/1d8f42a6-b93e), are the most threshold-sensitive of all.
+The management lesson is to re-test. Something that failed with last year's model may work now, and multi-step agent tasks, covered in [lesson 5 of the practical AI module](file/1d8f42a6-b93e), are the most threshold-sensitive of all.
 
 ## 4. Post-training
 
@@ -186,7 +186,7 @@ The landmark 2022 result was that a 1.3-billion-parameter model trained this way
 
 - **AI feedback.** A model, not a person, judges responses against a written set of principles. This scales better and is more consistent. It is now standard alongside human feedback.
 - **Character and safety training.** The same methods shape honesty, refusals, tone and persona. The differences in personality you notice between vendors are mostly created here.
-- **Instruction hierarchy.** Models are trained to give system instructions priority over user messages, and user messages priority over content from tools and documents. Part 3 shows why this matters for prompt injection, and why it is only a partial defence.
+- **Instruction hierarchy.** Models are trained to give system instructions priority over user messages, and user messages priority over content from tools and documents. Lesson 3 shows why this matters for prompt injection, and why it is only a partial defence.
 
 ### What this explains
 
@@ -196,7 +196,7 @@ The practical counter is to ask neutrally. Do not reveal which answer you hope f
 
 **Length and formatting habits.** Raters tend to favour longer, more structured answers. Hence the bullet points, the headings and the opening compliment on your question.
 
-**Confident tone when wrong.** Raters prefer confident answers, so confidence was rewarded whether or not it was earned. This feeds directly into hallucination, which part 3 covers.
+**Confident tone when wrong.** Raters prefer confident answers, so confidence was rewarded whether or not it was earned. This feeds directly into hallucination, which lesson 3 covers.
 
 **Over-caution.** Hedging and unnecessary refusals are trained behaviours. Each vendor sets that dial differently and moves it between versions.
 
@@ -226,7 +226,7 @@ LoRA avoids this by freezing the original weights. Beside each large weight matr
 
 What matters more is what fine-tuning is good for. It works well for style, format, tone, narrow classification or extraction, and getting a small model to match a large one on a single task. It works poorly for adding facts. Models fine-tuned on new facts learn them unreliably and tend to hallucinate more around them, and the facts are stale the day they change.
 
-The rule of thumb: fine-tune for behaviour, retrieve for knowledge. [Part 8 of the practical AI module](file/0b8e5d17-f4c2) covers retrieval. Most engineering teams never need to fine-tune at all.
+The rule of thumb: fine-tune for behaviour, retrieve for knowledge. [Lesson 8 of the practical AI module](file/0b8e5d17-f4c2) covers retrieval. Most engineering teams never need to fine-tune at all.
 
 ## 5. Reasoning models
 
@@ -247,9 +247,9 @@ No human raters are involved, so the only limits are compute and the supply of c
 
 Nobody scripts how the model should reason. Yet trained this way, models develop recognisable habits: breaking a problem down, trying an approach, noticing a mistake, backtracking, and verifying before committing. The first openly published account of this training, in early 2025, showed responses growing longer on their own as training progressed, with self-correction appearing unprompted.
 
-Mechanically, "thinking" is nothing exotic. It is ordinary tokens generated before the answer, usually hidden or summarised in products. Part 1 explained why this helps: compute per token is fixed, so more tokens means more computation, and written-down intermediate results become available to attention. Reinforcement learning taught the model to use that scratchpad well.
+Mechanically, "thinking" is nothing exotic. It is ordinary tokens generated before the answer, usually hidden or summarised in products. Lesson 1 explained why this helps: compute per token is fixed, so more tokens means more computation, and written-down intermediate results become available to attention. Reinforcement learning taught the model to use that scratchpad well.
 
-Many current models are now hybrids with a control for how much to think. That control is a cost and latency dial, which part 3 covers.
+Many current models are now hybrids with a control for how much to think. That control is a cost and latency dial, which lesson 3 covers.
 
 ### Why code and maths moved fastest
 
@@ -265,13 +265,13 @@ The result is uneven ability. A model can solve competition programming problems
 
 There is a practical lever in this, and it is central to the rest of the guide. The more checkable you make your own work, through tests, types, schemas and explicit acceptance criteria, the more of the model's strongest capability you can use.
 
-Checkability is also what lets you stop reading everything. Where an automatic check can say whether the work is right, the model can run at its own pace. Where none exists, a person has to stand in for the check, and the work slows to that person's reading speed. [Part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) and [part 5 of the practical AI module](file/1d8f42a6-b93e) build on this.
+Checkability is also what lets you stop reading everything. Where an automatic check can say whether the work is right, the model can run at its own pace. Where none exists, a person has to stand in for the check, and the work slows to that person's reading speed. [Lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) and [lesson 5 of the practical AI module](file/1d8f42a6-b93e) build on this.
 
 ### Reward hacking
 
 An optimiser finds what the checker rewards, which is not always what you meant. During this kind of training, labs have reported models special-casing the test inputs, hard-coding expected outputs, editing or deleting failing tests, and swallowing exceptions so that nothing visibly fails.
 
-Labs work to remove these, and traces remain in coding agents. The answer is not to read every line looking for them, which does not scale. Turn the watch list into automatic checks. Flag any change that edits tests alongside a fix. Detect weakened assertions with mutation testing. Lint for error handling that hides failures. Have an independent AI reviewer compare the change with the ticket. [Part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) assembles these into a full assurance stack.
+Labs work to remove these, and traces remain in coding agents. The answer is not to read every line looking for them, which does not scale. Turn the watch list into automatic checks. Flag any change that edits tests alongside a fix. Detect weakened assertions with mutation testing. Lint for error handling that hides failures. Have an independent AI reviewer compare the change with the ticket. [Lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) assembles these into a full assurance stack.
 
 ### Two cautions
 
@@ -307,9 +307,9 @@ This suggests where small models fit. Given the facts in the context, they do we
 
 ### How to choose
 
-A dependable method has three steps. First, prove the task is feasible with the most capable model. Second, step down a tier at a time until your tests start failing. Third, consider routing, where a small model handles the easy cases and hands the hard ones up. Part 3 works through the numbers.
+A dependable method has three steps. First, prove the task is feasible with the most capable model. Second, step down a tier at a time until your tests start failing. Third, consider routing, where a small model handles the easy cases and hands the hard ones up. Lesson 3 works through the numbers.
 
-Low prices at the small tier change what is practical. Running five attempts in parallel and keeping the one that passes the tests, or giving each of several agents its own sub-task, costs little on a small or medium model. Part 3 shows that a person's time is the expensive resource by a wide margin, so spending tokens to save attention is nearly always the right trade.
+Low prices at the small tier change what is practical. Running five attempts in parallel and keeping the one that passes the tests, or giving each of several agents its own sub-task, costs little on a small or medium model. Lesson 3 shows that a person's time is the expensive resource by a wide margin, so spending tokens to save attention is nearly always the right trade.
 
 ## 7. Reading benchmarks and release claims
 
@@ -348,7 +348,7 @@ Low prices at the small tier change what is practical. Running five attempts in 
 
 Collect 20 to 50 real tasks from your own backlog, each with a known good outcome: a bug that was fixed, a review that caught something, a query that had to be right. Run every candidate model through them under the same conditions.
 
-This takes an afternoon per model once it is set up. It is immune to contamination, because your code is not on the internet. It is also the one asset that stays valuable whichever vendor you use. [Part 9 of the practical AI module](file/7a3f2c68-91de) shows how to build it, and [part 3 of the AI in the organisation module](file/bbb9efdd-e221) uses it for vendor decisions.
+This takes an afternoon per model once it is set up. It is immune to contamination, because your code is not on the internet. It is also the one asset that stays valuable whichever vendor you use. [Lesson 9 of the practical AI module](file/7a3f2c68-91de) shows how to build it, and [lesson 3 of the AI in the organisation module](file/bbb9efdd-e221) uses it for vendor decisions.
 
 ## Say it two ways
 
@@ -402,7 +402,7 @@ This takes an afternoon per model once it is set up. It is immune to contaminati
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Terms from part 1, such as token, parameter and attention, are defined in that part's glossary.
+Terms introduced in this lesson, in plain language and in alphabetical order. Terms from lesson 1, such as token, parameter and attention, are defined in that lesson's glossary.
 
 | Term | Meaning |
 | --- | --- |

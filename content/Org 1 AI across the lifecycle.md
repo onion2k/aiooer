@@ -1,20 +1,20 @@
-# Part 1: AI Across the Software Lifecycle
+# Lesson 1: AI Across the Software Lifecycle
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the first of three parts in the AI in the organisation module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 40 minutes, not counting the reference sections.
+This is the first of three lessons in the AI in the organisation module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as elsewhere: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 40 minutes, not counting the reference sections.
 
-Practical AI introduced the tools. [Working with AI](file/c03b8f42-9e11) followed one person using them. This module is about everyone else: the team, in [part 2](file/3e89a4fc-a0bc), and the organisation around it, in [part 3](file/bbb9efdd-e221). It starts here, with the work itself. Most talk about AI in software is about writing code, and so was much of the practical AI module. Writing code is one stage in a longer process: finding out what is needed, planning it, building it, reviewing it, testing it, releasing it and keeping it running. This part goes through that process stage by stage and asks what the tools of the practical AI module can do at each. [Part 2](file/3e89a4fc-a0bc) makes the argument from the point of view of a team and its ways of working. This part is about what to build and what to use.
+Practical AI introduced the tools. [Working with AI](file/c03b8f42-9e11) followed one person using them. This module is about everyone else: the team, in [lesson 2](file/3e89a4fc-a0bc), and the organisation around it, in [lesson 3](file/bbb9efdd-e221). It starts here, with the work itself. Most talk about AI in software is about writing code, and so was much of the practical AI module. Writing code is one stage in a longer process: finding out what is needed, planning it, building it, reviewing it, testing it, releasing it and keeping it running. This lesson goes through that process stage by stage and asks what the tools of the practical AI module can do at each. [Lesson 2](file/3e89a4fc-a0bc) makes the argument from the point of view of a team and its ways of working. This lesson is about what to build and what to use.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
-Part 1 builds one idea: the gain from AI is set by the whole process and not by its fastest step. Coding is a small share of the work of delivering software, so even a very large gain there moves the total only a little. A modest gain at every stage moves it a lot, and the stages before and after coding, discovery, planning, review and testing, are where most of the time, most of the waiting and most of the expensive mistakes are found. They are also where AI is used least.
+Lesson 1 builds one idea: the gain from AI is set by the whole process and not by its fastest step. Coding is a small share of the work of delivering software, so even a very large gain there moves the total only a little. A modest gain at every stage moves it a lot, and the stages before and after coding, discovery, planning, review and testing, are where most of the time, most of the waiting and most of the expensive mistakes are found. They are also where AI is used least.
 
 ## 1. The whole process, not the coding step
 
-**In plain terms.** Imagine a journey that is one hour of motorway and five hours of town traffic. Doubling your motorway speed saves half an hour. Getting through town a quarter faster saves more than an hour. Software delivery is like that. Writing code is the motorway: short, and already the fast part. AI has mostly been pointed at it, because that is where it was first impressive. The bigger savings are in everything else. **Who should read it:** everyone. This is the argument for the rest of the part.
+**In plain terms.** Imagine a journey that is one hour of motorway and five hours of town traffic. Doubling your motorway speed saves half an hour. Getting through town a quarter faster saves more than an hour. Software delivery is like that. Writing code is the motorway: short, and already the fast part. AI has mostly been pointed at it, because that is where it was first impressive. The bigger savings are in everything else. **Who should read it:** everyone. This is the argument for the rest of the lesson.
 
 ### How small the coding step is
 
@@ -62,7 +62,7 @@ Two things are worth trying. Make building instant, and see that the feature sti
 
 The sum above counts hours of effort. Delivery is worse than that in ways that favour the whole-process view further.
 
-- **Most elapsed time is waiting.** Part 2 describes flow efficiency: in most teams a change spends well over half its life in a queue, waiting for a review, an answer, a test run or a release slot. Faster coding lengthens those queues. Work on the stage that owns the queue shortens them.
+- **Most elapsed time is waiting.** Lesson 2 describes flow efficiency: in most teams a change spends well over half its life in a queue, waiting for a review, an answer, a test run or a release slot. Faster coding lengthens those queues. Work on the stage that owns the queue shortens them.
 - **Mistakes cost more the later they are found.** A misunderstanding caught in discovery costs a conversation. Caught in review it costs a rewrite. Caught by a customer it costs an incident, a fix, a release and some trust. Help that improves the early stages pays back at every later one.
 - **The stages feed each other.** A clear specification makes the build faster, the review easier and the tests obvious. A vague one slows all three, however good the tools at each.
 
@@ -72,7 +72,7 @@ A study published in July 2026 followed a mid-sized company that set out in 2025
 
 DORA's 2025 research says the same thing across thousands of teams: AI amplifies what is already there. A team with a sound process gets faster. A team with a broken one gets a faster-filling queue in front of the break.
 
-### The stages, and where this part goes
+### The stages, and where this lesson goes
 
 ```mermaid
 flowchart LR
@@ -90,7 +90,7 @@ The line is drawn straight and is really a loop. What is learned in operation, f
 | --- | --- | --- | --- |
 | Discovery | What is the problem, and for whom? | Reading everything: interviews, tickets, usage data, the old system | 2 |
 | Planning | What do we need to settle before we build? | Finding gaps, trying alternatives, tracing the effect of a decision across the codebase | 3 |
-| Building | How do we make it? | The coding agents of [part 5 of the practical AI module](file/1d8f42a6-b93e) | 4 |
+| Building | How do we make it? | The coding agents of [lesson 5 of the practical AI module](file/1d8f42a6-b93e) | 4 |
 | Review | Is this change right, and safe? | Running the checks, showing what changed and finding cases the tests missed | 5 |
 | QA and testing | Does it work, and does it still work? | Tests at a scale nobody would write by hand, and testing by using the product | 6 |
 | Release and operations | Is it out, and is it healthy? | Change summaries, risk flags, the first ten minutes of an incident | 7 |
@@ -105,12 +105,12 @@ Discovery is limited by attention. A product manager with four hundred support t
 
 - **Clustering and counting.** Group the tickets by underlying problem, not by the label the customer chose. Say how many fall in each group, and quote examples.
 - **Finding what was not said outright.** People describe their workarounds and frustrations far more readily than the feature that would remove them. A 2026 industrial study of interview transcripts from a security operations team had a model extract the stated requirements and also infer the latent ones, each linked back to the passage that suggested it, so that a person could check the inference.
-- **Joining sources.** What people say in interviews, what they do in the usage data and what they complain about in tickets are usually held by three different teams. The retrieval of [part 8 of the practical AI module](file/0b8e5d17-f4c2) and the connections of [part 7 of the practical AI module](file/c9146f3b-27a8) put them side by side.
+- **Joining sources.** What people say in interviews, what they do in the usage data and what they complain about in tickets are usually held by three different teams. The retrieval of [lesson 8 of the practical AI module](file/0b8e5d17-f4c2) and the connections of [lesson 7 of the practical AI module](file/c9146f3b-27a8) put them side by side.
 - **Reading the old system.** Much discovery is archaeology: what does the current system do, and why? A coding agent that can search and read the codebase will answer "what happens to an order when payment fails?" with the files and lines, in minutes, where the alternative was finding the one person who remembers.
 
 ### Prototypes as questions
 
-The cheapest way to find out whether people want something is to show it to them. When a working prototype took a fortnight, teams argued about one idea. When it takes an afternoon, as part 5 of the practical AI module says, a team can put three in front of users and learn from the reaction. This moves building into discovery, which is where it is most valuable, since the code is thrown away and the knowledge is kept.
+The cheapest way to find out whether people want something is to show it to them. When a working prototype took a fortnight, teams argued about one idea. When it takes an afternoon, as lesson 5 of the practical AI module says, a team can put three in front of users and learn from the reaction. This moves building into discovery, which is where it is most valuable, since the code is thrown away and the knowledge is kept.
 
 ### What the evidence says about method
 
@@ -120,7 +120,7 @@ That matches the shape of the technology. A model is strong at condensing what i
 
 ### Cautions
 
-- **Quotes must be checked.** A model summarising interviews can produce a quotation that nobody said. Require a pointer to the source for every quote, as part 8 of the practical AI module described for citations, and check them.
+- **Quotes must be checked.** A model summarising interviews can produce a quotation that nobody said. Require a pointer to the source for every quote, as lesson 8 of the practical AI module described for citations, and check them.
 - **Summaries average.** The one customer in forty with a strange, important problem disappears in a summary of themes. Ask for outliers as well as clusters.
 - **Personal data.** Interview transcripts and tickets are full of it. Settle where they may be sent before anyone pastes one into a tool.
 - **It agrees with you.** Ask a model whether your idea fits the evidence and it will tend to say yes. Ask it for the evidence against.
@@ -131,17 +131,17 @@ That matches the shape of the technology. A model is strong at condensing what i
 
 ### What to settle first
 
-Take the invoice rule in [Practical AI part 3](file/f3a91c20-6d4e). The people who authorise payments need to agree what happens at exactly £10,000. An engineer can show them three example invoices and record the answers as acceptance tests. Where several systems issue invoices, a shared specification gives their owners something to work from.
+Take the invoice rule in [Practical AI lesson 3](file/f3a91c20-6d4e). The people who authorise payments need to agree what happens at exactly £10,000. An engineer can show them three example invoices and record the answers as acceptance tests. Where several systems issue invoices, a shared specification gives their owners something to work from.
 
-Now suppose the people approving invoices are missing the ones that need attention today. Before anyone specifies a new dashboard, let the agent find out how an invoice reaches the queue. Give it a sample day and ask for a version the team can try. If the oldest invoice is waiting for a missing document, sorting by age may do little to help. Watching someone try the work has changed the plan. [Working with AI part 3](file/c03b8f42-9e13) explores that choice.
+Now suppose the people approving invoices are missing the ones that need attention today. Before anyone specifies a new dashboard, let the agent find out how an invoice reaches the queue. Give it a sample day and ask for a version the team can try. If the oldest invoice is waiting for a missing document, sorting by age may do little to help. Watching someone try the work has changed the plan. [Working with AI lesson 3](file/c03b8f42-9e13) explores that choice.
 
 ### What to use it for
 
-- **Finding the gaps.** Give the model a draft specification and ask what is ambiguous, what is missing, and what question a developer would have to stop and ask on day three. This is the contractor test from part 3 of the practical AI module run in reverse, and it is cheap and consistently useful. Do it before the refinement meeting, not during it.
+- **Finding the gaps.** Give the model a draft specification and ask what is ambiguous, what is missing, and what question a developer would have to stop and ask on day three. This is the contractor test from lesson 3 of the practical AI module run in reverse, and it is cheap and consistently useful. Do it before the refinement meeting, not during it.
 - **Acceptance criteria.** Turn a description into statements that can be checked, including the unhappy paths: the empty list, the expired session, the second click. These become the tests in section 6.
 - **Impact analysis.** A coding agent can read the codebase and report what a change will touch: which modules, which callers, which tests, which other teams. People are poor at this in large systems, since nobody holds the whole thing in their head.
 - **Options.** Hear the agent's proposal before offering yours. When a choice will be hard to undo, ask what else it considered and which evidence would change its recommendation. Keep the reason for the decision.
-- **Breaking work down.** Small, independent pieces with a clear definition of done are what both agents and reviewers handle best, and part 2 explains why small batches matter more when AI is writing.
+- **Breaking work down.** Small, independent pieces with a clear definition of done are what both agents and reviewers handle best, and lesson 2 explains why small batches matter more when AI is writing.
 - **The test plan.** Decide what would settle the question. For the approval rule, run the examples at the boundary. For the queue, watch which invoice a colleague picks first and ask why.
 
 ### Cautions
@@ -164,7 +164,7 @@ The next person should be able to run the same examples. Keep the tests with the
 
 ### Why it is the constraint
 
-Section 1's study is the general case. Agents produce more changes, and each human reviewer has the same number of hours. Part 2 lists review first among the places the bottleneck goes. Whatever is done here decides whether the speed of building reaches the customer.
+Section 1's study is the general case. Agents produce more changes, and each human reviewer has the same number of hours. Lesson 2 lists review first among the places the bottleneck goes. Whatever is done here decides whether the speed of building reaches the customer.
 
 ![Start on Monday with an empty queue. With twelve changes arriving and eight reviewed each day, twenty are waiting by Friday. Try speeding up the writers, then the reviewers. Which change reduces the wait?](illustration/review-queue)
 
@@ -190,7 +190,7 @@ Before adding a reviewer to the team's routine, try it on changes where you know
 - Give it the specification and the instruction file, so that it reviews against intent and not only against taste.
 - Ask for findings ranked by severity, each with the failing case, and cap the number.
 - Reproduce the finding. Where possible, run the example on the old and new versions to see whether the change introduced the fault.
-- Measure the time spent investigating comments and the faults found that existing checks missed. Keep examples of both useful findings and false alarms for the next trial. [Practical AI part 9](file/7a3f2c68-91de) explains how to build that collection into an eval.
+- Measure the time spent investigating comments and the faults found that existing checks missed. Keep examples of both useful findings and false alarms for the next trial. [Practical AI lesson 9](file/7a3f2c68-91de) explains how to build that collection into an eval.
 
 ### Review is not only for code
 
@@ -204,14 +204,14 @@ Each has answered a different question. Reading the instructions a second time w
 
 ### Why this stage multiplies the others
 
-This guide's second idea is that verification converts compute into reliability. Part 5 of the practical AI module says the largest single factor in an agent's success is feedback from the environment, which mostly means tests. Every test added makes every later agent run more reliable and every later review lighter. Work on tests is the investment that compounds.
+This guide's second idea is that verification converts compute into reliability. Lesson 5 of the practical AI module says the largest single factor in an agent's success is feedback from the environment, which mostly means tests. Every test added makes every later agent run more reliable and every later review lighter. Work on tests is the investment that compounds.
 
 ### What to use it for
 
 - **Backfilling tests on legacy code.** The job nobody had time for. Done carefully, it turns code that nobody dares touch into code an agent can safely change.
-- **Tests from the specification.** The acceptance criteria from section 3 become tests, written before the code, as the test-first pattern in part 5 of the practical AI module describes.
+- **Tests from the specification.** The acceptance criteria from section 3 become tests, written before the code, as the test-first pattern in lesson 5 of the practical AI module describes.
 - **Hunting for gaps.** Meta has published its approach: generate small deliberate faults in the code that the existing tests fail to notice, then generate tests that catch them. Applied to over ten thousand classes in its Android apps, it produced several hundred new tests aimed at privacy faults, and engineers accepted 73% of the tests it proposed.
-- **Testing by using the product.** A model that can see and operate an interface, as [part 6 of the practical AI module](file/52e0a7c9-b3f6) described, can do exploratory testing: follow a user journey, try the odd inputs, report what broke with screenshots. It is slow and imperfect, and it finds the kind of problem that scripted tests never look for, including visual and accessibility faults.
+- **Testing by using the product.** A model that can see and operate an interface, as [lesson 6 of the practical AI module](file/52e0a7c9-b3f6) described, can do exploratory testing: follow a user journey, try the odd inputs, report what broke with screenshots. It is slow and imperfect, and it finds the kind of problem that scripted tests never look for, including visual and accessibility faults.
 - **Test data.** Realistic, varied, and containing no real customer's details.
 - **Triage.** Reading a failed pipeline run, deciding whether it is a real failure or a flaky test, and pointing at the likely cause. Flaky tests are a tax on every stage, and an agent can find and fix them in the background.
 
@@ -223,11 +223,11 @@ Three defences:
 
 - **Generate from intent.** The specification, the acceptance criteria, the bug report, the documentation. Not the implementation.
 - **Check that tests can fail.** Put a fault in the code and see that a test catches it. This is mutation testing, it is what Meta's system automates, and it is the only real evidence that a test is worth having.
-- **Watch for tampering.** Part 2 of the language models module describes reward hacking. An agent asked to make the tests pass may weaken the tests. The grader for coding agents in part 9 of the practical AI module checks that test files were not changed, for this reason.
+- **Watch for tampering.** Lesson 2 of the language models module describes reward hacking. An agent asked to make the tests pass may weaken the tests. The grader for coding agents in lesson 9 of the practical AI module checks that test files were not changed, for this reason.
 
 ### The AI features themselves
 
-A product that contains a model needs the evals of part 9 of the practical AI module as part of its QA, run in the pipeline like any other test. A change to a prompt, a skill or a model version is a release, and is tested like one.
+A product that contains a model needs the evals of lesson 9 of the practical AI module as part of its QA, run in the pipeline like any other test. A change to a prompt, a skill or a model version is a release, and is tested like one.
 
 ## 7. Release and operations
 
@@ -236,7 +236,7 @@ A product that contains a model needs the evals of part 9 of the practical AI mo
 ### Release
 
 - **Saying what changed.** Release notes, change summaries for the change board, upgrade guides, all drafted from the merged work and the specifications behind it.
-- **Flagging risk.** Which changes in this release touch payments, authentication or data migration? Which have thin tests? This is a classification job, and [part 4 of the other AI models module](file/b18f4c27-6e9a) describes the kind of model suited to doing it on every change.
+- **Flagging risk.** Which changes in this release touch payments, authentication or data migration? Which have thin tests? This is a classification job, and [lesson 4 of the other AI models module](file/b18f4c27-6e9a) describes the kind of model suited to doing it on every change.
 - **The deferred chores.** Dependency upgrades, framework migrations and the removal of dead feature flags are well-specified, repetitive and verifiable by the test suite, which makes them ideal work for background agents. They are also what makes every later release safer.
 
 ### Operations
@@ -249,13 +249,13 @@ Useful jobs, in rising order of risk:
 - gathering context: recent deployments, related past incidents, the relevant runbook, who owns the service
 - proposing likely causes, with the evidence for each
 - drafting the customer update and, afterwards, the first version of the incident review from the timeline
-- carrying out a remediation, which belongs behind the approval gates of part 9 of the practical AI module until a great deal of trust has been earned
+- carrying out a remediation, which belongs behind the approval gates of lesson 9 of the practical AI module until a great deal of trust has been earned
 
-The access this needs, to logs, metrics, deployments and tickets, is what the connections of part 7 of the practical AI module provide, and the read-only default there applies with full force to production.
+The access this needs, to logs, metrics, deployments and tickets, is what the connections of lesson 7 of the practical AI module provide, and the read-only default there applies with full force to production.
 
 ### Documentation, continuously
 
-Documentation rots because updating it is nobody's job. An agent in the pipeline can compare each change with the documents that describe the code, and propose the update in the same pull request. Part 8 of the practical AI module showed why this matters beyond tidiness: every retrieval system, and every agent's instruction file, is only as good as the documents behind it.
+Documentation rots because updating it is nobody's job. An agent in the pipeline can compare each change with the documents that describe the code, and propose the update in the same pull request. Lesson 8 of the practical AI module showed why this matters beyond tidiness: every retrieval system, and every agent's instruction file, is only as good as the documents behind it.
 
 ## 8. Putting it together
 
@@ -263,11 +263,11 @@ Documentation rots because updating it is nobody's job. An agent in the pipeline
 
 ### Start at the constraint
 
-Part 2 gives the method: take the last thirty completed pieces of work, find where they spent their time waiting, and go there first. For most teams in 2026 that is review, then testing, then decisions, which is to say planning and discovery. It is rarely coding.
+Lesson 2 gives the method: take the last thirty completed pieces of work, find where they spent their time waiting, and go there first. For most teams in 2026 that is review, then testing, then decisions, which is to say planning and discovery. It is rarely coding.
 
 ### The practical AI module, applied
 
-| Stage | Instruction files and skills (Practical AI parts 3 and 4) | Connections and retrieval (Practical AI parts 7 and 8) | Guardrails and measures (Practical AI part 9) |
+| Stage | Instruction files and skills (Practical AI lessons 3 and 4) | Connections and retrieval (Practical AI lessons 7 and 8) | Guardrails and measures (Practical AI lesson 9) |
 | --- | --- | --- | --- |
 | Discovery | A skill for how you synthesise research | Tickets, interviews, analytics, the old codebase | Quotes traced to sources. Personal data kept in bounds |
 | Planning | When to try a prototype, where to record a decision | The codebase, the tracker, past decisions | Agree consequential choices early. Track rework caused by missed assumptions |
@@ -324,7 +324,7 @@ Coding is about a sixth of the work. Make it instant and delivery improves by a 
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of the practical AI module and the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of the practical AI module and the language models module.
 
 | Term | Meaning |
 | --- | --- |

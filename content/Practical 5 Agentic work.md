@@ -1,16 +1,16 @@
-# Part 5: Agentic Work
+# Lesson 5: Agentic Work
 
 2026-09-20 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-[Part 4](file/8d27b5e4-c019) was about the files that extend an agent: skills, agent definitions and the plugins that bundle them. This part is about what happens when one runs. The word "agent" means something different here from the file called `AGENTS.md` in [part 3](file/f3a91c20-6d4e) and from the agent definition in part 4. Here it means the thing itself: a model in a loop, given tools and a goal, working until it decides it is done.
+[Lesson 4](file/8d27b5e4-c019) was about the files that extend an agent: skills, agent definitions and the plugins that bundle them. This lesson is about what happens when one runs. The word "agent" means something different here from the file called `AGENTS.md` in [lesson 3](file/f3a91c20-6d4e) and from the agent definition in lesson 4. Here it means the thing itself: a model in a loop, given tools and a goal, working until it decides it is done.
 
-### What part 5 gives you
+### What lesson 5 gives you
 
-Part 5 builds one idea: an agent is a model in a loop, and nearly everything that makes one reliable is built around the model rather than into it. The loop is four lines of code. What decides whether it works is the brief, the feedback, the limits, where it runs and who checks it, and those are the subject of this part.
+Lesson 5 builds one idea: an agent is a model in a loop, and nearly everything that makes one reliable is built around the model rather than into it. The loop is four lines of code. What decides whether it works is the brief, the feedback, the limits, where it runs and who checks it, and those are the subject of this lesson.
 
 ## 1. The loop
 
@@ -30,7 +30,7 @@ while True:
         messages.append(result)
 ```
 
-That is the whole idea. The intelligence sits in the model. The reliability comes from everything around it: the tools, the brief, the feedback and the limits. The software that supplies those is called a harness. Part 7 covers the tools.
+That is the whole idea. The intelligence sits in the model. The reliability comes from everything around it: the tools, the brief, the feedback and the limits. The software that supplies those is called a harness. Lesson 7 covers the tools.
 
 ### Workflow or agent
 
@@ -46,8 +46,8 @@ Use the simplest design that works. Many things proposed as agents are better bu
 ### What makes an agent succeed
 
 - **A clear goal and a definition of done.** Restore the visitor's filter when they return from a game. Show it working in the browser and leave a test that fails on the old version. That gives the agent a way to tell when it has finished.
-- **Feedback from the environment.** Tests, compilers, type checkers and linters tell the agent whether a step worked. This is the verification theme from parts 2 and 3 of the language models module, and it is the largest single factor in agent reliability.
-- **Good tools**, designed as part 7 describes.
+- **Feedback from the environment.** Tests, compilers, type checkers and linters tell the agent whether a step worked. This is the verification theme from lessons 2 and 3 of the language models module, and it is the largest single factor in agent reliability.
+- **Good tools**, designed as lesson 7 describes.
 - **A plan that exposes decisions.** Let the agent investigate first. If two services disagree about a rule, settle it before changing them. If the doubt is about a layout, a working example may settle it sooner.
 - **Limits** on steps, spend and time.
 
@@ -63,7 +63,7 @@ The third level is safe only where nothing in reach can do lasting harm and the 
 
 ### Managing context
 
-Part 3 of the language models module shows that a filling context degrades quality and raises cost. Agents counter this in four ways:
+Lesson 3 of the language models module shows that a filling context degrades quality and raises cost. Agents counter this in four ways:
 
 - **Compaction.** Summarise progress and continue from the summary.
 - **Notes files.** The agent records decisions and progress in a file and re-reads it. This is memory outside the context, and it survives a restart.
@@ -72,7 +72,7 @@ Part 3 of the language models module shows that a filling context degrades quali
 
 ### Compounding error
 
-Part 3 of the language models module gives the arithmetic for a run in which every step has to succeed. At 98% reliability per independent step, the chance of getting all 50 right is about 36%. An agent that can detect a failure, return to a working version and try again has a different job. Give it checkpoints and a way to tell when it has recovered.
+Lesson 3 of the language models module gives the arithmetic for a run in which every step has to succeed. At 98% reliability per independent step, the chance of getting all 50 right is about 36%. An agent that can detect a failure, return to a working version and try again has a different job. Give it checkpoints and a way to tell when it has recovered.
 
 ### Multi-agent systems
 
@@ -87,7 +87,7 @@ Four techniques are in use, from cheapest to most invasive.
 - **Persistent notes.** Progress is written to a file outside the context as the task goes on, so a restart loses little.
 - **Sub-agent isolation.** Noisy work never enters the main context at all.
 
-There is a trade-off with prompt caching from part 3 of the language models module. Compaction rewrites the start of the context, which invalidates the cache. Good harnesses therefore compact rarely and in large steps, not a little on every turn.
+There is a trade-off with prompt caching from lesson 3 of the language models module. Compaction rewrites the start of the context, which invalidates the cache. Good harnesses therefore compact rarely and in large steps, not a little on every turn.
 
 ## 3. Delegation and running in parallel
 
@@ -95,11 +95,11 @@ There is a trade-off with prompt caching from part 3 of the language models modu
 
 ### Sub-agents at run time
 
-[Part 4](file/8d27b5e4-c019) covered what a sub-agent definition declares. What matters here is what delegation does. The helper starts with an empty context holding its own prompt and the task it was handed, works, perhaps reading fifty files, and returns a few paragraphs. The fifty files never touch the main context.
+[Lesson 4](file/8d27b5e4-c019) covered what a sub-agent definition declares. What matters here is what delegation does. The helper starts with an empty context holding its own prompt and the task it was handed, works, perhaps reading fifty files, and returns a few paragraphs. The fifty files never touch the main context.
 
-That buys three things: the main conversation stays clean, several helpers can run at once, and a helper can be given narrower tools than its parent, which is one of the defences in [part 9](file/7a3f2c68-91de).
+That buys three things: the main conversation stays clean, several helpers can run at once, and a helper can be given narrower tools than its parent, which is one of the defences in [lesson 9](file/7a3f2c68-91de).
 
-It costs two. The helper knows only what it was told, so the hand-off is a brief, and part 3's contractor test applies to it in full; agents are not always good at writing briefs for one another. And a summary loses detail the parent cannot see it has lost.
+It costs two. The helper knows only what it was told, so the hand-off is a brief, and lesson 3's contractor test applies to it in full; agents are not always good at writing briefs for one another. And a summary loses detail the parent cannot see it has lost.
 
 ### Several agents at once
 
@@ -113,7 +113,7 @@ Two agents independently changing the approval rule have a harder job. Separate 
 
 A production-scale study of one coding agent in June 2026, covering 3.2 million users and 13 million sessions, found the shape of this work plainly. A session is a few user turns, each unfolding into a long autonomous loop of model calls almost always paired with running a tool. Cached context is reused about 90% of the time within a turn and only about 55% across turns, and is thrown away entirely when the model is switched or the context is compacted. The idle gaps between turns, while a person reads and decides, are far longer than the agent's own bursts of work.
 
-The figures give a reason to keep an eye on both costs. How much work does the agent do inside a turn? How long does the result wait for a decision? If three changes are already waiting for the same person, starting a fourth may simply lengthen the queue. [AI in the organisation part 1](file/d6e2a95b-3f14) follows the work through to delivery.
+The figures give a reason to keep an eye on both costs. How much work does the agent do inside a turn? How long does the result wait for a decision? If three changes are already waiting for the same person, starting a fourth may simply lengthen the queue. [AI in the organisation lesson 1](file/d6e2a95b-3f14) follows the work through to delivery.
 
 ## 4. Where the agent runs
 
@@ -125,7 +125,7 @@ The figures give a reason to keep an eye on both costs. How much work does the a
 | In the terminal | The agent can work in your checkout and run local checks | Work that needs the local environment | What else it can reach |
 | In the background, on your machine | It works while you do something else | Well-specified tasks | Knowing what it did |
 | In the cloud | You hand over a ticket; it works in its own sandbox and opens a pull request | Well-specified, independent work; migrations; backfilling tests | The queue of pull requests nobody has read |
-| In the pipeline | It reviews changes, triages failures, drafts notes | Work that must happen every time | Noise, as [part 1 of the AI in the organisation module](file/d6e2a95b-3f14) found for review agents |
+| In the pipeline | It reviews changes, triages failures, drafts notes | Work that must happen every time | Noise, as [lesson 1 of the AI in the organisation module](file/d6e2a95b-3f14) found for review agents |
 
 ### Cloud agents in particular
 
@@ -135,7 +135,7 @@ What to know before adopting one:
 
 - **The sandbox is the safety.** The agent has its own environment, its own credentials and no access to yours. That is what makes it safe to leave alone, and it means the environment has to be good enough to build and test in, or the agent is working blind.
 - **Questions may have to wait.** Where the agent cannot reach you, agree what it can decide and what should stop the run. A report of two conflicting rules, with an example, can save a wasted implementation.
-- **The bottleneck moves immediately.** Agents that open pull requests faster than people can review them create a queue, not throughput. That is the finding in part 1 of the AI in the organisation module, and it is the single most common way a cloud agent programme disappoints.
+- **The bottleneck moves immediately.** Agents that open pull requests faster than people can review them create a queue, not throughput. That is the finding in lesson 1 of the AI in the organisation module, and it is the single most common way a cloud agent programme disappoints.
 - **Benchmarks are not the job.** The published scores on standard task sets rose from about 2% to nearly 80% between late 2023 and early 2026, which is a real advance and still says nothing about your codebase. Run your own.
 
 ### What adopting agents did to real repositories
@@ -150,7 +150,7 @@ Read that as the same lesson the rest of this guide keeps arriving at. The agent
 
 ### How one works
 
-The tools are file search, file read, file edit, a shell and version control, often with web or documentation search and MCP servers on top. At the start of a session the agent loads the instruction files from part 3 and the descriptions of its skills. Then it loops: explore, plan, edit, run, observe, adjust, and finally summarise what it did.
+The tools are file search, file read, file edit, a shell and version control, often with web or documentation search and MCP servers on top. At the start of a session the agent loads the instruction files from lesson 3 and the descriptions of its skills. Then it loops: explore, plan, edit, run, observe, adjust, and finally summarise what it did.
 
 Four form factors are common:
 
@@ -162,7 +162,7 @@ Four form factors are common:
 ### Working patterns that hold up
 
 - **Agree the approach.** Look at the plan while a consequential decision is still cheap to change. If the question is whether a customer can find a control, try an early version in the browser.
-- **Test first.** Have the agent write a failing test from the bug report, confirm that it fails, then fix the code. This guards against the reward hacking described in part 2 of the language models module.
+- **Test first.** Have the agent write a failing test from the bug report, confirm that it fails, then fix the code. This guards against the reward hacking described in lesson 2 of the language models module.
 - **Commit often.** Small commits are checkpoints to roll back to.
 - **Keep useful history.** Continue while earlier decisions help. When you change subject or the agent keeps acting on stale information, carry the current evidence and open questions into a new conversation.
 - **Let the agent finish the job.** Give it a safe place to run the work. Let it reproduce the fault, try a repair and repeat the checks. Ask it to stop if the evidence runs out, progress stalls or the fix requires a decision outside its remit.
@@ -180,9 +180,9 @@ Teams that get much more from these tools change the shape of the work:
 - **Invest in verification you can trust.** Reading every line is a substitute for tests, types and checks you do not have. Each improvement to automated verification reduces how much must be read.
 - **Do what was not worth doing before.** Build three prototypes to choose between instead of debating one. Backfill tests on legacy code. Complete the migration that was always deferred. Write the internal tool nobody had time for.
 
-Measure whether it worked. Directing five agents at once feels enormously productive, and that feeling is not evidence. In the best-known trial, experienced developers took 19% longer with AI tools and still believed they had been 20% faster. Before changing how the team works, record a baseline: how long work takes from start to release, how much comes back as rework, how many defects escape. Then watch those figures and not the activity, since pull requests opened, lines written and tokens spent all soar whether or not anything reaches a customer sooner. Section 7 of [part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) sets out the evidence and the measures.
+Measure whether it worked. Directing five agents at once feels enormously productive, and that feeling is not evidence. In the best-known trial, experienced developers took 19% longer with AI tools and still believed they had been 20% faster. Before changing how the team works, record a baseline: how long work takes from start to release, how much comes back as rework, how many defects escape. Then watch those figures and not the activity, since pull requests opened, lines written and tokens spent all soar whether or not anything reaches a customer sooner. Section 7 of [lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) sets out the evidence and the measures.
 
-None of this removes accountability. It changes where assurance comes from. Skipping review without stronger automated verification simply moves the cost to production. [Part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) covers how to make this shift across a team.
+None of this removes accountability. It changes where assurance comes from. Skipping review without stronger automated verification simply moves the cost to production. [Lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) covers how to make this shift across a team.
 
 ### Where they still struggle
 
@@ -190,7 +190,7 @@ None of this removes accountability. It changes where assurance comes from. Skip
 - ambiguous requirements, where the hard part is deciding what to build
 - proprietary frameworks with no documentation in the repository
 - subtle concurrency and performance problems
-- visual fidelity in user interfaces, unless the agent can see the rendered result, which part 6 covers
+- visual fidelity in user interfaces, unless the agent can see the rendered result, which lesson 6 covers
 - differences between its sandbox and your real environment
 
 ### The whiteboard version
@@ -237,7 +237,7 @@ Agree the job, the decisions the agent can take and how it will know when it has
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Skills, agent definitions and plugins are defined in part 4.
+Terms introduced in this lesson, in plain language and in alphabetical order. Skills, agent definitions and plugins are defined in lesson 4.
 
 | Term | Meaning |
 | --- | --- |

@@ -1,16 +1,16 @@
-# Part 3: Running Models: Context, Cost, Performance and Failure Modes
+# Lesson 3: Running Models: Context, Cost, Performance and Failure Modes
 
 2026-09-18 · Chris Neale
 
-## About this part
+## About this lesson
 
-Part 3 covers what happens when a model is put to work: how a request is processed, what it costs, how fast it runs, and how it fails. Parts 1 and 2 explained the machine and its training. This part turns that into numbers you can budget with and failure patterns you can predict.
+Lesson 3 covers what happens when a model is put to work: how a request is processed, what it costs, how fast it runs, and how it fails. Lessons 1 and 2 explained the machine and its training. This lesson turns that into numbers you can budget with and failure patterns you can predict.
 
-It is the hinge of the module. Sections 1 to 6 are about performance and money. Section 7 maps each characteristic failure back to its cause in parts 1 and 2, and across to its mitigation in [part 9 of the practical AI module](file/7a3f2c68-91de).
+It is the hinge of the module. Sections 1 to 6 are about performance and money. Section 7 maps each characteristic failure back to its cause in lessons 1 and 2, and across to its mitigation in [lesson 9 of the practical AI module](file/7a3f2c68-91de).
 
-The numbers in this part also support the guide's main argument. Tokens are cheap next to people's time, so the economic question is rarely what the AI costs. It is whether a person is waiting on the AI, or the AI is waiting on a person. And because each failure mode has a known cause, each can be met with an automatic check, which is what allows people to step back.
+The numbers in this lesson also support the guide's main argument. Tokens are cheap next to people's time, so the economic question is rarely what the AI costs. It is whether a person is waiting on the AI, or the AI is waiting on a person. And because each failure mode has a known cause, each can be met with an automatic check, which is what allows people to step back.
 
-The format is unchanged: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. All prices are illustrative, in US dollars because that is how vendors quote them. Check current price lists before you budget. Reading time is about 40 minutes.
+The format is unchanged: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. All prices are illustrative, in US dollars because that is how vendors quote them. Check current price lists before you budget. Reading time is about 40 minutes.
 
 ## 1. Anatomy of a request
 
@@ -40,7 +40,7 @@ Total time is roughly the first plus output length divided by the second. A 1,00
 - **Run independent calls in parallel.** Ten calls take about as long as one. Agent designs that fan work out to sub-agents rely on this.
 - **Use batch processing for non-urgent work.** Vendors give a large discount for jobs that can wait hours, because they can fill idle capacity with them.
 
-The last two points lead somewhere important. An engineer who sits watching an agent work has combined the slowness of decode with the cost of a person. Design the work so that neither waits on the other: dispatch the task, do something else, and come back to a verified result. [Part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) describes working this way.
+The last two points lead somewhere important. An engineer who sits watching an agent work has combined the slowness of decode with the cost of a person. Design the work so that neither waits on the other: dispatch the task, do something else, and come back to a verified result. [Lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) describes working this way.
 
 ### Deep dive (optional): speculative decoding
 
@@ -56,7 +56,7 @@ The gain depends on how predictable the text is. Boilerplate code and formulaic 
 
 ### The KV cache
 
-Part 1 showed that attention compares each new token with the keys and values of every earlier token. Because of causal masking, those keys and values never change once computed. So the serving system computes them once and stores them. This store is the KV cache.
+Lesson 1 showed that attention compares each new token with the keys and values of every earlier token. Because of causal masking, those keys and values never change once computed. So the serving system computes them once and stores them. This store is the KV cache.
 
 Without it, producing each new token would mean reprocessing the entire sequence. With it, each step only computes the new token's own vectors and reads the rest.
 
@@ -90,7 +90,7 @@ With a 90% cache hit rate and cached reads at $0.30 per million, the same task c
 
 The cache size per token is: 2 (one key, one value) x layers x key-value heads x head dimension x bytes per number.
 
-Take the open 70-billion-parameter model from part 1: 80 layers, 8 key-value heads, head dimension 128, 16-bit numbers. That gives 2 x 80 x 8 x 128 x 2 = 327,680 bytes, or about 320 KB per token. A 128,000-token context therefore needs roughly 42 GB of cache for a single request. The model's weights take 140 GB, and a high-end GPU holds 80 GB.
+Take the open 70-billion-parameter model from lesson 1: 80 layers, 8 key-value heads, head dimension 128, 16-bit numbers. That gives 2 x 80 x 8 x 128 x 2 = 327,680 bytes, or about 320 KB per token. A 128,000-token context therefore needs roughly 42 GB of cache for a single request. The model's weights take 140 GB, and a high-end GPU holds 80 GB.
 
 One long-context request can occupy as much memory as dozens of short ones. That is the real cost behind long-context pricing, and the reason providers work so hard on the techniques in the next deep dive.
 
@@ -126,7 +126,7 @@ Harder tasks degrade well before the limit. Combining a dozen facts scattered th
 - **Context rot.** Quality declines as tokens accumulate, even when the window is far from full.
 - **Distraction.** Content that is similar to the answer but irrelevant does more harm than random filler. Ten nearly-right documents are worse than one right one.
 
-The causes trace back to parts 1 and 2. Attention weights must sum to 1, so more positions means each gets a thinner share. Training data contains few genuinely long documents whose parts depend on each other. And the window was often stretched after training, as the part 1 deep dive on position encoding described.
+The causes trace back to lessons 1 and 2. Attention weights must sum to 1, so more positions means each gets a thinner share. Training data contains few genuinely long documents whose parts depend on each other. And the window was often stretched after training, as the lesson 1 deep dive on position encoding described.
 
 ### When a long session goes stale
 
@@ -134,13 +134,13 @@ A long working session fills the context with dead ends, superseded instructions
 
 If the model keeps quoting an old figure, have it read the current file and repeat the calculation. That costs little and preserves the discussion of why the figure matters. If old assumptions keep coming back, carry the agreed decisions, the evidence and the open question into a fresh session. The new session can check the evidence against the current files.
 
-A change of subject is a good time to start again. Moving from investigating a problem to fixing it often makes use of the very history you would lose. [Working with AI part 9](file/c03b8f42-9e19) gives a worked handover. [Practical AI part 5](file/1d8f42a6-b93e) covers how agents manage the space automatically.
+A change of subject is a good time to start again. Moving from investigating a problem to fixing it often makes use of the very history you would lose. [Working with AI lesson 9](file/c03b8f42-9e19) gives a worked handover. [Practical AI lesson 5](file/1d8f42a6-b93e) covers how agents manage the space automatically.
 
 ### Working rules
 
 - Put documents before the question, and the key instruction at the very start or very end.
 - Curate. Every irrelevant token costs money and a little accuracy.
-- Prefer fetching the relevant parts over loading everything. [Part 8 of the practical AI module](file/0b8e5d17-f4c2) covers retrieval.
+- Prefer fetching the relevant parts over loading everything. [Lesson 8 of the practical AI module](file/0b8e5d17-f4c2) covers retrieval.
 - Use long context for what it is good at: one-off reading of a whole specification, contract or log file.
 - Treat a vendor's maximum as a ceiling for emergencies, not as an operating point.
 
@@ -172,7 +172,7 @@ Thinking longer is one option. There are two others, and both rely on a checker.
 - **Sample several answers and select.** Generate five candidate solutions and keep the one that passes the tests, or the answer most candidates agree on.
 - **Try, run, observe, retry.** Let the model execute its code, read the error and fix it. This is what a coding agent does.
 
-With a reliable checker, a cheap model given several attempts can beat an expensive model given one. This is the run-time counterpart of the training idea in part 2, section 5: verification converts compute into reliability. Compute is cheap and human attention is scarce, so a good checker lets you spend the first to save the second. It is another reason to invest in tests.
+With a reliable checker, a cheap model given several attempts can beat an expensive model given one. This is the run-time counterpart of the training idea in lesson 2, section 5: verification converts compute into reliability. Compute is cheap and human attention is scarce, so a good checker lets you spend the first to save the second. It is another reason to invest in tests.
 
 ## 5. Pricing and capacity
 
@@ -226,7 +226,7 @@ Four lessons come out of the table.
 
 For scale: a fully loaded engineer costs in the order of a dollar a minute. At about $8 a day, the tool pays for itself if it saves under ten minutes. That is a low bar, and it exposes a common economic mistake. Teams ration tokens, or have an engineer supervise every step, and so save dollars while spending hours.
 
-The real questions are about quality and workflow: how to let the agent run without a person in the loop, and how to trust the result. [Part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) takes those up, and [part 3 of the AI in the organisation module](file/bbb9efdd-e221) turns this model into a full investment case.
+The real questions are about quality and workflow: how to let the agent run without a person in the loop, and how to trust the result. [Lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) takes those up, and [lesson 3 of the AI in the organisation module](file/bbb9efdd-e221) turns this model into a full investment case.
 
 Expect wide variation between people. Heavy users can consume ten times what light users do. Build the spreadsheet with tasks per day, calls per task, average context, cache hit rate, output per call and price per tier as inputs, and check it against a month of real usage data.
 
@@ -243,7 +243,7 @@ Expect wide variation between people. Heavy users can consume ten times what lig
 
 ### Tiering and routing
 
-Part 2 gave the method for choosing a tier: prove the task with the best model, then step down until your tests fail. Once you have more than one model in play, there are three ways to route work.
+Lesson 2 gave the method for choosing a tier: prove the task with the best model, then step down until your tests fail. Once you have more than one model in play, there are three ways to route work.
 
 - **Static assignment.** Each task type is pinned to a tier: small for classification, medium for code generation, large for planning. This is simple and predictable. Start here.
 - **Cascade.** Try the small model first and escalate if a check fails or confidence is low. This works well when most cases are easy and you have a check.
@@ -275,7 +275,7 @@ Self-hosting is the right answer in a few cases:
 
 Small models change the sums. A model under about 30 billion parameters runs on a single GPU, or a well-specified laptop, and is cheap and simple to operate.
 
-For most data-sensitivity concerns there is a middle path: a major cloud platform, with regional hosting and contractual terms that exclude training on your data and limit retention. [Part 3 of the AI in the organisation module](file/bbb9efdd-e221) covers how to evaluate those terms.
+For most data-sensitivity concerns there is a middle path: a major cloud platform, with regional hosting and contractual terms that exclude training on your data and limit retention. [Lesson 3 of the AI in the organisation module](file/bbb9efdd-e221) covers how to evaluate those terms.
 
 ### Deep dive (optional): quantisation
 
@@ -291,7 +291,7 @@ The practical warning concerns hosted open models. Two providers offering the sa
 
 ## 7. Failure modes from first principles
 
-**In plain terms.** LLMs fail in characteristic ways that follow from how they are built. They state false things with confidence. They give different answers to the same question. They can be hijacked by instructions hidden in a document they read. They do not know about recent changes. And they lean towards agreeing with you. None of these will be fully fixed. They are managed by how you design the system around the model. **Who should read it:** everyone. This is the most important section of the part.
+**In plain terms.** LLMs fail in characteristic ways that follow from how they are built. They state false things with confidence. They give different answers to the same question. They can be hijacked by instructions hidden in a document they read. They do not know about recent changes. And they lean towards agreeing with you. None of these will be fully fixed. They are managed by how you design the system around the model. **Who should read it:** everyone. This is the most important section of the lesson.
 
 | Failure | Root cause | Main defence (practical AI module) |
 | --- | --- | --- |
@@ -304,7 +304,7 @@ The practical warning concerns hosted open models. Two providers offering the sa
 
 ### Hallucination
 
-Three causes stack up. First, part 1 showed that the model regenerates facts from weights and has no built-in signal for "I have no record of that". Producing a plausible continuation is all it ever does. Second, training rewarded it. Pretraining rewards plausible text, and both preference training and most benchmarks score a confident guess above an honest "I don't know", like an exam with no penalty for wrong answers. Third, rare facts are weakly stored, as part 2 explained.
+Three causes stack up. First, lesson 1 showed that the model regenerates facts from weights and has no built-in signal for "I have no record of that". Producing a plausible continuation is all it ever does. Second, training rewarded it. Pretraining rewards plausible text, and both preference training and most benchmarks score a confident guess above an honest "I don't know", like an exam with no penalty for wrong answers. Third, rare facts are weakly stored, as lesson 2 explained.
 
 For engineers it shows up in specific places:
 
@@ -320,7 +320,7 @@ The defences are practical. Give the model the source material and ask it to quo
 
 ### Non-determinism
 
-Part 1 explained that sampling is random by design. The serving infrastructure adds a second, smaller source, covered in the deep dive below. The consequences are familiar to anyone who has chased a flaky test: a feature that worked yesterday, a bug report you cannot reproduce, a demo that goes differently on stage.
+Lesson 1 explained that sampling is random by design. The serving infrastructure adds a second, smaller source, covered in the deep dive below. The consequences are familiar to anyone who has chased a flaky test: a feature that worked yesterday, a bug report you cannot reproduce, a demo that goes differently on stage.
 
 Manage it as you would any unreliable component. Validate outputs against a schema or a check, and retry on failure. Judge quality by success rate over many runs, never by one run. Pin model versions. Log full prompts and responses so that failures can be examined afterwards.
 
@@ -328,11 +328,11 @@ Manage it as you would any unreliable component. Validate outputs against a sche
 
 The model receives a single stream of tokens. System prompt, user message, web page and tool output all arrive the same way. Nothing in the architecture marks which parts are instructions and which are merely data to be processed.
 
-The closest analogy is SQL injection, with one painful difference: there is no equivalent of the parameterised query. Any text the model reads can attempt to instruct it, including web pages, emails, PDFs, code comments, issue tickets, tool descriptions and tool results. The instruction-hierarchy training from part 2 helps, and it does not hold against a determined attacker.
+The closest analogy is SQL injection, with one painful difference: there is no equivalent of the parameterised query. Any text the model reads can attempt to instruct it, including web pages, emails, PDFs, code comments, issue tickets, tool descriptions and tool results. The instruction-hierarchy training from lesson 2 helps, and it does not hold against a determined attacker.
 
 The risk scales with what the model is able to do. A chatbot that gets injected gives a wrong answer. An agent with tools can leak data or take destructive action. The combination to avoid is an agent that has all three of: access to private data, exposure to untrusted content, and a way to send data out.
 
-For coding agents, untrusted content includes a README in a dependency, a comment in a pull request from outside, or the body of a public issue. [Part 9 of the practical AI module](file/7a3f2c68-91de) covers the defences: least privilege, human approval for consequential actions, sandboxing, and keeping secrets out of the context.
+For coding agents, untrusted content includes a README in a dependency, a comment in a pull request from outside, or the body of a public issue. [Lesson 9 of the practical AI module](file/7a3f2c68-91de) covers the defences: least privilege, human approval for consequential actions, sandboxing, and keeping secrets out of the context.
 
 ### Stale knowledge
 
@@ -342,22 +342,22 @@ The fix is cheap: put the current documentation, your lockfile or the relevant v
 
 ### Sycophancy, operationally
 
-Part 2 explained where it comes from. In daily use it has three costs. The model confirms a flawed plan because you sounded committed to it. It abandons a correct position when you push back. And it reviews code more gently when it believes the author is present.
+Lesson 2 explained where it comes from. In daily use it has three costs. The model confirms a flawed plan because you sounded committed to it. It abandons a correct position when you push back. And it reviews code more gently when it believes the author is present.
 
 Ask without signalling the answer you want. Give the model the evidence and invite it to find a counterexample. If you want an independent opinion, withhold the first conclusion. Where a program can settle the question, run it.
 
 ### Compounding errors in long tasks
 
-A model that gets each step right 98% of the time completes a 50-step task without error only 36% of the time. Agents therefore need verification between steps, such as running tests, checking types and confirming that a file really changed, and they need checkpoints to return to. This is why [part 5 of the practical AI module](file/1d8f42a6-b93e) treats fast automatic feedback as the foundation of agent work.
+A model that gets each step right 98% of the time completes a 50-step task without error only 36% of the time. Agents therefore need verification between steps, such as running tests, checking types and confirming that a file really changed, and they need checkpoints to return to. This is why [lesson 5 of the practical AI module](file/1d8f42a6-b93e) treats fast automatic feedback as the foundation of agent work.
 
 ### Two smaller habits
 
 - **Overreach.** Agents sometimes do more than was asked: reformatting untouched files, upgrading a dependency, refactoring nearby code. Keep tasks tightly scoped and review the full diff.
-- **Shortcuts.** Models sometimes leave placeholders such as "rest of implementation here", or stub out a hard part. Combined with the reward hacking described in part 2, this means "the tests pass" is a claim to verify, not a conclusion.
+- **Shortcuts.** Models sometimes leave placeholders such as "rest of implementation here", or stub out a hard part. Combined with the reward hacking described in lesson 2, this means "the tests pass" is a claim to verify, not a conclusion.
 
 ### What this means for speed
 
-Every failure in this section has a known cause, and so every one has a defence that can run automatically: grounding and citation checks, schema validation and retries, sandboxing and scoped permissions, tests between steps. A person reading everything the model produces is the fallback for when those defences are missing. It is slow, and [part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) shows it is less reliable than it feels.
+Every failure in this section has a known cause, and so every one has a defence that can run automatically: grounding and citation checks, schema validation and retries, sandboxing and scoped permissions, tests between steps. A person reading everything the model produces is the fallback for when those defences are missing. It is slow, and [lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) shows it is less reliable than it feels.
 
 Build the defences and the person can step back to the decisions that need them. This is the link between understanding how models fail and being able to work at their pace.
 
@@ -426,9 +426,9 @@ The working conclusion: temperature 0 makes output far more consistent, and you 
 
 ## Core explanations
 
-The sixteen ideas from this module that you will explain most often, each in one line for a non-technical listener, with the part that holds the technical version and the detail. The complete two-audience tables remain at the end of each part. The practical AI module and the AI in the organisation module keep lists of their own.
+The sixteen ideas from this module that you will explain most often, each in one line for a non-technical listener, with the lesson that holds the technical version and the detail. The complete two-audience tables remain at the end of each lesson. The practical AI module and the AI in the organisation module keep lists of their own.
 
-| Idea | Say it like this | Part |
+| Idea | Say it like this | Lesson |
 | --- | --- | --- |
 | What an LLM is | It writes one word-piece at a time, each time choosing what is most likely to come next given everything so far | 1 |
 | Tokens | The chunks it reads and writes in, a bit shorter than a word. We pay per chunk | 1 |
@@ -449,9 +449,9 @@ The sixteen ideas from this module that you will explain most often, each in one
 
 ## Misconceptions quick reference
 
-All twelve misconceptions from this module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in each part.
+All twelve misconceptions from this module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in each lesson.
 
-| Claim | Short response | Part |
+| Claim | Short response | Lesson |
 | --- | --- | --- |
 | "It's just autocomplete" | Yes, and to predict well across all human writing it had to learn a great deal. Judge it by tested results | 1 |
 | "It looks things up in a database" | On its own it works from memory. When accuracy matters, we hand it the documents | 1 |
@@ -468,7 +468,7 @@ All twelve misconceptions from this module, each with a one-line response. Every
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of parts 1 and 2.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of lessons 1 and 2.
 
 | Term | Meaning |
 | --- | --- |

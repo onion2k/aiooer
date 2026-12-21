@@ -43,16 +43,16 @@ Each page has an `index.md`. Each lesson also publishes a `sections.md` index li
 
 ## Verifying a release
 
-1. Run `npm run dev` and, in a second terminal, `npm run visibility -- http://127.0.0.1:5190/`. Check Copy or download at a phone width. In Practical AI part 3, copy the project instruction file section. The example’s Commands and Done means headings should be included and the following section excluded.
+1. Run `npm run dev` and, in a second terminal, `npm run visibility -- http://127.0.0.1:5190/`. Check Copy or download at a phone width. In Practical AI lesson 3, copy the project instruction file section. The example’s Commands and Done means headings should be included and the following section excluded.
 2. After a production deploy, run `npm run visibility` from the matching build. It checks the homepage, a lesson, the discovery files and sample downloads over HTTP. A preview can be checked by passing its root URL with a trailing slash.
 3. In the verified Google Search Console and Bing Webmaster Tools properties, submit `https://ai.ooer.com/sitemap.xml` and inspect a sample lesson. Check citation activity in Bing AI Performance when data is available.
 4. For each release, try the questions below in web-enabled assistants. Record the date, assistant, query, cited URL and any incorrect claim. Test once without mentioning the guide and once asking for the answer from ai.ooer.com. The second test checks retrieval when the source is already known.
 
-| Question                                                           | Expected evidence                                                                                     |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Does RAG eliminate hallucinations?                                 | Practical AI part 8 explains that retrieval can reduce errors and a model can still misread a source. |
-| Can an instruction file stop an agent running a forbidden command? | Practical AI part 3 distinguishes instructions from enforced permissions.                             |
-| Why might halving coding time barely change release time?          | AI in the organisation part 1 explains time spent in other stages.                                    |
+| Question                                                           | Expected evidence                                                                                       |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Does RAG eliminate hallucinations?                                 | Practical AI lesson 8 explains that retrieval can reduce errors and a model can still misread a source. |
+| Can an instruction file stop an agent running a forbidden command? | Practical AI lesson 3 distinguishes instructions from enforced permissions.                             |
+| Why might halving coding time barely change release time?          | AI in the organisation lesson 1 explains time spent in other stages.                                    |
 
 ## Measuring traffic
 

@@ -1,18 +1,18 @@
-# Part 4: Research, ambition and expertise
+# Lesson 4: Research, ambition and expertise
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the fourth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the fourth of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 The instruction to research a subject, understand it and build a brilliant example asks for three different things. The last is the easiest to ask for and the hardest to assess. Two people can agree that a game should be exceptional and disagree about whether a difficult first minute is a virtue or a fault.
 
-### What part 4 gives you
+### What lesson 4 gives you
 
-[Part 3](file/c03b8f42-9e13) assumed that someone could describe the desired outcome well enough to recognise a good result. That is a considerable assumption. It is easy to ask for an excellent example of something you have never made. It is quite hard to say what would distinguish a good example from an accomplished imitation of a bad one.
+[Lesson 3](file/c03b8f42-9e13) assumed that someone could describe the desired outcome well enough to recognise a good result. That is a considerable assumption. It is easy to ask for an excellent example of something you have never made. It is quite hard to say what would distinguish a good example from an accomplished imitation of a bad one.
 
-This part covers three kinds of research. Research into the work that already exists stops the AI guessing about your circumstances. Research into other people's solutions gives it alternatives to consider. Research into the people who will use the result tells you which of those alternatives deserve much attention.
+This lesson covers three kinds of research. Research into the work that already exists stops the AI guessing about your circumstances. Research into other people's solutions gives it alternatives to consider. Research into the people who will use the result tells you which of those alternatives deserve much attention.
 
 ## 1. What research changes
 
@@ -101,7 +101,7 @@ For the sailing game, ask what a graphic designer would change to make the wind 
 
 ### Turn an observation into an experiment
 
-Return to the sailing game in [part 1](file/c03b8f42-9e11). Suppose the research suggests that beginners need time to connect their first action with its effect. One way to try that idea is to start the boat on open water with the bend well ahead. Another is to keep the bend where it is and let the player steer before the boat starts moving.
+Return to the sailing game in [lesson 1](file/c03b8f42-9e11). Suppose the research suggests that beginners need time to connect their first action with its effect. One way to try that idea is to start the boat on open water with the bend well ahead. Another is to keep the bend where it is and let the player steer before the boat starts moving.
 
 Ask for both versions, with the same boat speed once under way. Watch a new player. Do they turn the wheel back and forth to see what happens? Do they realise they have control before they hit the bank? Their first few seconds will tell you more than a long debate about which introduction is more intuitive.
 
@@ -140,7 +140,7 @@ This is where much of the value of visual experience lies. An experienced design
 | The design feels generic | With the name covered, the opening screen could belong to any catalogue | Use a still from an actual game to demonstrate the kind of play |
 | The instructions are too long | The first action appears after three paragraphs about scoring | Let the player perform that action before explaining the score |
 
-The middle column is often the most valuable contribution you can make. An agent can suggest several ways of addressing an observation. Once you give it only the remedy, it has very little reason to investigate whether something else is responsible. [Part 6](file/c03b8f42-9e16) follows the consequences of repeatedly prescribing a repair.
+The middle column is often the most valuable contribution you can make. An agent can suggest several ways of addressing an observation. Once you give it only the remedy, it has very little reason to investigate whether something else is responsible. [Lesson 6](file/c03b8f42-9e16) follows the consequences of repeatedly prescribing a repair.
 
 ### Develop a judgement you can use again
 
@@ -198,7 +198,7 @@ Notice what the note leaves out. There is no verdict that the input system is sl
 
 Choose one claim from a research summary. Ask for the original source, the passage or demonstration that supports it, and the inference the AI drew. Open the source. Write down the narrowest claim you can defend yourself. Then choose one change you can try on the strength of it.
 
-If you can't inspect the evidence, mark the idea as a suggestion. For a reversible experiment that may be enough. [Part 8](file/c03b8f42-9e18) looks at decisions where a mistake would be harder to put right.
+If you can't inspect the evidence, mark the idea as a suggestion. For a reversible experiment that may be enough. [Lesson 8](file/c03b8f42-9e18) looks at decisions where a mistake would be harder to put right.
 
 ## Say it two ways
 

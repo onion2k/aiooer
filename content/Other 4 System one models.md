@@ -1,16 +1,16 @@
-# Part 4: System One Models
+# Lesson 4: System One Models
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-This part needs a warning that the others do not. "System One model" is a name coined by one company, TypeSafe AI, for a category that at the time of writing contains one product, its model Jev, announced on 15 September 2026, four days before this was written, and available only to people let in from a waiting list. Every performance figure here is the vendor's own. The part is in the guide because the idea behind the product is sound and older than the product, and is worth understanding whether or not this company or this name lasts. Read the description of Jev as an example, and the rest as the lesson.
+This lesson needs a warning that the others do not. "System One model" is a name coined by one company, TypeSafe AI, for a category that at the time of writing contains one product, its model Jev, announced on 15 September 2026, four days before this was written, and available only to people let in from a waiting list. Every performance figure here is the vendor's own. The lesson is in the guide because the idea behind the product is sound and older than the product, and is worth understanding whether or not this company or this name lasts. Read the description of Jev as an example, and the rest as the lesson.
 
-### What part 4 gives you
+### What lesson 4 gives you
 
-Part 4 builds one idea: most of what software asks of an AI is a decision, not a piece of writing, and a decision should come back as a typed value with a probability you can trust. Is this message spam? Which team should get this ticket? How severe is this, from one to five? Asking a text generator for those is like asking an essayist to tick a box. It works, slowly, and the tick arrives wrapped in prose with no honest measure of doubt. A model built only to decide can be far faster and cheaper, and can say how sure it is.
+Lesson 4 builds one idea: most of what software asks of an AI is a decision, not a piece of writing, and a decision should come back as a typed value with a probability you can trust. Is this message spam? Which team should get this ticket? How severe is this, from one to five? Asking a text generator for those is like asking an essayist to tick a box. It works, slowly, and the tick arrives wrapped in prose with no honest measure of doubt. A model built only to decide can be far faster and cheaper, and can say how sure it is.
 
 ## 1. Decisions, not text
 
@@ -18,18 +18,18 @@ Part 4 builds one idea: most of what software asks of an AI is a decision, not a
 
 ### The name
 
-The psychologist Daniel Kahneman described two modes of human thinking. System 1 is fast, automatic and intuitive: recognising a face, sensing that a sentence is rude. System 2 is slow, deliberate and effortful: working out a tax return. Reasoning models, which part 2 of the language models module described writing out long deliberations before answering, are the field's System 2. TypeSafe's name claims the other mode: a model for snap judgements.
+The psychologist Daniel Kahneman described two modes of human thinking. System 1 is fast, automatic and intuitive: recognising a face, sensing that a sentence is rude. System 2 is slow, deliberate and effortful: working out a tax return. Reasoning models, which lesson 2 of the language models module described writing out long deliberations before answering, are the field's System 2. TypeSafe's name claims the other mode: a model for snap judgements.
 
 The analogy is loose. Kahneman's point about System 1 was that it is quick and error-prone in systematic ways, and the company argues its model is the more reliable tool for the jobs it fits. Take the name as a label for "fast judgement, no deliberation" and do not lean on it further.
 
 ### How much of AI in software is deciding
 
-Look at the uses this guide has recommended for models inside systems. Classification, routing and triage, in part 1 of this module. Guardrail checks and grading outputs, in [part 9 of the practical AI module](file/7a3f2c68-91de). Choosing whether a retrieved passage is relevant. Deciding whether an agent's step succeeded. Each has a known set of possible answers, is made again and again, and feeds straight into an `if` statement.
+Look at the uses this guide has recommended for models inside systems. Classification, routing and triage, in lesson 1 of this module. Guardrail checks and grading outputs, in [lesson 9 of the practical AI module](file/7a3f2c68-91de). Choosing whether a retrieved passage is relevant. Deciding whether an agent's step succeeded. Each has a known set of possible answers, is made again and again, and feeds straight into an `if` statement.
 
 Using a general language model for these has four costs.
 
-- **Speed and price.** Part 3 of the language models module showed that output is generated one token at a time and is the expensive part. A model asked for one word still carries the machinery for writing essays.
-- **Parsing.** The answer comes as text. [Part 7 of the practical AI module](file/c9146f3b-27a8) showed how structured output forces the shape, and the content inside the shape is still generated text.
+- **Speed and price.** Lesson 3 of the language models module showed that output is generated one token at a time and is the expensive part. A model asked for one word still carries the machinery for writing essays.
+- **Parsing.** The answer comes as text. [Lesson 7 of the practical AI module](file/c9146f3b-27a8) showed how structured output forces the shape, and the content inside the shape is still generated text.
 - **Invented options.** Asked to choose among five teams, a text generator can name a sixth. Constrained decoding prevents that, and not every system uses it.
 - **No usable confidence.** This is the important one. Ask a chat model how sure it is and it will write "90%", because that is a plausible thing to write. The number is more text. It was not measured, and studies have repeatedly found such stated confidence to be poorly matched to accuracy. So the program cannot tell a safe decision from a coin toss, and every decision must be treated alike.
 
@@ -102,7 +102,7 @@ A decision with a trustworthy probability can be handled by policy.
 | 70% spam | Deliver it with a warning, or send it to a stronger model |
 | 50% spam | Treat it as unknown. Deliver it, and log it for labelling |
 
-Without the probability, all three are "spam" or "not spam", and the system is either too cautious everywhere or too bold everywhere. With it, automation can be confined to the cases where the model is sure, and [part 9 of the practical AI module](file/7a3f2c68-91de) argued that this is how people get out of the loop safely: not by trusting the model more, but by knowing when to.
+Without the probability, all three are "spam" or "not spam", and the system is either too cautious everywhere or too bold everywhere. With it, automation can be confined to the cases where the model is sure, and [lesson 9 of the practical AI module](file/7a3f2c68-91de) argued that this is how people get out of the loop safely: not by trusting the model more, but by knowing when to.
 
 ### What it does not mean
 
@@ -112,7 +112,7 @@ Calibration also belongs to a model on a kind of data. A model calibrated on its
 
 ### Why chat models are poor at it
 
-A language model straight out of pretraining is, perhaps surprisingly, quite well calibrated about its next token: when it gives a token 80%, it is right about 80% of the time, because that is exactly what its training optimised. The post-training that part 2 of the language models module described, which makes the model helpful and agreeable, damages this. The model learns to sound confident, because people rate confident answers highly. Some APIs expose the underlying token probabilities, and they can be used as a confidence signal with care, and they are not what the model says when you ask it how sure it is.
+A language model straight out of pretraining is, perhaps surprisingly, quite well calibrated about its next token: when it gives a token 80%, it is right about 80% of the time, because that is exactly what its training optimised. The post-training that lesson 2 of the language models module described, which makes the model helpful and agreeable, damages this. The model learns to sound confident, because people rate confident answers highly. Some APIs expose the underlying token probabilities, and they can be used as a confidence signal with care, and they are not what the model says when you ask it how sure it is.
 
 ### Deep dive (optional): checking calibration yourself
 
@@ -135,7 +135,7 @@ If a model is miscalibrated in a consistent way, it can often be corrected after
 
 | | Trained classifier | Language model with structured output | System one model, as claimed |
 | --- | --- | --- | --- |
-| Example | A small fine-tuned model such as a BERT variant, or the tiny task-specific models of part 1 | Any chat model with a schema | Jev |
+| Example | A small fine-tuned model such as a BERT variant, or the tiny task-specific models of lesson 1 | Any chat model with a schema | Jev |
 | New question needs | Labelled examples and a training run | A prompt | Instructions and a list of options |
 | Speed | Milliseconds | Hundreds of milliseconds to seconds | About a tenth of a second |
 | Output | A label and a score | Text forced into a shape | A typed value and a probability |
@@ -149,7 +149,7 @@ For a stable, high-volume decision on which you have labelled data, a trained cl
 
 A language model's strength is exactly that a new question costs a sentence. Much classification moved to LLMs for that reason alone, and teams accepted the speed, cost and confidence problems as the price.
 
-The system one proposal is a classifier that takes its task in words. If the claims hold up, it removes the classifier's main weakness and the LLM's main three. Whether they hold on data unlike the vendor's is what early users will find out. The idea does not depend on this vendor. The tiny models of [part 1](file/e4b7a1d3-5c92) reach the same place from the other side, and nothing stops a general model vendor exposing a decision-only mode with calibrated outputs.
+The system one proposal is a classifier that takes its task in words. If the claims hold up, it removes the classifier's main weakness and the LLM's main three. Whether they hold on data unlike the vendor's is what early users will find out. The idea does not depend on this vendor. The tiny models of [lesson 1](file/e4b7a1d3-5c92) reach the same place from the other side, and nothing stops a general model vendor exposing a decision-only mode with calibrated outputs.
 
 ## 5. Where it fits
 
@@ -166,8 +166,8 @@ The vendor's own guidance is a good test for any tool of this kind. Reach for it
 ### Good fits
 
 - routing and triage of messages, tickets and documents
-- the guardrail checks of [part 9 of the practical AI module](file/7a3f2c68-91de): is this input an injection attempt, is this output on topic, does this action need approval
-- grading in evals, where part 6 warned about the biases of chat models as judges, and a calibrated score is worth more than an eloquent one
+- the guardrail checks of [lesson 9 of the practical AI module](file/7a3f2c68-91de): is this input an injection attempt, is this output on topic, does this action need approval
+- grading in evals, where lesson 6 warned about the biases of chat models as judges, and a calibrated score is worth more than an eloquent one
 - filtering and labelling very large sets of records, where cost for each record decides whether the job is possible
 - decisions in the middle of an interaction, where a second's wait is too long
 - the small decisions inside an agent's loop: did that step work, which tool family is relevant, is the task finished
@@ -180,7 +180,7 @@ The independent write-up lists where Jev did badly, and the list would hold for 
 
 Kahneman's two systems work as a pair, and so should these. The fast model takes every case. Those it is sure of are acted on. Those it is not go to a reasoning model, or to a person, with the fast model's probabilities attached as a starting point. If nine cases in ten clear the threshold, the expensive model's bill falls by about 90% and the typical response time falls further, while the hard cases get the same attention as before.
 
-This is the first-pass pattern that part 1 of this module recommended for small models, with one improvement: the hand-over is decided by a measured probability and not by a guess.
+This is the first-pass pattern that lesson 1 of this module recommended for small models, with one improvement: the hand-over is decided by a measured probability and not by a guess.
 
 ### Adopting one
 
@@ -237,7 +237,7 @@ Most AI calls inside software are decisions: yes or no, pick one, rate it. A tex
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order.
+Terms introduced in this lesson, in plain language and in alphabetical order.
 
 | Term | Meaning |
 | --- | --- |
@@ -256,7 +256,7 @@ Terms introduced in this part, in plain language and in alphabetical order.
 
 ## Sources
 
-This part describes one product from its vendor's announcement and one independent write-up, both read in September 2026, days after the launch. Every speed, price and quality figure is the vendor's, from tests it designed, and it says as much. No independent benchmark existed at the time of writing. The account of calibration, of how post-training affects it, and of classifiers rests on the drafter's general knowledge.
+This lesson describes one product from its vendor's announcement and one independent write-up, both read in September 2026, days after the launch. Every speed, price and quality figure is the vendor's, from tests it designed, and it says as much. No independent benchmark existed at the time of writing. The account of calibration, of how post-training affects it, and of classifiers rests on the drafter's general knowledge.
 
 - [Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), TypeSafe AI, September 2026, for the category, the three question types, the limit of 255 options, single-pass output, the training method's name, the latency and price, the basis of the 0% figure, the recommended and unsuitable uses, and early access
 - [A deep dive into Jev, TypeSafe's System One model](https://flaviocopes.com/jev/), Flavio Copes, September 2026, for the shape of a request, the observation that calibration is an aggregate property, the tasks it handles badly, the caution about the vendor's comparisons, and adoption by shadow mode

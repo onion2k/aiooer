@@ -1,18 +1,18 @@
-# Part 3: Directing the work
+# Lesson 3: Directing the work
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the third of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the third of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
-[Part 2](file/c03b8f42-9e12) was about making the outcome clear. There is a good reason to leave the means of achieving it open for a little longer. If you suggest a solution when you describe the problem, the assistant may spend its effort improving that solution before either of you has considered another.
+[Lesson 2](file/c03b8f42-9e12) was about making the outcome clear. There is a good reason to leave the means of achieving it open for a little longer. If you suggest a solution when you describe the problem, the assistant may spend its effort improving that solution before either of you has considered another.
 
 An experienced developer may already know one way to do the work. Keep that proposal to compare with the AI's first suggestion. The comparison is most useful when both proposals have to meet the same constraints.
 
-### What part 3 gives you
+### What lesson 3 gives you
 
-There are three things to agree, and it helps to keep them separate. The brief says what the work is for. The plan sets out how to tackle the uncertainties in doing it. The acceptance criteria say what evidence will be sufficient to call it done. This part goes through a small change to the games catalogue in all three forms. It then looks at what to do when the AI can make several attempts without needing to consult you.
+There are three things to agree, and it helps to keep them separate. The brief says what the work is for. The plan sets out how to tackle the uncertainties in doing it. The acceptance criteria say what evidence will be sufficient to call it done. This lesson goes through a small change to the games catalogue in all three forms. It then looks at what to do when the AI can make several attempts without needing to consult you.
 
 ## 1. Get a second approach
 
@@ -108,7 +108,7 @@ One way of splitting the job is by layer. Add the data, then the logic, then the
 
 Another is to take a few examples all the way through. Record the controls for six games, show the filter, apply it from a keyboard and demonstrate the resulting list. This is sometimes called a vertical slice. It gives you a working example of how the pieces fit. It can be wasteful if each example requires a separate expensive conversion of the whole data set. In that case try the slice on a copy and do the full conversion once.
 
-The distinction from the prototype in [part 1](file/c03b8f42-9e11) is the promise about what survives. A prototype can use a pretend list to answer a question about appearance. A slice intended to become part of the product must take the real route from the catalogue to the page. If it bypasses the difficult join, say so.
+The distinction from the prototype in [lesson 1](file/c03b8f42-9e11) is the promise about what survives. A prototype can use a pretend list to answer a question about appearance. A slice intended to become part of the product must take the real route from the catalogue to the page. If it bypasses the difficult join, say so.
 
 ### Change the plan when a premise fails
 
@@ -198,7 +198,7 @@ Keep your preferred solution to one side while the agent proposes a plan. Compar
 
 ### Deep dive (optional): when the slope points the wrong way
 
-An easy way to eliminate incorrect labels is to hide all the games with uncertain controls. If your check counts only visible errors, that looks like progress. Add a second check that every title remains discoverable in the unfiltered catalogue. Then try finding one as a visitor. [Part 5](file/c03b8f42-9e15) shows how to turn that journey into a repeatable check.
+An easy way to eliminate incorrect labels is to hide all the games with uncertain controls. If your check counts only visible errors, that looks like progress. Add a second check that every title remains discoverable in the unfiltered catalogue. Then try finding one as a visitor. [Lesson 5](file/c03b8f42-9e15) shows how to turn that journey into a repeatable check.
 
 There's a second way the climb can go wrong even when the checks are sound. Suppose you measure how long it takes to find a playable game. You can spend several attempts shaving a second off the time it takes to open the filter. You won't discover the benefit of showing the controls on each card unless you try a version without the filter.
 

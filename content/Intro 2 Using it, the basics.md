@@ -1,14 +1,14 @@
-# Part 2: Using It: The Basics
+# Lesson 2: Using It: The Basics
 
 2026-09-20 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the second of three parts in the intro to AI module, which is optional and written for readers without much experience of AI. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 15 minutes.
+This is the second of three lessons in the intro to AI module, which is optional and written for readers without much experience of AI. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 15 minutes.
 
-[Part 1](file/a7f20c15-9d3e) said what these tools are. This part is about sitting down with one. It covers what a conversation is, how to ask for what you want, how to check what you get, and what should never be typed in. The [practical AI module](file/f3a91c20-6d4e) takes every one of these further.
+[Lesson 1](file/a7f20c15-9d3e) said what these tools are. This lesson is about sitting down with one. It covers what a conversation is, how to ask for what you want, how to check what you get, and what should never be typed in. The [practical AI module](file/f3a91c20-6d4e) takes every one of these further.
 
-### What part 2 gives you
+### What lesson 2 gives you
 
 A capable new colleague can ask a question that changes your mind about the job. Give the assistant that opportunity too. Explain the problem, show it the material and find out what is unclear. You can settle the details together. Keep control of what goes out under your name.
 
@@ -78,9 +78,9 @@ flowchart LR
   D --> A
 ```
 
-Can each customer tell what to do? If a check reveals another gap, return to the brief. [Working with AI part 2](file/c03b8f42-9e12) explores how questions like these improve the original idea.
+Can each customer tell what to do? If a check reveals another gap, return to the brief. [Working with AI lesson 2](file/c03b8f42-9e12) explores how questions like these improve the original idea.
 
-[Part 3 of the practical AI module](file/f3a91c20-6d4e) turns this into a method, under the name context engineering.
+[Lesson 3 of the practical AI module](file/f3a91c20-6d4e) turns this into a method, under the name context engineering.
 
 ## 3. Checking what you get
 
@@ -117,7 +117,7 @@ Can each customer tell what to do? If a check reveals another gap, return to the
 - **Confidential business material**, such as unreleased figures, contracts, source code and security details, belongs only in tools cleared for it.
 - **What comes out is your responsibility.** If you send it, publish it or merge it, it is yours, whoever drafted it.
 
-[Part 3 of the AI in the organisation module](file/bbb9efdd-e221) covers the contracts, the law and the policy behind this list.
+[Lesson 3 of the AI in the organisation module](file/bbb9efdd-e221) covers the contracts, the law and the policy behind this list.
 
 ### The whiteboard version
 
@@ -161,7 +161,7 @@ Explain the problem and supply the material. Use the conversation to work out wh
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in part 1.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lesson 1.
 
 | Term | Meaning |
 | --- | --- |

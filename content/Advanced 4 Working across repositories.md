@@ -1,14 +1,14 @@
-# Part 4: Working across repositories
+# Lesson 4: Working across repositories
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 The website and the catalogue now have a test each. The catalogue test opens a game, taps Start and sees the first round. The website test selects Touch and sees exactly the games the catalogue says it should. Both pass. You still need a keyboard to play again.
 
 The bug lives in the agreement between the two projects. One uses the word Touch to mean you can start a game. The other uses it to promise you can finish a round and have another go. Giving each agent more time in its own repository could make both teams increasingly confident in the wrong answer.
 
-This part takes you through a change with two owners, two sets of tests and two release dates. You can rehearse it with the sample records below. If you maintain several repositories, try drawing the same arrangement for a change of your own.
+This lesson takes you through a change with two owners, two sets of tests and two release dates. You can rehearse it with the sample records below. If you maintain several repositories, try drawing the same arrangement for a change of your own.
 
 ## 1. Follow one record across the boundary
 
@@ -214,7 +214,7 @@ Pick a field that means something to a customer. Find the oldest reader you stil
 
 Ask an agent to trace the field read-only and propose a change that would break the oldest reader. Check the example yourself. Then ask a second question. What evidence would justify removing the old behaviour? "Both changes merged" is a weak answer if somebody can still be running the old app.
 
-Keep the version table and one mixed-version test. In [part 5](file/c03b8f42-9e1f) you'll decide whether to turn any of this into a skill and how to tell whether that skill helps the next agent.
+Keep the version table and one mixed-version test. In [lesson 5](file/c03b8f42-9e1f) you'll decide whether to turn any of this into a skill and how to tell whether that skill helps the next agent.
 
 ## 7. Coordinate a change across repositories
 

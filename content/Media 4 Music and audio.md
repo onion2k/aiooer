@@ -1,33 +1,33 @@
-# Part 4: Music and Audio
+# Lesson 4: Music and Audio
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the fourth of seven parts in the generative media module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 30 minutes.
+This is the fourth of seven lessons in the generative media module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 30 minutes.
 
-[Part 1](file/7c41d2a9-1e05) described two ways of building a generative media model: removing noise from the whole thing at once, and writing it one token at a time. In images and video the first dominates. Music is where you can hear the difference, because both designs are in everyday use.
+[Lesson 1](file/7c41d2a9-1e05) described two ways of building a generative media model: removing noise from the whole thing at once, and writing it one token at a time. In images and video the first dominates. Music is where you can hear the difference, because both designs are in everyday use.
 
-### What part 4 gives you
+### What lesson 4 gives you
 
-Part 4 builds one idea: sound is the medium where the two designs meet on equal terms, and which one a product uses explains how it behaves. It also covers the two things that make audio different from pictures in practice. The output is a finished mix that is hard to take apart, and the rights position is unlike any other medium, because recorded music is owned by a few large companies that have sued, and then licensed.
+Lesson 4 builds one idea: sound is the medium where the two designs meet on equal terms, and which one a product uses explains how it behaves. It also covers the two things that make audio different from pictures in practice. The output is a finished mix that is hard to take apart, and the rights position is unlike any other medium, because recorded music is owned by a few large companies that have sued, and then licensed.
 
 ## 1. Sound as numbers
 
 **In plain terms.** A recording is a very long list of numbers: the air pressure at the microphone, measured tens of thousands of times a second. Models do not work on that directly. They squash it into a few dozen coded frames a second, and that squashed form is what gets generated. **Who should read it:** non-technical readers need only the first two paragraphs.
 
-Digital audio is a waveform sampled 44,100 times a second, twice over for stereo. Part 1 put a three-minute song at about 16 million numbers. Unlike an image, those numbers mean almost nothing individually. What we hear as pitch, rhythm and timbre lives in patterns across thousands of samples, from the fifty or so that make one cycle of a bass note to the millions that make a verse.
+Digital audio is a waveform sampled 44,100 times a second, twice over for stereo. Lesson 1 put a three-minute song at about 16 million numbers. Unlike an image, those numbers mean almost nothing individually. What we hear as pitch, rhythm and timbre lives in patterns across thousands of samples, from the fifty or so that make one cycle of a bass note to the millions that make a verse.
 
-So every audio model begins with a neural codec: an autoencoder, as in part 1, that turns each second of sound into somewhere between 20 and 75 frames, each a short list of numbers, and can turn them back into sound. The compression is around a hundredfold. What is lost first is what part 1 predicted: the finest detail, which in audio means the crisp top end of cymbals, breath and consonants.
+So every audio model begins with a neural codec: an autoencoder, as in lesson 1, that turns each second of sound into somewhere between 20 and 75 frames, each a short list of numbers, and can turn them back into sound. The compression is around a hundredfold. What is lost first is what lesson 1 predicted: the finest detail, which in audio means the crisp top end of cymbals, breath and consonants.
 
 The codec is also where the two designs part company.
 
-- **Keep the frames as continuous numbers,** and you have a latent that a diffusion model can add noise to and remove it from, exactly as in part 1.
+- **Keep the frames as continuous numbers,** and you have a latent that a diffusion model can add noise to and remove it from, exactly as in lesson 1.
 - **Snap each frame to the nearest entries in a fixed list of a few thousand,** and the song becomes a sequence of tokens that a language model can write.
 
 ### What this explains
 
-- **Fidelity has a ceiling set by the codec.** A model cannot produce sound its decoder cannot express. A thin, watery or slightly metallic quality, most audible on vocals and cymbals, is the sound of a codec, and it is the audio counterpart of the washed-out decoder in part 1.
+- **Fidelity has a ceiling set by the codec.** A model cannot produce sound its decoder cannot express. A thin, watery or slightly metallic quality, most audible on vocals and cymbals, is the sound of a codec, and it is the audio counterpart of the washed-out decoder in lesson 1.
 - **Length is cheap compared with video.** Three minutes of music is a few thousand to ten thousand frames, less than five seconds of video. Whole songs are practical.
 - **The output is one mixed recording.** Drums, bass, vocals and everything else were generated as a single signal. Separate tracks, which any producer would want, have to be pulled apart afterwards by a different model, imperfectly. Section 4 returns to this.
 
@@ -37,7 +37,7 @@ The codec is also where the two designs part company.
 
 ### The token design
 
-The song is a sequence of codec tokens, and a transformer predicts the next one, as [part 1 of the language models module](file/590c1ae1-8bf3) describes. Lyrics and a style description go in the same context as text. The first widely used open music model, from 2023, worked this way and produced about 30 seconds of instrumental music. An open model from early 2025 scaled the idea up to complete songs of several minutes with sung vocals, using one language model for the song's structure and a second to fill in acoustic detail.
+The song is a sequence of codec tokens, and a transformer predicts the next one, as [lesson 1 of the language models module](file/590c1ae1-8bf3) describes. Lyrics and a style description go in the same context as text. The first widely used open music model, from 2023, worked this way and produced about 30 seconds of instrumental music. An open model from early 2025 scaled the idea up to complete songs of several minutes with sung vocals, using one language model for the song's structure and a second to fill in acoustic detail.
 
 Audio suits this design in a way images do not. It has a natural order, which is time. And music is built from structure over long spans: a chorus that returns, a build that pays off a minute later. Holding a plan over a long sequence is what language models are good at.
 
@@ -64,7 +64,7 @@ That second model's published figures show what the design buys: up to four minu
 
 ### Hybrids
 
-As part 1 predicted, the two are being combined along the line the table suggests. A language model sketches the song, its sections, melody and where the words fall, as a coarse token sequence, and a diffusion model renders that sketch into full-quality sound. Research systems from 2025 onwards interleave the two, and it is reasonable to suppose commercial services do something similar. When a service is strong on structure and lyrics and also offers clean editing of a section, this is a likely reason.
+As lesson 1 predicted, the two are being combined along the line the table suggests. A language model sketches the song, its sections, melody and where the words fall, as a coarse token sequence, and a diffusion model renders that sketch into full-quality sound. Research systems from 2025 onwards interleave the two, and it is reasonable to suppose commercial services do something similar. When a service is strong on structure and lyrics and also offers clean editing of a section, this is a likely reason.
 
 ## 3. Songs, sounds and speech
 
@@ -76,23 +76,23 @@ As part 1 predicted, the two are being combined along the line the table suggest
 | Instrumental and sound effects | A description: "rain on a tin roof", "tense ambient pad, 90 seconds" | A short clip, usually under a minute, which may loop | Film and game sound, podcasts, background music |
 | Speech and voice | Text, and a voice to speak it in | Natural speech, in a stock voice or a copy of a real one | Narration, dubbing, accessibility, voice interfaces |
 
-A fourth is arriving from another direction. Part 3 described video models that generate sound with the picture, which for many everyday uses removes the need for a separate sound-effects step.
+A fourth is arriving from another direction. Lesson 3 described video models that generate sound with the picture, which for many everyday uses removes the need for a separate sound-effects step.
 
 Speech is the most mature of the three and the least like the rest of this module. Modern speech models are largely token-based and conversational, and they sit closer to the language models module than to this one. Their place here is the risk they carry, which section 6 covers: a usable copy of a person's voice can be made from under a minute of recording.
 
 ## 4. Working with a song generator
 
-**In plain terms.** You give a song generator two things: a description of the style, and the words. You mark the words up into verses and choruses. Then you work as you would with pictures: make several, pick one, and fix parts of it, by extending it, replacing a section or regenerating the vocal. Pulling the result apart into separate instruments is possible but rough. **Who should read it:** anyone who will use one. Part 7 covers how to write the prompt.
+**In plain terms.** You give a song generator two things: a description of the style, and the words. You mark the words up into verses and choruses. Then you work as you would with pictures: make several, pick one, and fix parts of it, by extending it, replacing a section or regenerating the vocal. Pulling the result apart into separate instruments is possible but rough. **Who should read it:** anyone who will use one. Lesson 7 covers how to write the prompt.
 
 ### Two prompts, not one
 
 Almost every song generator takes a style prompt and a lyrics field separately, and they do different jobs. The style prompt is a brief: genre, era, tempo, mood, instrumentation, the kind of voice. The lyrics are performed. Structure is given by tags in the lyrics, by convention in square brackets: intro, verse, chorus, bridge, outro. Models trained on tagged lyrics follow them well, and the tags are the main control over a song's shape.
 
-Left without lyrics, most services write their own with a language model, with the homogenising effect part 7 describes for prompts written by language models.
+Left without lyrics, most services write their own with a language model, with the homogenising effect lesson 7 describes for prompts written by language models.
 
 ### The editing tools
 
-Each has a counterpart in part 6, because the mechanisms are the same.
+Each has a counterpart in lesson 6, because the mechanisms are the same.
 
 | Tool | What it does | Counterpart in images |
 | --- | --- | --- |
@@ -108,9 +108,9 @@ One open diffusion model documents all of the first five, plus LoRA training, wh
 
 ### Stems
 
-Producers work with stems: separate recordings of drums, bass, vocals and the rest, which can be balanced, processed and replaced individually. A generated song is a single mixed signal. Services that offer stems obtain them by running a separation model over the finished mix. The results are good enough for rebalancing a vocal or making a karaoke version, and usually not clean enough for professional remixing, with traces of each part audible in the others.
+Producers work with stems: separate recordings of drums, bass, vocals and the rest, which can be balanced, processed and replaced individually. A generated song is a single mixed signal. Services that offer stems obtain them by running a separation model over the finished mix. The results are good enough for rebalancing a vocal or making a karaoke version, and usually not clean enough for professional remixing, with traces of each lesson audible in the others.
 
-This is the audio form of part 1's observation that the output is flat, and it is the main thing that keeps generated music out of professional production workflows. Models that generate stems directly, or that add a part to an existing recording, exist in research and in some products, and are the development to watch.
+This is the audio form of lesson 1's observation that the output is flat, and it is the main thing that keeps generated music out of professional production workflows. Models that generate stems directly, or that add a part to an existing recording, exist in research and in some products, and are the development to watch.
 
 ## 5. What goes wrong
 
@@ -119,7 +119,7 @@ This is the audio form of part 1's observation that the output is flat, and it i
 - **No music theory.** A model has no notion of key, chord or bar, only of how recordings sound. Ask for 120 beats a minute in D minor and you will often get roughly that, by association with the words and not by construction. Anything that must synchronise with other music or with picture has to be checked and usually adjusted afterwards.
 - **Long-range structure.** A chorus that returns subtly different, a bridge that never arrives, an ending that simply stops. Diffusion models are weaker here and token models stronger, as section 2 said.
 - **Vocals.** Mispronounced and slurred words, syllables crammed into too few notes, invented words where the lyric was unusual. Names and brand names are the worst case. The vocal is also where codec artefacts are most audible.
-- **The average.** Part 1's rule about defaults is very audible in music. An unspecific prompt gives glossy, mid-tempo, heavily produced pop with a clean vocal, and lyrics written by a language model rhyme "fire" with "desire". Distinctive results need distinctive briefs.
+- **The average.** Lesson 1's rule about defaults is very audible in music. An unspecific prompt gives glossy, mid-tempo, heavily produced pop with a clean vocal, and lyrics written by a language model rhyme "fire" with "desire". Distinctive results need distinctive briefs.
 - **Counting and arrangement.** "A string quartet" may contain a piano. Instruments drift in and out in ways no arranger would choose.
 - **Resemblance.** Melodies are short, and the space of pleasant ones is smaller than the space of images. A generated tune that is close to a famous one is more likely than a generated picture that is close to a famous photograph, and music rights holders are far more active. Section 6 returns to this.
 
@@ -140,7 +140,7 @@ Alongside this, a number of services train only on music they have licensed or c
 ### What it means for you
 
 - **Read the plan, not the homepage.** Whether you may use a generated song commercially usually depends on the subscription tier at the moment of generation. Free tiers commonly forbid it. Terms have changed repeatedly as the settlements took effect, so check them when you generate, and keep a record.
-- **Ownership is as weak as for images.** Part 6 explains that in the United States, output from a prompt alone has no copyright protection. Lyrics you wrote yourself are yours. A melody the model produced probably is not.
+- **Ownership is as weak as for images.** Lesson 6 explains that in the United States, output from a prompt alone has no copyright protection. Lyrics you wrote yourself are yours. A melody the model produced probably is not.
 - **Check for resemblance.** For anything public, have someone with a good ear listen for a familiar tune, and run the track through a recognition service. Distribution platforms run their own checks and will reject or demonetise matches.
 - **Distribution platforms have their own rules.** Streaming services and music distributors increasingly require AI-generated music to be labelled, and some restrict or exclude it.
 - **The safest route, where it matters,** is a service trained on licensed music that offers an indemnity, or stock and commissioned music as before.
@@ -151,7 +151,7 @@ A speech model can produce a convincing copy of a voice from under a minute of r
 
 This is where generative media does the most direct harm. Cloned voices are used for fraud, in calls impersonating family members and executives. They are used to put words in the mouths of public figures. For performers, a voice is their livelihood. A voice is also biometric personal data, and a recognisable voice is protected by rights of publicity in many places even where copyright does not reach.
 
-The rule from part 6 applies without softening. No cloning of a real person's voice without their written consent for the specific use, including colleagues, including "just for the internal demo". If your organisation uses voice for verification anywhere, such as telephone banking or approving payments, treat that control as broken and replace it.
+The rule from lesson 6 applies without softening. No cloning of a real person's voice without their written consent for the specific use, including colleagues, including "just for the internal demo". If your organisation uses voice for verification anywhere, such as telephone banking or approving payments, treat that control as broken and replace it.
 
 ## 7. The model families
 
@@ -168,7 +168,7 @@ As of September 2026:
 | YuE | Songs with vocals, several minutes | Yes, Apache 2.0 | Early 2025. The token design, with two language models. Slow: minutes of computing for a song |
 | ACE-Step | Songs with vocals, up to four minutes | Yes, Apache 2.0 | 2025, updated January 2026. Diffusion. Fast, runs in 8 GB, with editing, extension and LoRA training |
 
-The pattern is the one part 3 found for video. Open models trail the best hosted ones by a clear margin on overall quality, particularly vocals, and offer what hosted ones cannot: they run privately, can be fine-tuned, and do not change under you.
+The pattern is the one lesson 3 found for video. Open models trail the best hosted ones by a clear margin on overall quality, particularly vocals, and offer what hosted ones cannot: they run privately, can be fine-tuned, and do not change under you.
 
 ### The whiteboard version
 
@@ -232,7 +232,7 @@ Three claims come up constantly. Agree with the true part first, then add what i
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order. Terms from part 1 are not repeated.
+Every technical term used in this lesson, in plain language and in alphabetical order. Terms from lesson 1 are not repeated.
 
 | Term | Meaning |
 | --- | --- |
@@ -250,7 +250,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-Figures and dates in this part come from these documents, read in September 2026. The account of the law is not legal advice.
+Figures and dates in this lesson come from these documents, read in September 2026. The account of the law is not legal advice.
 
 - [Simple and Controllable Music Generation](https://arxiv.org/abs/2306.05284), 2023, for MusicGen and the token design
 - [High Fidelity Neural Audio Compression](https://arxiv.org/abs/2210.13438), 2022, for neural codecs and codebooks

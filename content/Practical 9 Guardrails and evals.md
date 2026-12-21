@@ -1,16 +1,16 @@
-# Part 9: Guardrails and Evals
+# Lesson 9: Guardrails and Evals
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 25 minutes, not counting the reference sections. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-Parts 3 to 8 built a system: instructions, the files that extend an agent, the agent itself, media, tools and retrieved documents, all feeding a model that acts. This part is about trusting it. Guardrails limit what can go wrong. Evals measure how often it goes right. Section 3 condenses the whole module into a checklist for reviewing any AI feature, and the part closes with two reference sections for the module. [Part 1 of the AI in the organisation module](file/d6e2a95b-3f14) then applies all of it along the whole software lifecycle.
+Lessons 3 to 8 built a system: instructions, the files that extend an agent, the agent itself, media, tools and retrieved documents, all feeding a model that acts. This lesson is about trusting it. Guardrails limit what can go wrong. Evals measure how often it goes right. Section 3 condenses the whole module into a checklist for reviewing any AI feature, and the lesson closes with two reference sections for the module. [Lesson 1 of the AI in the organisation module](file/d6e2a95b-3f14) then applies all of it along the whole software lifecycle.
 
-### What part 9 gives you
+### What lesson 9 gives you
 
-Part 9 builds one idea: you cannot make a model reliable, and you can make a system reliable. Do not depend on the model behaving well. Arrange things so that misbehaviour cannot do much harm, and measure how often the whole thing succeeds on real cases. Both are ordinary engineering, and both are what allow a person to step out of the loop, which is where the speed is.
+Lesson 9 builds one idea: you cannot make a model reliable, and you can make a system reliable. Do not depend on the model behaving well. Arrange things so that misbehaviour cannot do much harm, and measure how often the whole thing succeeds on real cases. Both are ordinary engineering, and both are what allow a person to step out of the loop, which is where the speed is.
 
 ## 1. Guardrails
 
@@ -18,7 +18,7 @@ Part 9 builds one idea: you cannot make a model reliable, and you can make a sys
 
 ### One guardrail per failure
 
-| Failure from part 3 of the language models module | Guardrail |
+| Failure from lesson 3 of the language models module | Guardrail |
 | --- | --- |
 | Hallucination | Ground answers in sources, check citations, verify by running things |
 | Non-determinism | Validate output, retry with the error, limit steps and time |
@@ -29,7 +29,7 @@ Part 9 builds one idea: you cannot make a model reliable, and you can make a sys
 
 ### Asked, or enforced
 
-[Part 3](file/f3a91c20-6d4e) made a distinction that this section depends on. A line in an instruction file or a skill is a request. The model usually honours it, and it is not a control. A guardrail is something that holds whatever the model decides.
+[Lesson 3](file/f3a91c20-6d4e) made a distinction that this section depends on. A line in an instruction file or a skill is a request. The model usually honours it, and it is not a control. A guardrail is something that holds whatever the model decides.
 
 | Layer | Example | Holds if the model is manipulated |
 | --- | --- | --- |
@@ -43,10 +43,10 @@ Work from the bottom of that table upwards. The strongest control is the one fur
 
 ### Defending against prompt injection
 
-Start from the assumption that an injection will sometimes succeed, and limit what it can achieve. The routes in have multiplied through this module: a web page, a tool result or a tool's own description from [part 7](file/c9146f3b-27a8), a retrieved passage from [part 8](file/0b8e5d17-f4c2), text inside an image from [part 6](file/52e0a7c9-b3f6), and an installed skill from [part 4](file/8d27b5e4-c019).
+Start from the assumption that an injection will sometimes succeed, and limit what it can achieve. The routes in have multiplied through this module: a web page, a tool result or a tool's own description from [lesson 7](file/c9146f3b-27a8), a retrieved passage from [lesson 8](file/0b8e5d17-f4c2), text inside an image from [lesson 6](file/52e0a7c9-b3f6), and an installed skill from [lesson 4](file/8d27b5e4-c019).
 
 - **Least privilege.** Read-only by default. Narrowly scoped tokens. No production credentials in a development agent.
-- **Break the dangerous combination.** Part 3 of the language models module names it: private data, untrusted content and an outbound channel, all in one agent. Remove at least one. An agent that browses the web gets no secrets. An agent with repository access gets a network allow-list.
+- **Break the dangerous combination.** Lesson 3 of the language models module names it: private data, untrusted content and an outbound channel, all in one agent. Remove at least one. An agent that browses the web gets no secrets. An agent with repository access gets a network allow-list.
 - **Approval gates.** A person confirms consequential actions: sending messages, merging, deploying, deleting, spending money.
 - **Isolate untrusted content.** Process it in a separate model call that has no tools, and pass on only a structured result, such as a category or extracted fields. A sub-agent with no tools and no private context is a convenient way to do it.
 - **Sandboxing.** Run agent actions in a container or virtual machine with no access to the host file system and restricted network access.
@@ -56,7 +56,7 @@ Classifiers that detect injection attempts are a useful extra layer. They are no
 
 ### Treat output as untrusted input
 
-Model output that flows into another system needs the same handling as user input. Validate it against a schema. Escape it before rendering in a browser. Use parameterised queries, and never build SQL from it directly. Never pass it to `eval`. Before installing a package the model suggested, check that it exists and is the one you meant, because part 3 of the language models module describes how invented package names are exploited.
+Model output that flows into another system needs the same handling as user input. Validate it against a schema. Escape it before rendering in a browser. Use parameterised queries, and never build SQL from it directly. Never pass it to `eval`. Before installing a package the model suggested, check that it exists and is the one you meant, because lesson 3 of the language models module describes how invented package names are exploited.
 
 ### Handling variability
 
@@ -70,7 +70,7 @@ Remember too that every approval gate is a point where the system runs at human 
 
 ### Observability
 
-Log prompts, tool calls, outputs, approvals, token counts and cost, grouped into one trace per task. Include what was retrieved and which skills were loaded, since part 8 showed that most diagnosis starts there. You need this to debug failures, which cannot otherwise be reproduced. You need it for audit, which matters in any regulated business. And you need it as the raw material for the evals in the next section.
+Log prompts, tool calls, outputs, approvals, token counts and cost, grouped into one trace per task. Include what was retrieved and which skills were loaded, since lesson 8 showed that most diagnosis starts there. You need this to debug failures, which cannot otherwise be reproduced. You need it for audit, which matters in any regulated business. And you need it as the raw material for the evals in the next section.
 
 ## 2. System-level evals
 
@@ -83,10 +83,10 @@ A unit test asserts one exact result. An AI feature has many acceptable outputs,
 ### Build the dataset
 
 - Start with 20 to 50 cases. A small, real set beats a large synthetic one.
-- Draw them from real usage or your backlog. This is the same asset part 2 of the language models module recommends for comparing models.
+- Draw them from real usage or your backlog. This is the same asset lesson 2 of the language models module recommends for comparing models.
 - Include easy, typical, hard and adversarial cases, including an injection attempt if the feature reads untrusted content, and ugly scans if it reads documents.
 - Turn every production failure into a new case. The set becomes your regression suite.
-- Hold some cases back, and do not tune prompts against them. Otherwise you fit the prompt to the test, the same fault part 2 of the language models module criticises in public benchmarks.
+- Hold some cases back, and do not tune prompts against them. Otherwise you fit the prompt to the test, the same fault lesson 2 of the language models module criticises in public benchmarks.
 
 ### Three kinds of grader
 
@@ -107,7 +107,7 @@ This module's pieces can each be measured alone, and a failure is much easier to
 | Instruction file or prompt | Did the change help? | Success rate on the set, before and after |
 | Skill | Is it loaded when it should be, and only then? Does it improve the result? | Activation rate on prompts that should and should not trigger it. Success with and without the skill |
 | Tool | Does the model pick the right tool and fill in valid arguments? | Share of cases with the correct call |
-| Retrieval | Did the right passage reach the context? | Share of questions whose marked passage is in the top results, as part 8 described |
+| Retrieval | Did the right passage reach the context? | Share of questions whose marked passage is in the top results, as lesson 8 described |
 | Document reading | Are the extracted fields right? | Field-by-field accuracy against hand-labelled documents |
 
 Some harnesses now ship this for their own extensions. Claude Code, for example, can run a plugin against a set of test prompts several times with and without the plugin loaded, to show what the plugin contributes.
@@ -135,7 +135,7 @@ Watch the signals users give without being asked: whether suggestions are accept
 
 ### Working is not the same as helping
 
-An eval answers "does it do the task?". It cannot answer "was the task worth doing this way?". A feature can pass nine cases in ten and leave the work around it no faster, because the time went to checking its output, or because the step it sped up was never the constraint. That second question needs a figure from before the feature existed: how long the job took, how often it went wrong, what it cost. Take it before launch, because it cannot be recovered afterwards, and people's sense of how much a tool helps them is reliably generous. Then report the outcome, such as tickets resolved or time to release, and not the usage. Section 7 of [part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) covers the measures.
+An eval answers "does it do the task?". It cannot answer "was the task worth doing this way?". A feature can pass nine cases in ten and leave the work around it no faster, because the time went to checking its output, or because the step it sped up was never the constraint. That second question needs a figure from before the feature existed: how long the job took, how often it went wrong, what it cost. Take it before launch, because it cannot be recovered afterwards, and people's sense of how much a tool helps them is reliably generous. Then report the outcome, such as tickets resolved or time to release, and not the usage. Section 7 of [lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) covers the measures.
 
 ### Deep dive (optional): biases in LLM judges
 
@@ -193,7 +193,7 @@ Two habits keep a model grader honest. Have it write its reasoning before its ve
 
 **Operations**
 
-- What will it cost per task and per month, using the model from part 3 of the language models module?
+- What will it cost per task and per month, using the model from lesson 3 of the language models module?
 - Are prompts, tool calls, retrieved passages and outputs logged and traceable?
 - Who owns it once it is live?
 
@@ -242,9 +242,9 @@ Assume the model will sometimes be wrong and sometimes be fooled. Give it the le
 
 ## Core explanations
 
-The ideas from this module that you will explain most often, each in one line for a non-technical listener, with the part that holds the technical version and the detail. The complete two-audience tables remain at the end of each part. The AI in the organisation module and the language models module keep lists of their own.
+The ideas from this module that you will explain most often, each in one line for a non-technical listener, with the lesson that holds the technical version and the detail. The complete two-audience tables remain at the end of each lesson. The AI in the organisation module and the language models module keep lists of their own.
 
-| Idea | Say it like this | Part |
+| Idea | Say it like this | Lesson |
 | --- | --- | --- |
 | The window is a product | The box is the small part. Someone chose the engine, the house rules and what happens to what you type | 1 |
 | Outgrowing chat | When you do it every day, or it has to run without you, the window is no longer the right shape | 1 |
@@ -267,9 +267,9 @@ The ideas from this module that you will explain most often, each in one line fo
 
 ## Misconceptions quick reference
 
-All twenty-seven misconceptions from the practical AI module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in each part.
+All twenty-seven misconceptions from the practical AI module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in each lesson.
 
-| Claim | Short response | Part |
+| Claim | Short response | Lesson |
 | --- | --- | --- |
 | "The model is the product" | We are choosing a product, not just a model. The instructions, the memory and the contract matter as much as the engine | 1 |
 | "You have to word it just right" | There are no secret phrases. Say what you want, who it is for, and hand it what it needs to know | 1 |
@@ -301,7 +301,7 @@ All twenty-seven misconceptions from the practical AI module, each with a one-li
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in parts 1 to 8 and in the glossaries of the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lessons 1 to 8 and in the glossaries of the language models module.
 
 | Term | Meaning |
 | --- | --- |
@@ -324,7 +324,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 
 ## Sources
 
-This part sets out established practice from the drafter's general knowledge, and most of it carries over from the part of the language models module that this module replaced. Two details come from documentation read in September 2026.
+This lesson sets out established practice from the drafter's general knowledge, and most of it carries over from the part of the language models module that this module replaced. Two details come from documentation read in September 2026.
 
 - [Claude Code: extend Claude Code](https://code.claude.com/docs/en/features-overview), for hooks as enforcement where instructions are requests
 - [Claude Code: create plugins](https://code.claude.com/docs/en/plugins), for running a plugin against test prompts with and without it loaded

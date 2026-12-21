@@ -1,34 +1,34 @@
-# Part 2: Finding and Reading Models: Hugging Face and What a Name Tells You
+# Lesson 2: Finding and Reading Models: Hugging Face and What a Name Tells You
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-[Part 1](file/a1c4e7f2-5b38) showed that a model's size decides whether it runs on your machine and how fast. This part is about where models come from and how to tell, from the name alone, what you are looking at.
+[Lesson 1](file/a1c4e7f2-5b38) showed that a model's size decides whether it runs on your machine and how fast. This lesson is about where models come from and how to tell, from the name alone, what you are looking at.
 
-### What part 2 gives you
+### What lesson 2 gives you
 
-Part 2 builds one idea: a model's name is a specification. `gemma-4-26B-A4B-it-qat-q4_0` looks like noise and is nine facts, and between them they tell you whether it will fit, how fast it will run, what it is for and how much quality was traded away to make it small. Once you can read names, the rest of choosing a model is reading a page and doing part 1's sum.
+Lesson 2 builds one idea: a model's name is a specification. `gemma-4-26B-A4B-it-qat-q4_0` looks like noise and is nine facts, and between them they tell you whether it will fit, how fast it will run, what it is for and how much quality was traded away to make it small. Once you can read names, the rest of choosing a model is reading a page and doing lesson 1's sum.
 
 ## 1. Hugging Face
 
 **In plain terms.** Hugging Face is where almost every open model is published. It works like a code-hosting site for models: each model has a page with a description, a list of files and a licence. Anyone can publish, which means the choice is enormous and nothing is checked, so it matters whose page you are downloading from. **Who should read it:** everyone.
 
-The Hugging Face Hub hosts millions of models. When a lab releases open weights, this is where they appear, usually within minutes of the announcement, and the tools in part 3 download from it directly.
+The Hugging Face Hub hosts millions of models. When a lab releases open weights, this is where they appear, usually within minutes of the announcement, and the tools in lesson 3 download from it directly.
 
 ### What is on a model's page
 
 - **The model card** is the description, written by the publisher. A good one states what the model is for, its size, its context length, how it was trained, how it performs, its known limits and how to run it. A thin or absent card is a warning.
-- **The files.** The weights, usually as several large files, alongside small configuration files that say how the model is built and how its prompts must be formatted. Part 3 explains why that last file matters.
+- **The files.** The weights, usually as several large files, alongside small configuration files that say how the model is built and how its prompts must be formatted. Lesson 3 explains why that last file matters.
 - **The licence,** shown as a tag at the top. Section 4 covers what to look for.
 - **Signals of use:** downloads in the last month, likes, and a discussion tab where problems are reported. High numbers do not prove quality. They do mean that faults have probably been found and talked about.
 - **The family tree.** The page links to the model this one was derived from, and to everything derived from it: fine-tunes, merges and, most usefully, quantised versions.
 
 ### Originals and conversions
 
-A lab publishes a model once, at full precision, in a format meant for training and for servers. Almost nobody runs that file locally. What you run is a conversion: the same model compressed to 4 or 5 bits and repackaged for the software in part 3.
+A lab publishes a model once, at full precision, in a format meant for training and for servers. Almost nobody runs that file locally. What you run is a conversion: the same model compressed to 4 or 5 bits and repackaged for the software in lesson 3.
 
 Conversions are published separately, sometimes by the lab itself and more often by a handful of well-known community publishers who convert every notable model within hours of its release. So a single model appears on the Hub many times over: the original, and then a dozen repositories of conversions, each holding a dozen files at different compression levels. This is the main reason the Hub looks bewildering, and section 3 explains how to read those files.
 
@@ -43,11 +43,11 @@ Anyone can upload anything under any name, and names are easy to imitate.
 
 ### Gated models
 
-Some publishers require you to log in and accept terms before downloading, and a few review requests by hand. The page says so. A gated model needs an access token in whatever tool downloads it, which the tools in part 3 all support. Read what you are agreeing to: it is the licence, and section 4 explains why it is not always what "open" suggests.
+Some publishers require you to log in and accept terms before downloading, and a few review requests by hand. The page says so. A gated model needs an access token in whatever tool downloads it, which the tools in lesson 3 all support. Read what you are agreeing to: it is the licence, and section 4 explains why it is not always what "open" suggests.
 
 ## 2. Reading a name
 
-**In plain terms.** A model's name is a string of codes, and every code means something. There is the family and version, the size, sometimes a second size saying how much of it runs at once, a word saying what it was trained to do, and then codes for how it has been compressed and packaged. Learn a dozen of them and you can read any name on the Hub. **Who should read it:** everyone. This is the part of the module to keep open in a tab.
+**In plain terms.** A model's name is a string of codes, and every code means something. There is the family and version, the size, sometimes a second size saying how much of it runs at once, a word saying what it was trained to do, and then codes for how it has been compressed and packaged. Learn a dozen of them and you can read any name on the Hub. **Who should read it:** everyone. Keep this lesson open in a tab while you compare models.
 
 Take four names that were current in September 2026.
 
@@ -60,13 +60,13 @@ Mistral-Small-4-119B-2603
 
 ### Family and version
 
-`Qwen3.6`, `gemma-4`, `gpt-oss`, `Mistral-Small-4`. The family tells you the publisher and the lineage, and the version tells you the generation. Part 2 of the language models module explains why generation matters more than size: a recent small model regularly beats a large one from two years earlier. When in doubt, take the newer generation.
+`Qwen3.6`, `gemma-4`, `gpt-oss`, `Mistral-Small-4`. The family tells you the publisher and the lineage, and the version tells you the generation. Lesson 2 of the language models module explains why generation matters more than size: a recent small model regularly beats a large one from two years earlier. When in doubt, take the newer generation.
 
 Family names carry tier words too, and they mislead. `Small`, `Medium` and `Large`, or `Flash` and `Pro`, describe a publisher's own range and not any absolute size. The fourth example is a "Small" of 119 billion parameters, which needs about 68 GB at 4 bits. Read the number, not the word.
 
 ### The size: 27B, 8B, 120b
 
-The number followed by B is the parameter count in billions. It is the single most useful fact in the name, because part 1's sum turns it directly into memory: at the usual compression, a little over half a gigabyte per billion.
+The number followed by B is the parameter count in billions. It is the single most useful fact in the name, because lesson 1's sum turns it directly into memory: at the usual compression, a little over half a gigabyte per billion.
 
 A few publishers leave it out, and then the card has it. Very large models use T for trillions.
 
@@ -74,7 +74,7 @@ A few publishers leave it out, and then the card has it. Very large models use T
 
 A second number prefixed with A marks a mixture-of-experts model, and gives the parameters active for each token. `35B-A3B` has 35 billion parameters and uses 3 billion at a time.
 
-Part 1's deep dive explains what that means, and it is worth repeating because it is the commonest misreading on the Hub. **The first number sets the memory. The second sets the speed.** A `35B-A3B` needs the 20 GB of any 35 billion parameter model, and then runs about as fast as a 3 billion parameter one. It is not a 3 billion parameter model that fits in 2 GB.
+Lesson 1's deep dive explains what that means, and it is worth repeating because it is the commonest misreading on the Hub. **The first number sets the memory. The second sets the speed.** A `35B-A3B` needs the 20 GB of any 35 billion parameter model, and then runs about as fast as a 3 billion parameter one. It is not a 3 billion parameter model that fits in 2 GB.
 
 Older mixture-of-experts names used a different form, such as `8x7B` for eight experts of seven billion each. Such a model holds rather less than the product suggests, since the experts share some layers, and the convention has largely been replaced by stating total and active sizes.
 
@@ -82,20 +82,20 @@ On quality, a mixture-of-experts model generally performs below a dense model of
 
 ### Effective parameters: E4B
 
-A newer prefix, E, stands for effective. One current family of small models keeps a large table of per-layer lookup values that can sit in slow storage and be fetched as needed, and need not occupy fast memory. Its `E4B` model has 8 billion parameters in all and behaves, in memory and speed, like one of about 4.5 billion. The E number is the one to use in part 1's sum. These models are aimed at phones and laptops.
+A newer prefix, E, stands for effective. One current family of small models keeps a large table of per-layer lookup values that can sit in slow storage and be fetched as needed, and need not occupy fast memory. Its `E4B` model has 8 billion parameters in all and behaves, in memory and speed, like one of about 4.5 billion. The E number is the one to use in lesson 1's sum. These models are aimed at phones and laptops.
 
 ### What it was trained to do
 
 | In the name | Means |
 | --- | --- |
 | `base`, `pt`, or nothing at all on older models | The raw pretrained model, which only continues text. It will not follow instructions or hold a conversation. For researchers and people fine-tuning |
-| `it`, `instruct`, `chat` | Trained to follow instructions and converse, as part 2 of the language models module describes. This is the one you want |
+| `it`, `instruct`, `chat` | Trained to follow instructions and converse, as lesson 2 of the language models module describes. This is the one you want |
 | `thinking`, `reasoning` | Trained to write out extended reasoning before answering. Better on hard problems, and slower, since the thinking is generated at the same tokens per second as everything else |
 | `coder`, `code` | Further trained on code |
 | `vl`, `vision`, `omni` | Accepts images, or images and audio, as well as text |
 | `guard`, `safeguard` | A classifier for filtering content, not an assistant |
-| `embed`, `embedding`, `reranker` | Not a chat model at all. Part 5 covers what these are for |
-| `draft`, `assistant`, `eagle`, `mtp` | A small companion model used to speed up a large one through speculative decoding, which part 3 of the language models module describes. Not for use on its own |
+| `embed`, `embedding`, `reranker` | Not a chat model at all. Lesson 5 covers what these are for |
+| `draft`, `assistant`, `eagle`, `mtp` | A small companion model used to speed up a large one through speculative decoding, which lesson 3 of the language models module describes. Not for use on its own |
 
 Many recent models are hybrids that think or not according to a setting, with no suffix. The card says how to switch.
 
@@ -121,13 +121,13 @@ gpt-oss-20b-MLX-8bit
 | Safetensors | The standard container for weights at full or near-full precision. What labs publish | Server software such as vLLM. The starting point for every conversion |
 | GGUF | One file holding the weights, usually quantised, together with everything needed to run them: the model's structure, its vocabulary and its prompt format | llama.cpp and everything built on it, which is most local software. Runs on any hardware |
 | MLX | Weights converted for Apple's framework | Macs only, and the fastest option there |
-| AWQ, GPTQ, and formats named for a bit width such as FP8 and NVFP4 | Quantised weights for server software on graphics cards | vLLM and similar, on NVIDIA and AMD hardware. Part 5 |
+| AWQ, GPTQ, and formats named for a bit width such as FP8 and NVFP4 | Quantised weights for server software on graphics cards | vLLM and similar, on NVIDIA and AMD hardware. Lesson 5 |
 
 For a laptop or a desktop, you are looking for GGUF, or MLX on a Mac. The others matter when you serve a team.
 
 ### Quantisation codes
 
-Part 3 of the language models module explains quantisation: storing each weight in fewer bits. GGUF files carry a code that says how.
+Lesson 3 of the language models module explains quantisation: storing each weight in fewer bits. GGUF files carry a code that says how.
 
 `Q4_K_M` reads as follows. `Q4` is the nominal bits per weight. `K` names the method, the current standard, which quantises weights in small blocks that each carry their own scale. The final letter is a size variant, `S`, `M` or `L` for small, medium and large: the larger variants keep the most sensitive parts of the model at higher precision. So a `Q4_K_M` file averages closer to 4.8 bits than to 4.
 
@@ -151,7 +151,7 @@ Codes beginning `IQ` use a newer method that calibrates against sample text to d
 - **Below 4 bits, prefer a smaller model at 4 bits.** A 14 billion parameter model at `Q4` is usually better than a 27 billion one at `Q2`, and faster.
 - **Large models tolerate more.** A 70 billion parameter model at 3 bits remains useful. An 8 billion parameter one does not.
 - **Reasoning, code and long context suffer first,** as the language models module notes. For those, stay at 5 bits or above if you can.
-- **The context needs memory too.** Part 1 explained that the weights should leave a quarter to a third of memory free. A smaller file with a usable context beats a larger one without.
+- **The context needs memory too.** Lesson 1 explained that the weights should leave a quarter to a third of memory free. A smaller file with a usable context beats a larger one without.
 
 ### Models made for four bits
 
@@ -185,19 +185,19 @@ Four points are worth knowing.
 - **The local-sized models are, at the moment, unusually permissive.** A year or two ago the best small models carried restrictive licences. In 2026 nearly every leading family offers its small and mid-sized models under Apache 2.0 or MIT. Check anyway: it has changed before and will change again.
 - **A fine-tune inherits its parent's licence** and may add its own. A conversion carries the licence of what it converts.
 - **The licence covers the weights, not what you generate.** Some licences do restrict using outputs to train competing models.
-- **The training data is a separate question,** which part 3 of the AI in the organisation module covers, and a permissive licence on the weights says nothing about it.
+- **The training data is a separate question,** which lesson 3 of the AI in the organisation module covers, and a permissive licence on the weights says nothing about it.
 
 ## 5. Choosing a model
 
-**In plain terms.** Work out what fits, from part 1. Among the current generation of the main families at that size, pick by what you need it for. Then test it on your own work, because rankings are a guide and not an answer. As of late 2026, a model of about 27 to 35 billion parameters is where local models become dependable for coding and agents, and one of 8 to 14 billion is plenty for private chat and summarising. **Who should read it:** everyone. The table will date, and the method will not.
+**In plain terms.** Work out what fits, from lesson 1. Among the current generation of the main families at that size, pick by what you need it for. Then test it on your own work, because rankings are a guide and not an answer. As of late 2026, a model of about 27 to 35 billion parameters is where local models become dependable for coding and agents, and one of 8 to 14 billion is plenty for private chat and summarising. **Who should read it:** everyone. The table will date, and the method will not.
 
 ### The method
 
-1. **Set the memory budget** from part 1: what your machine has, less a quarter to a third for the context and everything else.
+1. **Set the memory budget** from lesson 1: what your machine has, less a quarter to a third for the context and everything else.
 2. **That gives a size.** At 4 to 5 bits: 8 GB of memory takes up to about 9 billion parameters, 16 GB about 14 billion, 24 GB about 27 to 32 billion, 32 GB about 35 billion with a long context, 64 GB about 70 billion, and 128 GB about 120 billion. A mixture-of-experts model may go larger than this on a unified-memory machine, since it stays fast.
-3. **Shortlist the current generation** of two or three families at that size. Rankings of local models are published monthly, and the tools in part 3 show what is popular.
-4. **Match it to the job.** A coding model for code. A model that accepts images if you need that. A thinking model for hard problems where you can wait. Check the context length on the card against what part 3 says your work needs.
-5. **Test on your own tasks.** Part 2 of the language models module explains why public benchmarks are a poor guide, and its method applies: a handful of real examples from your work, tried on each candidate. Locally, this is free.
+3. **Shortlist the current generation** of two or three families at that size. Rankings of local models are published monthly, and the tools in lesson 3 show what is popular.
+4. **Match it to the job.** A coding model for code. A model that accepts images if you need that. A thinking model for hard problems where you can wait. Check the context length on the card against what lesson 3 says your work needs.
+5. **Test on your own tasks.** Lesson 2 of the language models module explains why public benchmarks are a poor guide, and its method applies: a handful of real examples from your work, tried on each candidate. Locally, this is free.
 
 ### The field in September 2026
 
@@ -206,7 +206,7 @@ Four points are worth knowing.
 | Under 8 GB, or no graphics card | Models of 2 to 4 billion parameters, including the "effective" 2 and 4 billion ones | Good for summarising, rewriting, simple questions and running inside an app. Not for agents |
 | 8 to 12 GB | 8 to 9 billion parameters | A capable private assistant |
 | 16 GB | 12 to 14 billion parameters. A 20 billion parameter model released at 4 bits | The practical floor for coding help |
-| 24 GB | Dense models of 27 to 31 billion parameters. Mixture-of-experts models of 26 to 35 billion with 3 to 4 billion active | Where local models become dependable for coding and for the agents in part 4 |
+| 24 GB | Dense models of 27 to 31 billion parameters. Mixture-of-experts models of 26 to 35 billion with 3 to 4 billion active | Where local models become dependable for coding and for the agents in lesson 4 |
 | 32 to 48 GB | The same, at higher precision or with a long context | The context is often what the extra memory is for |
 | 64 to 128 GB of unified memory | Dense models to 70 billion parameters. Mixture-of-experts models of around 120 billion | The largest that run on a desk at useful speed |
 | Several data-centre GPUs | Open models of hundreds of billions to trillions of parameters | Open weights, and not local in any ordinary sense |
@@ -257,7 +257,7 @@ Three claims come up constantly. Agree with the true part first, then add what i
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order. Terms from part 1 and the language models module are not repeated.
+Every technical term used in this lesson, in plain language and in alphabetical order. Terms from lesson 1 and the language models module are not repeated.
 
 | Term | Meaning |
 | --- | --- |
@@ -279,7 +279,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-Names, sizes, dates and licences in this part were read from Hugging Face in September 2026.
+Names, sizes, dates and licences in this lesson were read from Hugging Face in September 2026.
 
 - [GGUF on the Hugging Face Hub](https://huggingface.co/docs/hub/gguf), for the format and the table of quantisation types with their bits per weight
 - [Gemma 4 model card](https://huggingface.co/google/gemma-4-26B-A4B-it-assistant), for "effective" and "active" parameters as its publisher defines them, the 2.3 and 4.5 billion effective sizes against 5.1 and 8 billion in total, and the 25.2 billion total against 3.8 billion active

@@ -1,16 +1,16 @@
-# Part 1: Small Models: Quantised, Distilled, Pruned and Trained Small
+# Lesson 1: Small Models: Quantised, Distilled, Pruned and Trained Small
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-The module covers kinds of model that the rest of the guide passes by. Each part stands alone. This one is about language models made deliberately small: how they are made, what is lost in the making, and what they are for. It builds on three passages elsewhere. [Part 2 of the language models module](file/5086e893-fa85) explains distillation, [part 3 of that module](file/48a4ae01-75ae) explains quantisation, and [part 2 of the running AI locally module](file/d92b6a05-8e13) explains how to read a small model's name and file. This part does not repeat them. It puts them side by side with the methods they left out.
+The module covers kinds of model that the rest of the guide passes by. Each lesson stands alone. This one is about language models made deliberately small: how they are made, what is lost in the making, and what they are for. It builds on three passages elsewhere. [Lesson 2 of the language models module](file/5086e893-fa85) explains distillation, [lesson 3 of that module](file/48a4ae01-75ae) explains quantisation, and [lesson 2 of the running AI locally module](file/d92b6a05-8e13) explains how to read a small model's name and file. This lesson does not repeat them. It puts them side by side with the methods they left out.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
-Part 1 builds one idea: a small model keeps skill better than it keeps knowledge. Shrinking a model, by any method, costs it facts and long chains of reasoning first, and costs it narrow, well-practised skills last. So a small model is a poor oracle and can be an excellent component: one job, done fast, cheaply, privately, and often on the device in your hand.
+Lesson 1 builds one idea: a small model keeps skill better than it keeps knowledge. Shrinking a model, by any method, costs it facts and long chains of reasoning first, and costs it narrow, well-practised skills last. So a small model is a poor oracle and can be an excellent component: one job, done fast, cheaply, privately, and often on the device in your hand.
 
 ## 1. What small means, and why bother
 
@@ -27,11 +27,11 @@ No one agrees where "small" begins, and the line moves every year. This is how t
 | Medium | 7 to 30 billion | A good laptop or one graphics card | Most of what the running AI locally module describes |
 | Large | Hundreds of billions and up | A data centre | The hosted models of the language models module |
 
-This part is about the first two rows.
+This lesson is about the first two rows.
 
 ### Why anyone wants one
 
-- **Cost.** Part 3 of the language models module showed that cost follows the number of active parameters. A model a hundred times smaller is roughly a hundred times cheaper for each token, which turns "too expensive to run on every record" into "run it on every record".
+- **Cost.** Lesson 3 of the language models module showed that cost follows the number of active parameters. A model a hundred times smaller is roughly a hundred times cheaper for each token, which turns "too expensive to run on every record" into "run it on every record".
 - **Latency.** A small model on the device answers in tens of milliseconds, with no network in the way. Autocomplete, voice interfaces and anything inside an interaction need that.
 - **Privacy and availability.** Nothing leaves the device, and it works in a tunnel, on a factory floor or on an aeroplane.
 - **Energy.** A watch or a sensor has a battery measured in milliwatt-hours. Only a tiny model is possible at all.
@@ -53,7 +53,7 @@ The running AI locally module made most of these points about models you run you
 
 ### Quantising
 
-Part 3 of the language models module covers the idea, and part 2 of the running AI locally module the file formats. Two points matter here.
+Lesson 3 of the language models module covers the idea, and lesson 2 of the running AI locally module the file formats. Two points matter here.
 
 First, the loss falls hardest on small models. A large model has redundancy to spare, and rounding its weights to 4 bits costs little. A 1-billion-parameter model has none, and the same rounding is felt at once. The published guidance from the local tools is consistent: the smaller the model, the more bits it should keep.
 
@@ -63,7 +63,7 @@ Second, the floor is being lowered by training, not by rounding. A model quantis
 
 ### Distilling
 
-Part 2 of the language models module explains the two forms: matching the teacher's probabilities, and training on the teacher's outputs. Every vendor's small tier is made this way. Two uses matter most for small models.
+Lesson 2 of the language models module explains the two forms: matching the teacher's probabilities, and training on the teacher's outputs. Every vendor's small tier is made this way. Two uses matter most for small models.
 
 - **Distilling reasoning.** A large reasoning model writes out long worked solutions, and a small model is trained on them. DeepSeek did this publicly in 2025, releasing small open models trained on its R1 model's reasoning, and they outscored much larger models that had not been taught this way. A small model cannot discover how to reason well. It can be shown.
 - **Distilling a task.** A large model labels a great many examples of one job, such as choosing the right function to call, and a tiny model is trained on nothing else. The student ends up better at that job than general models many times its size, and useless at everything else. This is how the tiny row of the table in section 1 is populated.
@@ -96,7 +96,7 @@ Depth and width also behave differently. Removing layers makes the model faster 
 
 ### More data than the size deserves
 
-Part 2 of the language models module described the balance between a model's size and the amount of text it is trained on. That balance minimises the cost of training. A small model that will be run billions of times should be judged on the cost of running, and for that it pays to train far past the balance point. Hugging Face's SmolLM3 has 3 billion parameters and was trained on 11.2 trillion tokens. That is more than 3,000 tokens for each parameter, against the 20 or so that the training-cost balance suggests. The extra training keeps paying, more slowly, for a long way.
+Lesson 2 of the language models module described the balance between a model's size and the amount of text it is trained on. That balance minimises the cost of training. A small model that will be run billions of times should be judged on the cost of running, and for that it pays to train far past the balance point. Hugging Face's SmolLM3 has 3 billion parameters and was trained on 11.2 trillion tokens. That is more than 3,000 tokens for each parameter, against the 20 or so that the training-cost balance suggests. The extra training keeps paying, more slowly, for a long way.
 
 ### Better data than the web
 
@@ -125,7 +125,7 @@ The table was written in September 2026. The figures come from each project's ow
 
 **Phi** is the one to be careful with. It is a capable family with a permissive licence and a strong record on reasoning for its size. It is also the family for which the gap between benchmark and experience has been most discussed. Treat it like any other candidate: run your own cases.
 
-**Needle** is the one that changes the question. It is not a small chat model. It cannot hold a conversation. It takes an instruction and a list of available functions and produces the call, or takes a text and produces the fields, in a file smaller than a photograph. Its makers report it beating models ten times its size at choosing tool calls on mobile tasks. That is their claim and their benchmark. What is not in doubt is the design lesson: if the job is narrow enough, the model can be smaller than anyone expected five years ago. [Part 4](file/b18f4c27-6e9a) of this module follows the same thought to its end.
+**Needle** is the one that changes the question. It is not a small chat model. It cannot hold a conversation. It takes an instruction and a list of available functions and produces the call, or takes a text and produces the fields, in a file smaller than a photograph. Its makers report it beating models ten times its size at choosing tool calls on mobile tasks. That is their claim and their benchmark. What is not in doubt is the design lesson: if the job is narrow enough, the model can be smaller than anyone expected five years ago. [Lesson 4](file/b18f4c27-6e9a) of this module follows the same thought to its end.
 
 ## 5. What a small model is for
 
@@ -133,9 +133,9 @@ The table was written in September 2026. The figures come from each project's ow
 
 ### Skill survives, knowledge does not
 
-Facts take room. A model's knowledge of the world is spread across its parameters, and every method in this part removes or blurs parameters. What goes first is the long tail: the less common fact, the minor language, the obscure library. What survives longest is form: grammar, following instructions, the shape of JSON, the pattern of a function call.
+Facts take room. A model's knowledge of the world is spread across its parameters, and every method in this lesson removes or blurs parameters. What goes first is the long tail: the less common fact, the minor language, the obscure library. What survives longest is form: grammar, following instructions, the shape of JSON, the pattern of a function call.
 
-Reasoning over many steps goes early too. Part 3 of the language models module gave the arithmetic of compounding error, and a small model's error for each step is higher, so its useful chain is shorter. [Part 4 of the running AI locally module](file/b7d15e92-4c60) showed what that does to agents.
+Reasoning over many steps goes early too. Lesson 3 of the language models module gave the arithmetic of compounding error, and a small model's error for each step is higher, so its useful chain is shorter. [Lesson 4 of the running AI locally module](file/b7d15e92-4c60) showed what that does to agents.
 
 ### Good uses
 
@@ -143,7 +143,7 @@ Reasoning over many steps goes early too. Part 3 of the language models module g
 - extracting fields from text into a schema
 - choosing and filling in a tool call, as the first, cheap step of a larger system
 - rewriting, summarising and tidying short texts, where the facts are all in the input
-- embeddings and reranking for the retrieval described in [part 8 of the practical AI module](file/0b8e5d17-f4c2)
+- embeddings and reranking for the retrieval described in [lesson 8 of the practical AI module](file/0b8e5d17-f4c2)
 - autocomplete and other work inside an interaction
 - a first pass that handles the easy majority and passes the rest up to a larger model
 
@@ -158,10 +158,10 @@ The pattern in that list is that the model is handed what it needs to know, and 
 
 ### Getting the most from one
 
-- **Fine-tune it.** Part 2 of the language models module said fine-tuning changes behaviour well and knowledge poorly. A small model's weakness is knowledge, which you will supply in the prompt, and its task is behaviour. A few thousand good examples of your task often lift a small model past a general model many times its size, on that task alone.
+- **Fine-tune it.** Lesson 2 of the language models module said fine-tuning changes behaviour well and knowledge poorly. A small model's weakness is knowledge, which you will supply in the prompt, and its task is behaviour. A few thousand good examples of your task often lift a small model past a general model many times its size, on that task alone.
 - **Write for it.** Short, explicit prompts. One job for each call. Steps in your code, not in the prompt. Structured output forced with a schema, which the local engines support.
 - **Keep the bits.** Use the highest precision that fits. The smaller the model, the more it matters.
-- **Measure it.** Build the eval set described in [part 9 of the practical AI module](file/7a3f2c68-91de) before choosing. With small models the differences between candidates on your task are large and do not follow the public rankings.
+- **Measure it.** Build the eval set described in [lesson 9 of the practical AI module](file/7a3f2c68-91de) before choosing. With small models the differences between candidates on your task are large and do not follow the public rankings.
 - **Give it a way up.** Let it say it does not know, and route those cases to something bigger.
 
 ### The whiteboard version
@@ -208,7 +208,7 @@ Four ways to a small model: round the numbers, teach an apprentice, prune and re
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Distillation, quantisation and parameters are defined in the glossaries of the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Distillation, quantisation and parameters are defined in the glossaries of the language models module.
 
 | Term | Meaning |
 | --- | --- |

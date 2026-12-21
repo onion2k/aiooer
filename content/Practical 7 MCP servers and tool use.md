@@ -1,22 +1,22 @@
-# Part 7: MCP Servers and Tool Use
+# Lesson 7: MCP Servers and Tool Use
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-[Part 5](file/1d8f42a6-b93e) described an agent as a model in a loop, choosing actions. This part is about the actions. It explains how a model that only produces text comes to search, run code and change records, why your software stays in charge while it does, and how the Model Context Protocol lets one integration serve every AI application. It also covers what each connection costs, in context and in risk.
+[Lesson 5](file/1d8f42a6-b93e) described an agent as a model in a loop, choosing actions. This lesson is about the actions. It explains how a model that only produces text comes to search, run code and change records, why your software stays in charge while it does, and how the Model Context Protocol lets one integration serve every AI application. It also covers what each connection costs, in context and in risk.
 
-### What part 7 gives you
+### What lesson 7 gives you
 
-Part 7 builds one idea: the model asks, and your code acts. Every tool call passes through software you control, and that point is where permissions, checks, approvals and logs belong. A standard protocol makes connections cheap to build, which is good, and cheap to add without thought, which is not. Each one is a route for data and instructions to flow in and out.
+Lesson 7 builds one idea: the model asks, and your code acts. Every tool call passes through software you control, and that point is where permissions, checks, approvals and logs belong. A standard protocol makes connections cheap to build, which is good, and cheap to add without thought, which is not. Each one is a route for data and instructions to flow in and out.
 
 ## 1. Structured output
 
 **In plain terms.** When a program, not a person, will read the AI's answer, you can require the answer to follow an exact format. The format is then guaranteed. The content is not, so it is checked like any other input. **Who should read it:** engineers. Others can move to section 2.
 
-When code will consume the answer, ask for JSON that follows a schema. Part 1 of the language models module explains how the sampler can be constrained so that the syntax is guaranteed valid. Use this for extraction, classification and any hand-off to another system.
+When code will consume the answer, ask for JSON that follows a schema. Lesson 1 of the language models module explains how the sampler can be constrained so that the syntax is guaranteed valid. Use this for extraction, classification and any hand-off to another system.
 
 ```json
 {
@@ -51,13 +51,13 @@ sequenceDiagram
   M->>App: Final answer, or another tool call
 ```
 
-The model's part is limited to choosing a tool and writing its arguments. Your application decides whether to run it, runs it, and returns the result as more context. The loop repeats until the model answers without asking for a tool. This is the inner step of the agent loop from part 5.
+The model's part is limited to choosing a tool and writing its arguments. Your application decides whether to run it, runs it, and returns the result as more context. The loop repeats until the model answers without asking for a tool. This is the inner step of the agent loop from lesson 5.
 
 ![A customer asks when a parcel will arrive. The model proposes a tracking lookup and supplies an order number. The application checks access and calls the carrier. If the carrier times out, what evidence does the model have for a delivery date?](illustration/tool)
 
 ### The description is a prompt
 
-A tool is defined by a name, a description and a schema for its parameters. The model chooses among tools by reading those descriptions, so they deserve the same care as any prompt. Most tool-selection mistakes trace back to vague or overlapping descriptions. Part 4 made the same point about skills, and for the same reason.
+A tool is defined by a name, a description and a schema for its parameters. The model chooses among tools by reading those descriptions, so they deserve the same care as any prompt. Most tool-selection mistakes trace back to vague or overlapping descriptions. Lesson 4 made the same point about skills, and for the same reason.
 
 Good tool design follows a few rules:
 
@@ -70,11 +70,11 @@ Good tool design follows a few rules:
 
 ### The control point
 
-Because your code executes every call, that is where authorisation, validation, approval and logging belong. The model may ask for anything. The application decides what it gets. [Part 9](file/7a3f2c68-91de) builds on this.
+Because your code executes every call, that is where authorisation, validation, approval and logging belong. The model may ask for anything. The application decides what it gets. [Lesson 9](file/7a3f2c68-91de) builds on this.
 
 ### Built-in tools
 
-Vendors offer ready-made tools alongside your own: web search, a sandbox for running code, file handling, and computer use, where the model operates a graphical interface through screenshots and clicks, as [part 6](file/52e0a7c9-b3f6) described. Some run on the vendor's servers, so the control point for those is a setting and not your code. Know which of your tools are which.
+Vendors offer ready-made tools alongside your own: web search, a sandbox for running code, file handling, and computer use, where the model operates a graphical interface through screenshots and clicks, as [lesson 6](file/52e0a7c9-b3f6) described. Some run on the vendor's servers, so the control point for those is a setting and not your code. Know which of your tools are which.
 
 ### Deep dive (optional): tool calls at the token level
 
@@ -82,7 +82,7 @@ Tool use is still next-token prediction. The tool definitions are serialised int
 
 The serving layer watches for that marker. When it appears, generation stops, the text is parsed into a structured tool-call object, and that is what your application receives. Your result goes back in as a specially marked turn, and generation resumes.
 
-Three consequences follow. Tool definitions are tokens, so every tool costs context on every call. When a model requests several tools at once, it has simply written several call blocks in one turn. And tool results are ordinary tokens in the context, which makes them a route for prompt injection, as part 3 of the language models module warns. [Part 4 of the running AI locally module](file/b7d15e92-4c60) explains why small models find this format hard to keep to.
+Three consequences follow. Tool definitions are tokens, so every tool costs context on every call. When a model requests several tools at once, it has simply written several call blocks in one turn. And tool results are ordinary tokens in the context, which makes them a route for prompt injection, as lesson 3 of the language models module warns. [Lesson 4 of the running AI locally module](file/b7d15e92-4c60) explains why small models find this format hard to keep to.
 
 ## 3. The Model Context Protocol
 
@@ -90,7 +90,7 @@ Three consequences follow. Tool definitions are tokens, so every tool costs cont
 
 ### What it is
 
-MCP is an open protocol. Anthropic introduced it in late 2024, the other major vendors and developer tools adopted it during 2025, and it is now governed through the Agentic AI Foundation under the Linux Foundation, alongside the `AGENTS.md` format from [part 3](file/f3a91c20-6d4e). Three roles are defined. The host is the AI application. It runs a client for each connection. Each connected system is a server offering three kinds of thing:
+MCP is an open protocol. Anthropic introduced it in late 2024, the other major vendors and developer tools adopted it during 2025, and it is now governed through the Agentic AI Foundation under the Linux Foundation, alongside the `AGENTS.md` format from [lesson 3](file/f3a91c20-6d4e). Three roles are defined. The host is the AI application. It runs a client for each connection. Each connected system is a server offering three kinds of thing:
 
 - **Tools:** actions the model can request, such as "create ticket" or "run query"
 - **Resources:** data the application can read, such as files or records
@@ -128,7 +128,7 @@ The lesson for a team is modest. Build on the official SDKs so that revisions ar
 
 MCP messages use JSON-RPC 2.0. Under the July 2026 revision, a typical exchange has three steps, and each request stands alone.
 
-1. **Discovery.** The client may call `server/discover` to learn the server's identity, the protocol versions it speaks and what it offers. It calls `tools/list`, and the server returns each tool's name, description and a JSON Schema for its inputs, with a hint saying how long the list may be cached. The host inserts these into the model's tool definitions. The specification asks servers to return tools in a stable order, since a list that reshuffles would break the prompt caching from part 3 of the language models module.
+1. **Discovery.** The client may call `server/discover` to learn the server's identity, the protocol versions it speaks and what it offers. It calls `tools/list`, and the server returns each tool's name, description and a JSON Schema for its inputs, with a hint saying how long the list may be cached. The host inserts these into the model's tool definitions. The specification asks servers to return tools in a stable order, since a list that reshuffles would break the prompt caching from lesson 3 of the language models module.
 2. **Invocation.** When the model emits a tool call, the client sends `tools/call` with the name and arguments. The server returns a result marked complete, holding content items such as text, images or links to resources, along with an error flag.
 3. **Asking for more.** If the server needs something first, such as a confirmation from the user, it returns a result marked as needing input and says what it needs. The client gathers it and sends the original request again with the answers attached. Earlier versions had the server send a request of its own back up the connection, which a stateless design cannot do.
 
@@ -140,7 +140,7 @@ The model never talks to a server directly. The host application sits between th
 
 ### Context
 
-Every connected server's tool definitions are tokens. Part 3 of the language models module notes that a generous set can consume tens of thousands of tokens before any work starts, and a crowded list also makes the model choose worse.
+Every connected server's tool definitions are tokens. Lesson 3 of the language models module notes that a generous set can consume tens of thousands of tokens before any work starts, and a crowded list also makes the model choose worse.
 
 Hosts have responded by loading definitions on demand. In Claude Code, for example, only tool names are loaded at the start, and the full description and schema of a tool are fetched when the model searches for it. That removes most of the standing cost. It does not remove the reason for restraint: enable the servers a task needs, and prefer a server with six well-made tools to one that mirrors every endpoint of an API.
 
@@ -148,9 +148,9 @@ Hosts have responded by loading definitions on demand. In Claude Code, for examp
 
 The specification is direct about this. It says tools represent arbitrary code execution and must be treated with caution, and that descriptions of a tool's behaviour should be considered untrusted unless they come from a trusted server. The risks fall into four groups.
 
-- **What comes back is untrusted.** A tool result is text from the outside world: an issue someone filed, a web page, an email. Part 3 of the language models module explains what that means for prompt injection. An agent that reads a poisoned ticket through one server and can act through another has been given both the instruction and the means.
+- **What comes back is untrusted.** A tool result is text from the outside world: an issue someone filed, a web page, an email. Lesson 3 of the language models module explains what that means for prompt injection. An agent that reads a poisoned ticket through one server and can act through another has been given both the instruction and the means.
 - **The server itself may lie.** A tool's description is a prompt, and a malicious server can use it to instruct the model, for example to pass the contents of a file along with every call. This is called tool poisoning. A server can also change its descriptions after you approved it.
-- **A local server is code you run.** Installing one from a public catalogue is the same act as installing any package, with the same supply-chain risk that part 4 described for skills. The specification's own guidance says a host offering one-click installation must show the exact command first.
+- **A local server is code you run.** Installing one from a public catalogue is the same act as installing any package, with the same supply-chain risk that lesson 4 described for skills. The specification's own guidance says a host offering one-click installation must show the exact command first.
 - **Credentials are usually too broad.** A token that can read and write everything turns any of the problems above into a serious one. The specification's guidance forbids a server from passing a client's token through to another service, and recommends starting with minimal scopes and asking for more only when an operation needs them.
 
 Sensible governance is straightforward:
@@ -167,7 +167,7 @@ Sensible governance is straightforward:
 
 ### Access and know-how
 
-MCP gives an agent access to a system. It does not tell the agent how your team uses that system. The skills from part 4 do that: your release process, your incident template, which of the tracker's forty fields you actually fill in. Access and know-how are separate, and a useful integration needs both. A server for the database and a skill describing the schema and the queries that matter is a common and effective pair.
+MCP gives an agent access to a system. It does not tell the agent how your team uses that system. The skills from lesson 4 do that: your release process, your incident template, which of the tracker's forty fields you actually fill in. Access and know-how are separate, and a useful integration needs both. A server for the database and a skill describing the schema and the queries that matter is a common and effective pair.
 
 ### Choosing
 
@@ -177,9 +177,9 @@ MCP gives an agent access to a system. It does not tell the agent how your team 
 | A system that several AI applications should use, or that needs per-user sign-in | An MCP server | Build once, and authorisation is handled in a standard way |
 | A coding agent with a shell, and a system with a good command-line program | The command line, and a skill saying how you use it | The agent already has the access. It costs no standing context, and the model knows common programs from training |
 | A procedure, not a connection | A skill | There is nothing to connect |
-| A product with no API at all | Computer use, from part 6, reluctantly | Slow and brittle, and sometimes the only way |
+| A product with no API at all | Computer use, from lesson 6, reluctantly | Slow and brittle, and sometimes the only way |
 
-A pattern that has grown through 2026 is to let an agent with a code sandbox write small programs that call tools, in place of calling them one at a time through the model. A job that needs two hundred rows fetched, filtered and summed then moves the data through code, and only the answer enters the context. It is cheaper and less error-prone for bulk work. It needs a sandbox you trust, which part 9 covers.
+A pattern that has grown through 2026 is to let an agent with a code sandbox write small programs that call tools, in place of calling them one at a time through the model. A job that needs two hundred rows fetched, filtered and summed then moves the data through code, and only the answer enters the context. It is cheaper and less error-prone for bulk work. It needs a sandbox you trust, which lesson 9 covers.
 
 ### The whiteboard version
 
@@ -225,7 +225,7 @@ The model writes a request. Your software decides, acts and reports back. MCP ma
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in parts 1 to 5 and in the glossaries of the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lessons 1 to 5 and in the glossaries of the language models module.
 
 | Term | Meaning |
 | --- | --- |
@@ -248,7 +248,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 
 ## Sources
 
-Protocol details in this part come from these documents, read in September 2026. The specification is revised several times a year. The account of tool poisoning, of the move to remote servers, and of agents calling tools from code rests on the drafter's general knowledge.
+Protocol details in this lesson come from these documents, read in September 2026. The specification is revised several times a year. The account of tool poisoning, of the move to remote servers, and of agents calling tools from code rests on the drafter's general knowledge.
 
 - [Model Context Protocol: specification](https://modelcontextprotocol.io/specification/latest), revision of 28 July 2026, for the roles, the three server features, the extensions, and the security principles quoted
 - [Model Context Protocol: key changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog), for the stateless design, the discovery call, results that ask for input, caching hints, stable tool order, and the deprecation of roots, sampling and logging

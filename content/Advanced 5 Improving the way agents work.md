@@ -1,14 +1,14 @@
-# Part 5: Improving the way agents work
+# Lesson 5: Improving the way agents work
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 By now you've probably spotted something you want every agent on the project to do. Perhaps it's to try the old reader against the new file. Perhaps it's to check the version before starting work. You add a paragraph to the instructions. On the next job the agent does exactly what you hoped.
 
 Would it have done that anyway?
 
-In this part you'll treat the way you work with the agent as something you can change and test. The example is a decision about a skill. You can use the same approach to compare a local session with a cloud run, decide where a second agent helps or find out whether a more expensive model saves enough of your attention to earn its place.
+In this lesson you'll treat the way you work with the agent as something you can change and test. The example is a decision about a skill. You can use the same approach to compare a local session with a cloud run, decide where a second agent helps or find out whether a more expensive model saves enough of your attention to earn its place.
 
 ## 1. Find the first point where the run went wrong
 
@@ -171,4 +171,4 @@ To repeat this workflow, use the [compare-agent-runs skill](file/c03b8f42-9e38).
 
 ## Sources
 
-[Practical AI part 9](file/7a3f2c68-91de) covers evaluation sets and ways of grading results. The [Guardrails project](https://github.com/onion2k/guardrails) provides examples of keeping rules, checks and reusable skills together in a project.
+[Practical AI lesson 9](file/7a3f2c68-91de) covers evaluation sets and ways of grading results. The [Guardrails project](https://github.com/onion2k/guardrails) provides examples of keeping rules, checks and reusable skills together in a project.

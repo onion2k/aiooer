@@ -1,18 +1,18 @@
-# Part 6: Shaping Models: Fine-Tunes, LoRAs, Style and Control
+# Lesson 6: Shaping Models: Fine-Tunes, LoRAs, Style and Control
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the sixth of seven parts in the generative media module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 50 minutes.
+This is the sixth of seven lessons in the generative media module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 50 minutes.
 
-[Part 1](file/7c41d2a9-1e05) described the machine: noise in, a few dozen steps of cleaning up steered by a prompt, a picture out. It ended on a limit. Every output is a fresh draw, and a prompt alone cannot give you the same character twice, your product as it really looks, or your brand's style. This part is about everything that can.
+[Lesson 1](file/7c41d2a9-1e05) described the machine: noise in, a few dozen steps of cleaning up steered by a prompt, a picture out. It ended on a limit. Every output is a fresh draw, and a prompt alone cannot give you the same character twice, your product as it really looks, or your brand's style. This lesson is about everything that can.
 
 The techniques were all developed for images, where they are most mature, so images are the example in sections 2 to 6. Section 7 shows how each carries over to video, music and 3D.
 
-### What part 6 gives you
+### What lesson 6 gives you
 
-Part 6 builds one idea: there is a ladder of ways to shape what a generative model produces, from changing the words to changing the weights, and the skill is choosing the lowest rung that does the job.
+Lesson 6 builds one idea: there is a ladder of ways to shape what a generative model produces, from changing the words to changing the weights, and the skill is choosing the lowest rung that does the job.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
 
 Each rung costs more than the one before in effort, skill and risk, and each can do something the rungs below cannot. Sections 2 to 6 climb the ladder, and section 7 carries it to the other media. Section 8 asks where to run all this, section 9 covers rights, likeness and provenance, and section 10 turns the ladder into a way of choosing.
 
-Almost everything here depends on having the model's weights, which is why this part is mostly about open models. Hosted services offer some of the same abilities behind simpler names, and each section says which.
+Almost everything here depends on having the model's weights, which is why this lesson is mostly about open models. Hosted services offer some of the same abilities behind simpler names, and each section says which.
 
 ## 1. The open ecosystem
 
@@ -34,7 +34,7 @@ Almost everything here depends on having the model's weights, which is why this 
 
 ### Base models and families
 
-A base model is one trained from scratch by a lab, at a cost of hundreds of thousands to many millions of dollars. Few organisations do this. Everyone else starts from a base model that someone has published. Parts 2 to 5 list the current families for images, video, music and 3D.
+A base model is one trained from scratch by a lab, at a cost of hundreds of thousands to many millions of dollars. Few organisations do this. Everyone else starts from a base model that someone has published. Lessons 2 to 5 list the current families for images, video, music and 3D.
 
 ### Add-ons belong to a family
 
@@ -46,13 +46,13 @@ So the choice of family is a choice of ecosystem. The newest base model often pr
 
 Models are shared on public hubs as single files, and three facts about those files matter to anyone responsible for a team's machines.
 
-- **They are large, and growing.** A first-generation model is about 2 GB. SDXL is about 6.5 GB. A 12 billion parameter model is over 20 GB at full precision and a 32 billion parameter one over 60 GB, before counting a text encoder that may be a large language model in its own right. These are usually run in an 8-bit or 4-bit quantised form to fit on one graphics card, with the same trade of a little quality for a lot of memory that part 3 of the language models module describes.
+- **They are large, and growing.** A first-generation model is about 2 GB. SDXL is about 6.5 GB. A 12 billion parameter model is over 20 GB at full precision and a 32 billion parameter one over 60 GB, before counting a text encoder that may be a large language model in its own right. These are usually run in an 8-bit or 4-bit quantised form to fit on one graphics card, with the same trade of a little quality for a lot of memory that lesson 3 of the language models module describes.
 - **The old file format can run code.** Early checkpoints used a general-purpose Python format in which loading a file can execute whatever the file's author put there. The replacement, safetensors, holds only numbers and cannot. Treat any model file that is not safetensors the way you would treat an unknown executable, and do not load one on a work machine.
 - **Anyone can upload.** Hubs host hundreds of thousands of community files with little review. Provenance, licence and content vary from careful to absent. Section 9 returns to this.
 
 ### The tools
 
-Open models are run through community software, and the two main styles suit different people. Form-based interfaces present the settings from part 1 as boxes and sliders. Node-based interfaces present the pipeline as a graph of connected blocks: load model, encode prompt, sample, decode. The graph looks forbidding and is the better choice for anything repeatable, because the whole pipeline is a file that can be saved, shared, versioned and rerun. Engineers should recognise it as a build definition.
+Open models are run through community software, and the two main styles suit different people. Form-based interfaces present the settings from lesson 1 as boxes and sliders. Node-based interfaces present the pipeline as a graph of connected blocks: load model, encode prompt, sample, decode. The graph looks forbidding and is the better choice for anything repeatable, because the whole pipeline is a file that can be saved, shared, versioned and rerun. Engineers should recognise it as a build definition.
 
 For integration into a product there are code libraries that expose the same pieces, and hosted inference services that will run an open model, with your add-ons, behind an API.
 
@@ -60,7 +60,7 @@ For integration into a product there are code libraries that expose the same pie
 
 **In plain terms.** A fine-tune is a base model that someone has given further training on a particular kind of picture, such as photographs, anime or architectural renders. It is a whole new copy of the model, several gigabytes in size, and it is better at its speciality and worse at everything else. Most of the "models" people share are fine-tunes. **Who should read it:** non-technical readers need only the first three paragraphs.
 
-A checkpoint is a complete set of model weights in one file. A full fine-tune takes a base checkpoint and continues training all of its weights on a new, narrower set of captioned images, using exactly the noise-removal game from [part 1](file/7c41d2a9-1e05). The result is a new checkpoint of the same size.
+A checkpoint is a complete set of model weights in one file. A full fine-tune takes a base checkpoint and continues training all of its weights on a new, narrower set of captioned images, using exactly the noise-removal game from [lesson 1](file/7c41d2a9-1e05). The result is a new checkpoint of the same size.
 
 Communities have produced thousands of these, each pulling a base model towards one look: photorealism, a style of illustration, product shots, pixel art. For the first two generations of Stable Diffusion, nearly all serious work was done on a community fine-tune and not on the base model, because the fine-tunes were simply better within their niche.
 
@@ -88,11 +88,11 @@ Textual inversion, from the same year, changes no weights at all. It learns a ne
 
 ## 3. LoRAs
 
-**In plain terms.** A LoRA is a small add-on file that teaches an existing model one new thing: a person, a product, a character, a drawing style. It is trained on a few dozen pictures in about an hour on a good graphics card, it is a fraction of the size of the model, and several can be plugged in at once. It is the most useful tool in this part, and also the one that most needs a policy. **Who should read it:** everyone should read up to "What goes wrong". Non-technical readers can stop there.
+**In plain terms.** A LoRA is a small add-on file that teaches an existing model one new thing: a person, a product, a character, a drawing style. It is trained on a few dozen pictures in about an hour on a good graphics card, it is a fraction of the size of the model, and several can be plugged in at once. It is the most useful tool in this lesson, and also the one that most needs a policy. **Who should read it:** everyone should read up to "What goes wrong". Non-technical readers can stop there.
 
 ### The idea
 
-Low-rank adaptation was invented in 2021 for large language models and adopted by the image community within months of Stable Diffusion's release. [Part 2 of the language models module](file/5086e893-fa85) describes it in a deep dive, and the mechanism here is identical.
+Low-rank adaptation was invented in 2021 for large language models and adopted by the image community within months of Stable Diffusion's release. [Lesson 2 of the language models module](file/5086e893-fa85) describes it in a deep dive, and the mechanism here is identical.
 
 A full fine-tune changes every number in every weight matrix. LoRA makes a bet: the change needed to teach a model one new concept is simple, and can be captured by a much smaller set of numbers. So the original weights are frozen, and beside each of the chosen matrices, usually those in the attention layers, training learns a small correction. At generation time the correction is added to the original weights.
 
@@ -109,7 +109,7 @@ Three properties follow, and they are what made LoRAs take over.
 | Subject | One person, character, product or place | 15 to 50 varied images of it | Consistent characters across a campaign or a storyboard. Products shown as they really look |
 | Style | A way of drawing, lighting or grading | 30 to 200 images in the style | Brand illustration style. Matching existing artwork |
 | Concept | A pose, a composition, a kind of object the base model draws badly | 50 or more examples | Filling gaps in the base model |
-| Speed | How to finish in very few steps | Distilled from the base model by its publisher | Turning a normal model into a few-step model, as described in part 1 |
+| Speed | How to finish in very few steps | Distilled from the base model by its publisher | Turning a normal model into a few-step model, as described in lesson 1 |
 
 A subject LoRA is normally trained with a trigger word, a rare token that stands for the subject in captions. Put the trigger in a prompt and the subject appears. Leave it out and the model behaves nearly as before.
 
@@ -152,7 +152,7 @@ Training needs far less memory than a full fine-tune, since only the small matri
 
 ### Image-to-image
 
-[Part 1](file/7c41d2a9-1e05) explained that a picture forms coarse to fine: layout in the early steps, detail in the late ones. Image-to-image exploits that directly.
+[Lesson 1](file/7c41d2a9-1e05) explained that a picture forms coarse to fine: layout in the early steps, detail in the late ones. Image-to-image exploits that directly.
 
 Encode your starting image into a latent. Add noise to it, but not all the way: stop at a chosen point part way up the noise scale. Then run the ordinary loop from that point down. The model treats your noised image as if it were its own half-finished work, and finishes it according to the prompt.
 
@@ -190,13 +190,13 @@ Three practical points save most of the frustration.
 - **Seams come from hard masks.** Feather the mask edge and let it overlap what you are keeping by a few pixels.
 - **Dedicated inpainting models do it better.** These are versions of a base model trained with the mask and the surrounding image as extra inputs. They fill more coherently than a standard model used with the reset trick.
 
-Inpainting is how professionals fix the failures that part 2 listed. A wrong hand, garbled lettering or an extra finger is masked and regenerated, several times if need be, while the ninety-five percent of the image that was right is kept.
+Inpainting is how professionals fix the failures that lesson 2 listed. A wrong hand, garbled lettering or an extra finger is masked and regenerated, several times if need be, while the ninety-five percent of the image that was right is kept.
 
 ### Editing by instruction
 
 A newer kind of model takes an image and a written instruction, "make it night", "remove the car", "put her in a red coat", and returns the edited image with no mask. Early versions from 2022 were unreliable. Open and hosted editing models released since 2025 are good enough for routine work, and they keep a face or a product recognisable across edits far better than image-to-image does.
 
-They work by giving the denoiser the original image as an additional input alongside the noise, and training on large sets of before-and-after pairs. When a hosted assistant edits a picture in conversation, this, or the token-based design from part 1, is what is happening.
+They work by giving the denoiser the original image as an additional input alongside the noise, and training on large sets of before-and-after pairs. When a hosted assistant edits a picture in conversation, this, or the token-based design from lesson 1, is what is happening.
 
 Treat instruction editing as the first thing to try for a simple change, and masks as the tool for when it gets the area or the extent wrong.
 
@@ -204,7 +204,7 @@ Treat instruction editing as the first thing to try for a simple change, and mas
 
 **In plain terms.** Words are bad at saying where things go. Control models let you show the model instead: a stick figure for the pose, an outline for the shapes, a depth map for what is near and far. The model then paints whatever you describe, in exactly that arrangement. **Who should read it:** everyone should read the table. The rest is mechanics.
 
-Part 2 showed that composition is the weakest thing to steer with a prompt: counts, positions and relationships all go astray. Image-to-image helps but carries colour and texture along with layout. Control models separate the two. They take a structural map of an image and make the generated image conform to it, leaving appearance entirely to the prompt.
+Lesson 2 showed that composition is the weakest thing to steer with a prompt: counts, positions and relationships all go astray. Image-to-image helps but carries colour and texture along with layout. Control models separate the two. They take a structural map of an image and make the generated image conform to it, leaving appearance entirely to the prompt.
 
 The best-known method, ControlNet, was published in early 2023. Each control model is trained for one kind of map.
 
@@ -256,7 +256,7 @@ What people mean today is broader: produce new images, of any subject, that belo
 
 The third route deserves a little more, because it is new since the first generation and changes what is possible without training.
 
-Part 1 described how the denoiser consults the prompt through cross-attention. An image prompt adapter adds a second, parallel channel. A reference image is passed through an image encoder, usually the image half of CLIP, and the resulting vectors are offered to the denoiser through additional attention layers trained for the purpose. The model can then be steered by a picture in the same way it is steered by words, and by both at once.
+Lesson 1 described how the denoiser consults the prompt through cross-attention. An image prompt adapter adds a second, parallel channel. A reference image is passed through an image encoder, usually the image half of CLIP, and the resulting vectors are offered to the denoiser through additional attention layers trained for the purpose. The model can then be steered by a picture in the same way it is steered by words, and by both at once.
 
 One reference image can stand in for a paragraph of description that no one could write. The same mechanism, trained on faces, gives the "character reference" features that hold a person's appearance across images without a LoRA. The limits follow from the encoder: it captures the overall look, the palette and the subject, and loses fine detail, so a reference gets you a family resemblance and a LoRA gets you the thing itself.
 
@@ -268,7 +268,7 @@ The harder question is whose style it is. All four routes can imitate a living a
 
 ## 7. The ladder in other media
 
-**In plain terms.** Every rung of the ladder exists for video, music and 3D as well. The names change and the idea does not: show the model something to start from, show it a structure to follow, or teach it one new thing with a small add-on. They are less developed than for images, and the newest models increasingly build them in. **Who should read it:** anyone working beyond still images. Parts 3 to 5 give the detail for each medium.
+**In plain terms.** Every rung of the ladder exists for video, music and 3D as well. The names change and the idea does not: show the model something to start from, show it a structure to follow, or teach it one new thing with a small add-on. They are less developed than for images, and the newest models increasingly build them in. **Who should read it:** anyone working beyond still images. Lessons 3 to 5 give the detail for each medium.
 
 | Rung | Images | Video | Music and audio | 3D |
 | --- | --- | --- | --- | --- |
@@ -281,13 +281,13 @@ The harder question is whose style it is. All four routes can imitate a living a
 
 Three things are worth drawing out.
 
-- **Starting from media is the normal method everywhere except images.** Parts 3 and 5 both recommend making a still first and generating from it. The still carries the composition and the consistency, which means the image techniques in sections 2 to 6 are how you control video and 3D as well.
+- **Starting from media is the normal method everywhere except images.** Lessons 3 and 5 both recommend making a still first and generating from it. The still carries the composition and the consistency, which means the image techniques in sections 2 to 6 are how you control video and 3D as well.
 - **LoRAs carry over where there is an open family to attach them to.** Open video models have growing libraries of them. Training one for video needs far more memory and time than for images, and clips in place of pictures. For music they exist on open models and raise section 9's questions in their sharpest form, since a LoRA of one artist's catalogue imitates a living performer.
-- **The rungs are merging into the models.** Part 2 noted that current image models generate, edit and follow references in one system. The same is happening in video, and it is how hosted services expose these abilities at all. The ladder remains the right way to think, since it tells you what kind of input will fix what kind of problem, even when all of it sits behind one prompt box.
+- **The rungs are merging into the models.** Lesson 2 noted that current image models generate, edit and follow references in one system. The same is happening in video, and it is how hosted services expose these abilities at all. The ladder remains the right way to think, since it tells you what kind of input will fix what kind of problem, even when all of it sits behind one prompt box.
 
 ## 8. Local or hosted
 
-**In plain terms.** You can use a hosted service and pay per picture, or run an open model on your own hardware. Hosted is easier and usually produces better raw images. Local gives you control, privacy, repeatability and the add-ons in this part. Most teams that do serious volume end up using both. **Who should read it:** everyone. This is the decision most readers will actually face.
+**In plain terms.** You can use a hosted service and pay per picture, or run an open model on your own hardware. Hosted is easier and usually produces better raw images. Local gives you control, privacy, repeatability and the add-ons in this lesson. Most teams that do serious volume end up using both. **Who should read it:** everyone. This is the decision most readers will actually face.
 
 ### What local needs
 
@@ -315,13 +315,13 @@ Laptops and desktops that share memory between processor and graphics can run th
 | Following complex prompts, lettering | Strongest, especially in assistants built on language models | Good in the newest families, weak in older ones |
 | Control over layout, pose, character, style | Whatever the service chooses to expose | Everything in sections 2 to 6 |
 | Repeatability | The model changes under you. Last quarter's prompt may not give last quarter's look | A pinned model file never changes. The same settings give the same image next year |
-| Privacy | Prompts and uploaded images go to the vendor. Check the terms, as part 3 of the AI in the organisation module describes | Nothing leaves your network |
+| Privacy | Prompts and uploaded images go to the vendor. Check the terms, as lesson 3 of the AI in the organisation module describes | Nothing leaves your network |
 | Content rules | The vendor's filters, which sometimes block legitimate work and cannot be adjusted | None built in. Your policy is the only control |
 | Cost shape | Per image or per seat. Illustratively, one to ten cents an image | Hardware or GPU rental, plus someone's time. Near zero per image at volume |
 | Legal comfort | Some vendors train only on licensed material and indemnify business customers | Training data is what it is. Section 9 |
-| Effort | None | Real. Installation, updates, model management, and a person who understands this part |
+| Effort | None | Real. Installation, updates, model management, and a person who understands this lesson |
 
-The balance differs by medium, as parts 3 to 5 found. In video and in song generation the hosted services are well ahead and the open models demand serious hardware, so local is a deliberate choice made for control or privacy. In 3D the open models are close to the front. For sound effects and instrumental music, open models are small and easy to run.
+The balance differs by medium, as lessons 3 to 5 found. In video and in song generation the hosted services are well ahead and the open models demand serious hardware, so local is a deliberate choice made for control or privacy. In 3D the open models are close to the front. For sound effects and instrumental music, open models are small and easy to run.
 
 ### How the decision usually goes
 
@@ -338,7 +338,7 @@ Unlike a large language model, an image model that is good enough for production
 
 ## 9. Rights, likeness and provenance
 
-**In plain terms.** Three questions decide whether an image is safe to use: was it lawful to make, who owns it, and can you show where it came from. The law on the first is unsettled, the answer to the second is "possibly no one", and the third is something you can start doing today. None of this is legal advice, and all of it is as of September 2026. **Who should read it:** everyone. If you read one section of this part, read this one.
+**In plain terms.** Three questions decide whether an image is safe to use: was it lawful to make, who owns it, and can you show where it came from. The law on the first is unsettled, the answer to the second is "possibly no one", and the third is something you can start doing today. None of this is legal advice, and all of it is as of September 2026. **Who should read it:** everyone. If you read one section of this lesson, read this one.
 
 ### Training data
 
@@ -362,11 +362,11 @@ Model licences are a separate matter. "Open" covers everything from permissive l
 
 ### Music
 
-Recorded music is the exception to almost everything above, because it is owned by a few large companies that acted together. Part 4 covers the lawsuits, the settlements of late 2025 and what they mean for using a generated song. The short version is that what you may do depends on the service and on your plan, and that resemblance to an existing tune is a more serious risk than resemblance to an existing picture.
+Recorded music is the exception to almost everything above, because it is owned by a few large companies that acted together. Lesson 4 covers the lawsuits, the settlements of late 2025 and what they mean for using a generated song. The short version is that what you may do depends on the service and on your plan, and that resemblance to an existing tune is a more serious risk than resemblance to an existing picture.
 
 ### Likeness
 
-A subject LoRA of a real person takes twenty photographs and an hour. It will then produce that person anywhere, doing anything. Reference adapters do nearly as well with one photograph. A voice can be copied from under a minute of recording, as part 4 describes, and part 3 noted that video models now generate speech with matching lip movement, so a convincing clip of a real person saying something they never said is a single prompt.
+A subject LoRA of a real person takes twenty photographs and an hour. It will then produce that person anywhere, doing anything. Reference adapters do nearly as well with one photograph. A voice can be copied from under a minute of recording, as lesson 4 describes, and lesson 3 noted that video models now generate speech with matching lip movement, so a convincing clip of a real person saying something they never said is a single prompt.
 
 Non-consensual sexual imagery of real people made this way is a crime in a growing number of jurisdictions and a serious harm everywhere. Fake images of public figures are a fraud and disinformation tool. Even benign uses, such as an employee's likeness in marketing, engage rights of publicity and data protection law, since a face is biometric personal data.
 
@@ -374,7 +374,7 @@ Hosted services block much of this with filters. A local model has no filters at
 
 ### Provenance
 
-Part 2 argued that no one can reliably tell a generated image by eye, and the same now goes for a voice and for a few seconds of video. The alternative is to record where an image came from at the moment it is made, in a way that can be checked later.
+Lesson 2 argued that no one can reliably tell a generated image by eye, and the same now goes for a voice and for a few seconds of video. The alternative is to record where an image came from at the moment it is made, in a way that can be checked later.
 
 The industry standard for this is Content Credentials, from a coalition called C2PA. A credential is a signed record attached to the file: what made it, when, and what edits followed, each step signed by the tool that performed it. Cameras from several manufacturers, the major creative software suites and most large hosted image generators now attach them, and some platforms display them.
 
@@ -386,15 +386,15 @@ Three limits keep expectations honest.
 
 Some hosted generators also embed an invisible watermark in the pixels themselves, which survives cropping and compression better than metadata does. Only the vendor's detector can read it, and open models have nothing equivalent that cannot be switched off.
 
-Labelling is also becoming a legal duty. The EU AI Act's transparency duties, which have applied since 2 August 2026, require that AI-generated or manipulated images that could pass as real are disclosed as such. Part 3 of the AI in the organisation module covers the Act and its dates.
+Labelling is also becoming a legal duty. The EU AI Act's transparency duties, which have applied since 2 August 2026, require that AI-generated or manipulated images that could pass as real are disclosed as such. Lesson 3 of the AI in the organisation module covers the Act and its dates.
 
 For your own work the habit is simple and cheap: keep, for every published image, the model and version, the add-ons, the prompt, the seed and settings, the source images and the name of the person who made it. Tools for open models already write most of this into the file. It is your evidence of authorship, your answer to a rights query, and your way of making the image again.
 
 ## 10. Choosing the lightest tool
 
-**In plain terms.** Always try the simplest thing first. Most jobs are solved by a better prompt or a reference image. Reach for training only when the same subject or style must be held across many images. **Who should read it:** everyone. This section turns the part into a procedure.
+**In plain terms.** Always try the simplest thing first. Most jobs are solved by a better prompt or a reference image. Reach for training only when the same subject or style must be held across many images. **Who should read it:** everyone. This section turns the lesson into a procedure.
 
-The ladder from the start of this part, as a decision table:
+The ladder from the start of this lesson, as a decision table:
 
 | You need | Try first | Then | Last resort |
 | --- | --- | --- | --- |
@@ -418,7 +418,7 @@ Three rules sit behind the table.
 
 **Put people where models are weak.** Composition, exact products and lettering are cheap for a person and unreliable for a model. Rendering, lighting, texture and variation are the reverse. The strongest workflows hand each side the work it is good at: a person blocks out the layout and supplies the real logo, the model renders the scene, and a person fixes what is left.
 
-**Treat a working setup as an asset.** A model file, its add-ons and their strengths, a prompt template, the settings and a control workflow together are a piece of production tooling. Pin the versions, store them with the project, and record them with every image. This is the image counterpart of the rule in [part 3 of the practical AI module](file/f3a91c20-6d4e) that prompts are code.
+**Treat a working setup as an asset.** A model file, its add-ons and their strengths, a prompt template, the settings and a control workflow together are a piece of production tooling. Pin the versions, store them with the project, and record them with every image. This is the image counterpart of the rule in [lesson 3 of the practical AI module](file/f3a91c20-6d4e) that prompts are code.
 
 ### The whiteboard version
 
@@ -475,7 +475,7 @@ Four claims come up constantly. Each contains something true, which is why flat 
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order.
+Every technical term used in this lesson, in plain language and in alphabetical order.
 
 | Term | Meaning |
 | --- | --- |
@@ -512,7 +512,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-Dates, figures and findings quoted in this part come from these papers, reports and judgments. The account of the law is as of September 2026 and is not legal advice.
+Dates, figures and findings quoted in this lesson come from these papers, reports and judgments. The account of the law is as of September 2026 and is not legal advice.
 
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685), 2021, for the low-rank method
 - [DreamBooth](https://arxiv.org/abs/2208.12242), 2022, for subject fine-tuning from a few images and prior preservation
@@ -526,5 +526,5 @@ Dates, figures and findings quoted in this part come from these papers, reports 
 - [A Neural Algorithm of Artistic Style](https://arxiv.org/abs/1508.06576), 2015, for the original neural style transfer
 - [Safetensors](https://huggingface.co/docs/safetensors/index), for the file format that cannot execute code
 - [Getty Images v Stability AI](https://www.judiciary.uk/judgments/getty-images-v-stability-ai/), High Court of England and Wales, November 2025, for the abandoned training claim, the failed secondary infringement claim and the limited trade mark finding
-- [Copyright and Artificial Intelligence, Part 2: Copyrightability](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf), United States Copyright Office, January 2025, for the position on prompts and human authorship
+- [Copyright and Artificial Intelligence, Lesson 2: Copyrightability](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf), United States Copyright Office, January 2025, for the position on prompts and human authorship
 - [C2PA](https://c2pa.org/), for the Content Credentials standard

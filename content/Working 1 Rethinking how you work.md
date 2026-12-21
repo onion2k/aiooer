@@ -1,10 +1,10 @@
-# Part 1: Rethinking how you work
+# Lesson 1: Rethinking how you work
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the first of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the first of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 [Practical AI](file/b4e9d0a7-3c81) introduced the tools. This module follows a piece of work from the first discussion of an idea to the point at which somebody else has to maintain it. The question throughout is where a person's judgement makes the most difference.
 
@@ -20,7 +20,7 @@ Give an agent the problem, access to the site and a way to try its work. It can 
 
 [The checklist](file/c03b8f42-9e1a) follows five stages. Establish a shared understanding, agree the approach, enable the agent to work independently, exercise judgement and preserve what matters. A short job can go through all five in one conversation. On a longer job a discovery during testing may take you back to the original question.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
 There are three decisions here. Should you try the idea? What would constitute a fair trial? Having got an answer, should you spend any more time on it? They used to be much the same decision for a small piece of software. It often took most of the work of building it to find out whether you wanted it. Separating them changes which projects are worth starting and how many deserve finishing.
 

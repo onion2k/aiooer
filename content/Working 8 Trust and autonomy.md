@@ -1,20 +1,20 @@
-# Part 8: Trust and autonomy
+# Lesson 8: Trust and autonomy
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the eighth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the eighth of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
 Where a mistake is easy to spot and cheap to put right, it can cost more to anticipate it than to let the agent do the work and correct the result. That is a good reason to give the agent considerable freedom on some jobs. It also suggests how to recognise the jobs that deserve closer supervision.
 
-The balance changes as the tools improve. A layout decision that once needed a person to inspect every attempt may be reasonable to delegate once the agent can open a browser and check the result for itself. [Part 5](file/c03b8f42-9e15) gave an example.
+The balance changes as the tools improve. A layout decision that once needed a person to inspect every attempt may be reasonable to delegate once the agent can open a browser and check the result for itself. [Lesson 5](file/c03b8f42-9e15) gave an example.
 
-### What part 8 gives you
+### What lesson 8 gives you
 
 "Do you trust AI?" is difficult to answer in the abstract. "Would you let this agent correct the links in a local copy of the guide, using a checker that reports every broken destination?" is quite easy. Change the last part to "publish the corrections and send an email to every reader" and most people will want to know considerably more.
 
-This part takes the question apart. It considers what the model can do, what the agent is allowed to do, how a person would find out that something had gone wrong and who would be affected. It also examines three common responses to a disappointing result, a longer prompt, a more expert sounding role and another agent.
+This lesson takes the question apart. It considers what the model can do, what the agent is allowed to do, how a person would find out that something had gone wrong and who would be affected. It also examines three common responses to a disappointing result, a longer prompt, a more expert sounding role and another agent.
 
 ## 1. Decide where you need to be involved
 
@@ -33,7 +33,7 @@ An AI can have considerable freedom to prepare a change and very little freedom 
 
 ### What exactly are you trusting?
 
-A check of the guide's links finds a reference to part 1 that opens part 3. The address is valid. The destination is wrong. A program that checks for missing pages will report success. The model may notice the discrepancy by reading the sentence and the title of the destination together.
+A check of the guide's links finds a reference to lesson 1 that opens lesson 3. The address is valid. The destination is wrong. A program that checks for missing pages will report success. The model may notice the discrepancy by reading the sentence and the title of the destination together.
 
 It is tempting to conclude either that automated link checks are inadequate or that the AI can be trusted with the links. Ask a more precise question. Which decisions in fixing a link are routine?
 
@@ -66,7 +66,7 @@ When the feel of a game is still in question, play the first version as soon as 
 
 ### Five possible agreements
 
-You can ask for any of these arrangements in ordinary language. An agent's actual access depends on the tools and permissions it has. Set those separately. A sentence in a conversation tells the agent what you want it to do. Where an action must be impossible, arrange the environment accordingly. [Practical AI part 9](file/7a3f2c68-91de) covers those controls.
+You can ask for any of these arrangements in ordinary language. An agent's actual access depends on the tools and permissions it has. Set those separately. A sentence in a conversation tells the agent what you want it to do. Where an action must be impossible, arrange the environment accordingly. [Practical AI lesson 9](file/7a3f2c68-91de) covers those controls.
 
 | Agreement | Example instruction | Evidence to expect |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ A model upgrade gives you a reason to repeat the trial. In December 2026 [OpenAI
 
 If the question is whether two lists contain the same games, compare the lists with a program. Ask a second model to suggest ways that comparison might be misleading if you want ideas. Perhaps two games share a title. Once you've decided what makes a game unique, put that rule in the comparison.
 
-Subagents can also do independent pieces of work. [Part 9](file/c03b8f42-9e19) describes how to divide a job between them. Giving the same unsupported claim to several models and counting votes is a poor substitute for finding the evidence.
+Subagents can also do independent pieces of work. [Lesson 9](file/c03b8f42-9e19) describes how to divide a job between them. Giving the same unsupported claim to several models and counting votes is a poor substitute for finding the evidence.
 
 ### What to ask of a second opinion
 

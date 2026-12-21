@@ -1,18 +1,18 @@
-# Part 6: Getting to good
+# Lesson 6: Getting to good
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the sixth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
+This is the sixth of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 20 minutes, excluding the exercises.
 
-[Part 5](file/c03b8f42-9e15) described a way to give the AI feedback on each attempt. There is a decision to make before asking for another attempt. Is the fault in the implementation, in the approach, or in the understanding of the problem?
+[Lesson 5](file/c03b8f42-9e15) described a way to give the AI feedback on each attempt. There is a decision to make before asking for another attempt. Is the fault in the implementation, in the approach, or in the understanding of the problem?
 
 The distinction matters because each request to mend a detail leaves most of the existing work in place. That is usually economical. It can also preserve the very decision that makes the next change difficult.
 
-### What part 6 gives you
+### What lesson 6 gives you
 
-There is an economic reason to keep an existing implementation. It contains the answers to a great many questions, some of which nobody remembers asking. There is an equally good reason to throw one away. It may embody an assumption that has turned out to be false, and every subsequent change has to make allowance for it. Part 6 gives you ways to tell the two situations apart.
+There is an economic reason to keep an existing implementation. It contains the answers to a great many questions, some of which nobody remembers asking. There is an equally good reason to throw one away. It may embody an assumption that has turned out to be false, and every subsequent change has to make allowance for it. Lesson 6 gives you ways to tell the two situations apart.
 
 ## 1. Give the first attempt a job
 
@@ -62,7 +62,7 @@ A useful interruption would be a discovery that the site deliberately resets the
 
 Imagine that three things have to agree. The address records which filter is selected so that someone can share a link. A button shows the current choice. A list of cards contains the matching games. It is possible for each of those to be correct on a first visit and for them to disagree on a second one.
 
-Ask for a small record of what happens. These are illustrative results for the five games in [part 3](file/c03b8f42-9e13).
+Ask for a small record of what happens. These are illustrative results for the five games in [lesson 3](file/c03b8f42-9e13).
 
 | Point in the journey | Address | Selected button | Games visible |
 | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ Ask "Given what is known about the problem now, how would you approach it from s
 
 ### Compare two interpretations of the same brief
 
-Simon Willison [repeated the game experiment from part 1 with Codex and GPT-5.6 Sol Ultra](https://simonwillison.net/2026/Aug/7/moonlight-mayhem/) in August 2026. This time the player had to rescue the other members of the gang and use them to reach the prize. Willison preferred that interpretation despite an obvious drawing fault. A single comparison says little about which model will usually do better. It shows how much the two solutions can differ before either has had a round of feedback.
+Simon Willison [repeated the game experiment from lesson 1 with Codex and GPT-5.6 Sol Ultra](https://simonwillison.net/2026/Aug/7/moonlight-mayhem/) in August 2026. This time the player had to rescue the other members of the gang and use them to reach the prize. Willison preferred that interpretation despite an obvious drawing fault. A single comparison says little about which model will usually do better. It shows how much the two solutions can differ before either has had a round of feedback.
 
 If you want an independent alternative, give a fresh conversation the original brief and the examples it must handle. Leave out the current implementation. Compare both attempts against the most important requirement before spending time polishing either.
 
@@ -166,7 +166,7 @@ Keep the current version available for comparison. In a separate local copy, bui
 You may discard the expanding panel. Use the same six records and window sizes for both versions. Report any behaviour the new version leaves out, including anything the brief failed to mention. Do not replace the original.
 ```
 
-The original may still win. In particular, find out what happens to the person who has already learnt how to use it. A new design that saves a few seconds for a first visit and forces every regular visitor to learn a new route has a transition cost. Include that in the decision. [Part 7](file/c03b8f42-9e17) looks at the larger obligation that comes with software people depend on.
+The original may still win. In particular, find out what happens to the person who has already learnt how to use it. A new design that saves a few seconds for a first visit and forces every regular visitor to learn a new route has a transition cost. Include that in the decision. [Lesson 7](file/c03b8f42-9e17) looks at the larger obligation that comes with software people depend on.
 
 ## 5. Decide whether the next attempt is worthwhile
 

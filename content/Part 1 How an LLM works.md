@@ -1,20 +1,20 @@
-# Part 1: How an LLM Actually Works
+# Lesson 1: How an LLM Actually Works
 
 2026-09-18 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the first of three parts in the language models module, which explains what is happening behind the tools the practical AI module taught you to use. None of it is needed to use them well. All of it explains why the advice there works. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format here is the one described there: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 35 minutes.
+This is the first of three lessons in the language models module, which explains what is happening behind the tools the practical AI module taught you to use. None of it is needed to use them well. All of it explains why the advice there works. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format here is the one described there: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 35 minutes.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
-Part 1 builds one mental model: text goes in as tokens, flows through a stack of identical layers, and comes out as a probability for every possible next token. Most of what people find surprising about LLMs, good and bad, follows from that design. By the end you should be able to sketch the whole pipeline on a whiteboard and defend each box.
+Lesson 1 builds one mental model: text goes in as tokens, flows through a stack of identical layers, and comes out as a probability for every possible next token. Most of what people find surprising about LLMs, good and bad, follows from that design. By the end you should be able to sketch the whole pipeline on a whiteboard and defend each box.
 
 ## 1. The whole thing in one sentence
 
 **In plain terms.** An LLM writes text one small piece at a time. Before each piece, it looks at everything written so far and works out what is likely to come next. **Who should read it:** everyone. This section is short and frames everything that follows.
 
-An LLM is a function that takes a sequence of tokens and returns a probability for every possible next token. Generation is that function called in a loop: pick a token, append it, call again. Everything else in this part is detail inside that sentence.
+An LLM is a function that takes a sequence of tokens and returns a probability for every possible next token. Generation is that function called in a loop: pick a token, append it, call again. Everything else in this lesson is detail inside that sentence.
 
 As code, the entire runtime looks like this:
 
@@ -104,7 +104,7 @@ That top vector is then compared against an output table, one row per vocabulary
 
 ### Why this matters later
 
-The semantic search behind RAG, which [part 8 of the practical AI module](file/0b8e5d17-f4c2) covers, uses the same idea with a different model. An embedding model is trained to produce one vector for a whole passage, so that passages with similar meaning land close together. If you have worked with vector similarity, you already have the right intuition: distance in the space stands in for similarity of meaning, imperfectly.
+The semantic search behind RAG, which [lesson 8 of the practical AI module](file/0b8e5d17-f4c2) covers, uses the same idea with a different model. An embedding model is trained to produce one vector for a whole passage, so that passages with similar meaning land close together. If you have worked with vector similarity, you already have the right intuition: distance in the space stands in for similarity of meaning, imperfectly.
 
 ## 4. Attention
 
@@ -152,7 +152,7 @@ The query from `it` matched the key from `server` most strongly, so most of what
 
 Each new token is compared against every token before it. Work per token grows linearly with context length, so total work for a sequence grows with the square of its length. A 100,000-token prompt implies on the order of ten billion pairwise scores for each head in each layer.
 
-This single fact drives much of part 3: why long prompts are slow to start, why providers cache the keys and values of earlier tokens, why cached input is priced lower, and why context length is an engineering trade-off and not a free upgrade.
+This single fact drives much of lesson 3: why long prompts are slow to start, why providers cache the keys and values of earlier tokens, why cached input is priced lower, and why context length is an engineering trade-off and not a free upgrade.
 
 ### Deep dive (optional): the attention calculation
 
@@ -166,7 +166,7 @@ Attention(Q, K, V) = softmax( (Q K^T) / sqrt(d_k) + mask ) V
 
 The `sqrt(d_k)` divisor is there for training stability. The dot product of two vectors with d\_k roughly independent unit-variance components has variance d\_k. With d\_k of 128, raw scores would often be large enough to push softmax into near one-hot outputs, where gradients vanish. Dividing by the square root brings the variance back to about 1.
 
-Multi-head attention splits the model width across heads. A model 8,192 wide with 64 heads gives each head 128 dimensions. Head outputs are concatenated and passed through one more learned matrix, which mixes them back into the full width. Most current models also share keys and values across groups of heads to shrink the cache, which part 3 covers.
+Multi-head attention splits the model width across heads. A model 8,192 wide with 64 heads gives each head 128 dimensions. Head outputs are concatenated and passed through one more learned matrix, which mixes them back into the full width. Most current models also share keys and values across groups of heads to shrink the cache, which lesson 3 covers.
 
 ### Deep dive (optional): rotary position embeddings and context extension
 
@@ -242,7 +242,7 @@ Left alone, routers collapse: a few experts get picked early, improve fastest an
 
 A common assumption is that experts specialise by subject, giving a "Python expert" and a "legal expert". Studies of open models mostly find otherwise. Specialisation tends to follow token-level and syntactic patterns, such as punctuation, numerals or verb forms, and it differs layer by layer. You cannot extract one expert and get a domain model.
 
-Serving is where MoE hurts. All experts must sit in GPU memory even though few run per token, and they are usually spread across many GPUs, so tokens are shuffled between devices at every layer. Because expert capacity is shared across all requests in a batch, which other requests you are batched with can subtly change your result. Part 3 returns to this as one cause of non-determinism.
+Serving is where MoE hurts. All experts must sit in GPU memory even though few run per token, and they are usually spread across many GPUs, so tokens are shuffled between devices at every layer. Because expert capacity is shared across all requests in a batch, which other requests you are batched with can subtly change your result. Lesson 3 returns to this as one cause of non-determinism.
 
 ### Deep dive (optional): what interpretability research has found inside
 
@@ -271,7 +271,7 @@ The shape of that distribution depends on the context (illustrative numbers):
 | "The capital of France is" | Paris 0.93, a 0.02, the 0.01 | Sharp: one answer dominates |
 | "For this service I would choose" | Go 0.18, Python 0.15, a 0.11, Rust 0.09 | Flat: many reasonable continuations |
 
-A sharp distribution means the model is confident about the next token. It does not mean the token is true. Confidence here is about text likelihood, and part 3 shows how that gap produces hallucination.
+A sharp distribution means the model is confident about the next token. It does not mean the token is true. Confidence here is about text likelihood, and lesson 3 shows how that gap produces hallucination.
 
 ### Sampling controls
 
@@ -287,7 +287,7 @@ In practice, use low temperature for extraction, classification and code edits, 
 
 **There is no backspace.** Once a token is emitted it becomes input, and the model treats its own earlier output as given. An early wrong turn tends to be followed by fluent text that justifies it. A model can correct itself, but only by appending "actually, that is wrong". It cannot quietly revise.
 
-**Thinking out loud is real computation.** Section 5 showed that compute per token is fixed. Writing intermediate steps buys more passes through the network, and puts partial results into the context where attention can use them. This is why asking for reasoning before the answer improves accuracy. Reasoning models are trained to do this at length before replying, which part 2 covers. Those thinking tokens are billed as output.
+**Thinking out loud is real computation.** Section 5 showed that compute per token is fixed. Writing intermediate steps buys more passes through the network, and puts partial results into the context where attention can use them. This is why asking for reasoning before the answer improves accuracy. Reasoning models are trained to do this at length before replying, which lesson 2 covers. Those thinking tokens are billed as output.
 
 **Input is cheap, output is slow.** All prompt tokens can be processed in one parallel pass. Output tokens must be produced one at a time, each needing a full pass through every layer. That asymmetry is why output is priced several times higher than input and why long answers feel slow.
 
@@ -322,7 +322,7 @@ This is why a model can be right about the gist and wrong about the version numb
 | Cost | Free at run time | Paid in tokens on every call |
 | How to change it | Retrain or fine-tune | Edit the prompt |
 
-Most practical AI engineering, which [part 3 of the practical AI module](file/f3a91c20-6d4e) covers, is the work of getting the right information into the context at the right time. When precision matters, put the source in the prompt and do not rely on recall.
+Most practical AI engineering, which [lesson 3 of the practical AI module](file/f3a91c20-6d4e) covers, is the work of getting the right information into the context at the right time. When precision matters, put the source in the prompt and do not rely on recall.
 
 ### In-context learning
 
@@ -332,11 +332,11 @@ This is the most useful property for day-to-day work, and it is temporary by nat
 
 ### It does not learn from your conversations
 
-Typing into a model does not update it. Weights change only when the vendor runs a new training process. Whether a vendor may use your conversations as training data for a future model is a separate, contractual question. Business and API terms generally exclude it by default, and [part 3 of the AI in the organisation module](file/bbb9efdd-e221) covers how to check.
+Typing into a model does not update it. Weights change only when the vendor runs a new training process. Whether a vendor may use your conversations as training data for a future model is a separate, contractual question. Business and API terms generally exclude it by default, and [lesson 3 of the AI in the organisation module](file/bbb9efdd-e221) covers how to check.
 
 ### Parameter count is capacity, not quality
 
-More parameters give a model more room to store knowledge and skills. How well that room is used depends on the training data, the training recipe and the post-training, which part 2 covers. A recent small model regularly beats a large model from two years earlier. Treat a parameter count like a server's RAM: relevant, but not a performance figure.
+More parameters give a model more room to store knowledge and skills. How well that room is used depends on the training data, the training recipe and the post-training, which lesson 2 covers. A recent small model regularly beats a large model from two years earlier. Treat a parameter count like a server's RAM: relevant, but not a performance figure.
 
 ### The whiteboard version
 
@@ -395,7 +395,7 @@ Four claims come up constantly. Each contains something true, which is why flat 
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order.
+Every technical term used in this lesson, in plain language and in alphabetical order.
 
 | Term | Meaning |
 | --- | --- |
@@ -414,17 +414,17 @@ Every technical term used in this part, in plain language and in alphabetical or
 | Feed-forward network | The part of each layer that processes one position at a time. Holds most of the parameters and much of the factual knowledge |
 | Fine-tuning | Further training of an existing model on extra data to change its behaviour or knowledge |
 | Glitch token | A token the model barely saw in training, which can trigger strange output |
-| Hallucination | Fluent output that is false or unsupported. Covered in part 3 |
+| Hallucination | Fluent output that is false or unsupported. Covered in lesson 3 |
 | In-context learning | Picking up a pattern, format or fact from the prompt and using it at once, with no change to the model |
 | Interpretability | Research into what is happening inside a trained model |
 | Layer (block) | One repeat of the attention plus feed-forward unit. Models stack many dozens of them |
 | Logits | The raw scores the model gives every possible next token, before they are turned into probabilities |
 | Mixture of experts (MoE) | A design where each token uses only a few of many expert networks, cutting running cost for a given total size |
 | Parameters (weights) | The numbers inside the model that were adjusted during training. Fixed while the model is in use |
-| Post-training | The training stages after the main one that turn a raw text predictor into a helpful assistant. Covered in part 2 |
+| Post-training | The training stages after the main one that turn a raw text predictor into a helpful assistant. Covered in lesson 2 |
 | Prompt | The input you send to the model |
 | Query, key, value | The three vectors attention uses: what a position is looking for, what it offers, and the information it passes on |
-| RAG (retrieval-augmented generation) | Fetching relevant documents and putting them in the prompt so the model works from sources. Covered in [part 8 of the practical AI module](file/0b8e5d17-f4c2) |
+| RAG (retrieval-augmented generation) | Fetching relevant documents and putting them in the prompt so the model works from sources. Covered in [lesson 8 of the practical AI module](file/0b8e5d17-f4c2) |
 | Reasoning model | A model trained to write out extended thinking before it answers |
 | Residual stream | The running vector at each position that every layer reads from and adds to. The model's shared workspace |
 | Rotary position embedding (RoPE) | The common way of telling attention how far apart two tokens are |

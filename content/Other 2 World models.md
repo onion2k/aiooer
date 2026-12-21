@@ -1,16 +1,16 @@
-# Part 2: World Models
+# Lesson 2: World Models
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-The generative media module met world models twice in passing. [Its part 3](file/9a63f5d1-7c40) said that video research is turning towards them, and [its part 5](file/1f7a3b94-e652) said that generated 3D scenes are arriving from the same direction. This part is about what they are. It leans on [part 1 of that module](file/7c41d2a9-1e05) for how a model generates video at all, and can be read without it.
+The generative media module met world models twice in passing. [Its lesson 3](file/9a63f5d1-7c40) said that video research is turning towards them, and [its lesson 5](file/1f7a3b94-e652) said that generated 3D scenes are arriving from the same direction. This lesson is about what they are. It leans on [lesson 1 of that module](file/7c41d2a9-1e05) for how a model generates video at all, and can be read without it.
 
-### What part 2 gives you
+### What lesson 2 gives you
 
-Part 2 builds one idea: a video model predicts what a scene looks like next, and a world model predicts what it looks like next given what you do. That one addition, an action, turns a film into a place. It is why these models matter for robots, vehicles and games, where the point is to try things, and why their failures matter more: a simulator that is plausibly wrong teaches the wrong lesson.
+Lesson 2 builds one idea: a video model predicts what a scene looks like next, and a world model predicts what it looks like next given what you do. That one addition, an action, turns a film into a place. It is why these models matter for robots, vehicles and games, where the point is to try things, and why their failures matter more: a simulator that is plausibly wrong teaches the wrong lesson.
 
 ## 1. What a world model is
 
@@ -37,7 +37,7 @@ Those models were small and each knew one game. What has changed since 2024 is t
 
 ### A word used two ways
 
-You will also hear "world model" used about language models, as a question: does an LLM have an internal model of the world, or only of text? That is a debate about what is represented inside a network. This part uses the term in its engineering sense: a model built to predict how an environment changes. The two are related, and keeping them apart saves arguments.
+You will also hear "world model" used about language models, as a question: does an LLM have an internal model of the world, or only of text? That is a debate about what is represented inside a network. This lesson uses the term in its engineering sense: a model built to predict how an environment changes. The two are related, and keeping them apart saves arguments.
 
 ## 2. Four kinds being built
 
@@ -64,7 +64,7 @@ DeepMind's own list of limits is candid: a small set of actions, difficulty with
 
 ### Persistent 3D: Marble
 
-World Labs, founded by Fei-Fei Li, took the other route. Its product Marble, released in November 2025, turns text, photographs, video or a rough 3D layout into a 3D scene, exported as Gaussian splats, the representation part 5 of the generative media module described, or as triangle meshes, or rendered to video along an exact camera path.
+World Labs, founded by Fei-Fei Li, took the other route. Its product Marble, released in November 2025, turns text, photographs, video or a rough 3D layout into a 3D scene, exported as Gaussian splats, the representation lesson 5 of the generative media module described, or as triangle meshes, or rendered to video along an exact camera path.
 
 Because the result is actual geometry, consistency is free. The room behind you cannot change, because it is a fixed object and not a prediction. Scenes can be edited, extended and joined. The price is that a scene is still: it is a place and not yet a situation. The company names interactivity as the next step. For design, film planning, games and simulation backdrops, a consistent place is already useful, and it drops into existing 3D tools in a way a stream of frames does not.
 
@@ -82,7 +82,7 @@ The argument for this route is that prediction in a compact space is cheaper and
 
 ### Deep dive (optional): why generated worlds drift
 
-An interactive video world is autoregressive in the sense of part 1 of the language models module: each frame is predicted from earlier frames, including frames the model itself produced. Small errors therefore feed back. A texture that is slightly off in one frame is the ground truth for the next. Over hundreds of frames the scene wanders, and the generative media module described the same drift in long video clips.
+An interactive video world is autoregressive in the sense of lesson 1 of the language models module: each frame is predicted from earlier frames, including frames the model itself produced. Small errors therefore feed back. A texture that is slightly off in one frame is the ground truth for the next. Over hundreds of frames the scene wanders, and the generative media module described the same drift in long video clips.
 
 Memory makes it worse. Attending to every earlier frame grows too costly within seconds, so the model keeps a limited window, or a compressed summary, of the past. Whatever falls out of that memory can be contradicted later: you walk around the block and the street you started from has changed.
 
@@ -102,7 +102,7 @@ Three remedies are being pursued. Longer and smarter memory, including explicit 
 ### For people
 
 - **Games and prototypes.** A designer can describe a level and walk through it minutes later. It is a sketch, and that is what early design needs.
-- **Film and design.** A consistent 3D scene from a few photographs is a location scout, a previsualisation set and a virtual backdrop. The shot-planning advice in part 3 of the generative media module applies.
+- **Film and design.** A consistent 3D scene from a few photographs is a location scout, a previsualisation set and a virtual backdrop. The shot-planning advice in lesson 3 of the generative media module applies.
 - **Training and education.** Places and situations to rehearse in, where accuracy requirements are modest.
 
 ### Where the money is going
@@ -123,7 +123,7 @@ A conventional physics simulator is wrong in known ways: its laws are simplified
 
 ### The gap back to reality
 
-Robotics has long had a name for policies that work in simulation and fail on hardware: the sim-to-real gap. World models move the gap. An agent trained inside a model will learn to exploit the model's mistakes, exactly as part 2 of the language models module described models exploiting flawed reward signals. If objects in the model are easier to grasp than in life, the agent learns a grasp that fails in life.
+Robotics has long had a name for policies that work in simulation and fail on hardware: the sim-to-real gap. World models move the gap. An agent trained inside a model will learn to exploit the model's mistakes, exactly as lesson 2 of the language models module described models exploiting flawed reward signals. If objects in the model are easier to grasp than in life, the agent learns a grasp that fails in life.
 
 The practical responses are the ones you would expect. Mix generated data with real data. Test on real hardware before trusting anything. Use the world model to find failures, which it is good at, more than to prove safety, which it cannot do.
 
@@ -180,7 +180,7 @@ A world model is a learned simulator: state plus action gives next state, again 
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Gaussian splats and drift are explained in the generative media module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Gaussian splats and drift are explained in the generative media module.
 
 | Term | Meaning |
 | --- | --- |

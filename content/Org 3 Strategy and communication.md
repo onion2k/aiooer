@@ -1,12 +1,12 @@
-# Part 3: Strategy, Risk and Communication
+# Lesson 3: Strategy, Risk and Communication
 
 2026-09-18 · Chris Neale
 
-## About this part
+## About this lesson
 
-Part 3 covers the decisions that sit above the team, and how to talk about everything in this guide to people who have not read it. Part 2 ended with the constraint leaving engineering. When that happens, progress depends on procurement, legal, security, finance and senior leadership, and on your ability to make the case to each in their own terms.
+Lesson 3 covers the decisions that sit above the team, and how to talk about everything in this guide to people who have not read it. Lesson 2 ended with the constraint leaving engineering. When that happens, progress depends on procurement, legal, security, finance and senior leadership, and on your ability to make the case to each in their own terms.
 
-Sections 1 to 4 cover the market, the build-or-buy decision, the legal and data risks, and governance. Section 5 builds the investment case from the cost model in part 3 of the language models module and the measures in part 2. Section 6 is the communication toolkit. Section 7 covers keeping all of it current.
+Sections 1 to 4 cover the market, the build-or-buy decision, the legal and data risks, and governance. Section 5 builds the investment case from the cost model in lesson 3 of the language models module and the measures in lesson 2. Section 6 is the communication toolkit. Section 7 covers keeping all of it current.
 
 Two reference sections follow. They consolidate this module's two-audience explanations and misconceptions, for use on their own.
 
@@ -23,13 +23,13 @@ A caution on sections 3 and 4. They describe the questions to ask and the shape 
 | Model labs | A few labs building the most capable models, mostly in the US and China | Direct API access and their own assistants and coding agents |
 | Cloud platforms | The major cloud providers | The same models under your existing contract, with regional hosting |
 | Tool makers | Hundreds of companies, from start-ups to established vendors | Coding assistants, review tools, support bots, search and meeting tools built on the labs' models |
-| Open-weight ecosystem | Labs that publish weights, plus hosting services | Models you can run yourself or rent cheaply, as part 3 of the language models module describes |
+| Open-weight ecosystem | Labs that publish weights, plus hosting services | Models you can run yourself or rent cheaply, as lesson 3 of the language models module describes |
 
 ### How the market behaves
 
-- **The lead rotates.** The best model for coding this quarter is often not the best next quarter. Part 2 of the language models module explains why: each lab's gains arrive in steps.
+- **The lead rotates.** The best model for coding this quarter is often not the best next quarter. Lesson 2 of the language models module explains why: each lab's gains arrive in steps.
 - **Features converge.** A capability one vendor launches is usually matched by the others within about six months.
-- **Prices fall.** Part 2 of the language models module puts the fall at around tenfold a year for a fixed level of quality.
+- **Prices fall.** Lesson 2 of the language models module puts the fall at around tenfold a year for a fixed level of quality.
 - **Tool makers are fragile.** Many will be acquired, outcompeted by the labs or closed. Prefer tools whose configuration and data you can export.
 - **Outages happen.** Every major provider has had them. Anything important needs a fallback.
 
@@ -45,7 +45,7 @@ Total independence is not worth its cost. A few habits keep switching affordable
 | Your verification stack and test suites | Data held only inside a vendor's product |
 | Clean, current documentation |  |
 
-An eval set, which [part 9 of the practical AI module](file/7a3f2c68-91de) covers, matters most. With it, switching models is an afternoon's test and a configuration change. Without it, every switch is a leap of faith, which in practice means you never switch.
+An eval set, which [lesson 9 of the practical AI module](file/7a3f2c68-91de) covers, matters most. With it, switching models is an afternoon's test and a configuration change. Without it, every switch is a leap of faith, which in practice means you never switch.
 
 A practical arrangement is one primary vendor, a second under contract and tested, and most tools configured so that the model behind them can be changed.
 
@@ -57,7 +57,7 @@ A practical arrangement is one primary vendor, a second under contract and teste
 | --- | --- | --- |
 | Buy | Off-the-shelf products: coding agents, chat assistants, review tools, support tools | The need is common to most companies and the product works with your systems |
 | Assemble | Vendor models through an API, plus your own context, tools, guardrails and evals, which [the practical AI module](file/f3a91c20-6d4e) covers | The value comes from your data, your domain rules or your workflow |
-| Build | Fine-tuned or self-hosted models, or an internal AI platform | You have a narrow, very high-volume task, or a hard data constraint. See part 3 of the language models module |
+| Build | Fine-tuned or self-hosted models, or an internal AI platform | You have a narrow, very high-volume task, or a hard data constraint. See lesson 3 of the language models module |
 | Wait | Defer this purchase | The need is modest and the products in that niche are changing every quarter |
 
 A support team might buy a general chat assistant to help draft replies, then assemble a separate application that retrieves its own product documentation and checks the customer's entitlement before suggesting an answer. Training a model from scratch would add a great deal of work to either job.
@@ -72,7 +72,7 @@ A support team might buy a general chat assistant to help draft replies, then as
 
 ### Waiting has a cost
 
-It is sensible to defer a particular product. It is a mistake to defer the change in working practices from part 2. Those take a team months to learn, and the learning does not come bundled with next year's better model. A team that starts a year later starts a year behind on the part that is hardest to buy.
+It is sensible to defer a particular product. It is a mistake to defer the change in working practices from lesson 2. Those take a team months to learn, and the learning does not come bundled with next year's better model. A team that starts a year later starts a year behind on the part that is hardest to buy.
 
 ## 3. Data, IP and legal risk
 
@@ -88,7 +88,7 @@ The same model is sold under very different terms depending on how you buy it.
 | Team and enterprise plans | Not used for training by default | Admin console, single sign-on, audit logs, retention settings |
 | API and cloud platform access | Not used for training by default | Contractual data processing terms, regional hosting, retention options |
 
-Part 1 of the language models module explains that a model does not learn from your conversations as you type. Whether a vendor may later train on them is a matter of contract, and this table is where it is decided.
+Lesson 1 of the language models module explains that a model does not learn from your conversations as you type. Whether a vendor may later train on them is a matter of contract, and this table is where it is decided.
 
 ### Shadow AI is the real leak
 
@@ -96,9 +96,9 @@ If approved tools are missing, slow to arrive or worse than the free ones, peopl
 
 ### What goes into prompts
 
-Personal data sent to a model is processed by a third party, and data protection law applies in the usual way: a lawful basis, a processing agreement, data minimisation and attention to international transfers. For most engineering work the simple answer is to keep real customer data out of prompts. Use synthetic or masked data in development, and keep production data behind tools that enforce access control, as [part 7 of the practical AI module](file/c9146f3b-27a8) describes.
+Personal data sent to a model is processed by a third party, and data protection law applies in the usual way: a lawful basis, a processing agreement, data minimisation and attention to international transfers. For most engineering work the simple answer is to keep real customer data out of prompts. Use synthetic or masked data in development, and keep production data behind tools that enforce access control, as [lesson 7 of the practical AI module](file/c9146f3b-27a8) describes.
 
-Secrets are a separate matter. Credentials should never appear in a prompt or sit in a repository that an agent reads. [Part 9 of the practical AI module](file/7a3f2c68-91de) explains how to inject them at the tool layer.
+Secrets are a separate matter. Credentials should never appear in a prompt or sit in a repository that an agent reads. [Lesson 9 of the practical AI module](file/7a3f2c68-91de) explains how to inject them at the tool layer.
 
 ### Who owns the output
 
@@ -108,7 +108,7 @@ A smaller risk is reproduction. A model can occasionally emit a passage close to
 
 ### Sector rules still apply
 
-Regulators hold the licensed business responsible for outcomes, whatever produced them. In iGaming that covers safer-gambling interactions, anti-money-laundering controls, fairness of games and the handling of player data. "The AI did it" is not a defence. This is the practical reason for keeping regulated logic in the high-risk review tier from part 2, and for an audit trail.
+Regulators hold the licensed business responsible for outcomes, whatever produced them. In iGaming that covers safer-gambling interactions, anti-money-laundering controls, fairness of games and the handling of player data. "The AI did it" is not a defence. This is the practical reason for keeping regulated logic in the high-risk review tier from lesson 2, and for an audit trail.
 
 Check each vendor's acceptable use policy too. Some include restrictions that touch gambling-related uses, and it is better to find that during procurement than afterwards.
 
@@ -124,7 +124,7 @@ A checklist for the contract and the data processing agreement.
 - **Security.** Which certifications are held, such as SOC 2 and ISO 27001? What are the breach notification terms?
 - **Output rights.** Is ownership of output assigned to us?
 - **Indemnity.** Is there intellectual property indemnity for output, and which conditions void it, such as switching off filters?
-- **Model changes.** How much notice is given before a model version is retired? Part 2 of the language models module explains why versions need pinning.
+- **Model changes.** How much notice is given before a model version is retired? Lesson 2 of the language models module explains why versions need pinning.
 - **Service levels.** What uptime commitment, what remedies, and what cap on liability?
 - **Acceptable use.** Are there sector restrictions that affect us?
 
@@ -157,7 +157,7 @@ Four rows that people can remember are better than forty they cannot.
 
 - which tools are approved, and for which data classes
 - the rule on personal accounts: not for anything above public
-- the ownership principle from part 2: whoever merges it owns it
+- the ownership principle from lesson 2: whoever merges it owns it
 - the review-by-risk tiers, by reference
 - what to do if something goes wrong, and that reporting it is blame-free
 - who to ask, and how long an answer takes
@@ -168,7 +168,7 @@ New tools appear every week, and some will be worth having. Publish a route with
 
 ### Agents and integrations
 
-[Part 9 of the practical AI module](file/7a3f2c68-91de) sets out the controls. Governance decides who signs them off.
+[Lesson 9 of the practical AI module](file/7a3f2c68-91de) sets out the controls. Governance decides who signs them off.
 
 - An allow-list of MCP servers, with an owner for each.
 - Default credentials that are read-only and narrowly scoped.
@@ -177,7 +177,7 @@ New tools appear every week, and some will be worth having. Publish a route with
 
 ### When a team offers to share a skill
 
-Ask to see an example that the skill must catch and the name of the person who can withdraw it. Then ask a second team to try the example. [Part 2](file/3e89a4fc-a0bc#standardising-skills-and-workflows-across-teams) does this with a release that reached some players and missed others.
+Ask to see an example that the skill must catch and the name of the person who can withdraw it. Then ask a second team to try the example. [Lesson 2](file/3e89a4fc-a0bc#standardising-skills-and-workflows-across-teams) does this with a release that reached some players and missed others.
 
 Approval to use the method is one decision. Giving an agent access to a new team's records or the ability to publish on its behalf is another. A team can try the release notes skill on invented records long before it needs either permission.
 
@@ -195,7 +195,7 @@ Track the time taken to approve a tool, the share of staff with access to an app
 
 ### Count all the costs
 
-An illustrative first year for a team of 20 engineers. It uses the cost model from part 3 of the language models module and a loaded cost of $500 per engineer-day. Substitute your own figures.
+An illustrative first year for a team of 20 engineers. It uses the cost model from lesson 3 of the language models module and a loaded cost of $500 per engineer-day. Substitute your own figures.
 
 | Cost line | Basis | Year one |
 | --- | --- | --- |
@@ -206,7 +206,7 @@ An illustrative first year for a team of 20 engineers. It uses the cost model fr
 | Governance, security and legal review | Estimate | $10,000 |
 | Total |  | $190,000 |
 
-Three points stand out. Tools are a fifth of the total. The largest line is the verification groundwork from part 2, and it would have been worth doing without AI. The total is about 9% of what the team costs in a year, which is $2.2 million on these assumptions.
+Three points stand out. Tools are a fifth of the total. The largest line is the verification groundwork from lesson 2, and it would have been worth doing without AI. The total is about 9% of what the team costs in a year, which is $2.2 million on these assumptions.
 
 ### Three scenarios for the return
 
@@ -230,13 +230,13 @@ The percentages are planning assumptions and not forecasts. Replace them with yo
 
 ### Ask for a staged bet
 
-Match the request to the 90-day plan in part 2.
+Match the request to the 90-day plan in lesson 2.
 
 1. **Quarter one.** Fund the tools, learning time and verification groundwork. State the baseline, the constraint you will attack and the measures you will report.
-2. **Decision point.** Show the before-and-after measures and the signature from part 2, section 7. Continue, adjust or stop.
+2. **Decision point.** Show the before-and-after measures and the signature from lesson 2, section 7. Continue, adjust or stop.
 3. **Quarters two to four.** Extend to the whole team and the neighbouring functions, funded against results.
 
-This lowers the risk for the sponsor. It also commits you to measurement, which protects you from the perception gap described in part 2.
+This lowers the risk for the sponsor. It also commits you to measurement, which protects you from the perception gap described in lesson 2.
 
 ![A boat that floats in the bath has passed one test. Suppose a pilot halves drafting time with an expert sitting beside every author. Try a week with the support the wider team will actually have. Count the expert’s hours as well as the authors’ time.](illustration/pilot)
 
@@ -249,7 +249,7 @@ This lowers the risk for the sponsor. It also commits you to measurement, which 
 
 ### Deep dive (optional): the total cost of self-hosting
 
-Part 3 of the language models module gives the headline: a server for a large open model rents for $15,000 to $20,000 a month, and internal traffic keeps it under 20% utilised. A full comparison adds the lines that are easy to forget.
+Lesson 3 of the language models module gives the headline: a server for a large open model rents for $15,000 to $20,000 a month, and internal traffic keeps it under 20% utilised. A full comparison adds the lines that are easy to forget.
 
 | Cost line | Self-hosted | API or cloud platform |
 | --- | --- | --- |
@@ -275,7 +275,7 @@ On these lines, self-hosting rarely wins on cost below very large, steady volume
 | Product | Speed of learning, scope, quality | Prototypes in days and more experiments | Implying that engineering no longer needs clear requirements |
 | Security and compliance | Data, access, auditability, accountability | Data classes, review by risk, the audit trail | Asking for blanket approval |
 | Engineers | Craft, quality, autonomy, job security | Honest limits, what the gains will be used for, their part in designing the checks | Hype, quotas, vendor statistics |
-| Sceptics | Evidence and failure modes | The studies in part 2, including the unflattering ones, and your own baseline | Dismissing their concerns. They are often right about specifics |
+| Sceptics | Evidence and failure modes | The studies in lesson 2, including the unflattering ones, and your own baseline | Dismissing their concerns. They are often right about specifics |
 | Enthusiasts | New capability and speed | The constraint and the assurance stack | Letting enthusiasm skip the groundwork |
 
 ### Three habits for any audience
@@ -354,9 +354,9 @@ The guide makes one argument. Give the agent room to finish a job whose purpose 
 
 ## Core explanations
 
-The eight ideas from this module that you will explain most often, each in one line for a non-technical listener, with the part that holds the detail. The complete two-audience tables remain at the end of each part. The language models module and the practical AI module keep lists of their own.
+The eight ideas from this module that you will explain most often, each in one line for a non-technical listener, with the lesson that holds the detail. The complete two-audience tables remain at the end of each lesson. The language models module and the practical AI module keep lists of their own.
 
-| Idea | Say it like this | Part |
+| Idea | Say it like this | Lesson |
 | --- | --- | --- |
 | Whole-process gain | Making one step instant helps only as much as that step mattered, and coding is a small step. We improve the whole line | 1 |
 | AI review | A reviewer can suggest a case we missed. We try it and keep the useful test | 1 |
@@ -369,9 +369,9 @@ The eight ideas from this module that you will explain most often, each in one l
 
 ## Misconceptions quick reference
 
-The seven misconceptions from this module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in parts 1 and 2.
+The seven misconceptions from this module, each with a one-line response. Every one contains some truth, so open by agreeing with that. The full entries, with what is true and what is misleading, are in lessons 1 and 2.
 
-| Claim | Short response | Part |
+| Claim | Short response | Lesson |
 | --- | --- | --- |
 | "AI in software development means AI writing the code" | Writing code was never the slow part. We use AI along the whole line, starting where our work waits longest | 1 |
 | "We have an AI reviewer now, so review is covered" | Run repeatable checks on every change. Use AI review where it uncovers additional faults and verify the findings | 1 |
@@ -383,7 +383,7 @@ The seven misconceptions from this module, each with a one-line response. Every 
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of parts 1 and 2, and of the practical AI and language models modules.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of lessons 1 and 2, and of the practical AI and language models modules.
 
 | Term | Meaning |
 | --- | --- |
@@ -413,7 +413,7 @@ Terms introduced in this part, in plain language and in alphabetical order. Earl
 
 ## Sources
 
-The EU AI Act dates in section 3 were checked against these pages. Figures in section 5 are illustrative arithmetic built on the cost model in part 3 of the language models module.
+The EU AI Act dates in section 3 were checked against these pages. Figures in section 5 are illustrative arithmetic built on the cost model in lesson 3 of the language models module.
 
 - [EU AI Act's High-Risk Deadline: Deferred, Not Cancelled](https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-high-risk-deadline-omnibus-20260/), Cloud Security Alliance, for the amending regulation's entry into force on 27 July 2026 and the new dates of 2 December 2027 and 2 August 2028
 - [EU AI Act Omnibus Agreement: Postponed High-Risk Deadlines and Other Key Changes](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/), Gibson Dunn, for the transparency obligations applying from 2 August 2026

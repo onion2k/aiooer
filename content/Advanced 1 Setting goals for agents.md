@@ -1,8 +1,8 @@
-# Part 1: Setting goals for agents
+# Lesson 1: Setting goals for agents
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 You've asked an agent to add a Touch filter to a collection of games. It has done the work, tried it on a narrow screen and shown you the tests. You try a game on the bus. At the end of the first round it says "Press Space to play again."
 
@@ -59,7 +59,7 @@ Write down a second possible outcome. If the list matches the supplied classific
 
 A game marked as requiring a keyboard must stay out of Touch. Clearing the filter must still let someone find it. The catalogue owns the classifications. The website may read them. A repair to the website may change neither the catalogue nor the expected answers in the acceptance check.
 
-These rules will be useful on the next job too. Put the durable ones alongside the behaviour they govern. Keep the temporary limit on which files to edit with this assignment. In [part 4](file/c03b8f42-9e1e) you're going to ask for a change to the catalogue itself.
+These rules will be useful on the next job too. Put the durable ones alongside the behaviour they govern. Keep the temporary limit on which files to edit with this assignment. In [lesson 4](file/c03b8f42-9e1e) you're going to ask for a change to the catalogue itself.
 
 ## 3. Decide which direction is better
 
@@ -119,7 +119,7 @@ Find a case that shows the fault. Use it to choose and check a repair. Try a nei
 Stop when the journeys pass, when the evidence points outside the site or when two attempts add no new information. Allow twenty minutes at most. Return the example, the change if any, before and after evidence and the part of the player's experience this still leaves open.
 ```
 
-Try reading that as the person who will come back after lunch. If the agent reports "Fixed, all tests pass", what will you ask next? Keep that question. [Part 2](file/c03b8f42-9e1c) gives you a small broken program and a way to watch the answer emerge.
+Try reading that as the person who will come back after lunch. If the agent reports "Fixed, all tests pass", what will you ask next? Keep that question. [Lesson 2](file/c03b8f42-9e1c) gives you a small broken program and a way to watch the answer emerge.
 
 ## 6. Set a goal for one run
 

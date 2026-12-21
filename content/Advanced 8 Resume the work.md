@@ -1,4 +1,4 @@
-# Part 8: Resume the work
+# Lesson 8: Resume the work
 
 2026-12-19 · Chris Neale
 

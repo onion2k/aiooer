@@ -1,14 +1,14 @@
-# Part 3: Working with cloud agents
+# Lesson 3: Working with cloud agents
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 The agent finishes in four minutes on your laptop. You send the same job to a cloud agent, shut the lid and come back an hour later. The message says "I couldn't reproduce the problem." What would you want to know before you paid for a second attempt?
 
 Start with the smallest possible question. Did it have the broken version?
 
-In [part 2](file/c03b8f42-9e1c) you ran a repair in a folder you could see. Here you'll arrange for another machine to do the work and leave enough behind for you to judge it. You can rehearse the exercise in a fresh local checkout if you don't have a cloud agent. That will test the instructions and files. It won't tell you what the cloud service can reach.
+In [lesson 2](file/c03b8f42-9e1c) you ran a repair in a folder you could see. Here you'll arrange for another machine to do the work and leave enough behind for you to judge it. You can rehearse the exercise in a fresh local checkout if you don't have a cloud agent. That will test the instructions and files. It won't tell you what the cloud service can reach.
 
 ## 1. Find out where the work happens
 
@@ -53,7 +53,7 @@ Those are useful questions to take to any provider. Confirm the settings on the 
 
 **In plain terms.** Try the environment with a known failure before you trust it with a repair. **Who should read it:** anyone setting up a project for remote work.
 
-Use a scratch repository you're allowed to share with the service. Put the original, broken `site.mjs` and `check.mjs` from part 2 at its root. If you already repaired the exercise, use the original examples again. Keep the repaired copy separately.
+Use a scratch repository you're allowed to share with the service. Put the original, broken `site.mjs` and `check.mjs` from lesson 2 at its root. If you already repaired the exercise, use the original examples again. Keep the repaired copy separately.
 
 1. Record the revision containing those two files. In Git, `git rev-parse HEAD` prints the identifier of the current commit. Check that both files are in that commit. A file you can see in your editor may still be untracked.
 2. Select that repository and revision in a fresh environment. If you can only select a branch, compare the revision the agent actually gets with the one you recorded.
@@ -96,11 +96,11 @@ Run it once from a cold start. Then run it with whatever the service normally re
 
 A project can contain instructions, build scripts and data written by other people. A task that says "run the tests" may execute code supplied with the change. Consider what that code could read or change in the environment you've prepared. Keep a trial on invented data. Use the service's access controls to withhold credentials and publishing rights the job doesn't need.
 
-If a real project needs access to a private dependency, identify the particular package and the stage that needs it. Have the person responsible for the environment arrange the narrow access that stage requires. Check what persists into the working session, including files left by setup. Keep credentials out of the brief, test report and screenshots. [Practical AI part 9](file/7a3f2c68-91de) goes further into enforcing limits around tools.
+If a real project needs access to a private dependency, identify the particular package and the stage that needs it. Have the person responsible for the environment arrange the narrow access that stage requires. Check what persists into the working session, including files left by setup. Keep credentials out of the brief, test report and screenshots. [Practical AI lesson 9](file/7a3f2c68-91de) goes further into enforcing limits around tools.
 
 ## 4. Leave it running and come back to evidence
 
-Start the repair from the same broken revision using the assignment in part 2. Give the agent a way to return a patch or a change on an isolated branch in line with your project rules. Ask for the original command, its result before and after, and any check it had to leave out. Decide in advance who can merge the result.
+Start the repair from the same broken revision using the assignment in lesson 2. Give the agent a way to return a patch or a change on an isolated branch in line with your project rules. Ask for the original command, its result before and after, and any check it had to leave out. Decide in advance who can merge the result.
 
 When you return, open the actual change first. Has the agent edited the exercise or the examiner? Apply the change to a clean copy of the original, repeat the check and try clearing the filter. If you can't retrieve the change, a screenshot of a green terminal gives you very little to work with.
 
@@ -127,7 +127,7 @@ You can say that the change was checked against A and applies to B. You can only
 
 Take the last three tasks you did locally. For each one, write down the first thing a remote agent would have been missing. You may find that one needs a file, one needs a decision from a designer and one needs nothing more than a clean checkout. Start with the third. Compare how long you spent preparing and reviewing it with the time you got back.
 
-The games site is about to need something else. Its catalogue lives in a separate project. The site can be working exactly as designed and still advertise a game that needs a keyboard. [Part 4](file/c03b8f42-9e1e) takes the job across that boundary.
+The games site is about to need something else. Its catalogue lives in a separate project. The site can be working exactly as designed and still advertise a game that needs a keyboard. [Lesson 4](file/c03b8f42-9e1e) takes the job across that boundary.
 
 ## 6. Prepare a cloud run
 

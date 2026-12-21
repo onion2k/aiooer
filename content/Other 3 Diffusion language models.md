@@ -1,16 +1,16 @@
-# Part 3: Diffusion Language Models
+# Lesson 3: Diffusion Language Models
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-Two modules of this guide describe two machines. The language models module describes a model that writes one token at a time, left to right. The generative media module describes a model that starts from noise and refines a whole picture at once. This part is about what happens when the second machine is pointed at the first one's job. It draws on [part 1 of the language models module](file/590c1ae1-8bf3) and [part 1 of the generative media module](file/7c41d2a9-1e05), and recaps what it needs from each.
+Two modules of this guide describe two machines. The language models module describes a model that writes one token at a time, left to right. The generative media module describes a model that starts from noise and refines a whole picture at once. This lesson is about what happens when the second machine is pointed at the first one's job. It draws on [lesson 1 of the language models module](file/590c1ae1-8bf3) and [lesson 1 of the generative media module](file/7c41d2a9-1e05), and recaps what it needs from each.
 
-### What part 3 gives you
+### What lesson 3 gives you
 
-Part 3 builds one idea: a diffusion language model drafts the whole passage and then revises it, where an ordinary one commits to each word before thinking of the next. Writing many tokens at each step makes it fast, and being able to see the whole draft lets it fill gaps and fix earlier words. In return it gives up some accuracy, some control, and most of the engineering that a decade of left-to-right models has accumulated. In 2026 it is a real option for work where speed is the point, and an experiment everywhere else.
+Lesson 3 builds one idea: a diffusion language model drafts the whole passage and then revises it, where an ordinary one commits to each word before thinking of the next. Writing many tokens at each step makes it fast, and being able to see the whole draft lets it fill gaps and fix earlier words. In return it gives up some accuracy, some control, and most of the engineering that a decade of left-to-right models has accumulated. In 2026 it is a real option for work where speed is the point, and an experiment everywhere else.
 
 ## 1. Two ways to write
 
@@ -18,7 +18,7 @@ Part 3 builds one idea: a diffusion language model drafts the whole passage and 
 
 ### One at a time
 
-Part 1 of the language models module described autoregressive generation. The model reads everything so far and produces a probability for every possible next token. One is chosen, added to the text, and the model runs again. A reply of 500 tokens takes 500 passes, each waiting for the last. A token, once written, is never changed. If the third word was a poor choice, every later word has to live with it.
+Lesson 1 of the language models module described autoregressive generation. The model reads everything so far and produces a probability for every possible next token. One is chosen, added to the text, and the model runs again. A reply of 500 tokens takes 500 passes, each waiting for the last. A token, once written, is never changed. If the third word was a poor choice, every later word has to live with it.
 
 ### All at once, several times
 
@@ -33,7 +33,7 @@ pass 3   The    cat    sat    on     the    mat    .
 
 Seven tokens took three passes, not seven. At scale, a few hundred tokens might take a few dozen passes. That is the source of the speed.
 
-The connection to images is the shape of the process, not the detail. Part 1 of the generative media module described starting from pure noise and removing it in steps. Text cannot be slightly noisy, because a token is one word-piece or another and nothing in between. So the text version of noise is the mask: a fully masked reply is pure noise, and unmasking is denoising. Training matches. Take real text, mask a random share of it, anywhere from a little to all, and train the model to restore what is missing.
+The connection to images is the shape of the process, not the detail. Lesson 1 of the generative media module described starting from pure noise and removing it in steps. Text cannot be slightly noisy, because a token is one word-piece or another and nothing in between. So the text version of noise is the mask: a fully masked reply is pure noise, and unmasking is denoising. Training matches. Take real text, mask a random share of it, anywhere from a little to all, and train the model to restore what is missing.
 
 ## 2. How it works, and what had to be solved
 
@@ -49,7 +49,7 @@ Training from scratch throws away the enormous investment in existing models, an
 
 ### Writing in blocks
 
-Pure diffusion needs the reply's length fixed before it starts, since it begins with that many blanks. It also cannot use the key-value cache, the store of earlier computation that part 3 of the language models module showed is what makes generation affordable, because any token might still change.
+Pure diffusion needs the reply's length fixed before it starts, since it begins with that many blanks. It also cannot use the key-value cache, the store of earlier computation that lesson 3 of the language models module showed is what makes generation affordable, because any token might still change.
 
 Block diffusion solves both. The reply is written in blocks of a few dozen tokens. Within a block the model works by diffusion, filling blanks in parallel over a handful of passes. Between blocks it is autoregressive: once a block is finished it is fixed, its computation is cached, and the next block begins. Length is open-ended again, the cache works again, and most of the parallel speed is kept. Nearly every deployed diffusion language model works this way, so in practice these are hybrids.
 
@@ -59,7 +59,7 @@ An image model's step count trades time against quality, and the same dial exist
 
 ### Deep dive (optional): speed is not the same as efficiency
 
-It is tempting to read "ten times faster" as "ten times cheaper". It is not, and the reason is in part 3 of the language models module.
+It is tempting to read "ten times faster" as "ten times cheaper". It is not, and the reason is in lesson 3 of the language models module.
 
 Generating one token at a time leaves a graphics processor mostly idle. The work for each token is small, and the time goes on fetching the model's weights from memory. Providers fill the idle capacity by batching: serving many users' tokens in one pass. At high load an autoregressive server is already using its hardware well.
 
@@ -86,7 +86,7 @@ So the advantage is largest when latency matters and the server is lightly loade
 
 Inception Labs' Mercury Coder was the first commercial example, in 2025. Independent tests measured it at over a thousand tokens a second on the graphics cards of the day, which its report put at up to ten times faster than speed-optimised autoregressive models of comparable quality. Google DeepMind's experimental Gemini Diffusion was reported at about 1,500. Mercury 2, in February 2026, added a reasoning mode at about a thousand tokens a second, against well under a hundred for the small reasoning models it was compared with.
 
-A thousand tokens a second changes the feel of things. A screen of code appears in under a second. A reasoning model's long deliberation, which part 2 of the language models module described and which users wait through, shrinks from half a minute to a few seconds. An agent that makes fifty model calls finishes while you are still reading its first message. A voice assistant replies without the pause.
+A thousand tokens a second changes the feel of things. A screen of code appears in under a second. A reasoning model's long deliberation, which lesson 2 of the language models module described and which users wait through, shrinks from half a minute to a few seconds. An agent that makes fifty model calls finishes while you are still reading its first message. A voice assistant replies without the pause.
 
 ### What else is gained
 
@@ -97,7 +97,7 @@ A thousand tokens a second changes the feel of things. A screen of code appears 
 ### What is given up
 
 - **Accuracy where it is hardest.** Google's own figures for its experimental model show it level with a small autoregressive sibling on coding tests and clearly behind on graduate-level science questions, 40% against 57%, and on multilingual tasks. The top of every quality ranking remains autoregressive.
-- **Guaranteed structure.** [Part 7 of the practical AI module](file/c9146f3b-27a8) relied on constrained decoding to guarantee valid JSON. That machinery checks tokens as they arrive in order, and here they do not. Equivalents for diffusion were still being published in mid-2026.
+- **Guaranteed structure.** [Lesson 7 of the practical AI module](file/c9146f3b-27a8) relied on constrained decoding to guarantee valid JSON. That machinery checks tokens as they arrive in order, and here they do not. Equivalents for diffusion were still being published in mid-2026.
 - **The ecosystem.** Prompt caching, tool-calling formats, serving stacks, quantised builds for laptops and fine-tuning recipes all assume the autoregressive design. Each is being rebuilt, and few are finished.
 - **Familiar behaviour.** Settings such as temperature act differently, and a reply streams in blocks that fill in, not as a steady line of text.
 
@@ -125,7 +125,7 @@ The list dates quickly and is not complete.
 
 And when not to: the hardest reasoning, knowledge-heavy questions, strict structured output, and anywhere your existing tooling does the heavy lifting.
 
-Test it as [part 9 of the practical AI module](file/7a3f2c68-91de) describes, on your own cases, and measure what the user experiences, which is time to a complete, correct answer. A fast wrong answer followed by a retry is slower than a slow right one.
+Test it as [lesson 9 of the practical AI module](file/7a3f2c68-91de) describes, on your own cases, and measure what the user experiences, which is time to a complete, correct answer. A fast wrong answer followed by a retry is slower than a slow right one.
 
 ### Where it is going
 
@@ -175,7 +175,7 @@ Ordinary models write a word at a time and never look back. Diffusion models sta
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Tokens, attention and the key-value cache are defined in the glossaries of the language models module, and denoising in the generative media module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Tokens, attention and the key-value cache are defined in the glossaries of the language models module, and denoising in the generative media module.
 
 | Term | Meaning |
 | --- | --- |

@@ -1,24 +1,24 @@
-# Part 1: How Generative Media Models Actually Work
+# Lesson 1: How Generative Media Models Actually Work
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the first of seven parts in the generative media module, which covers models that make images, video, music and 3D objects. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format here is the one described there: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 45 minutes.
+This is the first of seven lessons in the generative media module, which covers models that make images, video, music and 3D objects. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format here is the one described there: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 45 minutes.
 
-You do not need the language models module to read this one. Where an idea was built there, such as attention, this part says so and links to it.
+You do not need the language models module to read this one. Where an idea was built there, such as attention, this lesson says so and links to it.
 
-### What part 1 gives you
+### What lesson 1 gives you
 
-Part 1 builds one mental model: a generative media model starts from random noise and removes it a little at a time, steered by your prompt, working on a small compressed version of the thing it is making, which is expanded into pixels, sound or geometry at the end. That one design, diffusion, is behind most image, video and 3D generators and many audio ones. A second design, which writes media one token at a time as a language model writes text, is present in every medium too, and section 7 sets the two side by side.
+Lesson 1 builds one mental model: a generative media model starts from random noise and removes it a little at a time, steered by your prompt, working on a small compressed version of the thing it is making, which is expanded into pixels, sound or geometry at the end. That one design, diffusion, is behind most image, video and 3D generators and many audio ones. A second design, which writes media one token at a time as a language model writes text, is present in every medium too, and section 7 sets the two side by side.
 
-Pictures are the running example throughout, because a picture is the easiest of these things to reason about. Parts 2 to 5 take images, video, music and 3D in turn and say what changes in each. Parts 6 and 7 cover shaping a model and prompting one.
+Pictures are the running example throughout, because a picture is the easiest of these things to reason about. Lessons 2 to 5 take images, video, music and 3D in turn and say what changes in each. Lessons 6 and 7 cover shaping a model and prompting one.
 
 ## 1. The whole thing in one sentence
 
 **In plain terms.** A model that makes pictures starts with a picture of pure static, like an untuned television. It then cleans that static up in a few dozen small steps, and at each step your prompt nudges what the picture is turning into. Models that make video, sound and 3D shapes do the same thing with a clip, a recording or an object. **Who should read it:** everyone. This section is short and frames everything that follows.
 
-A diffusion model is a function that takes a noisy sample, a noise level and a text prompt, and returns its best guess at the noise in that sample. For an image model the sample is a picture. For the others it is a clip, a stretch of audio or a shape. Generation is that function called in a loop: guess the noise, remove some of it, call again. Everything else in this part is detail inside that sentence.
+A diffusion model is a function that takes a noisy sample, a noise level and a text prompt, and returns its best guess at the noise in that sample. For an image model the sample is a picture. For the others it is a clip, a stretch of audio or a shape. Generation is that function called in a loop: guess the noise, remove some of it, call again. Everything else in this lesson is detail inside that sentence.
 
 As code, the entire runtime looks like this:
 
@@ -67,7 +67,7 @@ An image is a grid of pixels, and each pixel is three numbers: how much red, gre
 
 ### Why not predict the next number
 
-A language model works because text comes in a modest number of discrete pieces with a natural order. [Part 1 of the language models module](file/590c1ae1-8bf3) builds everything on that. Raw media offers neither.
+A language model works because text comes in a modest number of discrete pieces with a natural order. [Lesson 1 of the language models module](file/590c1ae1-8bf3) builds everything on that. Raw media offers neither.
 
 - **There are too many.** Three million values, produced one at a time, would mean three million passes through the network for one picture, and a hundred times that for a few seconds of video.
 - **There is often no order.** The top-left pixel is not the "start" of a photograph, and a 3D object has no first triangle. Anything produced early would have to be right before the rest had been decided. Sound and video do have an order, which is time, and section 7 shows that this matters.
@@ -134,7 +134,7 @@ This has practical uses.
 
 - **A preview after a few steps tells you the composition.** If the layout is wrong at step 8 of 30, it will still be wrong at step 30. Tools that show a live preview let you abandon bad attempts early.
 - **Late changes cannot move things.** Anything that intervenes in the final steps can only restyle or sharpen what is already there.
-- **Starting part way is a technique.** If you begin from a real image with some noise added, instead of from pure noise, the model keeps the layout of that image and reinvents the detail. This is image-to-image, and part 6 builds on it. Its counterparts are video-to-video and audio-to-audio.
+- **Starting part way is a technique.** If you begin from a real image with some noise added, instead of from pure noise, the model keeps the layout of that image and reinvents the detail. This is image-to-image, and lesson 6 builds on it. Its counterparts are video-to-video and audio-to-audio.
 
 ### What it is trained on
 
@@ -142,9 +142,9 @@ Image models came first because the data was there. The first generation of open
 
 Alt text is a poor description of a picture. It is short, often wrong, and often a product name or a string of keywords. Models trained on it learned to respond to keywords, because keywords were what they saw.
 
-Later models are trained on captions written by another AI model, which looks at each image and describes it in full sentences: the subject, the setting, the lighting, where things are. One influential 2023 report found that this change alone produced a large improvement in how well a model follows a detailed prompt. It is the main reason newer models can be prompted in ordinary prose, and part 7 returns to it.
+Later models are trained on captions written by another AI model, which looks at each image and describes it in full sentences: the subject, the setting, the lighting, where things are. One influential 2023 report found that this change alone produced a large improvement in how well a model follows a detailed prompt. It is the main reason newer models can be prompted in ordinary prose, and lesson 7 returns to it.
 
-The other media have far less described data to learn from, and this shapes each of them. Video with accurate descriptions is scarcer than images. Music is plentiful, and almost all of it is owned by someone, which part 4 shows has consequences. Good 3D models number in the millions at most, against billions of images, and part 5 explains how that field works around it.
+The other media have far less described data to learn from, and this shapes each of them. Video with accurate descriptions is scarcer than images. Music is plentiful, and almost all of it is owned by someone, which lesson 4 shows has consequences. Good 3D models number in the millions at most, against billions of images, and lesson 5 explains how that field works around it.
 
 ### Deep dive (optional): noise, velocity and flow
 
@@ -183,7 +183,7 @@ Each medium has its own autoencoder, and the saving is larger the more redundant
 
 In every case the diffusion model works only on the small version, and a decoder produces the frames, the waveform or the mesh at the end.
 
-This saving is what put image generation on consumer hardware. Stable Diffusion, released with open weights in August 2022, was a latent diffusion model small enough to run on a gaming graphics card, and the ecosystem described in part 6 grew from that.
+This saving is what put image generation on consumer hardware. Stable Diffusion, released with open weights in August 2022, was a latent diffusion model small enough to run on a gaming graphics card, and the ecosystem described in lesson 6 grew from that.
 
 ### What this explains
 
@@ -206,13 +206,13 @@ The noise level is fed in as an extra input that shifts and scales the activatio
 
 ## 5. How the prompt steers
 
-**In plain terms.** The model does not read your prompt itself. A separate reading component turns the prompt into numbers, and the picture-making part consults those numbers at every step. How good that reader is decides how you have to write. Some read like a search engine and respond to keywords. Others read sentences. A control called guidance sets how hard the prompt pushes. **Who should read it:** everyone should read "Which reader a model has" and "Guidance". They explain most of part 7.
+**In plain terms.** The model does not read your prompt itself. A separate reading component turns the prompt into numbers, and the picture-making part consults those numbers at every step. How good that reader is decides how you have to write. Some read like a search engine and respond to keywords. Others read sentences. A control called guidance sets how hard the prompt pushes. **Who should read it:** everyone should read "Which reader a model has" and "Guidance". They explain most of lesson 7.
 
 ### The text encoder
 
 The prompt is handled by a text encoder, a separate model that is trained first and then frozen. It turns the prompt into a sequence of vectors, one per token of the prompt. The denoiser never sees your words, only those vectors.
 
-Inside the denoiser, the image consults the text through cross-attention. This is the attention mechanism from [part 1 of the language models module](file/590c1ae1-8bf3), with one change: the queries come from positions in the image, and the keys and values come from the tokens of the prompt. Each region of the picture asks, in effect, "which words are about me?", and pulls in information from those words. A region that is becoming a dog attends to "dog" and to "golden". A region that is becoming sky attends to "sunset".
+Inside the denoiser, the image consults the text through cross-attention. This is the attention mechanism from [lesson 1 of the language models module](file/590c1ae1-8bf3), with one change: the queries come from positions in the image, and the keys and values come from the tokens of the prompt. Each region of the picture asks, in effect, "which words are about me?", and pulls in information from those words. A region that is becoming a dog attends to "dog" and to "golden". A region that is becoming sky attends to "sunset".
 
 ### Which reader a model has
 
@@ -228,11 +228,11 @@ CLIP was the encoder of the first generation. It was trained to tell which capti
 
 Later models add or substitute an encoder that understands sentences. Many use two or three encoders together, taking style and subject from one and structure from another.
 
-This is the root of part 7. A list of comma-separated tags suits a model with a CLIP encoder that was trained on keyword captions. Full descriptive sentences suit a model with a language-model encoder that was trained on long written captions. Using the wrong style is not fatal, but it wastes the prompt.
+This is the root of lesson 7. A list of comma-separated tags suits a model with a CLIP encoder that was trained on keyword captions. Full descriptive sentences suit a model with a language-model encoder that was trained on long written captions. Using the wrong style is not fatal, but it wastes the prompt.
 
 ### More than text
 
-Nothing in this arrangement requires the steering signal to be words. Anything that can be turned into vectors can be fed to the denoiser the same way: a reference image, a starting frame, a melody, a depth map, a pose. Image-to-video models are steered mainly by their first frame. Music models take lyrics as well as a style description. Image-to-3D models take a picture and no words at all. Part 6 is largely about the non-text signals, and they are usually stronger than the text.
+Nothing in this arrangement requires the steering signal to be words. Anything that can be turned into vectors can be fed to the denoiser the same way: a reference image, a starting frame, a melody, a depth map, a pose. Image-to-video models are steered mainly by their first frame. Music models take lyrics as well as a style description. Image-to-3D models take a picture and no words at all. Lesson 6 is largely about the non-text signals, and they are usually stronger than the text.
 
 ### Guidance
 
@@ -266,7 +266,7 @@ To make this possible, the caption is dropped at random for a fraction of traini
 
 ## 6. Samplers, steps and seeds
 
-**In plain terms.** Three settings control the cleaning-up process. The number of steps is how many rounds of cleaning are done. The sampler is the recipe for how much to clean in each round. The seed picks the starting static, and so picks which of the countless possible pictures you get. Fixing the seed while you change the prompt is the single most useful habit in this part. **Who should read it:** non-technical readers need only "The seed".
+**In plain terms.** Three settings control the cleaning-up process. The number of steps is how many rounds of cleaning are done. The sampler is the recipe for how much to clean in each round. The seed picks the starting static, and so picks which of the countless possible pictures you get. Fixing the seed while you change the prompt is the single most useful habit in this lesson. **Who should read it:** non-technical readers need only "The seed".
 
 The network only ever guesses noise. Everything about how that guess is used lives in ordinary code outside it, called the sampler or scheduler. This is the image counterpart of the sampler in a language model: no learning, just arithmetic, and a great deal of influence on the result.
 
@@ -314,7 +314,7 @@ Hosted services hide most of these and choose for you. They are still there. Whe
 
 Section 2 said that raw media cannot be produced one number at a time. The way round this is to stop working with raw numbers. A codec, which is an autoencoder with a twist, compresses the media as section 4 described and then snaps each piece of the compressed version to the nearest entry in a fixed list of a few thousand. A picture becomes a few thousand tokens. A second of audio becomes fifty or so.
 
-From there on, the model is a language model in every respect that [part 1 of the language models module](file/590c1ae1-8bf3) describes. It predicts the next token, one is sampled, and the loop repeats. A decoder turns the finished sequence back into pixels or sound. Often the same transformer handles text tokens and media tokens in one sequence, so the prompt and the output share a context.
+From there on, the model is a language model in every respect that [lesson 1 of the language models module](file/590c1ae1-8bf3) describes. It predicts the next token, one is sampled, and the loop repeats. A decoder turns the finished sequence back into pixels or sound. Often the same transformer handles text tokens and media tokens in one sequence, so the prompt and the output share a context.
 
 ### The trade
 
@@ -333,44 +333,44 @@ From there on, the model is a language model in every respect that [part 1 of th
 
 - **Images.** Diffusion dominates, and it is nearly all of what you can download. Several multimodal assistants released since 2025 appear to generate images token by token, or to combine tokens with a diffusion stage, though their makers have published little detail. At least one large open model works this way. They read prompts very well, letter text accurately and can edit a picture in conversation, because the image sits in the same context as the words.
 - **Video.** Diffusion, almost without exception. A few seconds of video is already an enormous number of tokens.
-- **Music.** Here the token design is strongest. Audio has a natural order and songs have structure over minutes, which is what language models are good at. The best-known song services do not publish their designs and are widely reported to work this way. Most open music models that can be run locally are diffusion. Part 4 sets them side by side.
+- **Music.** Here the token design is strongest. Audio has a natural order and songs have structure over minutes, which is what language models are good at. The best-known song services do not publish their designs and are widely reported to work this way. Most open music models that can be run locally are diffusion. Lesson 4 sets them side by side.
 - **3D.** Diffusion for the shape. Token models have a niche in producing the tidy, low-polygon meshes an artist would make, one triangle at a time.
 
 ### Hybrids
 
 The two are increasingly combined, and the usual division of labour follows the table: a token model plans, and a diffusion model renders. A language model sketches the structure of a song and a diffusion model fills in the sound. A language model lays out a picture and a diffusion stage paints it. Expect the boundary to keep blurring. The properties in the table stay useful, because they tell you which half of a system is responsible for what you are seeing.
 
-The rest of this module concentrates on diffusion, because that is the design you can download, adapt and run, and because its settings are the ones exposed in tools. The prompting advice in part 7 covers both.
+The rest of this module concentrates on diffusion, because that is the design you can download, adapt and run, and because its settings are the ones exposed in tools. The prompting advice in lesson 7 covers both.
 
 ## 8. What falls out of this design
 
 **In plain terms.** The model has never seen a hand, heard a chord or handled an object. It has seen billions of arrangements of numbers. It reproduces what such arrangements usually look and sound like, which is why a result can be beautiful overall and wrong in the small places where exactness matters. It also remembers nothing: every output is a fresh draw. **Who should read it:** everyone. This section needs no technical background and is the most useful one in conversations.
 
-Five properties follow directly from sections 1 to 7, and they hold in every medium. Parts 2 to 5 give each medium's own version.
+Five properties follow directly from sections 1 to 7, and they hold in every medium. Lessons 2 to 5 give each medium's own version.
 
 ### It models appearance, not things
 
 The model holds no scene, no skeleton and no geometry. It has learned what images look like, to the point where light, reflection and perspective are usually convincing. But "usually looks right" is the only standard it was trained to.
 
-This is why hands were the famous failure in images, and part 2 goes through that and its relatives. Every medium has its own. A video model has learned what motion looks like and not the physics that produces it, so a glass can refill itself and a walker's legs can swap. A music model has learned what songs sound like and not harmony, so it cannot reliably be told a key or a chord sequence. A 3D model has learned what objects look like from outside and nothing of how they are built. Larger models and better data make each failure rarer. The cause does not go away, and it shows up wherever exactness matters and appearance is forgiving.
+This is why hands were the famous failure in images, and lesson 2 goes through that and its relatives. Every medium has its own. A video model has learned what motion looks like and not the physics that produces it, so a glass can refill itself and a walker's legs can swap. A music model has learned what songs sound like and not harmony, so it cannot reliably be told a key or a chord sequence. A 3D model has learned what objects look like from outside and nothing of how they are built. Larger models and better data make each failure rarer. The cause does not go away, and it shows up wherever exactness matters and appearance is forgiving.
 
 ### Every output is a fresh draw
 
 The model keeps no state between outputs. Asking for "the same character, now sitting down" gives a new person who matches the same words. Consistency across images, shots or tracks is not something the basic machine does at all.
 
-The techniques that supply it are the subject of part 6: reference images, image-to-image, inpainting, and small add-on models called LoRAs that teach a model one face, product or style. When a hosted assistant appears to edit a picture in conversation, it is using these techniques behind the scenes, or it is the token design from section 7.
+The techniques that supply it are the subject of lesson 6: reference images, image-to-image, inpainting, and small add-on models called LoRAs that teach a model one face, product or style. When a hosted assistant appears to edit a picture in conversation, it is using these techniques behind the scenes, or it is the token design from section 7.
 
 ### You get the training data's defaults
 
 An underspecified prompt is filled in with whatever was most common in training, in any medium. A song with no stated genre comes back as glossy mid-tempo pop. A video with no stated camera comes back as a slow push-in. "A CEO", "a nurse" or "a beautiful house" comes back as the web's most frequent picture of each, with all the skew that implies. The same goes for aesthetics: many models have a house look, often glossy and centred, that comes from the images their makers chose to fine-tune on.
 
-Two practical points follow. If the defaults matter, as they do for anything depicting people, specify what you want and review a batch, not a single image. And named styles work because names were in the captions. That is a legal and ethical question as well as a technical one, and part 6 covers it.
+Two practical points follow. If the defaults matter, as they do for anything depicting people, specify what you want and review a batch, not a single image. And named styles work because names were in the captions. That is a legal and ethical question as well as a technical one, and lesson 6 covers it.
 
 ### It can memorise, rarely
 
 A model of a few gigabytes cannot store billions of images, and it does not. But an image that appeared many times in the training set, such as a famous painting, a stock photograph or a widely reposted portrait, can be learned almost exactly. Researchers who deliberately went looking, by generating many millions of images from the captions of the most duplicated training pictures, recovered over a thousand near copies across the models they tested, from photographs of individual people to company logos.
 
-Set against the number of attempts this is rare, and removing duplicates from training data makes it rarer. It is not zero. For commercial use, a reverse image search on a final image is cheap insurance. Music is the medium where this matters most, since melodies are short, widely duplicated and fiercely protected, and part 4 returns to it.
+Set against the number of attempts this is rare, and removing duplicates from training data makes it rarer. It is not zero. For commercial use, a reverse image search on a final image is cheap insurance. Music is the medium where this matters most, since melodies are short, widely duplicated and fiercely protected, and lesson 4 returns to it.
 
 ### Two machines compared
 
@@ -436,7 +436,7 @@ Three claims come up constantly, about every medium. Each contains something tru
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order.
+Every technical term used in this lesson, in plain language and in alphabetical order.
 
 | Term | Meaning |
 | --- | --- |
@@ -455,17 +455,17 @@ Every technical term used in this part, in plain language and in alphabetical or
 | Flow matching (rectified flow) | A recent way of training diffusion-family models to follow straighter paths from noise to image, needing fewer steps |
 | Guidance scale | The setting for how strongly the prompt steers the image |
 | Home size | The image sizes, clip lengths and shapes a model was trained on, and works best at |
-| Image-to-image | Starting generation from an existing image with noise added, to keep its layout. Covered in part 6 |
+| Image-to-image | Starting generation from an existing image with noise added, to keep its layout. Covered in lesson 6 |
 | Latent | The small grid of numbers that stands for an image inside the model |
 | Latent diffusion | Running the diffusion process on latents and not on pixels. The design behind Stable Diffusion and most current models |
 | Latent space | The space of all possible latents |
-| LoRA | A small add-on file that teaches a model a new subject or style. Covered in part 6 |
+| LoRA | A small add-on file that teaches a model a new subject or style. Covered in lesson 6 |
 | Memorisation | A model reproducing a training image almost exactly, usually one that appeared many times in the training data |
 | Negative prompt | A description of what you do not want, used in place of the empty prompt during guidance |
 | Noise level (timestep) | How much noise is in the latent at a given step, from all to none. Given to the denoiser as an input |
 | Noise schedule | The sequence of noise levels the sampler steps through |
 | Pixel | One dot of an image, stored as three numbers for red, green and blue |
-| Provenance | A record of how and where something was made, attached as metadata. Covered in part 6 |
+| Provenance | A record of how and where something was made, attached as metadata. Covered in lesson 6 |
 | Sampler (scheduler) | The code that uses the denoiser's guesses to move from noise to image in a set number of steps |
 | Seed | The number that fixes the starting noise, and so which image a prompt produces |
 | Stable Diffusion | A family of open-weight latent diffusion models, first released in 2022, around which most of the open ecosystem grew |
@@ -476,7 +476,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-Dates, sizes and figures quoted in this part come from these papers and reports.
+Dates, sizes and figures quoted in this lesson come from these papers and reports.
 
 - [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239), 2020, for the noise-prediction training recipe and its thousand noise levels
 - [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752), 2022, for diffusion in a compressed latent space, the design released as Stable Diffusion

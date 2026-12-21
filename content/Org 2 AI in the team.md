@@ -1,18 +1,18 @@
-# Part 2: AI in the Engineering Team
+# Lesson 2: AI in the Engineering Team
 
 2026-09-18 · Chris Neale
 
-## About this part
+## About this lesson
 
-Part 2 is about the team, and it makes one claim: tools do not produce speed, redesigned work does. A team can give every engineer the best model available and see almost no change in what it delivers. Another team with the same tools can ship several times as much. The difference is whether the work was reorganised around what the AI can do, or the AI was fitted into work that stayed the same.
+Lesson 2 is about the team, and it makes one claim: tools do not produce speed, redesigned work does. A team can give every engineer the best model available and see almost no change in what it delivers. Another team with the same tools can ship several times as much. The difference is whether the work was reorganised around what the AI can do, or the AI was fitted into work that stayed the same.
 
-Parts 1 to 3 of the language models module supply what you need to make that change responsibly: what these systems are good at, how they fail, and how to build checks that do not depend on a person reading everything. This part applies it to how a team plans, builds, reviews, measures and grows.
+Lessons 1 to 3 of the language models module supply what you need to make that change responsibly: what these systems are good at, how they fail, and how to build checks that do not depend on a person reading everything. This lesson applies it to how a team plans, builds, reviews, measures and grows.
 
-This is the second of three parts in the AI in the organisation module. [Part 1](file/d6e2a95b-3f14) showed where in the software lifecycle the gains are. This part is about the team that has to change to reach them. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 50 minutes.
+This is the second of three lessons in the AI in the organisation module. [Lesson 1](file/d6e2a95b-3f14) showed where in the software lifecycle the gains are. This lesson is about the team that has to change to reach them. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 50 minutes.
 
 ## 1. Two ways to adopt AI
 
-**In plain terms.** There are two ways to use AI at work. The first is to do the same job in the same way with less effort: the AI drafts, and you check all of it. It is comfortable, and the gains are modest. The second is to change how the job is done so that the AI's speed is not held back by ours: a different division of labour, checking done by machines, and more things attempted. It is harder, and it is where the large gains are. Most teams are in the first mode and believe they have adopted AI. **Who should read it:** everyone. This section is the argument of the whole part.
+**In plain terms.** There are two ways to use AI at work. The first is to do the same job in the same way with less effort: the AI drafts, and you check all of it. It is comfortable, and the gains are modest. The second is to change how the job is done so that the AI's speed is not held back by ours: a different division of labour, checking done by machines, and more things attempted. It is harder, and it is where the large gains are. Most teams are in the first mode and believe they have adopted AI. **Who should read it:** everyone. This section is the argument of the whole lesson.
 
 ### The two modes
 
@@ -50,7 +50,7 @@ Three of those four are properties of the system, not of the individuals. An eng
 
 ### A fair word for the first mode
 
-Effort-saving is not worthless. It is the on-ramp. People learn what the tools can do, where they fail and how to brief them. The mistake is stopping there and calling it adoption. The rest of this part is about what comes next.
+Effort-saving is not worthless. It is the on-ramp. People learn what the tools can do, where they fail and how to brief them. The mistake is stopping there and calling it adoption. The rest of this lesson is about what comes next.
 
 ## 2. Where the time goes
 
@@ -162,7 +162,7 @@ Where these do not hold, you have found your investment backlog. It is work that
 
 A useful test is to ask who will rely on the decision. Two teams implementing the same payment rule need a shared account of the rule and examples at the boundary. A colleague should review those before either team depends on them. A reproducible fault may already have a perfectly good description in a failing test.
 
-If the team is still deciding whether a feature is worth building, agree the question a prototype must answer. Let the agent build enough to try it. Keep the finding even if you throw the code away. [Working with AI part 7](file/c03b8f42-9e17) looks at what changes when the team decides to keep it.
+If the team is still deciding whether a feature is worth building, agree the question a prototype must answer. Let the agent build enough to try it. Keep the finding even if you throw the code away. [Working with AI lesson 7](file/c03b8f42-9e17) looks at what changes when the team decides to keep it.
 
 ### The directing cycle
 
@@ -240,7 +240,7 @@ Keep a visible list titled "not worth it before". Add to it whenever someone say
 | Changes outside the task's scope | Compare the changed files with the expected area and investigate unexpected dependencies |
 | Deprecated APIs | Types, compiler warnings, current documentation in the context |
 
-Part 2 of the language models module explains why several of these occur. A model rewarded for passing checks will sometimes satisfy the check and miss the intent.
+Lesson 2 of the language models module explains why several of these occur. A model rewarded for passing checks will sometimes satisfy the check and miss the intent.
 
 ### The ownership model
 
@@ -306,7 +306,7 @@ If your dashboard shows the first pattern, you have a tooling rollout and not ye
 - **Baseline first.** Four to six weeks of history can usually be pulled retrospectively from your tracker and source host.
 - **Compare a team with its own past.** Do not compare individuals or teams with each other, because their work differs.
 - **Never use these figures for individual performance.** The moment you do, people manage the number, and you lose both honesty and the measure.
-- **Report upward with outcomes first:** delivery measures, one or two stories of things that would never otherwise have been done, and cost per engineer from part 3 of the language models module beside them.
+- **Report upward with outcomes first:** delivery measures, one or two stories of things that would never otherwise have been done, and cost per engineer from lesson 3 of the language models module beside them.
 
 ### Deep dive (optional): reading productivity studies critically
 
@@ -512,7 +512,7 @@ flowchart LR
 
 - Pull baseline measures from existing tools: cycle time by stage, pull request size, review wait, change failure rate, rework rate.
 - Map the value stream for the last 30 tickets and name the constraint, as in section 2.
-- Settle the basics: approved tools, licences, and an instruction file in each main repository, as [part 3 of the practical AI module](file/f3a91c20-6d4e) describes.
+- Settle the basics: approved tools, licences, and an instruction file in each main repository, as [lesson 3 of the practical AI module](file/f3a91c20-6d4e) describes.
 - Agree the risk tiers from section 3 with security and compliance. Write them down.
 - Choose two or three champions and give them time.
 - Start the "not worth it before" list from section 5.
@@ -523,7 +523,7 @@ flowchart LR
 - Close the biggest gap in "what must be true first" from section 3.
 - Give a background agent a low-risk job it can finish. Agree when it should come back and see which interruptions could be avoided next time.
 - Pick one long-deferred migration or debt item as a showcase, and finish it.
-- Build a small eval set for your coding agent on your own repository, as [part 9 of the practical AI module](file/7a3f2c68-91de) describes.
+- Build a small eval set for your coding agent on your own repository, as [lesson 9 of the practical AI module](file/7a3f2c68-91de) describes.
 - Hold the weekly show-and-tell.
 
 ### Days 61 to 90: spread and embed
@@ -537,7 +537,7 @@ flowchart LR
 
 ### What to expect
 
-Output usually dips in the first few weeks, while people learn and the verification work draws effort. Gains are uneven across people and across kinds of work. When the constraint leaves engineering, the conversation you need is with product, release management or compliance, and part 3 prepares you for it.
+Output usually dips in the first few weeks, while people learn and the verification work draws effort. Gains are uneven across people and across kinds of work. When the constraint leaves engineering, the conversation you need is with product, release management or compliance, and lesson 3 prepares you for it.
 
 ### What not to do
 
@@ -598,7 +598,7 @@ Output usually dips in the first few weeks, while people learn and the verificat
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of parts 1 to 3 of the language models module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in the glossaries of lessons 1 to 3 of the language models module.
 
 | Term | Meaning |
 | --- | --- |
@@ -645,4 +645,4 @@ Figures for the studies cited in section 2 were checked against these reports of
 - [DORA 2024](https://redmonk.com/rstephens/2024/11/26/dora2024/), RedMonk, for the same figures and the contrast with self-reported productivity
 - [The bottleneck AI coding assistants moved rather than removed](https://thinkpieces.stavros.io/posts/the-bottleneck-ai-coding-assistants-moved-rather-than-remove/), for the DORA 2025 update and the 55.8% controlled-experiment result
 
-The remaining figures in this part, including the speed-up ceiling table, are arithmetic or illustrative.
+The remaining figures in this lesson, including the speed-up ceiling table, are arithmetic or illustrative.

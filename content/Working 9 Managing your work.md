@@ -1,20 +1,20 @@
-# Part 9: Managing your work
+# Lesson 9: Managing your work
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the ninth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises and reference sections.
+This is the ninth of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises and reference sections.
 
 There are two ways to have several pieces of work in progress. One person can direct several unrelated projects, each with its own conversation. Within a single project, one agent can divide the work between several others. The two arrangements put the burden of coordination in different places.
 
 Take a developer working on a game, a site to showcase the games and a report for a team. While the site is running its browser checks the developer can try the latest version of the game. When the checks finish there is a natural opportunity to switch, provided the result makes it easy to pick up the work again.
 
-### What part 9 gives you
+### What lesson 9 gives you
 
 A conversation may span several pieces of work. A project may last much longer than any one conversation. Record decisions as they are made so a new colleague or a fresh session can recover them quickly.
 
-Use this part when a conversation has become hard to resume, when projects need shared instructions or when several agents need coordinating. Two reference sections at the end collect the main ideas and misconceptions from all nine parts.
+Use this lesson when a conversation has become hard to resume, when projects need shared instructions or when several agents need coordinating. Two reference sections at the end collect the main ideas and misconceptions from all nine lessons.
 
 ## 1. Keep the conversation while it's useful
 
@@ -24,7 +24,7 @@ Use this part when a conversation has become hard to resume, when projects need 
 
 A change of subject is a useful point at which to start a fresh conversation. While the subject stays the same, a long discussion may be valuable precisely because it contains the reasons for decisions, including the alternatives already tried and rejected. Keep the discussion going while that history helps.
 
-Ask the AI to maintain an `AGENTS.md` or `CLAUDE.md` file so that a fresh conversation can pick up the project without a lengthy explanation. [Practical AI part 3](file/f3a91c20-6d4e) covers the files and how to use them with different tools.
+Ask the AI to maintain an `AGENTS.md` or `CLAUDE.md` file so that a fresh conversation can pick up the project without a lengthy explanation. [Practical AI lesson 3](file/f3a91c20-6d4e) covers the files and how to use them with different tools.
 
 A long investigation is one reason to make an exception. In [Dex Horthy's July 2026 discussion of context with Gergely Orosz](https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy), one session records what it learnt about the code and later sessions use written findings and design decisions to plan the work. The person directing it reviews the architecture while it is still cheap to change.
 
@@ -40,7 +40,7 @@ The underlying distinction is between the information it took to discover an ans
 
 ### How a conversation goes stale
 
-The context available to the model on a turn is limited. A tool may retain old messages, summarise some of them, retrieve selected material or read the project again. A long scrollback on the screen gives you little evidence of which details the model has used for a particular decision. [Practical AI part 5](file/1d8f42a6-b93e) describes the problem for an agent running a long task.
+The context available to the model on a turn is limited. A tool may retain old messages, summarise some of them, retrieve selected material or read the project again. A long scrollback on the screen gives you little evidence of which details the model has used for a particular decision. [Practical AI lesson 5](file/1d8f42a6-b93e) describes the problem for an agent running a long task.
 
 There is a second difficulty even when all the words fit. The conversation contains a perfectly clear instruction to put the controls in a side panel, followed later by a decision to remove the panel. The first instruction may be repeated in several earlier plans. A short statement of what now applies can be more useful than another copy of the transcript.
 
@@ -57,7 +57,7 @@ Before deciding the session has had its day, try a question with an answer you k
 
 Here is a plausible summary. "Added a touch filter. Most tests pass. Need to finish handling unknown games." A person reading it knows the subject and almost nothing needed to continue. The word "most" conceals the only test likely to matter on the next attempt. The word "unknown" could refer to a missing game or missing information about its controls.
 
-A better handover records the current state, a reason, an observation and a next action. This example presumes the work has reached the point described in [part 6](file/c03b8f42-9e16).
+A better handover records the current state, a reason, an observation and a next action. This example presumes the work has reached the point described in [lesson 6](file/c03b8f42-9e16).
 
 ```file
 Agreed
@@ -242,7 +242,7 @@ Agree what a finished visit looks like. Someone who has saved nothing can recogn
 
 Give the agent the working catalogue, local preview, browser and existing checks. From this point it owns the implementation and verification. It can compare crops with the originals, use smaller agents to investigate individual games and check the combined result itself. The visitor's journey supplies the test of how the pieces fit together.
 
-On the first attempt, returning from River restores the Touch label but shows the full catalogue. The agent has enough evidence to reproduce that failure, repair it and check the return journey again. A report followed by a wait for permission to try each repair would add very little. [Part 6](file/c03b8f42-9e16) follows the investigation in detail.
+On the first attempt, returning from River restores the Touch label but shows the full catalogue. The agent has enough evidence to reproduce that failure, repair it and check the return journey again. A report followed by a wait for permission to try each repair would add very little. [Lesson 6](file/c03b8f42-9e16) follows the investigation in detail.
 
 ### Exercise judgement
 
@@ -304,9 +304,9 @@ For a short reminder to use on the next job, see [the checklist](file/c03b8f42-9
 
 ## Core explanations
 
-The decisions that come up repeatedly when directing the work. The last column takes you to the worked example in each part.
+The decisions that come up repeatedly when directing the work. The last column takes you to the worked example in each lesson.
 
-| Idea | Say it like this | Part |
+| Idea | Say it like this | Lesson |
 | --- | --- | --- |
 | Cost of trying an idea | Build enough to decide whether the rest is worth building. | 1 |
 | Opportunity cost | If it took half as long, what else would be worth attempting? | 1 |
@@ -334,9 +334,9 @@ The decisions that come up repeatedly when directing the work. The last column t
 
 ## Misconceptions quick reference
 
-Each claim below has a longer answer in the part shown, including the circumstances in which the advice behind it makes sense.
+Each claim below has a longer answer in the lesson shown, including the circumstances in which the advice behind it makes sense.
 
-| Claim | Short response | Part |
+| Claim | Short response | Lesson |
 | --- | --- | --- |
 | "A discarded prototype is wasted work" | The prototype answered the question. That was its job. | 1 |
 | "Faster development leaves room for more features" | Use some of the time saved to finish the features already started. | 1 |

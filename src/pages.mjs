@@ -83,7 +83,7 @@ function partHero(part, routes) {
   const title = part.subtitle
     ? `${esc(part.title)}<span class="sr-only">: </span><span class="title-sub">${esc(part.subtitle)}</span>`
     : esc(part.title);
-  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Part ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><p class="lesson-summary">${esc(part.summary)}</p><div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button><details class="outcome"><summary>Time and outcome</summary><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
+  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Lesson ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><p class="lesson-summary">${esc(part.summary)}</p><div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button><details class="outcome"><summary>Time and outcome</summary><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
     minutes(meta.time),
   )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="outcome-text">${esc(
     smartPlain(meta.outcome),
@@ -195,48 +195,17 @@ const paragraphs = (blocks) =>
     .map((p) => `<p>${renderInline(p.tokens)}</p>`)
     .join('');
 
-// Counts and reading times are worked out from the introduction's tables, so
-// they stay true as parts are written. Numbers up to twenty are spelt out.
-const WORDS = [
-  'no',
-  'one',
-  'two',
-  'three',
-  'four',
-  'five',
-  'six',
-  'seven',
-  'eight',
-  'nine',
-  'ten',
-  'eleven',
-  'twelve',
-  'thirteen',
-  'fourteen',
-  'fifteen',
-  'sixteen',
-  'seventeen',
-  'eighteen',
-  'nineteen',
-  'twenty',
-];
-const word = (n) => WORDS[n] ?? String(n);
-const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const plural = (n, noun) => `${word(n)} ${noun}${n === 1 ? '' : 's'}`;
+const plural = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
-// The reading time of some parts, to the nearest half hour: "four hours".
+// Round module totals to the nearest half hour.
 function hoursOf(parts) {
   const total = parts.reduce((sum, p) => {
     const m = /^(\d+) min$/.exec(p.time);
     if (!m) throw new Error(`A reading time should read "<number> min", not "${p.time}"`);
     return sum + Number(m[1]);
   }, 0);
-  const halves = Math.round(total / 30);
-  // Under an hour is said in minutes, since 45 minutes rounded to the half
-  // hour reads as an hour, which it is not.
-  if (total < 60) return `${total} minutes`;
-  const whole = Math.floor(halves / 2);
-  return `${word(whole)}${halves % 2 ? ' and a half' : ''} hour${whole === 1 && !(halves % 2) ? '' : 's'}`;
+  if (total < 60) return plural(total, 'minute');
+  return plural(Math.round(total / 30) / 2, 'hour');
 }
 
 // One part, as a card. A part still to come is shown without a link, since it
@@ -247,8 +216,8 @@ function card(p, level = 'h4') {
   const num = `<span class="part-num" aria-hidden="true">${String(p.n).padStart(2, '0')}</span>`;
   const outcome = `<p class="part-outcome"><span class="sr-only">After it you can: </span>${esc(smartPlain(p.outcome))}</p>`;
   if (!p.written)
-    return `<li class="part-card is-coming">${num}<${level} class="part-title"><span class="sr-only">Part ${p.n}: </span>${esc(p.shortTitle)}</${level}>${outcome}<p class="part-time label">Coming</p></li>`;
-  return `<li class="part-card">${num}<${level} class="part-title"><a href="page:${p.out}"><span class="sr-only">Part ${p.n}: </span>${esc(
+    return `<li class="part-card is-coming">${num}<${level} class="part-title"><span class="sr-only">Lesson ${p.n}: </span>${esc(p.shortTitle)}</${level}>${outcome}<p class="part-time label">Coming</p></li>`;
+  return `<li class="part-card">${num}<${level} class="part-title"><a href="page:${p.out}"><span class="sr-only">Lesson ${p.n}: </span>${esc(
     p.shortTitle,
   )}</a></${level}>${outcome}<p class="part-time label">${ICONS.clock}<span>${esc(minutes(p.time))}</span></p></li>`;
 }
@@ -256,8 +225,8 @@ function card(p, level = 'h4') {
 function moduleMeta(m) {
   const written = m.parts.filter((p) => p.written);
   const coming = m.parts.length - written.length;
-  if (!written.length) return `${capital(plural(coming, 'part'))}, all still to come`;
-  return `${m.optional ? 'Optional · ' : ''}${capital(plural(written.length, 'part'))}${coming ? `, ${word(coming)} more to come` : ''} · about ${hoursOf(written)}`;
+  if (!written.length) return `${plural(coming, 'lesson')}, all still to come`;
+  return `${m.optional ? 'Optional · ' : ''}${plural(written.length, 'lesson')}${coming ? `, ${coming} more to come` : ''}\u00a0· about ${hoursOf(written)}`;
 }
 
 // The course's size, for the hero. It says how many of the modules a reader
@@ -269,7 +238,7 @@ function courseCount(modules) {
   const written = all.filter((p) => p.written).length;
   const coming = all.length - written;
   const optional = modules.filter((m) => m.optional).length;
-  return `${capital(plural(modules.length, 'module'))}${optional ? `, ${word(optional)} optional` : ''}, ${plural(written, 'part')}${coming ? `, ${word(coming)} more to come` : ''}`;
+  return `${plural(modules.length, 'module')}${optional ? `, ${optional} optional` : ''}, ${plural(written, 'lesson')}${coming ? `, ${coming} more to come` : ''}`;
 }
 
 function homeMain(intro) {
@@ -364,7 +333,7 @@ export function routesFile(intro) {
 
 export function guideFile(intro) {
   const S = intro.sections;
-  const layoutBlocks = S['How each part is laid out'].blocks;
+  const layoutBlocks = S['How each lesson is laid out'].blocks;
   const legendList = layoutBlocks.find((b) => b.type === 'list');
   const legend = legendList.items
     .map((item) => {
@@ -403,7 +372,7 @@ export function guideFile(intro) {
   <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a class="btn-primary" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a><a href="page:Routes">All reading routes</a><a href="page:Working10">Delegation checklist</a></nav><div class="shell area-grid grid-12">${index}</div>
   <details class="guide-notes more"><summary class="shell">About the guide and how to read it</summary><section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="four-ideas">Four ideas that run through everything</h2><ol class="ideas grid-12" role="list">${ideas}</ol></div></section>
-<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each part is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(
+<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each lesson is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(
       layoutBlocks,
     )}</div></div></section>
 <section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="a-note-on-currency">A note on currency</h2><div class="split-body currency">${paragraphs(S['A note on currency'].blocks)}</div></div></section></details>`,
@@ -624,7 +593,7 @@ function moduleMain(m, modules) {
     .join('');
   const first = m.parts.find((p) => p.written);
   const start = first
-    ? `<div class="cta-row module-cta"><a class="btn-primary" href="page:${first.out}"><span>Start with Part ${first.n}: ${esc(
+    ? `<div class="cta-row module-cta"><a class="btn-primary" href="page:${first.out}"><span>Start with Lesson ${first.n}: ${esc(
         first.shortTitle,
       )}</span>${ICONS.arrowRight}</a></div>`
     : '';
@@ -649,7 +618,7 @@ export function moduleFile(m, intro) {
     title: `${m.name} · ${course}`,
     description: withSize(
       opening(m.notes),
-      `${capital(plural(written.length, 'part'))}, about ${hoursOf(written)} of reading.`,
+      `${plural(written.length, 'lesson')}, about ${hoursOf(written)} of reading.`,
     ),
     body,
     page: { deepKeys: [] },
@@ -719,8 +688,8 @@ export function partFile(part, parts, intro, workflows) {
   for (const s of part.sections) for (const b of s.blocks) if (b.type === 'deep') deepKeys.push(b.key);
   const spyIds = part.sections.map((s) => s.id);
   return pageFile({
-    title: `${part.module}, part ${part.n}: ${part.shortTitle} · ${course}`,
-    description: withSize(`${smartPlain(part.outcome)}.`, `Part ${part.n} of the ${part.module} module.`),
+    title: `${part.module}, lesson ${part.n}: ${part.shortTitle} · ${course}`,
+    description: withSize(`${smartPlain(part.outcome)}.`, `Lesson ${part.n} of the ${part.module} module.`),
     body,
     page: { deepKeys, spyIds, calculator: part.calculator || null },
   });

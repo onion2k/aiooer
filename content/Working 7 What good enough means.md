@@ -1,16 +1,16 @@
-# Part 7: What good enough means
+# Lesson 7: What good enough means
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the seventh of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
+This is the seventh of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
 
 The same piece of software can be adequate for one job and quite unsuitable for another. A script that helps its author find a few missing pictures might be useful for ten minutes. Put it in charge of a public catalogue and a mistake the author would have spotted and corrected by hand can recur every night.
 
-### What part 7 gives you
+### What lesson 7 gives you
 
-[Part 6](file/c03b8f42-9e16) asked when to stop improving a result. Part 7 asks who gets to decide. The author can decide to put up with a shortcoming in a personal tool. Once a colleague, a customer or another piece of software depends on the result, the author may no longer be the person who bears the cost of the shortcoming.
+[Lesson 6](file/c03b8f42-9e16) asked when to stop improving a result. Lesson 7 asks who gets to decide. The author can decide to put up with a shortcoming in a personal tool. Once a colleague, a customer or another piece of software depends on the result, the author may no longer be the person who bears the cost of the shortcoming.
 
 The example is deliberately small. It is possible to discuss the entire life of a program for finding missing pictures without having to know much about programming. The decisions are the same ones a team makes when an AI writes a large part of a service.
 
@@ -175,7 +175,7 @@ Change the position slightly. Another team will add a second folder next month. 
 
 The extra effort you incur each time you work round a shortcut is sometimes called the interest on technical debt. The cost of removing the shortcut is the principal. You can use both ideas without inventing a precise price. Look at the last few changes. Did each have to work round the same assumption? How expensive would the next change be if the assumption were removed?
 
-AI can lower both costs. It can make a repeated edit cheap. It can also make a systematic change and the checks around it cheap. It does little by itself to make a mistaken decision about the meaning of "missing" less damaging. When the agent offers to tidy the code, ask which likely change would become easier and what would demonstrate that existing behaviour survived. [Part 6](file/c03b8f42-9e16) covered how to keep that work separate from a repair.
+AI can lower both costs. It can make a repeated edit cheap. It can also make a systematic change and the checks around it cheap. It does little by itself to make a mistaken decision about the meaning of "missing" less damaging. When the agent offers to tidy the code, ask which likely change would become easier and what would demonstrate that existing behaviour survived. [Lesson 6](file/c03b8f42-9e16) covered how to keep that work separate from a repair.
 
 ### What to record when you decide to wait
 

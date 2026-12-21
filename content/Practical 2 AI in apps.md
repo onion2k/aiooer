@@ -1,16 +1,16 @@
-# Part 2: AI in Apps
+# Lesson 2: AI in Apps
 
 2026-09-20 · Chris Neale
 
-## About this part
+## About this lesson
 
 Reading time is about 25 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-[Part 1](file/b4e9d0a7-3c81) was about the window you go to. This part is about the AI that comes to you: the summarise button in your mail, the assistant in the corner of your documents, the suggestion in your editor, the reply the support tool drafted before you opened the ticket. Most people in an organisation now meet far more AI this way than in any chat window, and meet it without ever choosing to.
+[Lesson 1](file/b4e9d0a7-3c81) was about the window you go to. This lesson is about the AI that comes to you: the summarise button in your mail, the assistant in the corner of your documents, the suggestion in your editor, the reply the support tool drafted before you opened the ticket. Most people in an organisation now meet far more AI this way than in any chat window, and meet it without ever choosing to.
 
-### What part 2 gives you
+### What lesson 2 gives you
 
-Part 2 builds one idea: in an app, someone else wrote the prompt. The vendor chose the model, the instructions and, most importantly, what context it is given about you and your work. That is why an in-app feature can be startlingly good at the one thing it was built for and useless a step outside it, and it is why judging one is a different skill from using a chat window well.
+Lesson 2 builds one idea: in an app, someone else wrote the prompt. The vendor chose the model, the instructions and, most importantly, what context it is given about you and your work. That is why an in-app feature can be startlingly good at the one thing it was built for and useless a step outside it, and it is why judging one is a different skill from using a chat window well.
 
 ## 1. What an in-app feature is
 
@@ -33,7 +33,7 @@ The third row is the one that matters most, and it cuts both ways. An in-app fea
 - **Writing aids.** Rewrite, shorten, change the tone, fix the grammar, suggest the next sentence. In mail, documents, chat apps, forms.
 - **Summaries and catch-ups.** What happened in this thread, this meeting, this channel, while you were away.
 - **In-app assistants.** A panel you can ask questions of, which can see your data in that product: "what did we agree with this customer", "which deals slipped".
-- **Agents inside the product.** They act: triage the ticket, draft and send the reply, fill in the fields, open the pull request. [Part 5](file/1d8f42a6-b93e) covers what an agent is; the difference here is that you did not build it and cannot see its instructions.
+- **Agents inside the product.** They act: triage the ticket, draft and send the reply, fill in the fields, open the pull request. [Lesson 5](file/1d8f42a6-b93e) covers what an agent is; the difference here is that you did not build it and cannot see its instructions.
 
 The four are in rising order of usefulness and of risk, and they arrive in that order in most products.
 
@@ -66,7 +66,7 @@ The vendor can swap the model, rewrite the prompt or widen the context without a
 - **Catching up.** A thread of forty messages, a meeting you missed, a channel after a week away. You can check the summary against the thread in seconds if something looks off.
 - **First drafts in place.** A reply, a description, a release note, a summary field nobody enjoys filling in.
 - **Tidying.** Grammar, tone, length, formatting, translation.
-- **Finding.** Asking your own documents or tickets a question, instead of remembering the right keyword. [Part 8](file/0b8e5d17-f4c2) explains what is happening underneath.
+- **Finding.** Asking your own documents or tickets a question, instead of remembering the right keyword. [Lesson 8](file/0b8e5d17-f4c2) explains what is happening underneath.
 - **The dull middle of a process.** Suggesting the category, the priority, the tags, the linked issue, with a person confirming.
 
 The pattern is that the material is right there, the answer is quick to sanity-check, and a mistake costs a moment.
@@ -90,7 +90,7 @@ Summaries are the most-used in-app feature and the easiest to over-trust, becaus
 
 The two big productivity suites both publish commissioned studies with large returns: figures such as 9 hours saved per user per month, or 105 minutes a week, with returns on investment from tens of per cent into the hundreds. The pattern is worth knowing. They are typically Total Economic Impact studies written by an analyst firm for the vendor, built on a composite organisation assembled from interviews rather than on one real deployment, with the assumptions chosen by people who want a good answer. The spread inside them tells its own story: one of those studies reports a range from 52% to 468% depending on how deeply the thing was adopted, which is another way of saying the result depends almost entirely on what the customer does.
 
-This is the guide's fourth idea in the wild. [Part 9](file/7a3f2c68-91de) sets out how to measure an AI feature properly, and [part 2 of the AI in the organisation module](file/3e89a4fc-a0bc) has the evidence on how badly people judge their own productivity gains. For an in-app feature the cheap version is:
+This is the guide's fourth idea in the wild. [Lesson 9](file/7a3f2c68-91de) sets out how to measure an AI feature properly, and [lesson 2 of the AI in the organisation module](file/3e89a4fc-a0bc) has the evidence on how badly people judge their own productivity gains. For an in-app feature the cheap version is:
 
 1. **Take the figure before.** How long the job takes now, how often it comes back, how often it is wrong.
 2. **Turn it on for some people and not others,** for a few weeks.
@@ -103,7 +103,7 @@ That is a fortnight's work and it beats any commissioned study for your purposes
 - **What does it see?** Which of our data reaches the model, and does that match what those documents are allowed to touch?
 - **Where does it go, and is it kept?** Is it covered by our existing contract with this vendor, or is this a new processor?
 - **Does it train on our data?** What is the default, and did anyone change it?
-- **Who can use it?** Does it respect the permissions of the person asking, or does it answer from everything the connector can reach? This is the retrieval trap from [part 8](file/0b8e5d17-f4c2), and it is the commonest serious mistake in in-app assistants.
+- **Who can use it?** Does it respect the permissions of the person asking, or does it answer from everything the connector can reach? This is the retrieval trap from [lesson 8](file/0b8e5d17-f4c2), and it is the commonest serious mistake in in-app assistants.
 - **What can it do, not just read?** A feature that drafts is very different from one that sends.
 - **How would we know it got worse?** Since the vendor can change it silently.
 
@@ -117,13 +117,13 @@ An assistant indexed with a broad connector will happily answer from documents t
 
 ### They arrive on their own
 
-Most organisations discover an in-app AI feature after it has been on for a month. Vendors ship them enabled, and an update to a tool you already pay for is not a procurement event. The result is a set of AI features nobody chose, which is the same shape of problem as the personal accounts in [part 1](file/b4e9d0a7-3c81), arriving from the opposite direction: there, people went round the organisation; here, the organisation's own software brought AI in through the front door.
+Most organisations discover an in-app AI feature after it has been on for a month. Vendors ship them enabled, and an update to a tool you already pay for is not a procurement event. The result is a set of AI features nobody chose, which is the same shape of problem as the personal accounts in [lesson 1](file/b4e9d0a7-3c81), arriving from the opposite direction: there, people went round the organisation; here, the organisation's own software brought AI in through the front door.
 
 ### What actually works
 
 - **Know what is on.** A list of the AI features live in the tools you already pay for, and who turned them on. Most organisations cannot produce this, and it is a morning's work.
 - **Make the approved path the easy one.** People use unapproved tools because the approved one is slower, worse or fenced off. That is a product problem, not a discipline problem.
-- **Gate the ones that act.** A feature that drafts can be left alone. A feature that sends, posts, merges, deploys or spends needs the approval gates from [part 9](file/7a3f2c68-91de), whoever built it.
+- **Gate the ones that act.** A feature that drafts can be left alone. A feature that sends, posts, merges, deploys or spends needs the approval gates from [lesson 9](file/7a3f2c68-91de), whoever built it.
 - **Decide about training.** One setting, once, per vendor, written down.
 - **Re-ask on a schedule.** Once a quarter: what is new, what changed, what is still worth paying for.
 
@@ -136,7 +136,7 @@ Most organisations discover an in-app AI feature after it has been on for a mont
 | The bar | A person glances at it | It must be measured, logged and defended |
 | The cost | A seat you already pay for | Real engineering, and the rest of this module |
 
-Most work belongs in the left column, and saying so is not defeatism. The engineering in parts 3 to 9 is worth its cost when the job is yours, repeated, and consequential. When it is a summary of a thread, take the button.
+Most work belongs in the left column, and saying so is not defeatism. The engineering in lessons 3 to 9 is worth its cost when the job is yours, repeated, and consequential. When it is a summary of a thread, take the button.
 
 ### The whiteboard version
 
@@ -182,7 +182,7 @@ In an app, someone else wrote the prompt and chose what the model can see. That 
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in part 1 and in the intro module.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lesson 1 and in the intro module.
 
 | Term | Meaning |
 | --- | --- |

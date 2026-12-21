@@ -1,16 +1,16 @@
-# Part 5: Give AI a feedback loop
+# Lesson 5: Give AI a feedback loop
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the fifth of ten parts in the Working with AI module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
+This is the fifth of ten lessons in the Working with AI module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 25 minutes, excluding the exercises.
 
-[Part 3](file/c03b8f42-9e13) described how a model can improve a result a step at a time. Each step needs feedback. If a person has to open the site, reproduce the problem, describe it to the AI and check the repair on every attempt, the work can proceed only as fast as that person can inspect it.
+[Lesson 3](file/c03b8f42-9e13) described how a model can improve a result a step at a time. Each step needs feedback. If a person has to open the site, reproduce the problem, describe it to the AI and check the repair on every attempt, the work can proceed only as fast as that person can inspect it.
 
 A website built to showcase a collection of games illustrates how much of that work an agent can take on. Given a broad design brief, access to a browser and a tool such as Playwright, the agent can inspect the layout, try the controls, run accessibility checks and repeat the work at different screen sizes. Where the controls allow it, the agent can play the games too.
 
-### What part 5 gives you
+### What lesson 5 gives you
 
 Checking a change involves four jobs. Agree the expected result, observe the actual result, compare the two and act on the difference. A small check that reproduces a single failure in a second can change how the agent approaches the whole job.
 
@@ -139,7 +139,7 @@ A deterministic check applies a fixed rule to the evidence. The rule about focus
 
 ### Decide who supplies the expected answer
 
-Return to the five games in [part 3](file/c03b8f42-9e13). There is a particularly easy test to write. Ask the catalogue code which games support touch, select Touch in the browser and check that the names agree. This will find a problem displaying the answer. It cannot find a misunderstanding in the catalogue code if both sides use it.
+Return to the five games in [lesson 3](file/c03b8f42-9e13). There is a particularly easy test to write. Ask the catalogue code which games support touch, select Touch in the browser and check that the names agree. This will find a problem displaying the answer. It cannot find a misunderstanding in the catalogue code if both sides use it.
 
 Write the expected names into the example independently. A person can work out by inspection that River and Harbour should appear. Now change the implementation temporarily in a disposable copy so that it includes Bridge. The check ought to fail and name Bridge. This is a small instance of testing the test itself.
 

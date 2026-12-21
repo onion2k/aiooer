@@ -10,13 +10,13 @@ import { renderDiagram } from './diagrams.mjs';
 import { ICONS } from './icons.mjs';
 import { MAX_DAYS, SAVED_STEP } from './calculator.mjs';
 
-// The Part column of a reference table holds a bare number, which means that
+// The Lesson column of a reference table holds a bare number, which means that
 // part of the same module; ctx.parts is the module's own list.
 function partLink(n, parts) {
   const p = parts.find((x) => x.n === n);
-  if (!p) throw new Error(`A reference table names part ${n}, which its module does not have`);
-  if (!p.written) return `Part ${n}`;
-  return `<a href="page:${p.out}">Part ${n}<span class="sr-only">: ${esc(p.shortTitle)}</span></a>`;
+  if (!p) throw new Error(`A reference table names lesson ${n}, which its module does not have`);
+  if (!p.written) return `Lesson ${n}`;
+  return `<a href="page:${p.out}">Lesson ${n}<span class="sr-only">: ${esc(p.shortTitle)}</span></a>`;
 }
 
 function cellHtml(cell, ctx, colIndex) {
@@ -43,7 +43,7 @@ function renderTable(block, ctx) {
       })
       .join('')}</figure>`;
   }
-  const partColumn = headers.findIndex((h) => h === 'Part');
+  const partColumn = headers.findIndex((h) => h === 'Lesson');
   const cctx = { ...ctx, partColumn: ctx.sectionKind === 'core' || ctx.sectionKind === 'quickref' ? partColumn : -1 };
   const cls = ['data'];
   if (ctx.sectionKind === 'twoWays') cls.push('two-ways');

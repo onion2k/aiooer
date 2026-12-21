@@ -1,16 +1,16 @@
-# Part 5: 3D
+# Lesson 5: 3D
 
 2026-09-19 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the fifth of seven parts in the generative media module. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the part. Reading time is about 25 minutes.
+This is the fifth of seven lessons in the generative media module. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). The format is the same as before: **In plain terms** opens each numbered section, deep dives are optional, and a glossary closes the lesson. Reading time is about 25 minutes.
 
-[Part 1](file/7c41d2a9-1e05) described the machine. 3D is the medium it fits least comfortably, and the one where the distance between "looks right" and "is usable" is greatest.
+[Lesson 1](file/7c41d2a9-1e05) described the machine. 3D is the medium it fits least comfortably, and the one where the distance between "looks right" and "is usable" is greatest.
 
-### What part 5 gives you
+### What lesson 5 gives you
 
-Part 5 builds one idea: a picture only has to look right, and a 3D object has to work. It will be lit, turned, textured, animated, collided with, printed or loaded on a phone by software that has requirements. Generation has become good at the shape and the surface. What separates a generated object from a usable asset is everything a viewer cannot see, and that is where a person's time still goes.
+Lesson 5 builds one idea: a picture only has to look right, and a 3D object has to work. It will be lit, turned, textured, animated, collided with, printed or loaded on a phone by software that has requirements. Generation has become good at the shape and the surface. What separates a generated object from a usable asset is everything a viewer cannot see, and that is where a person's time still goes.
 
 ## 1. Why 3D is the hard one
 
@@ -18,7 +18,7 @@ Part 5 builds one idea: a picture only has to look right, and a 3D object has to
 
 Three things set 3D apart from the other media.
 
-- **Data.** Image models learned from billions of captioned pictures. The largest open collection of 3D objects has around ten million, of very uneven quality, and the carefully made ones number in the hundreds of thousands. Every method in this part is, one way or another, a way of coping with that.
+- **Data.** Image models learned from billions of captioned pictures. The largest open collection of 3D objects has around ten million, of very uneven quality, and the carefully made ones number in the hundreds of thousands. Every method in this lesson is, one way or another, a way of coping with that.
 - **Representation.** An image is a grid of pixels, and everyone agrees on that. A 3D object can be stored in half a dozen quite different ways, which section 2 describes, and the choice decides what a model can learn and what the result can be used for.
 - **The unseen sides.** A photograph shows one side of a thing. A 3D object has a back, an underside and an inside, all of which must exist and agree with the front. When the input is a single picture, most of the object has to be invented.
 
@@ -53,7 +53,7 @@ Models generate in whichever form is easiest to learn, which is rarely a mesh, a
 
 ## 3. Three ways to make a shape
 
-**In plain terms.** The first method borrowed an image model and used it as a critic, nudging a 3D shape until pictures of it looked right. It was slow and made odd mistakes. The second gets an image model to draw the object from several sides and rebuilds the shape from those drawings. The third, now the best, trains part 1's machine directly on 3D shapes. **Who should read it:** non-technical readers need only the plain terms above. The rest is how the field got round its shortage of data.
+**In plain terms.** The first method borrowed an image model and used it as a critic, nudging a 3D shape until pictures of it looked right. It was slow and made odd mistakes. The second gets an image model to draw the object from several sides and rebuilds the shape from those drawings. The third, now the best, trains lesson 1's machine directly on 3D shapes. **Who should read it:** non-technical readers need only the plain terms above. The rest is how the field got round its shortage of data.
 
 ### Borrowing an image model as a critic
 
@@ -71,19 +71,19 @@ A stripped-down relative skips the diffusion step: a large network trained to go
 
 ### Diffusion on 3D itself
 
-The current best models apply part 1's recipe directly. Train an autoencoder that compresses a 3D object into a latent: typically a sparse grid of cells near the surface, each holding a short list of numbers, so that empty space costs nothing. Then train a diffusion transformer, the same kind as in images and video, to turn noise into such latents, steered by an input image.
+The current best models apply lesson 1's recipe directly. Train an autoencoder that compresses a 3D object into a latent: typically a sparse grid of cells near the surface, each holding a short list of numbers, so that empty space costs nothing. Then train a diffusion transformer, the same kind as in images and video, to turn noise into such latents, steered by an input image.
 
 The leading open models work this way. One, at 4 billion parameters, generates textured objects at a resolution of up to 1,536 cells a side, taking from three seconds to a minute on a data-centre GPU depending on the resolution, and needs a card with 24 GB of memory. Its makers chose a sparse-cell representation specifically so that it can handle open surfaces, thin sheets and enclosed interior parts, which defeated earlier field-based approaches.
 
 ### One triangle at a time
 
-Part 1's other design has a niche here. A mesh can be written as a sequence, one triangle after another, and a transformer trained on meshes made by artists learns to produce the tidy, economical topology they produce. These models handle only modest face counts, since every face is many tokens. They are of interest because topology, as section 6 explains, is the thing the other methods get wrong.
+Lesson 1's other design has a niche here. A mesh can be written as a sequence, one triangle after another, and a transformer trained on meshes made by artists learns to produce the tidy, economical topology they produce. These models handle only modest face counts, since every face is many tokens. They are of interest because topology, as section 6 explains, is the thing the other methods get wrong.
 
 ## 4. Start from an image
 
 **In plain terms.** Just as with video, the best way to get a 3D object is to make a good picture of it first. Nearly all 3D generators really work from a picture, and "text to 3D" usually means a picture is made for you behind the scenes. Giving it several views is better still. **Who should read it:** everyone who will make 3D. This is the working method.
 
-The strongest 3D models take an image as their input, and no text. Where a product offers text-to-3D, it is almost always generating an image first and feeding that in. Doing the first step yourself gives you control over it, for the same reasons part 3 gave for video: a still is quick and cheap, you can generate fifty and choose one, and everything in parts 6 and 7 applies to making it.
+The strongest 3D models take an image as their input, and no text. Where a product offers text-to-3D, it is almost always generating an image first and feeding that in. Doing the first step yourself gives you control over it, for the same reasons lesson 3 gave for video: a still is quick and cheap, you can generate fifty and choose one, and everything in lessons 6 and 7 applies to making it.
 
 The image needs to be the kind the 3D model was trained on, which means the kind of picture that accompanies 3D assets, and not a photograph with atmosphere.
 
@@ -93,7 +93,7 @@ The image needs to be the kind the 3D model was trained on, which means the kind
 - **A three-quarter view** from slightly above shows the most surfaces at once.
 - **Characters in a neutral pose,** arms away from the body, if they are ever to be rigged.
 
-Whatever the picture does not show, the model invents. The back of a jacket, the underside of a chair and the far side of a vehicle are plausible guesses. Models that accept several views, front, side and back, remove most of that guessing, and an image model can produce those views as a consistent set, using part 6's reference techniques.
+Whatever the picture does not show, the model invents. The back of a jacket, the underside of a chair and the far side of a vehicle are plausible guesses. Models that accept several views, front, side and back, remove most of that guessing, and an image model can produce those views as a consistent set, using lesson 6's reference techniques.
 
 This has a consequence worth stating plainly. A 3D object generated from a photograph of a real thing is not a scan of it. Its proportions are approximate and its hidden sides are fiction. For a model of a real object that must be accurate, such as a product for an online shop or a part for manufacture, the right tools are photogrammetry and scanning, which measure, or the original design files.
 
@@ -103,7 +103,7 @@ This has a consequence worth stating plainly. A 3D object generated from a photo
 
 Splitting the job lets each stage use the method that suits it. One widely used open system publishes its division of labour: a 3.3 billion parameter diffusion transformer generates the shape from the input image, and a separate 2 billion parameter model paints it. Generating a shape needs about 10 GB of graphics memory, painting it needs 21 GB, and both together 29 GB.
 
-The painting stage is a multi-view image diffusion model, so part 1 applies once more. It is given the finished geometry, rendered from several angles as depth and surface-direction maps, which are control images in exactly part 6's sense. It generates the views of the surface to fit, consistent with each other, and those are projected onto the mesh and blended into textures.
+The painting stage is a multi-view image diffusion model, so lesson 1 applies once more. It is given the finished geometry, rendered from several angles as depth and surface-direction maps, which are control images in exactly lesson 6's sense. It generates the views of the surface to fit, consistent with each other, and those are projected onto the mesh and blended into textures.
 
 Two things are worth knowing about this stage.
 
@@ -157,11 +157,11 @@ Two points matter more than the rows.
 
 ### Scenes and worlds
 
-Everything above makes single objects. Generating a whole navigable scene is a separate and much younger line of work, which meets the world models that part 3 described coming from video. Open and hosted systems released from mid-2025 will produce an explorable environment from a picture or a description, usually as splats or as a panorama with depth, and not as a set of separate editable objects. They are useful now for backdrops and for quickly exploring a space. They are not yet a way to build a level. [Part 2 of the other AI models module](file/96c3f08a-d417) sets them beside the other kinds of world model.
+Everything above makes single objects. Generating a whole navigable scene is a separate and much younger line of work, which meets the world models that lesson 3 described coming from video. Open and hosted systems released from mid-2025 will produce an explorable environment from a picture or a description, usually as splats or as a panorama with depth, and not as a set of separate editable objects. They are useful now for backdrops and for quickly exploring a space. They are not yet a way to build a level. [Lesson 2 of the other AI models module](file/96c3f08a-d417) sets them beside the other kinds of world model.
 
 ### The whiteboard version
 
-3D has little training data, no agreed representation, and sides nobody showed the model. The field first borrowed image models, as a critic and then as a source of several views to rebuild from. The best current systems run part 1's machine directly on a compressed 3D form, one model for the shape and another to paint it with proper materials, working from an input picture. So start from a good picture: one object, flat lighting, three-quarter view, or better, several views. What comes out looks right and is built wrong: a fused skin of too many disorderly triangles with a fragmented texture map. That is fine for static props and needs a modeller's time for anything that moves, is edited or must be accurate. A generated object is not a scan.
+3D has little training data, no agreed representation, and sides nobody showed the model. The field first borrowed image models, as a critic and then as a source of several views to rebuild from. The best current systems run lesson 1's machine directly on a compressed 3D form, one model for the shape and another to paint it with proper materials, working from an input picture. So start from a good picture: one object, flat lighting, three-quarter view, or better, several views. What comes out looks right and is built wrong: a fused skin of too many disorderly triangles with a fragmented texture map. That is fine for static props and needs a modeller's time for anything that moves, is edited or must be accurate. A generated object is not a scan.
 
 ## 8. Check a generated 3D prop
 
@@ -221,7 +221,7 @@ Three claims come up constantly. Agree with the true part first, then add what i
 
 ## Glossary
 
-Every technical term used in this part, in plain language and in alphabetical order. Terms from part 1 are not repeated.
+Every technical term used in this lesson, in plain language and in alphabetical order. Terms from lesson 1 are not repeated.
 
 | Term | Meaning |
 | --- | --- |
@@ -246,7 +246,7 @@ Every technical term used in this part, in plain language and in alphabetical or
 
 ## Sources
 
-Figures and dates in this part come from these documents, read in September 2026.
+Figures and dates in this lesson come from these documents, read in September 2026.
 
 - [DreamFusion: Text-to-3D using 2D Diffusion](https://arxiv.org/abs/2209.14988), 2022, for using an image model as a critic
 - [Objaverse-XL](https://arxiv.org/abs/2307.05663), 2023, for the ten million object collection

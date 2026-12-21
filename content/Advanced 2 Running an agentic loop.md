@@ -1,8 +1,8 @@
-# Part 2: Running an agentic loop
+# Lesson 2: Running an agentic loop
 
 2026-12-19 · Chris Neale
 
-## About this part
+## About this lesson
 
 A chat assistant can give you an excellent explanation of why a filter might break. An agent with a terminal can try an explanation, discover that it's wrong and follow the evidence somewhere you hadn't thought to look. You get to decide what evidence it can obtain, which changes it can make and when it has done enough.
 
@@ -124,7 +124,7 @@ You now have a decision to make. Should a missing choice mean All, or should the
 
 ### Know what the successful run established
 
-This program simulates the order in which two things happen. It can't tell you whether a browser restores an old page, runs your startup code again or keeps a previous copy of the list. For the real site, get the agent to use Back in an actual browser. Ask for the selected control and the names visible after the page has settled. [Part 9](file/c03b8f42-9e24) includes a complete assignment for that check.
+This program simulates the order in which two things happen. It can't tell you whether a browser restores an old page, runs your startup code again or keeps a previous copy of the list. For the real site, get the agent to use Back in an actual browser. Ask for the selected control and the names visible after the page has settled. [Lesson 9](file/c03b8f42-9e24) includes a complete assignment for that check.
 
 ## 4. Decide what makes the loop turn again
 
@@ -176,7 +176,7 @@ The functions hide real work. The runner must enforce the deadline, distinguish 
 
 Run the exercise again from the broken version. This time withhold the Clear case from the agent's working copy, keeping it in your own check. Does the agent think to try clearing the filter? Would the proposed change have survived review?
 
-If it misses Clear, decide whether the behaviour was discoverable from the brief. You might improve the brief, add a permanent test or give the agent a way to inspect the actual controls. Each addresses a different cause. Keep the result for [part 5](file/c03b8f42-9e1f).
+If it misses Clear, decide whether the behaviour was discoverable from the brief. You might improve the brief, add a permanent test or give the agent a way to inspect the actual controls. Each addresses a different cause. Keep the result for [lesson 5](file/c03b8f42-9e1f).
 
 You now have a two-file job with a known failure, a cheap check and no need for live data. That's a good first task to move to [a cloud agent](file/c03b8f42-9e1d).
 
@@ -225,4 +225,4 @@ To repeat this workflow, use the [run-agent-loop skill](file/c03b8f42-9e35).
 
 ## Sources
 
-[Practical AI part 5](file/1d8f42a6-b93e) describes the inner loop and the evidence on agent performance. The [Guardrails kit](https://github.com/onion2k/guardrails) shows how a project can give successive agents the same checks and definition of done.
+[Practical AI lesson 5](file/1d8f42a6-b93e) describes the inner loop and the evidence on agent performance. The [Guardrails kit](https://github.com/onion2k/guardrails) shows how a project can give successive agents the same checks and definition of done.

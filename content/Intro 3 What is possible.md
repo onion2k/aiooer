@@ -1,16 +1,16 @@
-# Part 3: What Is Possible
+# Lesson 3: What Is Possible
 
 2026-09-20 · Chris Neale
 
-## About this part
+## About this lesson
 
-This is the last of three parts in the intro to AI module, which is optional and written for readers without much experience of AI. The aims of the guide, the layout every part follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 15 minutes.
+This is the last of three lessons in the intro to AI module, which is optional and written for readers without much experience of AI. The aims of the guide, the layout every lesson follows and suggested reading routes are in [Introduction](file/0a139f54-ef01). Reading time is about 15 minutes.
 
-[Part 1](file/a7f20c15-9d3e) said what AI is and [part 2](file/4c8be1d6-27fa) how to use it safely. This part is a tour of what it can do in 2026, and what it still cannot, so that you know what is worth trying. It ends by pointing you to the right place in the rest of the guide.
+[Lesson 1](file/a7f20c15-9d3e) said what AI is and [lesson 2](file/4c8be1d6-27fa) how to use it safely. This lesson is a tour of what it can do in 2026, and what it still cannot, so that you know what is worth trying. It ends by pointing you to the right place in the rest of the guide.
 
-### What part 3 gives you
+### What lesson 3 gives you
 
-Part 3 builds one idea: AI is strongest where the work is made of language and the result can be checked, and weakest where the work needs facts it does not have, judgement about your situation, or someone to be accountable. Most useful work is a mixture, which is why the best results come from a person and an AI working together, each doing the part they are better at.
+Lesson 3 builds one idea: AI is strongest where the work is made of language and the result can be checked, and weakest where the work needs facts it does not have, judgement about your situation, or someone to be accountable. Most useful work is a mixture, which is why the best results come from a person and an AI working together, each doing the part they are better at.
 
 ## 1. What it does well
 
@@ -34,7 +34,7 @@ Part 3 builds one idea: AI is strongest where the work is made of language and t
 
 ### Working with code and data
 
-Code is where AI has changed work most, and not only for programmers. It will write a spreadsheet formula, a script to rename five hundred files, or a query against a database, and explain what each line does. Many assistants can also run code themselves, which means they can analyse a spreadsheet you upload, draw the chart, and show their working. For software teams, coding agents now take on whole tasks, and [part 5 of the practical AI module](file/1d8f42a6-b93e) covers them.
+Code is where AI has changed work most, and not only for programmers. It will write a spreadsheet formula, a script to rename five hundred files, or a query against a database, and explain what each line does. Many assistants can also run code themselves, which means they can analyse a spreadsheet you upload, draw the chart, and show their working. For software teams, coding agents now take on whole tasks, and [lesson 5 of the practical AI module](file/1d8f42a6-b93e) covers them.
 
 ## 2. From answering to doing
 
@@ -50,9 +50,9 @@ Code is where AI has changed work most, and not only for programmers. It will wr
 | Connections to other systems | Look up a ticket, check a calendar, query a database, draft a reply in your support tool |
 | Control of a screen | Operate software that was never built to be automated, slowly |
 
-Tools fix some of the weaknesses from part 1. An assistant that searches is no longer limited to what it remembered. One that runs code no longer guesses at sums.
+Tools fix some of the weaknesses from lesson 1. An assistant that searches is no longer limited to what it remembered. One that runs code no longer guesses at sums.
 
-They also raise the stakes. An assistant that can only talk can at worst say something wrong. An agent that can send, delete, buy or deploy can do something wrong. That is why [part 7](file/c9146f3b-27a8) and [part 9](file/7a3f2c68-91de) of the practical AI module are about deciding what an AI may reach and what it must ask permission for.
+They also raise the stakes. An assistant that can only talk can at worst say something wrong. An agent that can send, delete, buy or deploy can do something wrong. That is why [lesson 7](file/c9146f3b-27a8) and [lesson 9](file/7a3f2c68-91de) of the practical AI module are about deciding what an AI may reach and what it must ask permission for.
 
 ### What agents are doing now
 
@@ -62,10 +62,10 @@ In software teams, agents fix bugs, write tests, review each other's changes and
 
 **In plain terms.** The same family of technology can look at pictures, listen to recordings and watch video, and separate tools can create images, video, speech, music and 3D models from a description. **Who should read it:** everyone. It is short.
 
-- **Taking media in.** You can show an assistant a photograph of a whiteboard, a scanned invoice, a chart or a screenshot of an error, and ask about it. Some will transcribe and summarise a meeting recording. [Part 6 of the practical AI module](file/52e0a7c9-b3f6) covers what they see well and what they miss.
+- **Taking media in.** You can show an assistant a photograph of a whiteboard, a scanned invoice, a chart or a screenshot of an error, and ask about it. Some will transcribe and summarise a meeting recording. [Lesson 6 of the practical AI module](file/52e0a7c9-b3f6) covers what they see well and what they miss.
 - **Making media.** Image generators produce illustrations, product mock-ups and photographs of things that never existed. Video, voice, music and 3D tools are less mature and improving fast. The generative media module explains how they work, how to ask them for what you want, and the questions of rights and honesty they raise.
 
-The caution from part 1 carries over. A generated image can look entirely real and be entirely invented, and the same is now true of voices and video.
+The caution from lesson 1 carries over. A generated image can look entirely real and be entirely invented, and the same is now true of voices and video.
 
 ## 4. What it cannot do
 
@@ -93,7 +93,7 @@ A useful way to think about any task is to ask two questions. Is the work mostly
 
 | If you want to | Go to |
 | --- | --- |
-| Get better results from the AI tools you use, starting tomorrow | [Practical AI](file/b4e9d0a7-3c81), from part 1 |
+| Get better results from the AI tools you use, starting tomorrow | [Practical AI](file/b4e9d0a7-3c81), from lesson 1 |
 | Decide what to delegate and how to check the result | [Working with AI](file/c03b8f42-9e11) |
 | See where AI pays off across a team and an organisation, and make the case for it | [AI in the organisation](file/d6e2a95b-3f14) |
 | Understand what is happening inside | [Language models](file/590c1ae1-8bf3) |
@@ -145,7 +145,7 @@ AI is strongest where the work is made of words or code and the result can be ch
 
 ## Glossary
 
-Terms introduced in this part, in plain language and in alphabetical order. Earlier terms are defined in parts 1 and 2.
+Terms introduced in this lesson, in plain language and in alphabetical order. Earlier terms are defined in lessons 1 and 2.
 
 | Term | Meaning |
 | --- | --- |
