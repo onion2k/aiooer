@@ -1,9 +1,10 @@
 ---
 name: test-a-better-brief
 description: 'Use when someone wants to improve a prompt or standing instruction using observed mistakes. Compare one revision with the original on familiar and unseen examples.'
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Self-improvement'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'

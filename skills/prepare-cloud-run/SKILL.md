@@ -3,9 +3,10 @@ name: prepare-cloud-run
 description: >-
   Prepare or diagnose a remote agent assignment by checking the checkout, environment, access, durable evidence and retry conditions.
   Use when moving a local task to a cloud agent, diagnosing different results across environments or recovering an interrupted job. Compare revisions, permissions, commands and evidence before a retry.
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Agentic'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'

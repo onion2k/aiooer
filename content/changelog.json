@@ -4,6 +4,11 @@
     "changes": [
       {
         "page": "Skills",
+        "title": "Choose when to start a skill",
+        "text": "The four self-improvement skills, repair loop, cloud run and multi-repository workflow now wait for you to start them in Claude Code and VS Code. Download the extra settings file for each skill to get the same behaviour in Codex."
+      },
+      {
+        "page": "Skills",
         "title": "Practise how you work with AI",
         "text": "Try four self-improvement exercises with downloadable skills, or explore eight external skills with links to their publishers and a test for each one."
       }

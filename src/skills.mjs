@@ -86,11 +86,17 @@ export function parseSkill(name, source) {
   const data = load(match[1], { schema: JSON_SCHEMA });
   const instructions = match[2];
   const title = /^# (.+)\n/.exec(instructions)?.[1];
-  if (Object.keys(data ?? {}).some((key) => !['name', 'description', 'metadata', 'license'].includes(key)))
+  if (
+    Object.keys(data ?? {}).some(
+      (key) => !['name', 'description', 'metadata', 'license', 'disable-model-invocation'].includes(key),
+    )
+  )
     invalid('unsupported frontmatter field');
   if (!title || data?.name !== name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || name.length > 64)
     invalid('invalid name or heading');
   const { description, metadata: m } = data;
+  const manual = data['disable-model-invocation'];
+  if (manual !== undefined && typeof manual !== 'boolean') invalid('disable-model-invocation must be a boolean');
   if (typeof description !== 'string' || !description.trim() || description.length > 1024)
     invalid('invalid description');
   if (
@@ -108,6 +114,7 @@ export function parseSkill(name, source) {
   return {
     name,
     title,
+    manual: manual === true,
     description: description.trim(),
     instructions,
     metadata: m,
@@ -120,7 +127,12 @@ export function parseSkill(name, source) {
 
 export function readSkill(name) {
   const source = fs.readFileSync(path.join(ROOT, 'skills', name, 'SKILL.md'), 'utf8');
-  return { ...parseSkill(name, source), source };
+  const skill = parseSkill(name, source);
+  const file = path.join(ROOT, 'skills', name, 'agents/openai.yaml');
+  const policy = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (skill.manual !== (load(policy, { schema: JSON_SCHEMA })?.policy?.allow_implicit_invocation === false))
+    throw Error('Check invocation settings in SKILL.md and agents/openai.yaml for ' + name);
+  return { ...skill, source, policy };
 }
 
 export const sizeGuide = {
@@ -172,6 +184,10 @@ export function skillGuide(workflow, skill, workflows, site) {
   return {
     ...skill,
     example,
+    invocation:
+      skill.manual &&
+      'Start this skill yourself when you want it. Claude Code and VS Code read this setting from SKILL.md. For Codex, save the extra file below to prevent automatic selection. Other tools may ignore these settings.',
+    policyPath: skill.manual && `.agents/skills/${name}/agents/openai.yaml`,
     related: linked.filter((w) => w !== workflow).map((w) => ({ title: w.title, page: w.page, path: w.path })),
     lesson: primary.key + '#' + primary.id,
     tools: [

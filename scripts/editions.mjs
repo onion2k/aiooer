@@ -98,6 +98,16 @@ try {
             'Wrong invocation',
           );
         }
+        const manual = source.split('\n---\n')[0].includes('\ndisable-model-invocation: true');
+        const policy = panel.querySelector('[download="openai.yaml"]');
+        check(Boolean(policy) === manual && md.includes('openai.yaml') === manual, 'Wrong invocation policy');
+        if (manual) {
+          const path = '.agents/skills/' + skill + '/agents/openai.yaml';
+          check(panel.textContent.includes(path) && md.includes(path), 'Missing ' + path);
+          check(policy.href === new URL('agents/openai.yaml', download.href).href, 'Wrong policy link');
+          const yaml = await (await fetch(policy.href)).text();
+          check(yaml.includes('policy:\n  allow_implicit_invocation: false'), 'Invalid Codex policy');
+        }
         check(document.documentElement.scrollWidth <= innerWidth, 'Skill overflow');
       }
       const guide = document.getElementById('ask-the-guide');

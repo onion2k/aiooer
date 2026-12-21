@@ -336,6 +336,14 @@ export function editions(pages, addresses, intro) {
         '[Read the skill instructions](' + site + addresses.get('skill-' + w.skill) + ')',
         '### Install in a project',
         installIntro,
+        w.guide.invocation,
+        w.guide.manual &&
+          '[Download openai.yaml](' +
+            site +
+            addresses.get('policy-' + w.skill) +
+            ') and save it as `' +
+            w.guide.policyPath +
+            '`.',
         ...w.guide.tools.map(
           (t) =>
             '[' +

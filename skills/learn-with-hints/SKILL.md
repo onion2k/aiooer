@@ -1,9 +1,10 @@
 ---
 name: learn-with-hints
 description: 'Use when the reader wants to learn a technique while working with AI. Start with their attempt, offer graduated hints and test independent understanding on a fresh problem.'
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Self-improvement'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'

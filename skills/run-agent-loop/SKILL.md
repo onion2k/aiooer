@@ -3,9 +3,10 @@ name: run-agent-loop
 description: >-
   Carry an authorised repair through reproduction, diagnosis, bounded attempts and independent verification.
   Use when a coding agent can reproduce a fault, try a change and inspect the result, or when repeated attempts have stalled. Preserve the acceptance check, limit retries and verify a neighbouring case.
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Agentic'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'

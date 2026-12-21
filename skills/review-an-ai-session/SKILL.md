@@ -1,9 +1,10 @@
 ---
 name: review-an-ai-session
 description: 'Use after a difficult AI session to locate the first avoidable wrong turn, rehearse a better intervention and choose one working habit to test next time.'
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Self-improvement'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'

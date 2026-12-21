@@ -1016,7 +1016,7 @@ async function auditPage(file) {
     const written = COURSE.parts.filter((p) => p.written);
     const built = new Set([
       ...FULL_PAGES,
-      ...fs.readdirSync(STATIC_SITE, { recursive: true }).filter((f) => /\.(md|txt)$/.test(f)),
+      ...fs.readdirSync(STATIC_SITE, { recursive: true }).filter((f) => /\.(md|txt|yaml)$/.test(f)),
     ]);
     const part = written.find((p) => fileOf(p.out) === file);
     const page = await open(file);

@@ -145,6 +145,11 @@ for (const key of [...Object.values(PAGE_FILES), 'skill-' + askGuide.skill]) {
   const skill = name === reference.name ? reference : readSkill(name);
   catalog.set(name, skill);
   skills.set(file, skill.source);
+  if (skill.manual) {
+    const policyFile = `skills/${name}/agents/openai.yaml`;
+    skills.set(policyFile, skill.policy);
+    skillLinks.set('policy-' + name, policyFile);
+  }
 }
 for (const w of workflowItems) if (!w.external) w.guide = skillGuide(w, catalog.get(w.skill), workflowItems, site);
 const addresses = new Map([

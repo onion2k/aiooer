@@ -3,9 +3,10 @@ name: coordinate-repos
 description: >-
   Plan or carry out a change shared by independently versioned repositories.
   Use for a shared schema, API or data change with independently deployed producers and consumers. Map ownership, test mixed versions and plan rollout and rollback across repositories.
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Agentic'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'

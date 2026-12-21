@@ -534,6 +534,12 @@ function skillPanel(w) {
     <h3>Use in chat</h3><p>${chatHelp}</p>
     <div class="skill-copy"><button type="button" class="btn-line" data-copy="skill" hidden>Copy skill instructions</button> <span role="status"></span></div>
     <h3>Install in a project</h3><p>${installIntro}</p>
+    ${
+      g.manual
+        ? `<p>${g.invocation}</p>
+    <p><a href="page:policy-${w.skill}" download="openai.yaml">Download openai.yaml ${ICONS.arrowDown}</a> and save it as <code class="is-long">${g.policyPath}</code>.</p>`
+        : ''
+    }
     <div class="quick-links"><a href="page:skill-${w.skill}" download="SKILL.md">Download SKILL.md ${ICONS.arrowDown}</a></div>
     <ul class="skill-paths" role="list">${tools}</ul>
     <h3>Check the installation</h3><p>${installCheck}</p>

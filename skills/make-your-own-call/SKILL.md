@@ -1,9 +1,10 @@
 ---
 name: make-your-own-call
 description: 'Use when a person wants to practise independent judgement before relying on an AI recommendation. Elicit a prediction, compare it with evidence and identify what should change the decision.'
+disable-model-invocation: true
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.1.0'
   category: 'Self-improvement'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'
