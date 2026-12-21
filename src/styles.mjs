@@ -199,8 +199,13 @@ html:has(.installer[open]){overflow:hidden}
 .installer summary,.choices-list label{cursor:pointer;min-height:44px;padding:.6em 0;font-weight:700;color:var(--link)}
 .choices-list,.installer .plan,.installer pre{max-height:30dvh;overflow:auto;padding:.35em}
 .installer .pick[open]~*,.installer:has(.pick[open]) [role=status]:empty{display:none}
-.installer .next{margin-block:.65em}
-.installer .choices-list{max-height:42dvh;margin-top:.5em;border-block:1px solid var(--rule)}
+.installer .suggestions{display:block;font-weight:700}
+.installer #collection-info{margin:.45em 0 .7em}
+.installer .next{margin-block:.65em;background:var(--link);color:var(--on-accent);border-color:var(--link)}
+.installer .next:enabled:hover{color:var(--bg);background:var(--ink)}
+.choices-list label:has(:checked){font-weight:700;background:var(--sunk)}
+.installer .choices-list{max-height:clamp(8em,calc(89dvh - 24.5em),42dvh);margin-top:.5em;border-block:1px solid var(--rule)}
+@media(max-width:40em){.installer .choices-list{max-height:clamp(8em,calc(89dvh - 28em),42dvh)}.installer .pick{margin-block:.35em}.installer .next{margin-block:.4em}}
 .choices-list h3{font:800 1.05em/1.3 var(--font-display);margin:.65em 0 .2em}
 .choices-list label{display:flex;align-items:center;gap:.65em;color:var(--ink);font-weight:400}
 .choices-list input{accent-color:var(--link);width:1.2em;height:1.2em;flex-shrink:0}

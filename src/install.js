@@ -12,6 +12,10 @@
     <header><h2 id="install-title">Install skills</h2><button class="btn-line" autofocus>Close</button></header>
     <div class="install-body" hidden>
       <details class="pick"><summary>Choose skills</summary>
+        <label class="suggestions">Suggested collection
+          <select aria-describedby="collection-info"><option value="">Choose individually</option></select>
+        </label>
+        <p id="collection-info"></p>
         <div class="quick-links"><button class="btn-line">Select all</button><button class="btn-line">Clear</button></div>
         <div class="choices-list"></div>
         <button class="btn-line next">Continue</button>
@@ -40,6 +44,9 @@
   const body = get('.install-body');
   const pick = get('.pick');
   const list = get('.choices-list');
+  const suggestions = get('.suggestions select');
+  const info = get('#collection-info');
+  const collections = new Map();
   const assistant = get('#assistant');
   const method = get('#method');
   const plan = get('.plan');
@@ -79,11 +86,54 @@
     }
     const skills = JSON.parse(new TextDecoder().decode(bytes));
     if (!skills.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.name))) throw Error();
+    const available = new Set(skills.map((s) => s.name));
+    const groups = new Map();
+    function suggest(group, id, title, about, names) {
+      const members = new Set(names.filter((name) => available.has(name)));
+      if (!members.size) return;
+      collections.set(id, { members, about });
+      if (!groups.has(group)) {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = group;
+        groups.set(group, optgroup);
+        suggestions.append(optgroup);
+      }
+      groups.get(group).append(new Option(title + ' (' + members.size + ')', id));
+    }
+    for (const path of window.readingPaths) {
+      suggest(
+        path.group,
+        path.id,
+        path.title,
+        path.about,
+        path.workflows.map((w) => w.skill),
+      );
+    }
+    suggest(
+      'Practice',
+      'self-improvement',
+      'Self-improvement',
+      'Practise independent judgement, learn with hints, test a brief and review a session.',
+      skills.filter((s) => s.category === 'Self-improvement').map((s) => s.name),
+    );
+    return skills.sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title));
+  }
+
+  // Reorder only when applying a collection. Keep focus and positions stable during manual edits.
+  function choose(id, single) {
+    const collection = collections.get(id);
+    suggestions.value = collection ? id : '';
+    const members = collection?.members ?? new Set(single ? [single] : []);
+    info.textContent =
+      collection?.about ??
+      'Start with a reading route or choose your own skills. Switching collections replaces your selection.';
     list.replaceChildren();
     let category;
-    for (const s of skills.sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title))) {
-      if (category !== s.category) {
-        category = s.category;
+    const ordered = [...catalog].sort((a, b) => Number(members.has(b.name)) - Number(members.has(a.name)));
+    for (const s of ordered) {
+      const group = members.has(s.name) ? (collection ? 'In this collection' : 'Your selection') : s.category;
+      if (category !== group) {
+        category = group;
         const heading = document.createElement('h3');
         heading.textContent = category;
         list.append(heading);
@@ -92,14 +142,20 @@
       const input = document.createElement('input');
       input.type = 'checkbox';
       input.value = s.name;
+      input.checked = members.has(s.name);
       label.append(input, s.title);
       list.append(label);
     }
-    return skills;
+    list.scrollTop = 0;
   }
   function selected() {
+    const checked = new Set(
+      options()
+        .filter((box) => box.checked)
+        .map((box) => box.value),
+    );
     return catalog
-      .filter((s, i) => options()[i].checked)
+      .filter((s) => checked.has(s.name))
       .map((s) => ({
         ...s,
         path: assistant.value + '/skills/' + s.name,
@@ -254,10 +310,14 @@ fs.writeFileSync(dir+"/SKILL.md",s.source,{flag:"wx"});console.log("Installed",d
     if (value) action.disabled = true;
     else next.disabled = !selected().length;
   }
-  body.onchange = refresh;
+  body.onchange = (e) => {
+    if (e.target === suggestions) choose(suggestions.value);
+    refresh();
+  };
   change.onclick = refresh;
   for (const [i, button] of [...pick.querySelectorAll('.quick-links button')].entries())
     button.onclick = () => {
+      choose('');
       for (const box of options()) box.checked = i === 0;
       refresh();
     };
@@ -342,9 +402,8 @@ fs.writeFileSync(dir+"/SKILL.md",s.source,{flag:"wx"});console.log("Installed",d
       dialog.showModal();
       try {
         catalog ??= await load();
-        for (const box of options()) box.checked = box.value === name;
+        choose(name ? '' : document.querySelector('.path-bar')?.dataset.route, name);
         pick.open = !name;
-        list.scrollTop = 0;
         body.hidden = false;
         refresh();
         dialog.scrollTop = 0;

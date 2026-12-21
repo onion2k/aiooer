@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { unzipSync, strFromU8 } from 'fflate';
-import { startSite, AXE_PATH } from './harness.mjs';
+import { startSite, AXE_PATH, workflowPages } from './harness.mjs';
 
 const preview = await startSite();
 const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'field-guide-'));
@@ -29,11 +29,30 @@ try {
   assert.equal(new Set(names).size, names.length);
   assert.deepEqual(names.sort(), (await fs.readdir('skills')).filter((n) => !n.startsWith('.')).sort());
   assert.equal(await page.locator('#external [data-install]').count(), 0);
+  const suggestions = modal.locator('.suggestions select');
+  const checked = () => modal.locator('input:checked').evaluateAll((inputs) => inputs.map((i) => i.value).sort());
+  const routes = JSON.parse(await fs.readFile('content/reading-paths.json', 'utf8')).paths;
+  for (const route of routes) {
+    await suggestions.selectOption(route.id);
+    const skills = workflowPages.filter((w) => !w.external && route.workflows.includes(w.id)).map((w) => w.skill);
+    assert.deepEqual(await checked(), [...new Set(skills)].sort(), route.title);
+    assert.ok(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth), route.title);
+  }
+  await suggestions.selectOption('self-improvement');
+  assert.deepEqual(await checked(), [
+    'learn-with-hints',
+    'make-your-own-call',
+    'review-an-ai-session',
+    'test-a-better-brief',
+  ]);
   await modal.getByText('Select all').click();
   assert.equal(await modal.locator('.plan>div').count(), names.length);
   await modal.getByText('Clear', { exact: true }).click();
   assert.ok(await action.isDisabled());
-  for (const name of ['agree-the-brief', 'run-agent-loop']) await modal.locator('[value="' + name + '"]').check();
+  await suggestions.selectOption('new-to-ai');
+  await modal.locator('input[value="prove-the-check"]').uncheck();
+  await modal.locator('input[value="run-agent-loop"]').check();
+  assert.deepEqual(await checked(), ['agree-the-brief', 'run-agent-loop']);
   await modal.getByText('Continue with 2 skills').click();
   await modal.locator('#assistant').selectOption('.agents');
   assert.ok(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth));
@@ -92,6 +111,17 @@ try {
   await page.addInitScript(() => {
     window.showDirectoryPicker = undefined;
   });
+  await page.goto(preview.url('skills/?reading=engineer'));
+  await page.getByRole('button', { name: 'Install multiple skills' }).click();
+  await boxes.first().waitFor();
+  assert.equal(await suggestions.inputValue(), 'engineer');
+  assert.equal((await checked()).length, 5);
+  await page.addScriptTag({ path: AXE_PATH });
+  assert.deepEqual(
+    await page.evaluate(async () => (await window.axe.run('.installer')).violations.map((v) => v.id)),
+    [],
+  );
+  await page.keyboard.press('Escape');
   await page.goto(preview.url('skills/run-a-repair-loop/'));
   await page.locator('[data-install]').first().click();
   await modal.locator('.plan summary').first().waitFor();

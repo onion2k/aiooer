@@ -65,6 +65,7 @@ window.startReadingPath = function (paths) {
   const main = document.querySelector('main');
   const bar = el('nav', null, 'path-bar');
   bar.ariaLabel = 'Reading route';
+  bar.dataset.route = path.id;
   const row = el('div', null, 'shell');
   const guide = to('guide/');
   const resumeURL = to(resume.url + hash);

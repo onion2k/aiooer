@@ -86,7 +86,7 @@ export function compilePaths({ requires, paths }, models, workflows) {
     const picks = unique(path.workflows, 'workflow').map((id) => {
       const w = workflows.find((w) => w.id === id);
       if (!w) throw Error('Unknown workflow ' + id);
-      return { id, title: w.title, url: w.path };
+      return { id, title: w.title, url: w.path, skill: w.external ? undefined : w.skill };
     });
     return {
       id: path.id,
