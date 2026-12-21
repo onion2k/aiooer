@@ -199,6 +199,19 @@ Notice what the note leaves out. There is no verdict that the input system is sl
 Choose one claim from a research summary. Ask for the original source, the passage or demonstration that supports it, and the inference the AI drew. Open the source. Write down the narrowest claim you can defend yourself. Then choose one change you can try on the strength of it.
 
 If you can't inspect the evidence, mark the idea as a suggestion. For a reversible experiment that may be enough. [Lesson 8](file/c03b8f42-9e18) looks at decisions where a mistake would be harder to put right.
+### Learn with hints
+
+```assignment
+Fix a formula you can explain
+
+I have quantities in column A, unit prices in B and a discount rate of 10% in E1. I tried =A2*B2*(1-E1). It works in row 2 but copying it down gives a different discount.
+
+Ask me what I think changed. Give one hint at a time and wait. Once I can explain the repair, give me a new problem with a fixed exchange rate. Keep the answer back until I have tried it.
+```
+
+Use a quantity of 2 and a price of 10 in two rows. Both totals should be 18. Change the discount to 20% and check that both become 16. Explain which reference must stay fixed. Close the chat before you try the exchange-rate example.
+
+[Anthropic’s study of developers learning a new library](https://www.anthropic.com/research/AI-assistance-coding-skills) found lower immediate quiz scores in the group with AI assistance. This spreadsheet exercise borrows the idea of checking understanding separately from task completion. The study did not test this exercise.
 
 ## Say it two ways
 

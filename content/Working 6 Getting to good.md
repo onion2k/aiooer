@@ -97,6 +97,19 @@ Sometimes the most useful piece of information is that the job worked last Tuesd
 If one version passes and the other fails consistently, try the version halfway between. A pass moves the earlier end of the search forward. A failure moves the later end back. With 64 successive changes and a single transition from working to broken, six such choices can isolate the transition. A version control tool can do the bookkeeping. The valuable contribution from the agent is often to turn your description into a reliable pass or fail.
 
 This method assumes a meaningful order and a repeatable result. A fault that disappeared and reappeared can lead you to one transition without explaining the others. A failure that happens on one run in ten makes a single pass weak evidence. An intermediate version that cannot be built tells you nothing about the behaviour. Ask the agent to report skipped versions and any remaining uncertainty. Use an isolated copy so that the investigation leaves current work alone.
+### Review an AI session
+
+```assignment
+Replay the first wrong turn
+
+I asked for a weekly update. My assistant wrote “The new search is live” because the ticket was closed. I asked for a shorter version. It kept the claim. The deployment log later showed the release was still waiting for approval.
+
+Separate what I asked, what the assistant claimed and what the log establishes. Find the earliest useful intervention. Ask me to write a better reply, then help me choose one habit to test next week.
+```
+
+A shorter sentence would still have been wrong. Try asking for the release record before the first draft. Next week, count how many claims of a live change you can trace to a completed deployment. Record whether you had to correct any after review.
+
+[Anthropic’s guide to evaluating agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) distinguishes the record of a run from its outcome. Use the same distinction here. The ticket and conversation explain the claim. The deployment record tells you whether it was true.
 
 ## 3. Notice what each repair costs
 

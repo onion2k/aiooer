@@ -54,6 +54,13 @@ export function searchIndex(pages, intro) {
             add('Question', b.question, lesson.shortTitle, block(b).split('\n').slice(1).join(' '), b.id);
         }
       }
+    } else if (workflow?.external) {
+      add(
+        'Workflow',
+        workflow.title,
+        'External · ' + workflow.publisher + ' · ' + workflow.skill,
+        [workflow.about, workflow.capability, workflow.prepare, workflow.prompt, workflow.check].join(' '),
+      );
     } else if (workflow) {
       add(
         'Workflow',

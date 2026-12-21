@@ -1,3 +1,4 @@
+import { externalGroup } from './external-workflows.mjs';
 import { plainText, linkTarget } from './inline.mjs';
 import { slugify } from './content.mjs';
 // Module keys keep the navigation independent of display titles and URLs.
@@ -93,6 +94,39 @@ const workflows = [
     ],
   ],
   [
+    'Self-improvement',
+    [
+      [
+        'Working8',
+        4,
+        'make-your-own-call',
+        'Make your own call',
+        'Write down your judgement before asking an assistant. Find the evidence that would make you change it.',
+      ],
+      [
+        'Working4',
+        4,
+        'learn-with-hints',
+        'Learn with hints',
+        'Ask for the smallest useful hint, then try a fresh example without help.',
+      ],
+      [
+        'Working3',
+        5,
+        'test-a-better-brief',
+        'Test a better brief',
+        'Change one instruction and see whether it fixes a recurring mistake on a case you kept aside.',
+      ],
+      [
+        'Working6',
+        2,
+        'review-an-ai-session',
+        'Review an AI session',
+        'Replay a disappointing exchange and choose one habit to change on your next task.',
+      ],
+    ],
+  ],
+  [
     'Agentic',
     [
       [
@@ -145,6 +179,14 @@ const workflows = [
 
 // What a reader arriving directly from search needs before copying the exercise.
 const preparation = {
+  'make-your-own-call':
+    'Take a piece of paper. A hall has 40 seats. The organiser has 36 confirmed guests, four staff who need seats and two people on standby. Can either standby guest be promised a place? Record your answer and confidence before opening chat.',
+  'learn-with-hints':
+    'Choose something you want to be able to do yourself. For this exercise, use a spreadsheet and write a first attempt before you ask for help.',
+  'test-a-better-brief':
+    'Use two fresh conversations with the same assistant. Keep one example out of both while you revise the brief. Write down the right answer before you compare outputs.',
+  'review-an-ai-session':
+    'Pick a short exchange where the result looked plausible but needed rework. Remove names, private details and secrets. Keep the original request, the first wrong turn and what you actually checked.',
   'agree-the-brief':
     'Open a chat and play the person who runs the Monday meeting. Your team needs to decide which orders to chase. Let the assistant ask questions before you suggest a solution.',
   'prove-the-check':
@@ -199,7 +241,7 @@ function repairFiles(lesson) {
 }
 
 export function workflowGroups(models) {
-  return workflows.map(([name, rows]) => ({
+  const groups = workflows.map(([name, rows]) => ({
     name,
     items: rows.map(([key, n, skill, title, about]) => {
       const lesson = models.find((m) => m.out === key);
@@ -230,6 +272,7 @@ export function workflowGroups(models) {
       };
     }),
   }));
+  return [...groups, externalGroup];
 }
 
 export const homeIntro =
@@ -240,6 +283,6 @@ export const paths = [
   ['Working with agents', 'Run an agent', 'Give it a goal and decide when to stop.', 'team'],
 ];
 export const skillIntro =
-  'Choose a task, open a brief and copy it into your assistant. Follow the lesson for examples and ways to judge the result.';
+  'Choose a task, practise how you work with AI or try a skill from another publisher. Each workflow gives you a brief and a way to check the result.';
 export const skillHelp =
   'To reuse a method, open the skill file and read it. Save it as SKILL.md in a folder named after the skill inside your agent’s skills directory, or paste the instructions into chat.';

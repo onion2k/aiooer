@@ -146,7 +146,7 @@ for (const key of [...Object.values(PAGE_FILES), 'skill-' + askGuide.skill]) {
   catalog.set(name, skill);
   skills.set(file, skill.source);
 }
-for (const w of workflowItems) w.guide = skillGuide(w, catalog.get(w.skill), workflowItems, site);
+for (const w of workflowItems) if (!w.external) w.guide = skillGuide(w, catalog.get(w.skill), workflowItems, site);
 const addresses = new Map([
   ...workflowItems.map((w) => [w.page, w.path]),
   ...skillLinks,

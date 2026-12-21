@@ -77,7 +77,7 @@ export function metadata(p, intro) {
         ...base,
         learningResourceType: 'Exercise',
         isPartOf: { '@id': parent },
-        isBasedOn: site + p.workflow.url,
+        isBasedOn: p.workflow.external ? p.workflow.url : site + p.workflow.url,
       });
     } else {
       graph.push({

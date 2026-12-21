@@ -6,6 +6,11 @@
 import { ICONS } from './icons.mjs';
 
 export const PAGE_FILES = {
+  'c03b8f42-9e60': 'skill-make-your-own-call',
+  'c03b8f42-9e61': 'skill-learn-with-hints',
+  'c03b8f42-9e62': 'skill-test-a-better-brief',
+  'c03b8f42-9e63': 'skill-review-an-ai-session',
+
   'c03b8f42-a167': 'workflow-agree-the-brief',
   'c03b8f42-a168': 'workflow-run-a-repair-loop',
   'c03b8f42-a169': 'workflow-direct-an-image-from-brief-to-final-crop',

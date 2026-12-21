@@ -1,3 +1,4 @@
+import { directory as skillDirectory, selection, review } from './external-workflows.mjs';
 import { coast, sketch } from './journey.mjs';
 import { slugify } from './content.mjs';
 // Assembles whole pages: the home page from the introduction, and a
@@ -448,7 +449,40 @@ function skillFacts(g) {
  <div class="quick-links"><a href="${esc(g.metadata.source)}/tree/main/skills/${g.name}">Skill source on GitHub ${ICONS.external}</a></div></div>`;
 }
 
-const workflowArt = { Everyday: 'pencil', Agentic: 'team', Development: 'check', Creative: 'paint' };
+function externalCard(w) {
+  return `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>
+ <p class="label">${esc(w.publisher)} · <code class="is-long">${w.skill}</code></p>
+ <div class="workflow-actions"><a href="page:${w.page}#brief">Try the brief<span class="sr-only"> for ${esc(w.title)}</span></a><a href="${w.url}">View skill<span class="sr-only"> ${w.skill}</span> ${ICONS.external}</a></div></div>`;
+}
+function selectionNote() {
+  return `<p>${selection}</p><div class="quick-links"><a href="${skillDirectory}">All-time leaderboard ${ICONS.external}</a><a href="${skillDirectory}docs">How installs are counted ${ICONS.external}</a></div>`;
+}
+function externalSteps(w, step) {
+  const sources = `<p>${esc(w.capability)}</p>
+ <div class="quick-links"><a href="${w.url}">${esc(w.publisher)} · ${w.skill} ${ICONS.external}</a>
+ <a href="${w.source}">Publisher’s repository ${ICONS.external}</a>
+ ${w.dependency ? `<a href="${skillDirectory}${w.repo}/${w.dependency}">Required skill · ${w.dependency} ${ICONS.external}</a>` : ''}</div>`;
+  return (
+    step('About the skill', 'source', sources) +
+    step('Before you start', 'prepare', `<p>${esc(w.prepare)}</p><p>${review}</p>`) +
+    step('Try the brief', 'brief', renderAssignment(w.assignment, true)) +
+    step('Check the result', 'check', `<p>${esc(w.check)}</p>`) +
+    step(
+      'How we chose it',
+      'selection',
+      selectionNote() + `<div class="quick-links"><a href="page:Skills#${w.id}">All workflows</a></div>`,
+    )
+  );
+}
+
+const workflowArt = {
+  External: 'telescope',
+  'Self-improvement': 'lens',
+  Everyday: 'pencil',
+  Agentic: 'team',
+  Development: 'check',
+  Creative: 'paint',
+};
 
 const interactiveExamples = [
   ['Part3', 'window', 'Fill a context window'],
@@ -469,7 +503,7 @@ export function skillsFile(groups, intro) {
   const sections = groups
     .map(
       ({ name, items }) =>
-        `<section class="home-section workflow-section" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch(workflowArt[name])}${name} workflows</h2><div class="workflows">${items.map((w) => `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
+        `<section class="home-section workflow-section" id="${slugify(name)}" data-category="${name}"><div class="shell grid-12"><h2 class="home-h2">${sketch(workflowArt[name])}${name} workflows</h2>${name === 'External' ? '<div class="external-note">' + selectionNote() + '</div>' : ''}<div class="workflows">${items.map((w) => (w.external ? externalCard(w) : `<div class="workflow" id="${w.id}"><h3><a href="page:${w.page}">${esc(w.title)}</a></h3><p>${esc(w.about)}</p>${skillSummary(w.guide)}<div class="workflow-actions"><a href="page:${w.key}#${w.id}">Read lesson<span class="sr-only"> for ${esc(w.title)}</span></a><a href="page:skill-${w.skill}" download="SKILL.md">Get skill<span class="sr-only"> ${w.skill}</span></a></div>${w.briefs.map((b) => renderAssignment(b.text)).join('')}</div>`)).join('')}${name === 'Everyday' ? referenceCard : ''}</div></div></section>`,
     )
     .join('');
   return collection(
@@ -516,21 +550,29 @@ export function workflowFile(w, intro) {
     .map((name) => `<a href="${name}.txt" download="${name}">Download ${name}</a>`)
     .join('');
   const setup = downloads ? `<div class="quick-links">${downloads}</div>` : '';
+  const localSteps = () => `
+    ${step('Before you start', 'prepare', `<p>${esc(w.prepare)}</p>${setup}`)}
+    ${step(w.briefs.length > 1 ? 'Try the briefs in order' : 'Try the brief', 'brief', `<p>Copy the brief into your assistant. ${w.briefs.length > 1 ? 'Choose a draft before you use the second brief.' : 'For your own task, replace the example details first.'}</p>${renderBlocks(w.exercise, { headingId: 'brief', openBrief: true })}`)}
+    ${step('Check the result', 'check', renderBlocks(w.check, { headingId: 'check' }))}
+    ${step('Use the skill', 'repeat', skillPanel(w))}
+`;
   const main = `<main id="main" class="workflow-page" tabindex="-1">
     <div class="shell directory-layout grid-12"><div class="hero directory-hero">
     ${pageCrumbs(w.title, w.page, true)}${progress(readingRoutes(intro), w.page)}${sketch(workflowArt[w.category])}
     <p class="label">${w.category} workflow</p><h1 class="title">${esc(w.title)}</h1>
     <p class="lesson-summary">${esc(w.about)}</p>
-    <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a><a href="#repeat">How to use the skill</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a></div>
+    <div class="quick-links"><a href="#brief">Go to the brief ${ICONS.arrowDown}</a>${w.external ? `<a href="${w.url}">View skill on skills.sh ${ICONS.external}</a>` : `<a href="#repeat">How to use the skill</a><a href="page:skill-${w.skill}" download="SKILL.md">Download skill</a>`}</div>
     ${tools('workflow')}</div></div>
-    ${step('Before you start', 'prepare', `<p>${esc(w.prepare)}</p>${setup}`)}
-    ${step(w.briefs.length > 1 ? 'Try the briefs in order' : 'Try the brief', 'brief', `<p>Copy the brief into your assistant. ${w.briefs.length > 1 ? 'Choose a draft before you use the second brief.' : 'For your own task, replace the example details first.'}</p>${renderBlocks(w.exercise, { headingId: 'brief', openBrief: true })}`)}
-    ${step('Check the result', 'check', renderBlocks(w.check, { headingId: 'check' }))}
-    ${step('Use the skill', 'repeat', skillPanel(w))}
+    ${w.external ? externalSteps(w, step) : localSteps()}
     </main>`;
   return pageFile({
     title: `${w.title} · Skills + Workflows · ${course}`,
-    description: withSize(w.about, 'Try the brief, check the result and download the skill.'),
+    description: withSize(
+      w.about,
+      w.external
+        ? 'Try the brief and review the original skill.'
+        : 'Try the brief, check the result and download the skill.',
+    ),
     body: `${header(course, 'workflow')}${main}${footer(intro.modules, currencyNote(intro), course)}`,
     page: { deepKeys: [] },
   });

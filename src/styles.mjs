@@ -1208,7 +1208,10 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
 .layout .skimming .sec:not(.condensed) .takeaway{display:none}
 .layout:has(.skimming) .skim{background:var(--link);border-color:var(--link);color:var(--on-accent)}
 .layout:has(.skimming) .skim:hover{background:var(--ink);color:var(--bg)}
-.workflow-section .home-h2{display:flex;align-items:center;gap:0.5em}
+.workflow-section .home-h2{display:flex;align-items:center;gap:0.5em;overflow-wrap:anywhere}
+.external-note{--span:9}
+.external-note .quick-links{margin-bottom:.5em}
+@container page (width < 32em){#self-improvement .home-h2{display:block}#self-improvement .home-h2 .sketch{margin-bottom:.5em}}
 .workflow-section .home-h2 .sketch{width:2em;flex:none;margin:0}
 .workflow:not([hidden]){border:0}
 .entry .sketch{margin-left:0}

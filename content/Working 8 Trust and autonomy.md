@@ -205,6 +205,19 @@ Put the missing fact within reach. Delegate the reversible choice. Arrange the g
 ### Try it yourself
 
 Choose a decision you usually reserve for yourself. Give the agent a complete job on a copy of the work, including authority to make that decision. Before it starts, write down the circumstances in which it should interrupt you. Compare those with the interruptions you actually received. Would a better check, a clearer limit or a different division of responsibility let the next job run further?
+### Make your own call
+
+```assignment
+Decide who gets a seat
+
+I have written down my answer. A hall has 40 seats. We have 36 confirmed guests and four staff who each need a seat. Two more people are on standby. Can we promise either of them a seat?
+
+Give me your answer and the assumption it depends on. Then ask for my reasoning. Wait for my reply before you change one condition and ask me to decide again.
+```
+
+Account for all 40 seats. If an answer offers four places, find the group it overlooked. Now release two guest reservations. Can you explain why the decision changes without quoting the assistant?
+
+In [Lee and colleagues’ survey of 319 knowledge workers](https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/), greater confidence in AI was associated with less self-reported critical thinking. The survey cannot establish cause. Keeping your first answer gives you a way to notice when you defer to the assistant.
 
 ## Say it two ways
 

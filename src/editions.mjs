@@ -1,3 +1,4 @@
+import { directory as skillDirectory, selection, review } from './external-workflows.mjs';
 // Publish the same parsed blocks as the reader, keeping Markdown formatting
 // on ordinary prose and replacing interactive figures with text.
 import { slugify } from './content.mjs';
@@ -142,6 +143,12 @@ function directory(data) {
   return join([...data.about, ...entries]);
 }
 
+const selectionNote = join([
+  selection,
+  '[All-time leaderboard](' + skillDirectory + ') · [How installs are counted](' + skillDirectory + 'docs)',
+]);
+const skillLink = (w) => '[' + w.publisher + ' · ' + w.skill + '](' + w.url + ')';
+
 export function editions(pages, addresses, intro) {
   const referenceSkill =
     '[Download the field guide reference skill](' + site + addresses.get('skill-' + askGuide.skill) + ')';
@@ -284,7 +291,28 @@ export function editions(pages, addresses, intro) {
           .filter((s) => !['The modules', 'Suggested routes'].includes(s.heading))
           .map((s) => join(['## ' + s.heading, source(s.blocks)])),
       ]);
-    else if (page.workflow) {
+    else if (page.workflow?.external) {
+      const w = page.workflow;
+      body = join([
+        'External workflow',
+        w.about,
+        '## About the skill',
+        w.capability,
+        skillLink(w),
+        '[Publisher’s repository](' + w.source + ')',
+        w.dependency && '[Required skill](' + skillDirectory + w.repo + '/' + w.dependency + ')',
+        '## Before you start',
+        w.prepare,
+        review,
+        '## Try the brief',
+        '```assignment\n' + w.assignment + '\n```',
+        '## Check the result',
+        w.check,
+        '## How we chose it',
+        selectionNote,
+        '[All workflows](' + site + 'skills/#' + w.id + ')',
+      ]);
+    } else if (page.workflow) {
       const w = page.workflow;
       body = join([
         w.category + ' workflow',
@@ -345,14 +373,23 @@ export function editions(pages, addresses, intro) {
         ...page.workflows.map((g) =>
           join([
             '## ' + g.name + ' workflows',
+            g.name === 'External' && selectionNote,
             ...g.items.map((w) =>
-              join([
-                '### [' + w.title + '](' + site + w.path + 'index.md)',
-                w.about,
-                skillByline(w.guide) + ' · ' + w.guide.size + ' model',
-                '[Read lesson](' + site + w.url + ') · [Get skill](' + site + addresses.get('skill-' + w.skill) + ')',
-                ...w.briefs.map(block),
-              ]),
+              w.external
+                ? join(['### [' + w.title + '](' + site + w.path + 'index.md)', w.about, skillLink(w)])
+                : join([
+                    '### [' + w.title + '](' + site + w.path + 'index.md)',
+                    w.about,
+                    skillByline(w.guide) + ' · ' + w.guide.size + ' model',
+                    '[Read lesson](' +
+                      site +
+                      w.url +
+                      ') · [Get skill](' +
+                      site +
+                      addresses.get('skill-' + w.skill) +
+                      ')',
+                    ...w.briefs.map(block),
+                  ]),
             ),
             g.name === 'Everyday' &&
               join([

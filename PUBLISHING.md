@@ -24,6 +24,10 @@ The homepage reference skill lives in `skills/consult-ai-field-guide/SKILL.md`. 
 
 The Skills + Workflows directory takes each brief from its lesson. In `src/navigation.mjs`, choose the lesson key, numbered section, skill folder, optional display title and short description. Add a matching `preparation` entry using the slug of the workflow title. This slug supplies the public URL under `/skills/`, so preserve it when editing. The directory keeps the lesson section ID for existing bookmarks. The workflow page uses the lesson blocks from the first to the last assignment and the checks that follow them. Keep any prerequisites in the preparation text. Add a first request keyed by the workflow slug in `src/skills.mjs`. The description, heading and copyable instructions come from the downloadable skill itself. Register new skill files in `PAGE_FILES` in `src/inline.mjs`. Run the editions check to verify the lesson links, skill downloads and copy actions.
 
+### External workflows
+
+The External section uses `src/external-workflows.mjs`. Check the [all-time leaderboard](https://www.skills.sh/) and each publisher’s instructions before updating the selection and its date. Use the owner, repository and skill name from the listing. Write an original exercise with observable checks, identify any extra services and link dependencies. The site links to these skills at source. Only the guide’s own skills have local downloads.
+
 ### Skill metadata
 
 Use the [Agent Skills format](https://agentskills.io/specification) with a folder-matching `name`, a `description` explaining when to activate the skill and a flat `metadata` map. Quote each metadata value as a string. The site reads these fields directly from the distributed file.

@@ -203,6 +203,19 @@ An easy way to eliminate incorrect labels is to hide all the games with uncertai
 There's a second way the climb can go wrong even when the checks are sound. Suppose you measure how long it takes to find a playable game. You can spend several attempts shaving a second off the time it takes to open the filter. You won't discover the benefit of showing the controls on each card unless you try a version without the filter.
 
 Keep the best version so far. Ask for one alternative that changes the underlying assumption and give it the same trial. With a handful of games, the labels may win easily. Run the trial again with sixty entries before deciding which result to act on.
+### Test a better brief
+
+```assignment
+Keep proposals out of decisions
+
+My current brief is “Summarise the meeting decisions.” The notes say “Sam proposed Tuesday. We agreed to keep Friday.” The assistant reported both dates as decisions.
+
+Help me change just one sentence. Give me the old and new briefs to try in separate chats. I will keep a second set of notes private until the briefs are ready. Wait for the actual results before recommending a version.
+```
+
+Try both briefs on “We agreed to keep Friday” as well as the original notes. Then use a fresh case such as “We discussed moving to the library. Nobody agreed to move.” A good revision keeps Friday, omits the proposal and recognises that the last case has no decision.
+
+[OpenAI’s evaluation guidance](https://developers.openai.com/api/docs/guides/evaluation-best-practices) recommends checks tied to the actual task and examples drawn from experience. Three cases can expose a regression. They cannot tell you how often the brief will fail.
 
 ## Say it two ways
 

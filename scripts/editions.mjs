@@ -74,7 +74,11 @@ try {
         const name = link.href.split('/').at(-2);
         check(response.ok && (await response.text()).startsWith('---\nname: ' + name + '\n'), link.href);
       }
-      if (document.querySelector('.workflow-page')) {
+      if (document.querySelector('.workflow-page #source')) {
+        const links = [...document.querySelectorAll('.workflow-step a[href^="https://"]')];
+        check(links.length >= 4 && links.every((a) => md.includes('](' + a.href + ')')), 'Missing external source');
+        check(!document.querySelector('[download="SKILL.md"]'), 'External skill offered as a local download');
+      } else if (document.querySelector('.workflow-page')) {
         const panel = document.querySelector('.skill-panel');
         const download = panel.querySelector('a[download="SKILL.md"]');
         const skill = download.href.split('/').at(-2);
@@ -267,7 +271,24 @@ try {
     assert.equal(await page.locator('.workflow:visible').count(), 0);
     await page.locator('#workflow-query').fill('');
     await page.getByRole('button', { name: 'All', exact: true }).click();
-    assert.equal(await page.locator('.workflow:visible').count(), workflows.length + 1);
+    const external = await page.locator('#external .workflow').count();
+    assert.ok(external >= 8);
+    assert.equal(await page.locator('.workflow:visible').count(), workflows.length + 1 + external);
+    for (const [label, n] of [
+      ['External', external],
+      ['Self-improvement', 4],
+    ]) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+      assert.equal(await page.locator('.workflow:visible').count(), n);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    const otherPages = await page.locator('#external .workflow h3 a').evaluateAll((as) => as.map((a) => a.href));
+    for (const href of otherPages) {
+      await page.goto(href);
+      assert.ok(await page.locator('#source + .split-body a[href^="https://github.com/"]').count());
+      assert.ok(await page.locator('#brief + .split-body .assignment[open]').count());
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), href);
+    }
     for (const { lesson, id, detail, skill, title } of workflows) {
       await page.goto(detail);
       assert.equal(await page.locator('h1').textContent(), title);

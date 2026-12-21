@@ -6,6 +6,14 @@ import { ROOT } from './paths.mjs';
 // Shared skills need different examples in different workflows. Each example
 // is also a small first request the reader can use to check the installation.
 const examples = {
+  'make-your-own-call':
+    'Help me compare my seating decision with a second opinion. Ask for my reasoning before you show yours.',
+  'learn-with-hints':
+    'Coach me through a spreadsheet formula. Give me one hint at a time and save a new example for me to solve alone.',
+  'test-a-better-brief':
+    'Help me test one revision to my meeting-note prompt. I will run the original and revised versions in separate chats.',
+  'review-an-ai-session':
+    'Review this short exchange and help me practise one better intervention. Ask what I verified before diagnosing it.',
   'agree-the-brief':
     'Help me brief a shorter Monday report. Ask what the meeting needs to decide and stop when we have a trial we can agree on.',
   'prove-the-check':
