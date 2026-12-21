@@ -136,6 +136,8 @@ try {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(preview.url(''));
     await page.locator('.start').click();
+    assert.equal(new URL(page.url()).hash, '#suggested-routes');
+    await page.locator('.entry a').first().click();
     for (let n = 1; n <= 3; n++) {
       const activity = page.locator('.activity:target');
       assert.equal(await page.locator('.activity:visible').count(), 1);

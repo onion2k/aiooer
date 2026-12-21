@@ -3,6 +3,11 @@
     "date": "2026-12-21",
     "changes": [
       {
+        "page": "Routes",
+        "title": "Choose how to start",
+        "text": "Choose a first conversation, an everyday task or an agent workflow from the homepage. Route cards distinguish selected reading from three activities. Lesson outcomes, reading times and factual review status are now visible below the summary."
+      },
+      {
         "page": "Skills",
         "title": "Start with your own task",
         "text": "Each of the guide’s 23 workflows now starts with a reusable brief and a way to check your result. The lesson exercises are still available for practice."

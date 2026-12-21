@@ -48,6 +48,25 @@ const models = parts.filter((p) => p.written).map((src) => parsePart(CONTENT_DIR
 const previews = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'section-previews.json'), 'utf8'));
 const summaries = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'summaries.json'), 'utf8'));
 const questions = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'questions.json'), 'utf8'));
+const reviews = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'reviews.json'), 'utf8'));
+for (const [key, entry] of Object.entries(reviews)) {
+  const lesson = models.find((m) => m.out === key);
+  if (!lesson || !entry || typeof entry !== 'object' || Array.isArray(entry))
+    throw new Error('Unknown or invalid lesson review: ' + key);
+  for (const [kind, date] of Object.entries(entry)) {
+    if (
+      !['factual', 'editorial'].includes(kind) ||
+      typeof date !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0, 10) !== date ||
+      date < lesson.date
+    )
+      throw new Error('Invalid review date: ' + key + ' ' + kind);
+  }
+  lesson.review = entry;
+}
+
 for (const m of models) {
   for (const b of m.sections.flatMap((s) => s.blocks)) {
     if (b.type !== 'myth') continue;

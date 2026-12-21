@@ -231,7 +231,15 @@ export function editions(pages, addresses, intro) {
         return text;
       });
       files.set(url + 'sections.md', join([head, lesson.summary, list(links)]) + '\n');
-      body = join([sectionIndex(url), lesson.summary, '**Learning outcome** ' + lesson.outcome + '.', ...sections]);
+      body = join([
+        sectionIndex(url),
+        lesson.summary,
+        '**Learning outcome** ' + lesson.outcome + '.',
+        'About ' + lesson.time.replace('min', 'minutes') + '.',
+        'Last reviewed: ' + (lesson.review?.factual ? longDate(lesson.review.factual) : 'not yet recorded') + '.',
+        lesson.review?.editorial ? 'Editorial edit: ' + longDate(lesson.review.editorial) + '.' : '',
+        ...sections,
+      ]);
     } else if (module) {
       body = join([
         source(module.notes),
@@ -418,11 +426,11 @@ export function editions(pages, addresses, intro) {
     else
       body = join([
         homeIntro,
-        '[Try your first conversation](' + site + 'guide/routes/index.md)',
+        '[Choose a starting point](' + site + 'guide/routes/index.md)',
         '## ' + guideFeature.title,
         guideFeature.text,
         '[Browse the guide](' + site + 'guide/index.md) · [Reading routes](' + site + 'guide/routes/index.md)',
-        '## Already use AI?',
+        '## What would you like to do?',
         '[Delegation checklist](' + site + addresses.get('Working10') + 'index.md)',
         '[Skills + Workflows](' + site + 'skills/index.md)',
         list(

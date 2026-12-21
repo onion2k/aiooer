@@ -84,11 +84,12 @@ function partHero(part, routes) {
   const title = part.subtitle
     ? `${esc(part.title)}<span class="sr-only">: </span><span class="title-sub">${esc(part.subtitle)}</span>`
     : esc(part.title);
-  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Lesson ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><p class="lesson-summary">${esc(part.summary)}</p><div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button><details class="outcome"><summary>Time and outcome</summary><ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(
-    minutes(meta.time),
-  )}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li></ul><p class="outcome-text">${esc(
-    smartPlain(meta.outcome),
-  )}.</p></details></div></div>`;
+  const review = part.review;
+  const reviewed = review?.factual ? longDate(review.factual) : 'not yet recorded';
+  return `<div class="hero" style="--hue: var(--hue-${part.hue})">${crumbs(part)}${progress(routes, part.out)}<p class="eyebrow label">${esc(part.module)} · Lesson ${part.n} of ${part.of}</p><h1 class="title">${title}</h1><p class="lesson-summary">${esc(part.summary)}</p>
+  <p class="outcome-text"><strong>After this lesson:</strong> ${esc(smartPlain(meta.outcome))}.</p>
+  <ul class="hero-meta label" role="list"><li>${ICONS.clock}<span>About ${esc(minutes(meta.time))}</span></li><li>${ICONS.calendar}<span>Written ${longDate(part.date)}${part.author ? ` by ${esc(part.author)}` : ''}</span></li><li><span>Last reviewed: ${esc(reviewed)}</span></li>${review?.editorial ? `<li><span>Editorial edit: ${longDate(review.editorial)}</span></li>` : ''}</ul>
+  <div class="reading-actions"><button hidden class="btn-line skim" type="button" title="Show one takeaway for each numbered section">Quick read</button></div></div>`;
 }
 
 function stepHref(target, id) {
@@ -251,8 +252,10 @@ function homeMain(intro) {
     .join('');
   return `<main id="main" tabindex="-1"><div class="shell home-hero grid-12">
   <div class="welcome"><h1 class="home-title">${esc(intro.courseTitle)}</h1>
-  <p class="home-lede">${homeIntro}</p><a class="btn-primary start" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a>
+  <p class="home-lede">${homeIntro}</p><a class="btn-primary start" href="#suggested-routes">Choose a starting point ${ICONS.arrowRight}</a>
   <div class="quick-links"><a href="#${askGuide.id}">Ask your AI assistant</a></div></div>${coast()}</div>
+  <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">What would you like to do?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
+  <div class="quick-links"><a href="page:Skills">Skills + Workflows ${ICONS.arrowRight}</a></div></div></section>
   <section class="home-section guide-feature" aria-labelledby="explore-the-guide"><div class="shell grid-12">
     ${sketch('book')}<div class="guide-intro">
     <p class="label">${intro.modules.length} modules · ${intro.modules.flatMap((m) => m.parts).filter((p) => p.written).length} lessons</p>
@@ -260,8 +263,6 @@ function homeMain(intro) {
     <p>${esc(guideFeature.text)}</p>
     <div class="quick-links"><a class="btn-primary" href="page:Guide">Browse the guide ${ICONS.arrowRight}</a><a href="page:Routes">Reading routes ${ICONS.arrowRight}</a></div>
     </div></div></section>
-  <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Already use AI?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
-  <div class="quick-links"><a href="page:Skills">Skills + Workflows ${ICONS.arrowRight}</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12">
     <h2 class="home-h2" id="${askGuide.id}">${esc(askGuide.title)}</h2>
     <div class="split-body"><p>${esc(askGuide.intro)}</p>
@@ -337,8 +338,8 @@ function pathCards(paths) {
     const { start } = p;
     return `<li class="path-card" id="${start.id}">
       <h3 class="module-title" id="path-${p.id}">${sketch(p.picture)}<a href="page:Guide?reading=${p.id}">${esc(p.title)}</a></h3>
-      <p>${esc(p.about)}</p><p class="label">${p.lessons.length} lessons · About ${p.minutes} min</p>
-      <div class="quick-links"><a href="#${start.id}-step-1">Quick start<span class="sr-only"> for ${esc(p.title)}</span> ${ICONS.arrowRight}</a><a href="${p.id}.md">Markdown<span class="sr-only"> for ${esc(p.title)}</span></a></div>
+      <p>${esc(p.about)}</p><p class="label">Selected reading: ${p.lessons.length} lessons · About ${p.minutes} min</p><p class="label">Three activities · Suggested practice time: 15–30 min</p>
+      <div class="quick-links"><a href="page:Guide?reading=${p.id}">Read the selected lessons<span class="sr-only"> for ${esc(p.title)}</span> ${ICONS.arrowRight}</a><a href="#${start.id}-step-1">Try three activities<span class="sr-only"> for ${esc(p.title)}</span> ${ICONS.arrowRight}</a><a href="${p.id}.md">Markdown<span class="sr-only"> for ${esc(p.title)}</span></a></div>
       ${routeInstallButton(p)}
       </li>`;
   });
@@ -354,7 +355,7 @@ function pathGuide(p) {
   const stages = [...new Set(p.lessons.map((l) => l.stage))];
   return `<template id="guide-${p.id}"><div class="shell path-guide">
  <div class="path-intro">${sketch(p.picture)}<div><p class="label">Reading route · ${p.lessons.length} lessons · About ${p.minutes} minutes</p><h1 class="title">${esc(p.title)}</h1>
- <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a>${routeInstallButton(p)}<a href="routes/${p.id}.md">Route in Markdown</a><a href="page:Routes#${p.quickStart}-step-1">Quick start</a></div></div></div>
+ <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a>${routeInstallButton(p)}<a href="routes/${p.id}.md">Route in Markdown</a><a href="page:Routes#${p.quickStart}-step-1">Try three activities</a></div></div></div>
  <p class="path-status" role="status"></p>
  <details class="more"><summary>Preview the three Quick start activities</summary><ol class="steps">${start.activities.map((a, i) => `<li><a href="page:Routes#${start.id}-step-${i + 1}">${esc(a.title)}</a></li>`).join('')}</ol></details>
  ${stages
@@ -375,7 +376,7 @@ export function routesFile(intro) {
     intro,
     'Routes',
     'Reading routes',
-    'Choose a route to see the lessons and sections that fit your goal. Short on time? Try a Quick start in three steps.',
+    'Choose your goal, then read the selected lessons or try three activities. Reading times cover selected sections; allow extra time to practise.',
     `${pathCards(routes)}${activities}`,
   );
 }

@@ -151,7 +151,9 @@ window.startReadingPath = function (paths) {
       remember(initial || (saved?.lesson === current.key ? saved.section : null));
     }
     main.querySelector('.lesson-summary').textContent = current.focus;
-    main.querySelector('.outcome summary').textContent = 'About the complete lesson';
+    main.querySelector('.outcome-text strong').textContent = 'After the complete lesson:';
+    const fullTime = main.querySelector('.hero-meta li span');
+    fullTime.textContent = 'Complete lesson: ' + fullTime.textContent.toLowerCase();
     main.querySelector('.eyebrow').textContent =
       current.stage + ' · About ' + current.minutes + ' min · ' + current.include.length + ' sections';
     const crumbs = main.querySelectorAll('.crumbs li');

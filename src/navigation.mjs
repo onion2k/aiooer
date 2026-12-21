@@ -311,10 +311,10 @@ export function workflowGroups(models) {
 }
 
 export const homeIntro =
-  'Learn to ask AI for help and check its answers. Start by planning a picnic in three short steps.';
+  'Choose a task, brief AI and check the result. Start with your first conversation, get help with everyday work or learn to direct an agent.';
 export const paths = [
+  ['New to AI', 'Try your first conversation', 'Plan a picnic in three short activities and check the answer.', 'walk'],
   ['Anyone working with an AI assistant', 'Delegate a task', 'Turn a weekly report into a clear brief.', 'pencil'],
-  ['Designer, marketer or producer making media', 'Create an image', 'Try a cover at two different sizes.', 'paint'],
   ['Working with agents', 'Run an agent', 'Give it a goal and decide when to stop.', 'team'],
 ];
 export const skillIntro =

@@ -43,6 +43,7 @@ Use the [Agent Skills format](https://agentskills.io/specification) with a folde
 
 - Keep the full lesson in its Markdown file. Add its one-paragraph introduction to `content/summaries.json` using the part key, for example `Practical8`.
 - Keep the original quoted misconception in the Markdown. The heading ID it generates is the key for a self-contained question in `content/questions.json`. Editing the question leaves existing links intact. When editing an original claim, check the old anchor before changing it.
+- Record completed lesson reviews in `content/reviews.json`, keyed by lesson (for example `Practical1`). Use `factual` for the ISO date when claims and sources were checked, and `editorial` for the date of a wording or presentation edit. Leave missing dates unrecorded; never infer a review from a commit or build. The lesson and Markdown edition show factual review status separately from editorial edits.
 - A lesson byline records when it was written. The directories record when their facts or links were checked. The sitemap omits modification dates because the repository has no consistent editorial revision field.
 - Check the source links and summary when revising a claim. Review new diagrams in both editions. The HTML and text descriptions use the same entries in `src/diagrams.mjs`.
 

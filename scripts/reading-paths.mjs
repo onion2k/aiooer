@@ -40,7 +40,7 @@ try {
     for (const role of roles) {
       const card = find('.path-card').filter({ has: find('#path-' + role) });
       await checkInstaller(card, role);
-      const quick = await card.locator('.quick-links a').first().getAttribute('href');
+      const quick = await card.getByRole('link', { name: 'Try three activities for ' }).getAttribute('href');
       assert.equal(
         await find(quick.replace('-step-1', '-step-3') + ' .step-actions .btn-primary').evaluate((a) =>
           new URL(a.href).searchParams.get('reading'),
@@ -57,7 +57,11 @@ try {
       const md = await (await p.request.get(site.url('guide/routes/' + role + '.md'))).text();
       await find('.path-resume').click();
       for (const [i, lesson] of route.lessons.entries()) {
-        await find('.complete-lesson').waitFor();
+        await find('.complete-lesson')
+          .waitFor()
+          .catch((error) => {
+            throw new Error(p.url() + '\n' + errors.join('\n'), { cause: error });
+          });
         assert.equal(p.url(), site.url(lesson.url + '?reading=' + role));
         await checkWidth();
         assert.equal(await find('.lesson-summary').textContent(), lesson.focus);
