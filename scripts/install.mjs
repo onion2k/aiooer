@@ -106,6 +106,89 @@ try {
   for (const [file, text] of Object.entries(expected))
     assert.equal(await fs.readFile(path.join(cwd, file), 'utf8'), text);
   assert.match((await run()).stdout, /Skipped existing/);
+  // A protected location can look like a cancellation to the picker.
+  await modal.locator('#method').selectOption('browser');
+  for (const error of ['AbortError', 'NotAllowedError']) {
+    await page.evaluate((error) => {
+      window.showDirectoryPicker = async () => {
+        throw new DOMException('Access blocked', error);
+      };
+    }, error);
+    await action.click();
+    await modal.getByText('Use ZIP instead').click();
+    assert.equal(await modal.locator('#method').inputValue(), 'zip');
+    assert.deepEqual(await checked(), ['agree-the-brief', 'run-agent-loop']);
+    await modal.locator('#method').selectOption('browser');
+  }
+  await page.evaluate(() => {
+    window.showDirectoryPicker = async () => ({
+      name: 'restricted',
+      async getDirectoryHandle(name, { create }) {
+        throw new DOMException(name, create ? 'NotAllowedError' : 'NotFoundError');
+      },
+    });
+  });
+  await action.click();
+  await modal.getByText('Install 2 skills in restricted').waitFor();
+  await action.click();
+  await modal.getByText('Installation incomplete').waitFor();
+  assert.ok(await modal.getByText('Use ZIP instead').isVisible());
+  await modal.locator('#destination').selectOption('personal');
+  assert.equal(await modal.locator('#method').inputValue(), 'zip');
+  assert.ok(await modal.locator('#method option[value="browser"]').evaluate((option) => option.disabled));
+  await modal.locator('#method').selectOption('prompt');
+  const prompt = modal.getByLabel('Installation prompt');
+  const bulk = await prompt.inputValue();
+  assert.match(bulk, /for Codex across all my projects/);
+  assert.equal(bulk.split('https://').length - 1, Object.keys(expected).length);
+  for (const [dest, text] of Object.entries(expected)) {
+    const source = dest.replace('.agents/', '');
+    assert.ok(bulk.includes('https://ai.ooer.com/' + source + ' → ~/' + dest));
+    assert.equal(await (await page.request.get(preview.url(source))).text(), text);
+  }
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          window.copied = text;
+        },
+      },
+    });
+  });
+  await modal.getByRole('button', { name: 'Copy prompt' }).click();
+  assert.equal(await page.evaluate(() => window.copied), bulk);
+  assert.ok(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await modal.locator('#assistant').selectOption('.github');
+  assert.match(await prompt.inputValue(), /~\/\.copilot\/skills\/run-agent-loop\/SKILL.md/);
+  assert.doesNotMatch(await prompt.inputValue(), /openai.yaml/);
+  await modal.locator('#method').selectOption('terminal');
+  const home = path.join(cwd, 'home');
+  await fs.mkdir(home);
+  for (const [assistant, base] of [
+    ['.agents', '.agents'],
+    ['.github', '.copilot'],
+    ['.claude', '.claude'],
+  ]) {
+    await modal.locator('#assistant').selectOption(assistant);
+    assert.ok((await modal.locator('.plan summary').first().textContent()).startsWith('~/' + base + '/skills/'));
+    const cmd = await modal.locator('textarea').inputValue();
+    const program = cmd.slice(9, -1).replace('https://ai.ooer.com/skills.json', preview.url('skills.json'));
+    await promisify(execFile)(process.execPath, ['-e', program], {
+      cwd,
+      env: { ...process.env, HOME: home, USERPROFILE: home },
+    });
+    for (const [file, text] of Object.entries(expected)) {
+      if (base !== '.agents' && file.endsWith('.yaml')) continue;
+      assert.equal(await fs.readFile(path.join(home, file.replace('.agents', base)), 'utf8'), text);
+    }
+  }
+  await modal.locator('#method').selectOption('zip');
+  await modal.locator('#assistant').selectOption('.github');
+  const [personalZip] = await Promise.all([page.waitForEvent('download'), action.click()]);
+  assert.deepEqual(Object.keys(unzipSync(await fs.readFile(await personalZip.path()))).sort(), [
+    '.copilot/skills/agree-the-brief/SKILL.md',
+    '.copilot/skills/run-agent-loop/SKILL.md',
+  ]);
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1280, height: 850 });
   await page.addInitScript(() => {
@@ -127,6 +210,16 @@ try {
   await modal.locator('.plan summary').first().waitFor();
   assert.equal(await modal.locator('#method').inputValue(), 'zip');
   assert.equal(await modal.locator('.plan summary').textContent(), '.claude/skills/run-agent-loop/SKILL.md');
+  await modal.locator('#method').selectOption({ label: 'Install with Prompt' });
+  assert.match(await prompt.inputValue(), /skill for Claude Code in the current project/);
+  assert.equal((await prompt.inputValue()).split('https://').length - 1, 1);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await action.click();
+  assert.ok(await modal.getByText('Copy the selected prompt manually.').isVisible());
+  assert.equal(
+    await prompt.evaluate((el) => el.value.slice(el.selectionStart, el.selectionEnd)),
+    await prompt.inputValue(),
+  );
   await modal.locator('#assistant').selectOption('.github');
   assert.equal(await modal.locator('.plan summary').textContent(), '.github/skills/run-agent-loop/SKILL.md');
   assert.deepEqual(errors, []);
