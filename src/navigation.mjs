@@ -169,13 +169,19 @@ const workflows = [
   [
     'Development',
     [
-      ['Advanced9', 2, 'agree-the-brief', null, 'Build a disposable prototype and watch someone try it.'],
+      ['Advanced9', 2, 'prototype-one-journey', null, 'Build a disposable prototype and watch someone try it.'],
       ['Advanced9', 3, 'learn-a-codebase', null, 'Trace one behaviour through an unfamiliar project.'],
-      ['Advanced9', 4, 'agree-the-brief', null, 'Turn a bug report into a ticket with observable acceptance criteria.'],
-      ['Advanced9', 5, 'prove-the-check', null, 'Exercise a rule with small examples and a deliberate fault.'],
-      ['Advanced9', 6, 'prove-the-check', null, 'Reproduce a broken journey and check the repair in a browser.'],
-      ['Advanced9', 7, 'resume-the-work', null, 'Explain a release using the changes that actually shipped.'],
-      ['Advanced9', 8, 'resume-the-work', null, 'Separate completed work from blockers and decisions for the team.'],
+      ['Advanced9', 4, 'write-a-ticket', null, 'Turn a bug report into a ticket with observable acceptance criteria.'],
+      ['Advanced9', 5, 'add-unit-tests', null, 'Exercise a rule with small examples and a deliberate fault.'],
+      ['Advanced9', 6, 'add-end-to-end-tests', null, 'Reproduce a broken journey and check the repair in a browser.'],
+      ['Advanced9', 7, 'write-a-changelog', null, 'Explain a release using the changes that actually shipped.'],
+      [
+        'Advanced9',
+        8,
+        'write-a-weekly-update',
+        null,
+        'Separate completed work from blockers and decisions for the team.',
+      ],
     ],
   ],
   [

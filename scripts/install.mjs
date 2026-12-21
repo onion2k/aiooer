@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { unzipSync, strFromU8 } from 'fflate';
+import { parseSkill } from '../src/skills.mjs';
 import { startSite, AXE_PATH, workflowPages } from './harness.mjs';
 
 const preview = await startSite();
@@ -209,16 +210,25 @@ try {
     [],
   );
   await page.keyboard.press('Escape');
-  await page.goto(preview.url('skills/learn-a-codebase/'));
-  for (const link of await page.locator('[download="SKILL.md"]').all()) {
-    assert.equal(await link.evaluate((a) => a.href), preview.url('skills/learn-a-codebase/SKILL.md'));
+  // Check the actual downloaded skill against the workflow, independently of the installer mapping.
+  for (const workflow of workflowPages.filter((w) => !w.external)) {
+    await page.goto(preview.url(workflow.path));
+    const links = await page.locator('[download="SKILL.md"]').all();
+    assert.ok(links.length, workflow.path);
+    const href = await links[0].evaluate((a) => a.href);
+    for (const link of links) assert.equal(await link.evaluate((a) => a.href), href);
+    const name = new URL(href).pathname.split('/').at(-2);
+    const skill = parseSkill(name, await (await page.request.get(href)).text());
+    assert.equal(skill.title, workflow.title, workflow.path);
+    assert.equal(skill.metadata.workflow, skill.metadata.homepage + workflow.path);
+    assert.equal(skill.metadata.lesson, skill.metadata.homepage + workflow.url);
+    await page.locator('[data-install]').first().click();
+    await modal.locator('.plan summary').first().waitFor();
+    assert.deepEqual(await checked(), [name]);
+    assert.equal(await modal.locator('#method').inputValue(), 'prompt');
+    const sources = (await prompt.inputValue()).match(/https:\/\/[^\s]+\/SKILL.md/g);
+    assert.deepEqual(sources, [skill.metadata.homepage + 'skills/' + name + '/SKILL.md']);
   }
-  await page.locator('[data-install]').first().click();
-  await modal.locator('.plan summary').first().waitFor();
-  assert.deepEqual(await checked(), ['learn-a-codebase']);
-  assert.equal(await modal.locator('#method').inputValue(), 'prompt');
-  assert.match(await prompt.inputValue(), /skills\/learn-a-codebase\/SKILL.md/);
-  assert.doesNotMatch(await prompt.inputValue(), /resume-the-work/);
   await page.goto(preview.url('skills/run-a-repair-loop/'));
   await page.locator('[data-install]').first().click();
   await modal.locator('.plan summary').first().waitFor();

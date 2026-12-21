@@ -3,8 +3,7 @@ import path from 'node:path';
 import { load, JSON_SCHEMA } from 'js-yaml';
 import { ROOT } from './paths.mjs';
 
-// A skill can serve several workflows. Keep the starting request specific to
-// the method and leave the worked scenario in its lesson.
+// Keep the starting request specific to the method and leave the worked scenario in its lesson.
 const templates = {
   'agree-the-brief': [
     'Help me turn [idea] into a brief for [person or agent]. Ask one question at a time about who needs the change, what they should be able to do and what must stay the same. Test the brief against a difficult case. Agree how to judge the result and when to stop before starting work.',

@@ -10,15 +10,15 @@ Replace the details with your own project. Supply the repository, the relevant i
 
 | What you need | Start here | A skill to reuse |
 | --- | --- | --- |
-| Decide whether an idea deserves more work | Prototype one journey | [agree-the-brief](file/c03b8f42-9e31) |
+| Decide whether an idea deserves more work | Prototype one journey | [prototype-one-journey](file/c03b8f42-9e64) |
 | Understand an unfamiliar repository | Learn a codebase | [learn-a-codebase](file/c03b8f42-9e3d) |
-| Turn a problem into implementable work | Write a ticket | [agree-the-brief](file/c03b8f42-9e31) |
-| Check a rule in isolation | Add unit tests | [prove-the-check](file/c03b8f42-9e32) |
-| Check a journey through the application | Add end-to-end tests | [prove-the-check](file/c03b8f42-9e32) |
-| Explain what changed for users | Write a changelog | [resume-the-work](file/c03b8f42-9e33) |
-| Explain progress and the decisions ahead | Write a weekly update | [resume-the-work](file/c03b8f42-9e33) |
+| Turn a problem into implementable work | Write a ticket | [write-a-ticket](file/c03b8f42-9e65) |
+| Check a rule in isolation | Add unit tests | [add-unit-tests](file/c03b8f42-9e66) |
+| Check a journey through the application | Add end-to-end tests | [add-end-to-end-tests](file/c03b8f42-9e67) |
+| Explain what changed for users | Write a changelog | [write-a-changelog](file/c03b8f42-9e68) |
+| Explain progress and the decisions ahead | Write a weekly update | [write-a-weekly-update](file/c03b8f42-9e69) |
 
-The skill files are optional companions to the assignments. Read a skill before saving it in your agent's skills directory. Keep project facts with the project; the reusable part is the procedure. Lessons 6 to 8 show these procedures in a worked example.
+The skill files are optional companions to the assignments. Read a skill before saving it in your agent's skills directory. Each skill describes the method for one job. Supply your own project details when you use it.
 
 ## 2. Prototype one journey
 

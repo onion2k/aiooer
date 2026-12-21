@@ -5,7 +5,7 @@ description: >-
   Use before trusting a passing test, a report comparison or an automated feedback loop. Try a known failure and a good case, explain false positives and preserve the accepted baseline.
 metadata:
   author: 'Chris Neale'
-  version: '1.0.0'
+  version: '1.0.1'
   category: 'Everyday'
   source: 'https://github.com/onion2k/aiooer'
   homepage: 'https://ai.ooer.com/'
@@ -17,7 +17,6 @@ metadata:
   result: 'A repeatable test that distinguishes them, with evidence of what it caught and what it missed.'
   lesson: 'https://ai.ooer.com/working-with-ai-advanced/7-prove-the-check/#give-it-a-bad-answer-on-purpose'
   workflow: 'https://ai.ooer.com/skills/prove-the-check/'
-  related-workflows: 'https://ai.ooer.com/skills/add-unit-tests/ https://ai.ooer.com/skills/add-end-to-end-tests/'
 ---
 
 # Prove the check
