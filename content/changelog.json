@@ -3,6 +3,11 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Guide",
+        "title": "Browse the guide by subject",
+        "text": "Find the full guide on the homepage. Each module now has its own card, so you can go straight to advanced agent workflows or start with the basics."
+      },
+      {
         "page": "Skills",
         "title": "Try six interactive examples",
         "text": "Fill a context window, change a chart’s scale or see which games disappear when two projects release in the wrong order. Find all six examples on Skills + Workflows."

@@ -7,7 +7,16 @@ import { slugify } from './content.mjs';
 import { renderInline, plainText, esc, smartPlain, longDate, longMonth } from './inline.mjs';
 import { askGuide, reference, site } from './editions.mjs';
 import { skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
-import { readingRoutes, guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
+import {
+  readingRoutes,
+  guideCards,
+  guideFeature,
+  moduleCards,
+  homeIntro,
+  paths,
+  skillIntro,
+  skillHelp,
+} from './navigation.mjs';
 import { renderAssignment, renderBlocks, sectionHeading } from './render.mjs';
 import { header, lessonNav, toc, crumbs, moduleCrumbs, pageCrumbs, pager, modulePager, footer } from './chrome.mjs';
 import { stylesheet, FONT_LINK } from './styles.mjs';
@@ -275,7 +284,13 @@ function homeMain(intro) {
   <p class="home-lede">${homeIntro}</p><a class="btn-primary start" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a>
   <div class="quick-links"><a href="#${askGuide.id}">Ask your AI assistant</a></div></div>${coast()}</div>
   <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Already use AI?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
-  <div class="quick-links"><a href="page:Routes">All reading routes ${ICONS.arrowRight}</a><a href="page:Guide">Browse the guide</a><a href="page:Skills">Skills + Workflows</a></div></div></section>
+  <div class="quick-links"><a href="page:Routes">All reading routes ${ICONS.arrowRight}</a><a href="page:Skills">Skills + Workflows</a></div></div></section>
+  <section class="home-section guide-feature" aria-labelledby="explore-the-guide"><div class="shell grid-12">
+    ${sketch('book')}<div class="guide-intro">
+    <p class="label">${intro.modules.length} modules · ${intro.modules.flatMap((m) => m.parts).filter((p) => p.written).length} lessons</p>
+    <h2 class="home-h2" id="explore-the-guide">${guideFeature.title}</h2>
+    <p>${esc(guideFeature.text)}</p><a class="btn-primary" href="page:Guide">Browse the guide ${ICONS.arrowRight}</a>
+    </div></div></section>
   <section class="home-section"><div class="shell split grid-12">
     <h2 class="home-h2" id="${askGuide.id}">${esc(askGuide.title)}</h2>
     <div class="split-body"><p>${esc(askGuide.intro)}</p>
@@ -370,16 +385,13 @@ export function guideFile(intro) {
     })
     .join('');
 
-  const areas = guideAreas(intro.modules);
-  const index = areas
+  const index = guideCards(intro.modules)
     .map(
-      ({ name, about, modules }, i) =>
-        `<section class="area-card"><h2 class="area-title home-h2" id="${slugify(name)}">${sketch(['walk', 'pencil', 'check', 'team', 'book', 'telescope'][i])}<span>${name}</span></h2><p>${about}</p><div class="area-modules">${modules
-          .map(
-            (m) =>
-              `<div class="module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})"><h3 class="module-title"><a href="page:mod-${m.slug}">${esc(m.name)}</a></h3><p class="label">${esc(moduleMeta(m))}</p><details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></div>`,
-          )
-          .join('')}</div></section>`,
+      ({ m, picture, about, anchor }) =>
+        `<section class="area-card module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})">
+    <h2 class="area-title module-title" id="${anchor}">${sketch(picture)}<a href="page:mod-${m.slug}">${esc(m.name)}</a></h2>
+    <p>${esc(about)}</p><p class="label">${esc(moduleMeta(m))}</p>
+    <details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></section>`,
     )
     .join('');
   return collection(
@@ -618,7 +630,7 @@ function moduleMain(m, modules) {
     : '';
   return `<main id="main" tabindex="-1"><div class="shell module-layout grid-12"><div class="hero module-hero" style="--hue: var(--hue-${m.hue})">${moduleCrumbs(
     m,
-  )}${sketch({ Intro: 'walk', Practical: 'pencil', Working: 'check', Advanced: 'build', Org: 'team', Part: 'book', Other: 'lens', Local: 'telescope', Media: 'paint' }[m.prefix])}<h1 class="title">${esc(m.name)}</h1><ul class="hero-meta label" role="list"><li>${ICONS.book}<span>${esc(
+  )}${sketch(moduleCards[m.prefix][0])}<h1 class="title">${esc(m.name)}</h1><ul class="hero-meta label" role="list"><li>${ICONS.book}<span>${esc(
     moduleMeta(m),
   )}</span></li></ul>${tools('module', m.slug)}</div><div class="module-notes module-lede">${notes}</div>${start}<ol class="part-cards grid-12" role="list">${m.parts
     .map((p) => card(p, 'h2'))

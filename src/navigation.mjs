@@ -2,13 +2,40 @@ import { plainText, linkTarget } from './inline.mjs';
 import { slugify } from './content.mjs';
 // Module keys keep the navigation independent of display titles and URLs.
 const areas = [
-  ['Getting started', 'New to AI? Try a first conversation and learn how to check an answer.', ['Intro']],
-  ['Using AI tools', 'Choose a chat or app, connect your own information and build in checks.', ['Practical']],
-  ['Working with AI', 'Delegate a task, review the result and run agents across projects.', ['Working', 'Advanced']],
-  ['Leading a team', 'Plan a pilot, measure the impact and share what works.', ['Org']],
-  ['Understanding AI', 'See how models learn and why they sometimes get things wrong.', ['Part', 'Other']],
-  ['Exploring AI', 'Run a local model or make images, video, audio and 3D objects.', ['Local', 'Media']],
+  ['Getting started', ['Intro']],
+  ['Using AI tools', ['Practical']],
+  ['Working with AI', ['Working', 'Advanced']],
+  ['Leading a team', ['Org']],
+  ['Understanding AI', ['Part', 'Other']],
+  ['Exploring AI', ['Local', 'Media']],
 ];
+
+export const moduleCards = {
+  Intro: ['walk', 'Try a first conversation and learn how to check an answer.'],
+  Practical: ['pencil', 'Choose a tool, give it your own information and build in checks.'],
+  Working: ['check', 'Turn a task into a clear brief, delegate it to an agent and review the result.'],
+  Advanced: ['build', 'Set goals, run agentic loops and coordinate changes across repositories.'],
+  Org: ['team', 'Plan a pilot, measure the impact and share what works across teams.'],
+  Part: ['book', 'Follow a word through a language model and see how it predicts the next one.'],
+  Other: ['lens', 'Compare small models, world models and models that write by refining a draft.'],
+  Local: ['telescope', 'Choose a model that fits your computer and run it yourself.'],
+  Media: ['paint', 'Create and refine images, video, audio and 3D objects with AI.'],
+};
+
+export const guideFeature = {
+  title: 'Explore the guide',
+  text: 'How does a language model choose its next word? When should you stop an agent? Pick a subject and start with the short overview at the top of each lesson. Try the interactive examples as you go.',
+};
+
+export function guideCards(modules) {
+  return guideAreas(modules).flatMap(({ name, modules: group }) =>
+    group.map((m, i) => {
+      const [picture, about] = moduleCards[m.prefix];
+      // Keep links to the former area headings pointing to the first module in each group.
+      return { m, picture, about, anchor: slugify(i ? m.name : name) };
+    }),
+  );
+}
 
 export function readingRoutes(intro) {
   const table = intro.sections['Suggested routes'].blocks.find((b) => b.type === 'table');
@@ -30,9 +57,8 @@ export function readingRoutes(intro) {
 
 export function guideAreas(modules) {
   const remaining = new Map(modules.map((m) => [m.prefix, m]));
-  const groups = areas.map(([name, about, keys]) => ({
+  const groups = areas.map(([name, keys]) => ({
     name,
-    about,
     modules: keys.map((key) => {
       const m = remaining.get(key);
       if (!m) throw Error('Unknown or repeated guide module ' + key);

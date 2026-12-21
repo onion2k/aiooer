@@ -421,6 +421,11 @@ html:has(.site-search[open]){overflow:hidden}
    so it takes all twelve columns. */
 .directory-layout .table-wrap{--start:1;--span:12;max-width:none;margin-top:0.8em}
 .models{font-size:0.95em}
+@container page (44em <= width < 56em){
+  .models :is(th,td):not(:last-child){padding-right:0.45em}
+  .models .access-mark{white-space:normal}
+  .models .model-toggle{padding-inline:0.3em}
+}
 /* The columns are sized so a model's name does not wrap and the list of what
    it does has room to run across rather than down. Only while the table is a
    table: below 44em every row becomes a card, and a width meant for a column
@@ -869,24 +874,32 @@ html:has(.site-search[open]){overflow:hidden}
   .condensed .takeaway{display:block;border:0;border-left:0.4em solid var(--hue);background:transparent;color:var(--ink);padding:0 0 0 0.8em;margin-bottom:0.7em}
 }
 @media print{.reading-actions,.section-actions,.read-section{display:none!important}}
+.guide-feature > .shell{align-items:center}
+.guide-feature .sketch{--span:4;--span-md:2;width:min(100%,12em);justify-self:center;margin:0}
+.guide-intro{--span:7;--span-md:4}
+.guide-intro .home-h2{margin-bottom:0.45em}
+.guide-intro .label{margin-bottom:0.6em}
+@container page (width < 40em){
+  .guide-feature .sketch{width:7em}
+  .guide-feature > .shell{row-gap:0.8em}
+}
 .area-grid{row-gap:var(--gutter);margin-bottom:2.4em}
-.area-card{--span:4;--span-md:3;padding:1em 1.2em;background:var(--surface)}
-.area-title.home-h2{display:flex;align-items:center;gap:0.42em;font-size:1.5em;line-height:1.1;text-wrap:balance}
-.area-title span:last-child{min-width:0}
+.area-card.module{--span:4;--span-md:3;margin:0;border:0;padding:1.35em 1.2em 0.7em;background:var(--surface);display:flex;flex-direction:column}
+.area-card.module::before{top:0}
+.area-title.module-title{display:flex;align-items:center;gap:0.42em;font-size:1.5em;line-height:1.1;text-wrap:balance}
+.area-title a{display:flex;align-items:center;min-width:0}
 .area-title .sketch{width:2.5em;flex:none;margin:0}
 .area-card > p{margin:0.75em 0 1em}
+.area-card > .label{margin:auto 0 0.25em}
 @container page (width >= 40em){
   .area-grid:not(:has(details[open])){grid-auto-rows:1fr}
+  .area-grid:has(details[open]){align-items:start}
   .area-card{container:area / inline-size}
-  .area-card > p,.area-modules .module .label{min-height:2lh}
+  .area-card > .label{min-height:2lh;text-wrap:balance}
   @container area (width < 17em){
-    .area-card > p{min-height:3lh}
-    .area-title.home-h2{font-size:1.4em}
+    .area-title.module-title{font-size:1.35em}
   }
 }
-.area-modules .module-title{font-size:1.3em;line-height:1.2;margin:0}
-.area-modules .module .label{margin:0.3em 0}
-.area-modules .module{margin-top:0.8em}
 .steps{margin:0;padding-left:1.6em}
 .steps li{margin:0;border-top:1px solid var(--rule)}
 .steps a{display:flex;align-items:center;min-height:44px;padding:0.45em 0;font-weight:700;line-height:1.35}
@@ -1035,24 +1048,22 @@ html:has(.site-search[open]){overflow:hidden}
 }
 .module-hero,.directory-hero{border:0;padding-block:1em 1.5em}
 .module-hero .title,.directory-hero .title{font-size:clamp(2.1em,5.5cqi,3.4em);line-height:1.05;max-width:18em}
-.hero > .sketch{float:right;width:4em;margin:0.5em 0 0.4em 0.6em}
+.hero:has(> .sketch){display:grid;grid-template-columns:minmax(0,1fr) min(19%,12em);column-gap:1.25em}
+.hero:has(> .sketch) > :not(.sketch){min-width:0;grid-column:1}
+.hero > .sketch{grid-column:2;grid-row:1 / -1;align-self:center;width:100%;margin:0}
 .skill-examples ul{margin:0;padding:0;list-style:none;max-width:var(--measure);display:grid;column-gap:1.5em;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr))}
 .skill-examples li{margin:0;border-top:1px solid var(--rule)}
 .skill-examples a{padding-block:0.5em}
 .hero > .sketch.workshop{background:none;height:auto;aspect-ratio:3/2}
-@container page (width >= 40em){
-  .directory-hero:has(.workshop){padding-right:32%}
-  .hero > .sketch.workshop{width:29%;right:0}
-}
 .hero:has(> .sketch) .eyebrow::before{display:none}
 @container page (width >= 40em){
-  .hero:has(> .sketch){padding-right:25%}
-  .hero > .sketch{position:absolute;top:50%;transform:translateY(-50%);right:3%;width:min(19%,12em);margin:0}
+  .hero:has(> .sketch){grid-template-rows:repeat(8,auto)}
+  .hero:has(> .workshop){grid-template-columns:minmax(0,1fr) 29%}
 }
 @container page (width < 40em){
-  .hero > .sketch{float:none;width:3.6em;margin:0;align-self:center;grid-column:2;grid-row:2}
-  .hero:has(> .sketch){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:0.6em}
-  .hero:has(> .sketch) > :not(.sketch){grid-column:1/-1;min-width:0}
+  .hero > .sketch{width:3.6em;grid-row:2;margin-block:0.35em}
+  .hero:has(> .sketch){grid-template-columns:minmax(0,1fr) auto;column-gap:0.6em}
+  .hero:has(> .sketch) > :not(.sketch){grid-column:1/-1}
   .hero:has(> .sketch) > .crumbs{grid-row:1}
   .hero:has(> .sketch) > p.label,.hero:has(> .sketch):not(:has(> p.label)) > .title{grid-column:1;grid-row:2;align-self:center}
   .hero:has(> .sketch) > .route-progress:not([hidden]){grid-row:3}

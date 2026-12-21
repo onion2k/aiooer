@@ -437,11 +437,17 @@ async function textWidths(page) {
     if (!p) throw new Error('No running text on this page to measure');
     // Compare the paragraph with the content area inside its card or column.
     const parent = getComputedStyle(p.parentElement);
+    // An illustrated header's first grid track is the text column. On
+    // phones the summary spans both tracks below the title and picture.
+    const textTrack =
+      p.matches('.hero > .lesson-summary') && parent.display === 'grid' && getComputedStyle(p).gridColumnEnd === 'auto';
     return {
       measure: Math.round(parseFloat(getComputedStyle(p).maxWidth)),
       rendered: Math.round(p.getBoundingClientRect().width),
       column: Math.round(
-        p.parentElement.clientWidth - parseFloat(parent.paddingLeft) - parseFloat(parent.paddingRight),
+        textTrack
+          ? parseFloat(parent.gridTemplateColumns)
+          : p.parentElement.clientWidth - parseFloat(parent.paddingLeft) - parseFloat(parent.paddingRight),
       ),
     };
   });
@@ -1039,7 +1045,8 @@ async function auditPage(file) {
       cards: document.querySelectorAll('.part-card').length,
       comingCards: document.querySelectorAll('.part-card.is-coming').length,
       comingCardLinks: document.querySelectorAll('.part-card.is-coming a').length,
-      home: [...document.querySelectorAll('.module')].map((m) => ({
+      guideLink: document.querySelector('.choices + .guide-feature:has(+ .home-section #ask-the-guide) a')?.pathname,
+      home: [...document.querySelectorAll('.area-card')].map((m) => ({
         name: m.querySelector('.module-title')?.textContent.trim(),
         level: m.querySelector('.module-title')?.tagName,
         cards: m.querySelectorAll('.guide-lessons li').length,
@@ -1126,17 +1133,14 @@ async function auditPage(file) {
         wrong.push('Guide heading or breadcrumb missing');
       const wantHome = COURSE.modules.map((m) => {
         const coming = m.parts.filter((p) => !p.written).length;
-        return { name: m.name, level: 'H3', cards: m.parts.length, coming, comingLinks: 0 };
+        return { name: m.name, level: 'H2', cards: m.parts.length, coming, comingLinks: 0 };
       });
       wantHome.sort((a, b) => a.name.localeCompare(b.name));
       seen.home.sort((a, b) => a.name.localeCompare(b.name));
       if (JSON.stringify(seen.home) !== JSON.stringify(wantHome))
         wrong.push(`home modules ${JSON.stringify(seen.home)}, wanted ${JSON.stringify(wantHome)}`);
     }
-    if (
-      file === 'index.html' &&
-      (seen.home.length || !seen.links.includes('/guide/') || !seen.links.includes('/skills/'))
-    )
+    if (file === 'index.html' && (seen.home.length || seen.guideLink !== '/guide/' || !seen.links.includes('/skills/')))
       wrong.push('Home must lead to the guide and workflows without repeating the full catalogue');
     if (wrong.length) fail('modules', `${file}: ${wrong.join('; ')}`);
     else
@@ -1685,6 +1689,24 @@ async function auditPage(file) {
   for (const width of run('grids') ? [1440, 390] : []) {
     const page = await open(file, { width, height: 900 });
     const spreads = await gridSpreads(page);
+    // Between phone and desktop widths the Skills illustration used to
+    // occupy part of the space reserved for the introduction.
+    if (file === SKILLS && width === 1440) {
+      for (const w of [320, 640, 799, 800, 960, 1100, 1280, width]) {
+        await page.setViewportSize({ width: w, height: 900 });
+        const clear = await page.locator('.hero').evaluate((hero) => {
+          const img = hero.querySelector('.workshop').getBoundingClientRect();
+          return (
+            img.width > 0 &&
+            [...hero.querySelectorAll('.title,.lesson-summary')].every((el) => {
+              const text = el.getBoundingClientRect();
+              return text.bottom <= img.top || text.top >= img.bottom || text.right <= img.left;
+            })
+          );
+        });
+        if (!clear) fail('grids', `${file} @${w}: illustration overlaps heading or summary`);
+      }
+    }
     if (file === GUIDE && width === 1440) {
       spreads.push(...(await gridSpreads(page, ['.area-grid'])));
       const misaligned = await page.locator('.area-title').evaluateAll((titles) =>

@@ -2,7 +2,7 @@
 // on ordinary prose and replacing interactive figures with text.
 import { slugify } from './content.mjs';
 import { readSkill, skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
-import { readingRoutes, guideAreas, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
+import { readingRoutes, guideCards, guideFeature, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
 import { delivery } from './calculator.mjs';
@@ -222,19 +222,12 @@ export function editions(pages, addresses, intro) {
     else if (page.guide)
       body = join([
         '[Reading routes](' + site + 'guide/routes/index.md)',
-        ...guideAreas(intro.modules).map((g) =>
+        ...guideCards(intro.modules).map(({ m, about }) =>
           join([
-            '## ' + g.name,
-            g.about,
-            ...g.modules.map((m) =>
-              join([
-                '### [' + m.name + '](' + site + m.url + 'index.md)',
-                list(
-                  m.parts
-                    .filter((p) => p.written)
-                    .map((p) => '[' + p.shortTitle + '](' + site + p.url + 'sections.md)'),
-                ),
-              ]),
+            '## [' + m.name + '](' + site + m.url + 'index.md)',
+            about,
+            list(
+              m.parts.filter((p) => p.written).map((p) => '[' + p.shortTitle + '](' + site + p.url + 'sections.md)'),
             ),
           ]),
         ),
@@ -337,6 +330,9 @@ export function editions(pages, addresses, intro) {
               '[' + label + '](' + site + 'guide/routes/#' + slugify(key) + '-step-1) — ' + about,
           ),
         ),
+        '## ' + guideFeature.title,
+        guideFeature.text,
+        '[Browse the guide](' + site + 'guide/index.md)',
         '## ' + askGuide.title,
         askGuide.intro,
         '```assignment\n' + askGuide.prompt + '\n```',
