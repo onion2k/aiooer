@@ -921,6 +921,7 @@ html:has(.site-search[open]){overflow:hidden}
 .guide-feature > .shell{align-items:center}
 .guide-feature .sketch{--span:4;--span-md:2;width:min(100%,12em);justify-self:center;margin:0}
 .guide-intro{--span:7;--span-md:4}
+.theme-dark .guide-intro .quick-links a:not(.btn-primary){--link:var(--hover)}
 .guide-intro .home-h2{margin-bottom:0.45em}
 .guide-intro .label{margin-bottom:0.6em}
 @container page (width < 40em){

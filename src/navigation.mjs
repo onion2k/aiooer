@@ -24,7 +24,7 @@ export const moduleCards = {
 
 export const guideFeature = {
   title: 'Explore the guide',
-  text: 'How does a language model choose its next word? When should you stop an agent? Pick a subject and start with the short overview at the top of each lesson. Try the interactive examples as you go.',
+  text: 'How does a language model choose its next word? When should you stop an agent? Browse by subject or choose a reading route that selects lessons and sections for your role or goal.',
 };
 
 export function guideCards(modules) {

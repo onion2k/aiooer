@@ -1045,7 +1045,9 @@ async function auditPage(file) {
       cards: document.querySelectorAll('.part-card').length,
       comingCards: document.querySelectorAll('.part-card.is-coming').length,
       comingCardLinks: document.querySelectorAll('.part-card.is-coming a').length,
-      guideLink: document.querySelector('.choices + .guide-feature:has(+ .home-section #ask-the-guide) a')?.pathname,
+      guideLinks: [...document.querySelectorAll('.home-hero + .guide-feature:has(+ .choices) a')].map(
+        (a) => a.pathname,
+      ),
       home: [...document.querySelectorAll('.area-card')].map((m) => ({
         name: m.querySelector('.module-title')?.textContent.trim(),
         level: m.querySelector('.module-title')?.tagName,
@@ -1143,8 +1145,11 @@ async function auditPage(file) {
       if (JSON.stringify(seen.home) !== JSON.stringify(wantHome))
         wrong.push(`home modules ${JSON.stringify(seen.home)}, wanted ${JSON.stringify(wantHome)}`);
     }
-    if (file === 'index.html' && (seen.home.length || seen.guideLink !== '/guide/' || !seen.links.includes('/skills/')))
-      wrong.push('Home must lead to the guide and workflows without repeating the full catalogue');
+    if (
+      file === 'index.html' &&
+      (seen.home.length || seen.guideLinks.join(',') !== '/guide/,/guide/routes/' || !seen.links.includes('/skills/'))
+    )
+      wrong.push('Home must link to the guide and reading routes together before the workflow choices');
     if (wrong.length) fail('modules', `${file}: ${wrong.join('; ')}`);
     else
       pass(

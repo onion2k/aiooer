@@ -124,6 +124,7 @@ window.startReadingPath = function (paths) {
     home.querySelector('.home-lede').textContent = path.about;
     main.querySelector('.guide-intro .label').textContent = path.title + ' · ' + lessons.length + ' lessons';
     main.querySelector('.guide-intro h2').textContent = 'Your reading route';
+    main.querySelector('.guide-intro .btn-primary').firstChild.textContent = 'View your route ';
     main.querySelector('.guide-intro h2 + p').textContent =
       'See your progress, choose a lesson or open the reading list in Markdown.';
   }

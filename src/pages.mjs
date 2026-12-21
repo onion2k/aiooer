@@ -252,14 +252,15 @@ function homeMain(intro) {
   <div class="welcome"><h1 class="home-title">${esc(intro.courseTitle)}</h1>
   <p class="home-lede">${homeIntro}</p><a class="btn-primary start" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a>
   <div class="quick-links"><a href="#${askGuide.id}">Ask your AI assistant</a></div></div>${coast()}</div>
-  <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Already use AI?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
-  <div class="quick-links"><a href="page:Routes">Reading routes ${ICONS.arrowRight}</a><a href="page:Skills">Skills + Workflows</a></div></div></section>
   <section class="home-section guide-feature" aria-labelledby="explore-the-guide"><div class="shell grid-12">
     ${sketch('book')}<div class="guide-intro">
     <p class="label">${intro.modules.length} modules · ${intro.modules.flatMap((m) => m.parts).filter((p) => p.written).length} lessons</p>
     <h2 class="home-h2" id="explore-the-guide">${guideFeature.title}</h2>
-    <p>${esc(guideFeature.text)}</p><a class="btn-primary" href="page:Guide">Browse the guide ${ICONS.arrowRight}</a>
+    <p>${esc(guideFeature.text)}</p>
+    <div class="quick-links"><a class="btn-primary" href="page:Guide">Browse the guide ${ICONS.arrowRight}</a><a href="page:Routes">Reading routes ${ICONS.arrowRight}</a></div>
     </div></div></section>
+  <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Already use AI?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
+  <div class="quick-links"><a href="page:Skills">Skills + Workflows ${ICONS.arrowRight}</a></div></div></section>
   <section class="home-section"><div class="shell split grid-12">
     <h2 class="home-h2" id="${askGuide.id}">${esc(askGuide.title)}</h2>
     <div class="split-body"><p>${esc(askGuide.intro)}</p>

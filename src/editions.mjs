@@ -371,17 +371,18 @@ export function editions(pages, addresses, intro) {
       body = join([
         homeIntro,
         '[Try your first conversation](' + site + 'guide/routes/index.md)',
+        '## ' + guideFeature.title,
+        guideFeature.text,
+        '[Browse the guide](' + site + 'guide/index.md) · [Reading routes](' + site + 'guide/routes/index.md)',
+        '## Already use AI?',
         '[Delegation checklist](' + site + addresses.get('Working10') + 'index.md)',
-        '[Reading routes](' + site + 'guide/routes/index.md) · [Skills + Workflows](' + site + 'skills/index.md)',
+        '[Skills + Workflows](' + site + 'skills/index.md)',
         list(
           paths.map(
             ([key, label, about]) =>
               '[' + label + '](' + site + 'guide/routes/#' + slugify(key) + '-step-1) — ' + about,
           ),
         ),
-        '## ' + guideFeature.title,
-        guideFeature.text,
-        '[Browse the guide](' + site + 'guide/index.md)',
         '## ' + askGuide.title,
         askGuide.intro,
         '```assignment\n' + askGuide.prompt + '\n```',
