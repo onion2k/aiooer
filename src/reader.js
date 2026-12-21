@@ -472,7 +472,7 @@
         label.textContent = complete ? reading.original.label : selectedLabel;
         toggle.textContent = complete ? 'Return to selected sections' : 'Show complete lesson';
         tailor();
-        setOverview(!complete && !document.getElementById('task-list'));
+        setOverview(false);
       });
       skim.after(toggle);
       finder.querySelector('label').textContent = 'Find a visible section';
@@ -505,13 +505,10 @@
     skim.addEventListener('click', () =>
       setOverview(!document.querySelector('.article').classList.contains('skimming')),
     );
-    // Start with the outline. Leave runnable checklists and linked passages ready to use.
-    if (selection && document.getElementById('task-list')) setOverview(false);
-    if (!document.getElementById('task-list')) {
-      setOverview(true);
-      const initial = document.getElementById(location.hash.slice(1));
-      if (initial?.closest('.sec')) revealPassage(initial);
-    }
+    // Routes open on the selected reading. Optional sections stay folded unless linked.
+    setOverview(!selection && !document.getElementById('task-list'));
+    const initial = document.getElementById(location.hash.slice(1));
+    if (initial?.closest('.sec')) revealPassage(initial);
     function revealPassage(target) {
       const s = target?.closest('.sec');
       if (s?.hidden) {

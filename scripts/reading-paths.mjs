@@ -42,6 +42,9 @@ try {
           list.map((s) => s.id),
         );
         assert.deepEqual(ids, lesson.include);
+        assert.equal(await find('.sec:not([hidden]):not(.optional).condensed').count(), 0);
+        assert.equal(await find('.sec.optional.condensed').count(), lesson.optional.length);
+        assert.equal(await find('.skim').textContent(), 'Quick read');
         assert.equal(await find('.toc-list li:not([hidden])').count(), ids.length + lesson.optional.length);
         for (const id of [...ids, ...lesson.optional]) assert.ok(md.includes(lesson.url + 'sections/' + id + '.md'));
         if (lesson.key === 'Working10') {
@@ -53,6 +56,8 @@ try {
           assert.ok(ids.includes('watch-who-makes-the-next-decision'));
           assert.equal(ids.includes('run-a-repair-loop'), ['engineer', 'working-with-agents'].includes(role));
           await find('.skim').click();
+          assert.equal(await find('.skim').textContent(), 'Expand selected sections');
+          await find('.skim').click();
           assert.equal(await find('.sec.optional:not(.condensed)').count(), 0);
           await find('.sec.optional .read-section').first().click();
           assert.ok(await find('.sec.optional:not(.condensed)').count());
@@ -63,6 +68,8 @@ try {
             await find('.sec:not([hidden]):not(.optional) .sec-title').evaluateAll((list) => list.map((s) => s.id)),
             ids,
           );
+          assert.equal(await find('.sec:not([hidden]):not(.optional).condensed').count(), 0);
+          await find('.skim').click();
           await find('.sec:not([hidden]):not(.optional) .read-section').nth(1).click();
           await find('.wordmark').click();
           await find('.welcome .btn-primary').click();
@@ -96,6 +103,7 @@ try {
     await find('.area-grid').waitFor();
     await p.goto(site.url(loop));
     assert.equal(await find('.path-bar,.sec[hidden]').count(), 0);
+    assert.ok(await find('.article.skimming').count());
     await p.close();
     console.log(roles.length + ' reading routes passed at ' + width);
   }
