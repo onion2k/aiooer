@@ -1,0 +1,276 @@
+{
+  "requires": {
+    "Advanced2": {
+      "read-a-run-like-an-investigation": [
+        "give-an-agent-a-small-world-to-work-in"
+      ],
+      "give-an-agent-a-small-world-to-work-in": [
+        "watch-who-makes-the-next-decision"
+      ],
+      "decide-what-makes-the-loop-turn-again": [
+        "watch-who-makes-the-next-decision"
+      ],
+      "run-a-repair-loop": [
+        "read-a-run-like-an-investigation"
+      ],
+      "try-taking-yourself-out-of-one-turn": [
+        "read-a-run-like-an-investigation"
+      ]
+    },
+    "Advanced4": {
+      "test-the-versions-that-will-meet": [
+        "follow-one-record-across-the-boundary"
+      ],
+      "put-the-changes-into-use-separately": [
+        "test-the-versions-that-will-meet"
+      ]
+    },
+    "Org2": {
+      "measuring-impact": [
+        "where-the-time-goes"
+      ]
+    },
+    "Advanced5": {
+      "read-the-individual-results-before-the-average": [
+        "change-one-thing-you-can-name"
+      ]
+    }
+  },
+  "paths": [
+    {
+      "id": "engineering-manager",
+      "title": "Engineering manager",
+      "picture": "team",
+      "about": "Decide what to delegate, where to intervene and how to tell whether AI helps your team deliver better work.",
+      "workflows": [
+        "what-would-you-stop-doing",
+        "set-a-goal-for-one-run",
+        "compare-agent-runs",
+        "write-a-weekly-update"
+      ],
+      "stages": [
+        {
+          "title": "Agree what good work looks like",
+          "lessons": [
+            {
+              "key": "Working7",
+              "include": [
+                "say-what-working-means",
+                "give-the-same-job-three-different-briefs",
+                "recognise-when-the-purpose-changes"
+              ],
+              "optional": [
+                "preserve-understandability"
+              ],
+              "focus": "Compare three ways to brief the same job. Decide what evidence you need before you accept the result and what to change if the purpose shifts."
+            },
+            {
+              "key": "Working8",
+              "include": [
+                "decide-where-you-need-to-be-involved",
+                "choose-the-point-of-intervention",
+                "recognise-the-limits-of-your-own-judgement"
+              ],
+              "optional": [
+                "put-extra-effort-where-it-can-change-the-answer"
+              ],
+              "focus": "Choose where a person should step in. Work out which decisions you can delegate and when you need someone with different expertise."
+            }
+          ]
+        },
+        {
+          "title": "Set boundaries for agents",
+          "lessons": [
+            {
+              "key": "Advanced1",
+              "include": [
+                "what-were-you-going-to-ask-it-to-do-next",
+                "decide-which-direction-is-better",
+                "set-the-cost-of-finding-out",
+                "hand-over-a-decision"
+              ],
+              "optional": [
+                "set-a-goal-for-one-run"
+              ],
+              "focus": "Give the agent a measurable goal, set a limit on what it can spend and decide which decisions need to come back to you."
+            },
+            {
+              "key": "Advanced2",
+              "include": [
+                "decide-what-makes-the-loop-turn-again"
+              ],
+              "focus": "Follow who makes the next decision in a repair loop. Learn when another attempt could produce useful evidence and when the agent should stop."
+            },
+            {
+              "key": "Advanced5",
+              "include": [
+                "find-the-first-point-where-the-run-went-wrong",
+                "change-one-thing-you-can-name",
+                "read-the-individual-results-before-the-average"
+              ],
+              "optional": [
+                "compare-agent-runs"
+              ],
+              "focus": "Find the first wrong turn in an agent run. Compare individual results before you rely on an average."
+            }
+          ]
+        },
+        {
+          "title": "Check the impact on delivery",
+          "lessons": [
+            {
+              "key": "Org1",
+              "include": [
+                "the-whole-process-not-the-coding-step",
+                "review",
+                "putting-it-together"
+              ],
+              "optional": [
+                "qa-and-testing",
+                "release-and-operations"
+              ],
+              "focus": "Follow work through the delivery process and try the review queue. See how faster coding can move the delay to another team."
+            },
+            {
+              "key": "Org2",
+              "include": [
+                "two-ways-to-adopt-ai",
+                "quality-and-accountability-at-speed",
+                "measuring-impact",
+                "people-and-skills",
+                "standardising-skills-and-workflows-across-teams",
+                "a-90-day-plan"
+              ],
+              "optional": [
+                "verification-at-machine-speed",
+                "beyond-developers"
+              ],
+              "focus": "Find where your team loses time, agree how to measure progress and plan the first 90 days. Decide which skills and workflows to share."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "title": "Engineer",
+      "picture": "build",
+      "about": "Take a change from a testable brief to a verified release. Run a repair loop, check a cloud agent’s work and coordinate two repositories.",
+      "workflows": [
+        "learn-a-codebase",
+        "add-unit-tests",
+        "run-a-repair-loop",
+        "prepare-a-cloud-run",
+        "coordinate-a-change-across-repositories"
+      ],
+      "stages": [
+        {
+          "title": "Make a change you can verify",
+          "lessons": [
+            {
+              "key": "Working7",
+              "include": [
+                "say-what-working-means",
+                "preserve-understandability",
+                "what-to-do-about-technical-debt"
+              ],
+              "optional": [
+                "give-the-same-job-three-different-briefs"
+              ],
+              "focus": "Define a check for the behaviour you want. Decide whether the next engineer will understand the change and what technical debt to address."
+            },
+            {
+              "key": "Advanced9",
+              "include": [
+                "choose-a-job-you-can-check",
+                "learn-a-codebase",
+                "add-unit-tests"
+              ],
+              "optional": [
+                "write-a-ticket",
+                "add-end-to-end-tests"
+              ],
+              "focus": "Trace a behaviour through an unfamiliar codebase, then ask an agent for a test that catches a broken rule."
+            }
+          ]
+        },
+        {
+          "title": "Run and check an agent",
+          "lessons": [
+            {
+              "key": "Advanced1",
+              "include": [
+                "what-were-you-going-to-ask-it-to-do-next",
+                "decide-which-direction-is-better",
+                "set-the-cost-of-finding-out",
+                "set-a-goal-for-one-run"
+              ],
+              "optional": [
+                "give-the-goal-three-different-lifetimes"
+              ],
+              "focus": "Choose a measure of success and a budget for one run. Turn them into instructions the agent can follow."
+            },
+            {
+              "key": "Advanced2",
+              "include": [
+                "read-a-run-like-an-investigation",
+                "decide-what-makes-the-loop-turn-again",
+                "run-a-repair-loop"
+              ],
+              "optional": [
+                "try-taking-yourself-out-of-one-turn"
+              ],
+              "focus": "Read an agent run like an investigation. Try a repair in a disposable folder and check whether another attempt is justified."
+            },
+            {
+              "key": "Advanced3",
+              "include": [
+                "find-out-where-the-work-happens",
+                "commission-a-run-that-changes-nothing",
+                "give-the-remote-machine-a-repeatable-start",
+                "leave-it-running-and-come-back-to-evidence",
+                "prepare-a-cloud-run"
+              ],
+              "optional": [
+                "choose-the-next-job-to-send-away"
+              ],
+              "focus": "Inspect the remote environment, make its setup repeatable and ask for evidence you can check when the agent finishes."
+            }
+          ]
+        },
+        {
+          "title": "Release across repositories",
+          "lessons": [
+            {
+              "key": "Advanced4",
+              "include": [
+                "give-each-agent-a-job-it-can-finish",
+                "put-the-changes-into-use-separately",
+                "run-the-two-projects-together",
+                "coordinate-a-change-across-repositories"
+              ],
+              "optional": [
+                "try-it-on-your-own-projects"
+              ],
+              "focus": "Follow one record across two projects. Try different release orders and plan a change that can be rolled back safely."
+            },
+            {
+              "key": "Advanced5",
+              "include": [
+                "find-the-first-point-where-the-run-went-wrong",
+                "change-one-thing-you-can-name",
+                "read-the-individual-results-before-the-average",
+                "give-a-recurring-job-a-way-to-stop",
+                "compare-agent-runs"
+              ],
+              "optional": [
+                "spend-the-next-model-call-deliberately"
+              ],
+              "focus": "Trace a failure to its first wrong turn, change one thing and compare the runs. Give recurring jobs a stopping rule."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

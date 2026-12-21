@@ -3,6 +3,11 @@
     "date": "2026-12-20",
     "changes": [
       {
+        "page": "Routes",
+        "title": "Read the guide as an engineer or engineering manager",
+        "text": "Choose a route to see selected sections, follow the lessons in order and pick up where you left off on this device. The short activities are still available under Quick starts."
+      },
+      {
         "page": "Guide",
         "title": "Browse the guide by subject",
         "text": "Find the full guide on the homepage. Each module now has its own card, so you can go straight to advanced agent workflows or start with the basics."

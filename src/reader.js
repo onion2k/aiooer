@@ -70,6 +70,7 @@
 
   // Keep the route step shareable and reachable with Back or Forward, including
   // when the reader arrived at the index from a link to an older section.
+  const reading = window.startReadingPath(window.readingPaths);
   const routeTitle = document.title;
   function openFragment() {
     const target = document.getElementById(location.hash.slice(1));
@@ -295,10 +296,11 @@
     var end = document.documentElement.scrollHeight - view;
     if (end <= 0) return 0;
     var index = 0;
-    var last = 0;
+    var last = -1;
     for (var i = 0; i < ids.length; i++) {
       var heading = document.getElementById(ids[i]);
-      if (!heading) continue;
+      if (!heading || heading.closest('.sec')?.hidden) continue;
+      if (last < 0) index = i;
       last = i;
       if (heading.getBoundingClientRect().top <= view * 0.3) index = i;
     }
@@ -374,12 +376,12 @@
       const words = filter.value.toLowerCase().trim().split(/\s+/);
       let count = 0;
       items.forEach((item, i) => {
-        item.hidden = !words.every((word) => searchable[i].includes(word));
+        item.hidden = item.classList.contains('excluded') || !words.every((word) => searchable[i].includes(word));
         if (!item.hidden) count++;
       });
       finder.querySelector('[role=status]').textContent = filter.value.trim()
         ? count
-          ? count + ' of ' + items.length + ' sections'
+          ? count + ' of ' + articles.filter((s) => !s.hidden).length + ' sections'
           : 'No sections found. Try a shorter phrase.'
         : '';
     });
@@ -423,6 +425,7 @@
         button.after(example);
       }
       button.addEventListener('click', () => {
+        if (selection && !complete) reading.remember(sections[i].id);
         showSection(s, true);
         sections[i].focus({ preventScroll: true });
         sections[i].scrollIntoView();
@@ -430,6 +433,44 @@
       sections[i].tabIndex = -1;
       return button;
     });
+    const selection = reading?.current;
+    let complete = false;
+    const isOptional = (s) => !complete && selection?.optional.includes(s.querySelector('.sec-title').id);
+    function tailor() {
+      if (!selection) return;
+      articles.forEach((s, i) => {
+        s.querySelector('.path-note')?.remove();
+        const optional = isOptional(s);
+        const excluded = !complete && !optional && !selection.include.includes(sections[i].id);
+        s.hidden = excluded;
+        items[i].classList.toggle('excluded', excluded);
+        items[i].classList.toggle('optional', optional);
+        s.classList.toggle('optional', optional);
+      });
+      filter.dispatchEvent(new Event('input'));
+      here = -1;
+      followSoon();
+    }
+    if (selection) {
+      const toggle = document.createElement('button');
+      toggle.className = 'btn-line complete-lesson';
+      toggle.type = 'button';
+      toggle.textContent = 'Show complete lesson';
+      const intro = document.querySelector('.lesson-summary');
+      const label = document.querySelector('.eyebrow');
+      const selectedLabel = label.textContent;
+      toggle.addEventListener('click', () => {
+        complete = !complete;
+        intro.textContent = complete ? reading.original.summary : selection.focus;
+        label.textContent = complete ? reading.original.label : selectedLabel;
+        toggle.textContent = complete ? 'Return to selected sections' : 'Show complete lesson';
+        tailor();
+        setOverview(!complete);
+      });
+      skim.after(toggle);
+      finder.querySelector('label').textContent = 'Find a visible section';
+      tailor();
+    }
     function showSection(section, open) {
       section.classList.toggle('condensed', !open);
       buttons[articles.indexOf(section)].hidden = open;
@@ -438,9 +479,21 @@
     skim.hidden = false;
     function setOverview(quick) {
       document.querySelector('.article').classList.toggle('skimming', quick);
-      skim.title = quick ? 'Restore the whole lesson' : 'Show one takeaway for each numbered section';
-      skim.textContent = quick ? 'Show full lesson' : 'Quick read';
-      articles.forEach((s) => showSection(s, !quick));
+      skim.textContent = quick
+        ? selection && !complete
+          ? 'Expand selected sections'
+          : 'Show full lesson'
+        : 'Quick read';
+      skim.title = skim.textContent;
+      articles.forEach((s, i) => {
+        showSection(s, !quick && !isOptional(s));
+        if (isOptional(s))
+          buttons[i].textContent =
+            'Optional · ' +
+            (s.classList.contains('sec-numbered') ? 'Read section' : items[i].querySelector('.toc-text').dataset.bold);
+        else if (s.classList.contains('sec-numbered')) buttons[i].textContent = 'Read section';
+        else buttons[i].textContent = items[i].querySelector('.toc-text').dataset.bold;
+      });
     }
     skim.addEventListener('click', () =>
       setOverview(!document.querySelector('.article').classList.contains('skimming')),
@@ -453,6 +506,20 @@
     }
     function revealPassage(target) {
       const s = target?.closest('.sec');
+      if (s?.hidden) {
+        s.hidden = false;
+        const item = items[articles.indexOf(s)];
+        item.classList.remove('excluded');
+        item.hidden = false;
+        if (!s.querySelector('.path-note')) {
+          const note = document.createElement('p');
+          note.className = 'path-note';
+          note.textContent = 'This link opens a section outside your route. Your reading order is unchanged.';
+          s.querySelector('.sec-title').after(note);
+        }
+      }
+      if (s && selection && !complete && !s.querySelector('.path-note'))
+        reading.remember(s.querySelector('.sec-title').id);
       if (s?.classList.contains('condensed')) showSection(s, true);
       const myth = target?.closest('.myth');
       if (myth) myth.querySelector('details').open = true;
@@ -477,7 +544,7 @@
     });
     window.addEventListener('hashchange', () => {
       const target = document.getElementById(location.hash.slice(1));
-      if (target?.closest('.condensed,.myth')) {
+      if (target?.closest('.condensed,.myth,.sec[hidden]')) {
         revealPassage(target);
         target.scrollIntoView();
       }
@@ -689,6 +756,16 @@
     const scope = dialog.querySelector('select');
     const results = dialog.querySelector('.search-results');
     const status = dialog.querySelector('[role=status]');
+    const prefer = document.createElement('input');
+    if (reading) {
+      const label = document.createElement('label');
+      label.className = 'path-search';
+      prefer.type = 'checkbox';
+      prefer.checked = true;
+      label.append(prefer, 'Show route matches first');
+      dialog.querySelector('.search-fields').after(label);
+      prefer.addEventListener('change', showResults);
+    }
     let entries;
     let loading = false;
 
@@ -727,7 +804,7 @@
         const score = rank(entry, phrase, words);
         if (score) matches.push({ entry, score });
       }
-      matches.sort((a, b) => b.score - a.score);
+      matches.sort((a, b) => (prefer.checked && Number(b.entry.inPath) - Number(a.entry.inPath)) || b.score - a.score);
       const total = matches.length;
       status.textContent = total
         ? total + (total === 1 ? ' result' : ' results')
@@ -738,10 +815,12 @@
         const batch = matches.slice(offset, offset + 12);
         for (const { entry } of batch) {
           const link = document.createElement('a');
-          link.href = new URL(entry.url, root);
+          link.href = reading ? reading.to(entry.url) : new URL(entry.url, root);
           const label = document.createElement('span');
           label.className = 'label';
-          label.textContent = [entry.type, entry.context].filter(Boolean).join(' · ');
+          label.textContent = [entry.inPath ? 'On your route' : '', entry.type, entry.context]
+            .filter(Boolean)
+            .join(' · ');
           const title = document.createElement('strong');
           title.textContent = entry.title;
           const excerpt = document.createElement('span');
@@ -783,6 +862,7 @@
         const groups = { Workflow: 'Workflows', Skill: 'Workflows', Model: 'Models', Resource: 'Resources' };
         entries = (await response.json()).map((entry) => ({
           ...entry,
+          inPath: reading?.matches(entry.url),
           group: groups[entry.type] || 'Guide',
           heading: normalise(entry.title),
           label: normalise(entry.type + ' ' + entry.context),

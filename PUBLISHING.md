@@ -6,9 +6,17 @@ Run `npm run check:quick` to build and validate the site. Run `node scripts/edit
 
 For changes readers would want to revisit, add a short note to `content/changelog.json`. Group changes under one ISO date per day, newest first. Use a page key from the build (for example `Working10`, `mod-working-with-ai` or `Models`) and a descriptive link title. The same entries supply the website and Markdown editions.
 
+## Reading routes
+
+Edit `content/reading-paths.json` to add a role. Give it a stable `id`, a title, a puffin pose, an introduction and an ordered list of stages. Each stage contains lessons in reading order. For each lesson use its key, a short `focus` for this audience and the section IDs from `content/section-previews.json`. Set `include` to an array of IDs or `"all"`. Add `optional` IDs for extra reading. Other sections stay out of the route unless the reader follows a direct link. Glossaries and sources remain available.
+
+Put shared prerequisites under `requires`, keyed by lesson and then section ID. Dependencies must come earlier in the same lesson. The build includes them recursively, keeps the original numbering and estimates time from the selected share of each lesson’s text. Check that examples make sense in isolation. The `workflows` list uses the IDs of the originating sections on Skills + Workflows.
+
+Open `/guide/?reading=engineer` to preview a route and `/guide/?reading=all` to leave it. The reader saves progress per role in local storage. Each route also produces `/guide/routes/<id>.md` with links to the selected section files. After building, run `node scripts/reading-paths.mjs` to exercise the browser journeys.
+
 ## Navigation and workflows
 
-The Guide and lesson navigation use the same six areas in `src/navigation.mjs`. The Guide gives each module its own card. When adding a module, include its prefix in one area and add its illustration and description to `moduleCards`. The homepage links to suggested routes in `content/Introduction.md` by the slug of the reader label. Each route has three linked steps, separated by arrows. Link to a lesson heading or a workflow using the IDs in `src/inline.mjs`. Pair each row with three activities in `content/activities.json` under its exact reader label. Each activity has a title, an idea, a task (`try`) and an example. For a copyable prompt, put the message in `try` and add an `instruction` telling the reader where to paste it. The website, search and Markdown edition share these activities. Keep published links such as `#new-to-ai-step-1` stable.
+The Guide and lesson navigation use the same six areas in `src/navigation.mjs`. The Guide gives each module its own card. When adding a module, include its prefix in one area and add its illustration and description to `moduleCards`. The homepage links to three-step Quick starts in `content/Introduction.md` by the slug of the reader label. Each route has three linked steps, separated by arrows. Link to a lesson heading or a workflow using the IDs in `src/inline.mjs`. Pair each row with three activities in `content/activities.json` under its exact reader label. Each activity has a title, an idea, a task (`try`) and an example. For a copyable prompt, put the message in `try` and add an `instruction` telling the reader where to paste it. The website, search and Markdown edition share these activities. Keep published links such as `#new-to-ai-step-1` stable.
 
 Add one takeaway of up to 175 characters for every numbered section in `content/section-previews.json`. Use the lesson key and the heading ID. Quick read, lesson section indexes and site search share these sentences. Changing a heading may require updating its ID and any route links. Preserve published anchors wherever possible.
 

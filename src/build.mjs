@@ -9,6 +9,7 @@
 // where a value goes and loops where a list does; logic.mjs says what those
 // values are as the page loads; template.mjs fills them in. What happens once
 // a reader touches anything is src/reader.js, which the page loads.
+import { compilePaths } from './reading-paths.mjs';
 import { searchIndex } from './search.mjs';
 import { readSkill, skillGuide, sizeGuide } from './skills.mjs';
 import { checkPublication } from './check-publication.mjs';
@@ -99,6 +100,11 @@ for (const [i, { date, changes }] of changelog.entries()) {
 }
 const workflows = workflowGroups(models);
 const workflowItems = workflows.flatMap((g) => g.items);
+intro.paths = compilePaths(
+  JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'reading-paths.json'), 'utf8')),
+  models,
+  workflowItems,
+);
 const pages = [
   { url: '', name: intro.courseTitle, latest: changelog[0], make: () => homeFile(intro, parts) },
   { url: 'guide/', name: 'Guide', guide: true, make: () => guideFile(intro) },
@@ -199,7 +205,14 @@ ${calculator ? calcRule : ''}<script src="${upTo(from)}reader.js" defer></script
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'src', 'art'), path.join(OUT, 'art'), { recursive: true });
-fs.copyFileSync(READER, path.join(OUT, 'reader.js'));
+fs.writeFileSync(
+  path.join(OUT, 'reader.js'),
+  [
+    'window.readingPaths = ' + JSON.stringify(intro.paths) + ';',
+    fs.readFileSync(path.join(ROOT, 'src', 'route-reader.js'), 'utf8'),
+    fs.readFileSync(READER, 'utf8'),
+  ].join('\n'),
+);
 
 const written = [];
 for (const record of pages) {

@@ -874,6 +874,49 @@ html:has(.site-search[open]){overflow:hidden}
   .condensed .takeaway{display:block;border:0;border-left:0.4em solid var(--hue);background:transparent;color:var(--ink);padding:0 0 0 0.8em;margin-bottom:0.7em}
 }
 @media print{.reading-actions,.section-actions,.read-section{display:none!important}}
+.path-card{--span:6;--span-md:3;padding:1.4em;display:flex;flex-direction:column;background:var(--surface);border-top:.45em solid var(--hue-5)}
+.path-card + .path-card{border-color:var(--hue-6)}
+.path-card .sketch{width:5em;margin-bottom:.6em}
+.path-card .module-title,.path-stage .module-title{font-size:1.55em;line-height:1.15}
+.path-card .module-title a{display:flex;gap:.4em;align-items:center}
+.path-card .module-title svg{flex:none}
+.path-card .module-title + p{margin:.7em 0 1.2em}
+.path-card .label{margin:auto 0 0}
+.path-card > a,.path-bar a,.path-stage a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.path-bar{background:var(--sunk);border-bottom:1px solid var(--rule)}
+.path-bar .shell{display:flex;gap:0 1.3em;align-items:center;flex-wrap:wrap;font-size:.9em}
+.path-bar .shell > :nth-child(2){margin-right:auto}
+.path-guide,.path-picks{padding-block:1.8em}
+.path-intro{display:flex;gap:2em;align-items:center;margin-bottom:1.4em}
+.path-intro .sketch{width:min(18%,11em);flex:none;margin:0}
+.path-intro .title{margin:.2em 0;font-size:clamp(2em,5cqi,3.3em);line-height:1.05}
+.path-intro p{max-width:var(--measure);margin:.6em 0}
+.path-stage{display:grid;grid-template-columns:1fr 1.6fr;gap:2em;background:var(--surface);margin:var(--gutter) 0;padding:1.4em;border-left:.4em solid var(--hue-5)}
+.path-stage:nth-of-type(2){border-color:var(--hue-6)}
+.path-stage:nth-of-type(3){border-color:var(--hue-7)}
+.path-stage p{margin:0 0 .6em}
+.path-stage ol{margin:0;padding-left:1.6em}
+.path-stage li{margin:0;padding:.3em 0}
+.path-stage li+li{border-top:1px solid var(--rule)}
+.path-stage li span{display:block;font-size:.9em;color:var(--ink-2)}
+.resume-here::marker{font-weight:bold;color:var(--link)}
+.path-picks{border-block:1px solid var(--rule)}
+.path-picks .module-title{font-size:1.4em}
+.workflow.path-pick{box-shadow:inset .35em 0 var(--hue-5)}
+.layout .article .sec[hidden],.toc-list li.excluded,.original-guide[hidden],.path-guide[hidden]{display:none}
+.toc-list .optional a .toc-text > span::after{content:" (optional)";font-weight:400;visibility:visible;display:inline}
+.sec.optional .sec-title::after{content:" · Optional";font:600 .6em var(--font-body);letter-spacing:0}
+.path-note{background:var(--sunk);padding:.7em 1em}
+.article .condensed .path-note{display:block}
+.path-search{display:flex;gap:.5em;align-items:center;min-height:44px;cursor:pointer}
+@container page (width < 46em){
+ .path-stage{grid-template-columns:1fr;gap:.8em;padding:1em}
+ .path-intro{display:block}
+ .path-intro .sketch{width:5em}
+ .path-bar .shell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6em;font-size:.85em}
+ .path-bar .shell > :nth-child(2){grid-row:2;min-height:44px;display:flex;align-items:center}
+ .path-bar .shell > :nth-child(n+3){justify-self:end}
+}
 .guide-feature{background:color-mix(in srgb,var(--hue-1) 65%,var(--surface))}
 .theme-contrast .guide-feature{background:var(--bg);border-block:var(--bw-heavy) solid var(--ink)}
 .guide-feature > .shell{align-items:center}
@@ -1257,6 +1300,19 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
   .header-btn,.choice,.btn-line,.toc-toggle,.deep-state,.pager-link,.part-card,.learn-card,.flow-box,.plain,.deep,.myth,.figure,.setting,.parts-item,.route,.legend li{border-color:CanvasText}
   .reader :focus-visible{outline-color:Highlight}
   .seq-step{border-bottom-color:CanvasText}
+}
+@container page (width < 20em){
+ .path-bar .shell{display:flex;flex-wrap:wrap;gap:0 .8em;font-size:.82em}
+ .path-bar .shell > :first-child{width:100%}
+ .path-bar .shell > :nth-child(2){width:100%;min-height:0;margin-bottom:.2em}
+ .path-intro .title{font-size:1.45em}
+ .path-guide,.path-bar,.path-card,.workflow-section,.entry,.route{overflow-wrap:anywhere}
+ .path-stage,.path-card,.route{padding:.7em}
+ .path-card .module-title,.path-stage .module-title{font-size:1.15em}
+ .path-card .module-title a,.path-stage a,.path-guide .quick-links a,.entry a,.route-reader a,.workflow-section .home-h2{display:block}
+ .workflow-section .home-h2 .sketch{margin-bottom:.4em}
+ .hero.directory-hero:has(> .sketch) > .sketch{grid-row:2;grid-column:1/-1}
+ .hero.directory-hero:has(> .sketch):not(:has(> p.label)) > .title{grid-row:3;grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.reader *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.site-header,.lesson-nav,.lesson-rail,.workflow-search,.toc,.pager,.site-footer,.skip-link,.decor{display:none}.deep-body[hidden]{display:block}.reader{background:#fff;color:#000}}

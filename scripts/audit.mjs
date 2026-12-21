@@ -431,7 +431,7 @@ async function textWidths(page) {
   return page.evaluate(() => {
     const p = [
       ...document.querySelectorAll(
-        '.article > section > p, .split-body > p, .module-lede > p, .workflow > p, .directory-layout:has(+ .home-section .routes) .lesson-summary',
+        '.article > section > p, .split-body > p, .module-lede > p, .workflow > p, .directory-layout:has(+ .path-choices) .lesson-summary',
       ),
     ].find((e) => e.getClientRects().length);
     if (!p) throw new Error('No running text on this page to measure');
@@ -1770,7 +1770,7 @@ const sha = (...parts) => parts.reduce((h, p) => h.update(p), crypto.createHash(
 const SHARED = sha(
   fs.readFileSync(new URL(import.meta.url)),
   fs.readFileSync(new URL('./harness.mjs', import.meta.url)),
-  fs.readFileSync(path.join(ROOT, 'src', 'reader.js')),
+  fs.readFileSync(path.join(STATIC_SITE, 'reader.js')),
   fs.readFileSync(path.join(ROOT, 'package-lock.json')),
   fs.readFileSync(path.join(CONTENT_DIR, 'Introduction.md')),
   fs.readdirSync(STATIC_SITE).sort().join('|'),

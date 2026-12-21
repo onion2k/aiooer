@@ -148,6 +148,50 @@ export function editions(pages, addresses, intro) {
   const files = new Map();
   const link = (page) => '[' + page.name + '](' + site + page.url + 'index.md)';
   const sectionIndex = (url) => '[Sections](' + site + url + 'sections.md)';
+  const pathLinks = intro.paths.map((p) => {
+    const file = 'guide/routes/' + p.id + '.md';
+    const stages = [...new Set(p.lessons.map((l) => l.stage))];
+    files.set(
+      file,
+      join([
+        '# ' + p.title,
+        p.about,
+        p.minutes + ' minutes of core reading. Optional sections are marked.',
+        ...stages.flatMap((stage) => [
+          '## ' + stage,
+          ...p.lessons
+            .filter((l) => l.stage === stage)
+            .map((l) => {
+              const lesson = pages.find((page) => page.url === l.url).lesson;
+              return join([
+                '### ' + l.title + ' · ' + l.minutes + ' min',
+                l.focus,
+                list(
+                  lesson.sections
+                    .filter((s) => l.include.includes(s.id) || l.optional.includes(s.id))
+                    .map(
+                      (s) =>
+                        '[' +
+                        (s.number ? s.number + '. ' : '') +
+                        s.heading +
+                        '](' +
+                        site +
+                        l.url +
+                        'sections/' +
+                        s.id +
+                        '.md)' +
+                        (l.optional.includes(s.id) ? ' (optional)' : ''),
+                    ),
+                ),
+              ]);
+            }),
+        ]),
+        '## Related workflows',
+        list(p.workflows.map((w) => '[' + w.title + '](' + site + w.url + 'index.md)')),
+      ]) + '\n',
+    );
+    return '[' + p.title + '](' + site + file + ')';
+  });
   const modules = pages.filter((p) => p.module);
   const references = pages.filter(
     (p) => p.directory || p.changelog || p.guide || p.routes || p.workflows || p.workflow,
@@ -197,8 +241,10 @@ export function editions(pages, addresses, intro) {
         ),
       );
     else if (page.routes)
-      body = join(
-        readingRoutes(intro).map(({ name, links, activities }) =>
+      body = join([
+        list(pathLinks),
+        '## Quick starts',
+        ...readingRoutes(intro).map(({ name, links, activities }) =>
           join([
             '## ' + name,
             links
@@ -218,7 +264,7 @@ export function editions(pages, addresses, intro) {
               .join('\n'),
           ]),
         ),
-      );
+      ]);
     else if (page.guide)
       body = join([
         '[Reading routes](' + site + 'guide/routes/index.md)',
@@ -367,6 +413,7 @@ export function editions(pages, addresses, intro) {
       'For a practical task, start with a reading route or a workflow. Offer one activity at a time. Let the reader try it before sharing the example. Follow the links for more detail.',
       list([
         link(pages.find((p) => p.routes)),
+        ...pathLinks,
         link(pages.find((p) => p.workflows)),
         link(pages.find((p) => p.guide)),
         link(pages[0]),

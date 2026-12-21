@@ -253,7 +253,7 @@ function homeMain(intro) {
   <p class="home-lede">${homeIntro}</p><a class="btn-primary start" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a>
   <div class="quick-links"><a href="#${askGuide.id}">Ask your AI assistant</a></div></div>${coast()}</div>
   <section class="home-section choices"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Already use AI?</h2><ul class="entry-grid grid-12" role="list">${cards}</ul>
-  <div class="quick-links"><a href="page:Routes">All reading routes ${ICONS.arrowRight}</a><a href="page:Skills">Skills + Workflows</a></div></div></section>
+  <div class="quick-links"><a href="page:Routes">Reading routes ${ICONS.arrowRight}</a><a href="page:Skills">Skills + Workflows</a></div></div></section>
   <section class="home-section guide-feature" aria-labelledby="explore-the-guide"><div class="shell grid-12">
     ${sketch('book')}<div class="guide-intro">
     <p class="label">${intro.modules.length} modules · ${intro.modules.flatMap((m) => m.parts).filter((p) => p.written).length} lessons</p>
@@ -314,6 +314,27 @@ function activity({ name, id, activities, links }, i) {
  <details class="more further"><summary>Go deeper</summary><div class="quick-links"><a href="${stepHref(links[i].target, id)}">${esc(links[i].label)}</a><a href="page:Skills">Skills + Workflows</a></div></details>
  </article>`;
 }
+function pathCards(paths) {
+  return `<section class="home-section path-choices"><div class="shell grid-12"><noscript><p>Open a route in Markdown for its reading list. The Guide shows every lesson when JavaScript is off.</p></noscript>${paths.map((p) => `<section class="path-card" id="path-${p.id}">${sketch(p.picture)}<h2 class="module-title"><a href="page:Guide?reading=${p.id}">${esc(p.title)} ${ICONS.arrowRight}</a></h2><p>${esc(p.about)}</p><p class="label">${p.lessons.length} lessons · About ${p.minutes} minutes</p><a href="${p.id}.md">Route in Markdown<span class="sr-only"> for ${esc(p.title)}</span></a></section>`).join('')}</div></section>`;
+}
+
+function pathGuide(p) {
+  const stages = [...new Set(p.lessons.map((l) => l.stage))];
+  return `<template id="guide-${p.id}"><div class="shell path-guide">
+ <div class="path-intro">${sketch(p.picture)}<div><p class="label">Reading route · ${p.lessons.length} lessons · About ${p.minutes} minutes</p><h1 class="title">${esc(p.title)}</h1>
+ <p>${esc(p.about)}</p><div class="quick-links"><a class="btn-primary path-resume" href="page:${p.lessons[0].key}">Start reading ${ICONS.arrowRight}</a><a href="routes/${p.id}.md">Route in Markdown</a></div></div></div>
+ <p class="path-status" role="status"></p>
+ ${stages
+   .map((stage, i) => {
+     const lessons = p.lessons.filter((l) => l.stage === stage);
+     return `<section class="path-stage"><div><p class="label">Stage ${i + 1} · ${lessons.reduce((n, l) => n + l.minutes, 0)} min</p><h2 class="module-title">${esc(stage)}</h2></div>
+ <ol start="${p.lessons.indexOf(lessons[0]) + 1}">${lessons.map((l) => `<li><a href="page:${l.key}">${esc(l.title)}</a><span>${l.include.length} sections · ${l.minutes} min</span></li>`).join('')}</ol></section>`;
+   })
+   .join('')}
+ <p>Times cover the selected reading. Allow extra time for optional sections and exercises.</p>
+ <div class="quick-links"><a href="page:Skills">Recommended skills and workflows ${ICONS.arrowRight}</a><a href="page:Guide?reading=all">Browse the complete guide</a></div></div></template>`;
+}
+
 export function routesFile(intro) {
   const all = readingRoutes(intro);
   const routes = all
@@ -326,8 +347,8 @@ export function routesFile(intro) {
     intro,
     'Routes',
     'Reading routes',
-    'Choose a route for three short activities. Try each one yourself or reveal a worked example.',
-    `<section class="home-section"><div class="shell grid-12"><h2 class="sr-only" id="suggested-routes">Suggested routes</h2><ul class="routes grid-12" role="list">${routes}</ul></div></section>${all.map((r) => r.activities.map((_, i) => activity(r, i)).join('')).join('')}`,
+    'Choose your role to read a selection of lessons and sections in order. Switch routes or return to the complete guide at any time.',
+    `${pathCards(intro.paths)}<section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="suggested-routes">Quick starts</h2><p>Try a task in three short steps. Each activity links to further reading.</p><ul class="routes grid-12" role="list">${routes}</ul></div></section>${all.map((r) => r.activities.map((_, i) => activity(r, i)).join('')).join('')}`,
   );
 }
 
@@ -367,9 +388,9 @@ export function guideFile(intro) {
     intro,
     'Guide',
     'Guide',
-    `Follow a guided activity or explore the lessons by subject. Each lesson opens with a short overview.`,
+    `Choose a reading route for your role or explore the lessons by subject. Each lesson opens with a short overview.`,
     `
-  <nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a class="btn-primary" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a><a href="page:Routes">All reading routes</a><a href="page:Working10">Delegation checklist</a></nav><div class="shell area-grid grid-12">${index}</div>
+  ${intro.paths.map(pathGuide).join('')}<nav class="shell quick-links jump" aria-label="Guide areas" id="the-modules"><a class="btn-primary" href="page:Routes#new-to-ai-step-1">Try your first conversation ${ICONS.arrowRight}</a><a href="page:Routes">Reading routes</a><a href="page:Working10">Delegation checklist</a></nav><div class="shell area-grid grid-12">${index}</div>
   <details class="guide-notes more"><summary class="shell">About the guide and how to read it</summary><section class="home-section"><div class="shell grid-12 split"><h2 class="home-h2" id="what-this-course-is-for">About the guide</h2><div class="split-body">${paragraphs(S['What this guide is for'].blocks)}</div></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="four-ideas">Four ideas that run through everything</h2><ol class="ideas grid-12" role="list">${ideas}</ol></div></section>
 <section class="home-section"><div class="shell grid-12"><h2 class="home-h2" id="how-each-part-is-laid-out">How each lesson is laid out</h2><ul class="legend grid-12" role="list">${legend}</ul><div class="section-outro">${paragraphs(
