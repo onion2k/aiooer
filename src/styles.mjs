@@ -322,6 +322,7 @@ html:has(.site-search[open]){overflow:hidden}
 .article > section:first-child{margin-top:0;padding-top:0;border-top:0}
 .article p{margin:0 0 var(--para);max-width:var(--measure)}
 .prose-list{margin:0 0 var(--para);padding-left:1.3em;max-width:var(--measure);list-style-type:square}
+ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .prose-list > li{margin:0 0 0.9em;padding-left:0.3em}
 .prose-list > li::marker{color:var(--ink)}
 .prose-list > li > p{margin-bottom:0.6em}
