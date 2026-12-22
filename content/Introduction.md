@@ -90,15 +90,15 @@ If AI makes one job faster, what happens to the work waiting for review? [Find t
 
 | Lesson | After it you can | Time |
 | --- | --- | --- |
-| Lesson 1: Plan | Turn an idea into work that is ready to build, with AI's help and without its inventions | To come |
-| Lesson 2: Build | Choose between assistance, an agent and your own hands for a piece of coding | To come |
-| Lesson 3: Check | Share review, testing and security between AI and people, according to risk | To come |
-| Lesson 4: Run | Release, watch and repair a live service with AI's help and a person in charge | To come |
+| [Lesson 1: Plan](file/d7a41e60-5b01) | Turn an idea into work that is ready to build, with AI's help and without its inventions | 25 min |
+| [Lesson 2: Build](file/d7a41e60-5b02) | Choose between assistance, an agent and your own hands for a piece of coding | 25 min |
+| [Lesson 3: Check](file/d7a41e60-5b03) | Share review, testing and security between AI and people, according to risk | 20 min |
+| [Lesson 4: Run](file/d7a41e60-5b04) | Release, watch and repair a live service with AI's help and a person in charge | 25 min |
 | [Lesson 5: Measure](file/d7a41e60-5b05) | Find out whether AI is making a difference, using six measures, a fair comparison and an honest account of the cost | 30 min |
-| Lesson 6: Adopt | Change how a team works at a pace people can keep up with | To come |
-| Lesson 7: Guardrails | Decide what AI may see and do, and how closely each change is reviewed | To come |
+| [Lesson 6: Adopt](file/d7a41e60-5b06) | Change how a team works at a pace people can keep up with | 20 min |
+| [Lesson 7: Guardrails](file/d7a41e60-5b07) | Decide what AI may see and do, and how closely each change is reviewed | 20 min |
 
-How would you know if AI was helping? [Learn six measures](file/d7a41e60-5b05#six-measures-every-team-should-know), [plan a fair comparison](file/d7a41e60-5b05#choosing-a-fair-comparison) or [work out what it costs](file/d7a41e60-5b05#cost-and-return). The playbook puts the argument of AI in the organisation into practice, with prompts to try at each step.
+Pick the lesson closest to your day job and try one prompt this week. Leading the change? [Agree the guardrails](file/d7a41e60-5b07#how-much-review-each-change-needs), [learn six measures](file/d7a41e60-5b05#six-measures-every-team-should-know) and [take it in stages](file/d7a41e60-5b06#four-stages-at-a-comfortable-pace). The playbook puts the argument of AI in the organisation into practice.
 
 ### Language models
 

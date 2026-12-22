@@ -1,4 +1,4 @@
-// Organisation handover and adoption, the team playbook, and the production process for video.
+// Organisation handover and adoption, and the production process for video.
 export const creativeDiagrams = {
   'org2-1': {
     kind: 'flow',
@@ -24,32 +24,6 @@ export const creativeDiagrams = {
       { text: 'Days 31–60: build checks and pilot' },
       { text: 'Days 61–90: spread what worked' },
       { text: 'Compare with baseline and find next constraint' },
-    ],
-  },
-  'playbook5-1': {
-    kind: 'flow',
-    layout: 'column',
-    caption: 'What to settle before a trial begins',
-    steps: [
-      { text: 'Take a baseline from existing records' },
-      { text: 'Label AI work on every pull request' },
-      { text: 'Choose a fair comparison' },
-      { text: 'Write down the decision rule and the end date' },
-      { text: 'Look monthly, decide quarterly' },
-    ],
-    loop: 'The quarter’s results become the baseline for the next thing you try.',
-  },
-  'playbook5-2': {
-    kind: 'flow',
-    layout: 'column',
-    caption: 'One piece of work, and what each step lets you measure',
-    steps: [
-      { text: 'Requested', tag: 'Lead time starts' },
-      { text: 'Started', tag: 'Cycle time starts' },
-      { text: 'Checked', tag: 'Defects you find first' },
-      { text: 'Live', tag: 'Lead and cycle time stop' },
-      { text: 'Incident', tag: 'Count it. The recovery clock starts' },
-      { text: 'Service restored', tag: 'The recovery clock stops' },
     ],
   },
   'media3-1': {

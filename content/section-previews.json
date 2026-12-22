@@ -247,6 +247,46 @@
     "the-communication-toolkit": "Frame the same evidence around outcomes, risks, costs or practical working concerns depending on the audience.",
     "staying-current": "Keep a small set of reliable sources, test new tools on your own work and review new possibilities quarterly."
   },
+  "Playbook1": {
+    "discovery-and-user-research": "Agree the themes yourselves, let AI apply them with quotes, and check a sample against the originals.",
+    "choosing-what-to-do": "Have AI find duplicates, gaps and the case against each favourite. Rank the requests together and write down why.",
+    "requirements-and-refinement": "Ask AI for its questions before its criteria, and let the tester write failure cases before seeing its list.",
+    "forecasting": "Replay your own recent weeks to give a 50% and an 85% date. Ask AI what work you have forgotten, not how long it takes.",
+    "interface-design": "Ask for several different directions, test a clickable version with real users and throw most of it away.",
+    "technical-decisions": "Write down which way you are leaning, then ask AI to argue against it and check every file it mentions.",
+    "documents-and-updates": "Fix the twenty pages people depend on before adding a search tool, and write the risk line of a status update yourself.",
+    "find-out-where-planning-time-goes": "Separate the days spent working from the days spent waiting. If waiting is longer, limit open work.",
+    "measuring-this-stage": "Pick the one planning measure that matches the problem your team feels most, and know how it could mislead you."
+  },
+  "Playbook2": {
+    "choosing-how-to-work": "Ask how easily a machine can tell whether the result is right. The easier that is, the more you can hand over.",
+    "getting-your-repository-ready": "Make a fresh checkout build and pass its tests, write a one-page instruction file by hand and turn firm rules into checks.",
+    "writing-a-good-brief": "Give an agent one outcome, the area to touch, a pass or fail check, what is out of scope and a limit on attempts.",
+    "working-with-an-agent-day-to-day": "Understand the code, agree a plan, build one step and ask to see the evidence. After two failures, start again.",
+    "running-several-agents-at-once": "Start with two or three sessions at most, and hold off starting more while reviews are waiting.",
+    "old-code": "Use agents for repetitive changes a test can confirm. To move a slice of an old system, run old and new side by side.",
+    "keeping-the-code-and-yourselves-in-good-shape": "Judge a trial at three and six months, block new warnings and have people explain changes in their own words.",
+    "measuring-this-stage": "Count what landed, what stayed landed and what someone can still explain, not how much was produced."
+  },
+  "Playbook3": {
+    "code-review": "Let AI clear the obvious problems first, then have a person ask whether this is the right change.",
+    "tests-that-come-from-the-requirement": "Write expected results in the ticket, have AI draft tests from it, and make sure new tests fail before the code exists.",
+    "exploratory-testing": "Hand over preparation and tidying up, and protect the time you save for investigating the riskiest changes.",
+    "interface-tests": "Let AI change how a test finds something, never what must be true. A person approves every fix.",
+    "accessibility-and-performance": "Let a scanner find the faults and AI draft the fixes, then walk through important journeys by hand.",
+    "security": "Keep every scan you already have, let AI explain the findings, and give agents that read outside text no power to change things.",
+    "measuring-this-stage": "Track the wait for a first human review, and put escaped defects beside it to see whether faster is still good."
+  },
+  "Playbook4": {
+    "the-build-pipeline": "Ask AI for the cause of a failed build and the log line that shows it. Never let it pass the build by removing a test.",
+    "releasing-together": "Cap the items in each release, take out anything that fails and release with new behaviour switched off.",
+    "infrastructure-and-alerts": "Let AI explain an infrastructure change and group last week’s alerts. Let people apply and silence.",
+    "incidents": "Have AI keep the notes and draft the updates. Restore service first, and leave diagnosis and decisions to people.",
+    "from-customers-to-causes": "Use AI to turn complaints into clear reports and suggest where a fault came from. A person confirms both.",
+    "maintenance-and-upgrades": "Give agents a written procedure and one upgrade at a time, and read the changed test files first.",
+    "learning-whether-it-worked": "Write the expected change and a decision date before you build, then record whether to keep, change or remove it.",
+    "measuring-this-stage": "Start with whatever hurts most, count incidents one by one and never average a handful."
+  },
   "Playbook5": {
     "before-you-change-anything": "Record how things are now and agree what result would change your mind, before anyone has a stake in the answer.",
     "six-measures-every-team-should-know": "Define cycle time, defect rate, escape rate, incidents, recovery and return once, then read them in pairs over several months.",
@@ -258,6 +298,25 @@
     "cost-and-return": "Count only hours that moved to work you can name, set them against every cost, and expect a loss at first.",
     "being-fair-to-people": "Measure teams and systems, tell people what you collect and why, and keep AI usage out of appraisals.",
     "deciding-what-happens-next": "Agree in advance which results mean expand, pause, adjust or stop, and set the date when you will choose."
+  },
+  "Playbook6": {
+    "the-shift-to-aim-for": "Finishing your part early only helps if the next person is ready. Aim to change a step the whole team shares.",
+    "four-stages-at-a-comfortable-pace": "Agree the rules, build a habit, redesign the longest wait, then keep what worked. Move on when each finish line is met.",
+    "what-helps-people-get-going": "Publish one page on what is allowed, give people time at work to learn and talk honestly about jobs.",
+    "a-two-hour-learning-session": "Take a real ticket, work on it together for two hours and keep one prompt, check or example.",
+    "what-changes-for-each-role": "Expect less repetitive production and more judgement. Pick one small first step for your role.",
+    "a-team-agreement-to-copy": "Fill in one page together, including where saved time goes, and revisit it after a month or two.",
+    "looking-after-each-other": "People can feel more productive and more worn out at once. Ask about both, and watch the load on reviewers.",
+    "when-it-isnt-working": "Find the symptom that sounds familiar and try the matching fix before you change tools."
+  },
+  "Playbook7": {
+    "what-may-go-into-a-prompt": "Sort what you are about to paste into red, restricted, amber or green, and use the stricter group when in doubt.",
+    "how-much-review-each-change-needs": "Give every change one human reviewer, give high-risk changes two, and set the level by file path.",
+    "what-agents-may-do": "Let agents propose changes from a sandbox with their own identity. Keep merging, releasing and live data with people.",
+    "keeping-a-good-record": "Keep the reason, the reviewer, the evidence and how AI was involved, and write the justification yourself.",
+    "what-the-rules-say": "Card, data protection and security rules still apply when AI writes the code. Check what your own industry adds.",
+    "questions-to-settle-first": "Settle four questions with compliance, card security, data protection and legal in the first fortnight.",
+    "are-the-guardrails-working": "Take a light look each month, test the procedure for stopping every agent and ask what made a slip easy."
   },
   "Part1": {
     "the-whole-thing-in-one-sentence": "A language model reads the context and repeatedly predicts the next token until its answer is complete.",

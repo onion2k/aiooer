@@ -11,8 +11,10 @@ import { ICONS } from './icons.mjs';
 import { everydayDiagrams } from './everyday-diagrams.mjs';
 import { technicalDiagrams } from './technical-diagrams.mjs';
 import { creativeDiagrams } from './creative-diagrams.mjs';
+import { playbookDiagrams } from './playbook-diagrams.mjs';
 export const DIAGRAMS = {
   ...creativeDiagrams,
+  ...playbookDiagrams,
   ...technicalDiagrams,
   ...everydayDiagrams,
   'advanced2-1': {
