@@ -28,7 +28,11 @@ end with their module's core explanations and misconceptions. Generative
 media (seven parts, files `Media N ….md`) covers how the
 models work, then images, video, music and audio, and 3D, then shaping
 models and prompting. The media parts were drafted by Claude in the
-author's voice. Parts 1, 6 and 7 grew out of a three-part image module the
+author's voice. Team playbook (seven parts planned, files `Playbook N ….md`)
+follows AI in the organisation and is its practical companion: that module
+argues for the change and the playbook says how. Claude drafted it from a guide
+the author commissioned, rewritten for a general reader, on 22 December 2026.
+Only part 5, Measure, is written. Parts 1, 6 and 7 grew out of a three-part image module the
 author had accepted; parts 3 to 5 were written from sources read in
 September 2026. Running AI locally (five parts, files `Local N ….md`) is
 the hands-on module: hardware, Hugging Face and model names, engines and

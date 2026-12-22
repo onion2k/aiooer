@@ -247,6 +247,18 @@
     "the-communication-toolkit": "Frame the same evidence around outcomes, risks, costs or practical working concerns depending on the audience.",
     "staying-current": "Keep a small set of reliable sources, test new tools on your own work and review new possibilities quarterly."
   },
+  "Playbook5": {
+    "before-you-change-anything": "Record how things are now and agree what result would change your mind, before anyone has a stake in the answer.",
+    "six-measures-every-team-should-know": "Define cycle time, defect rate, escape rate, incidents, recovery and return once, then read them in pairs over several months.",
+    "what-to-measure-at-each-stage": "Pick the stage where work waits longest, take one measure from the menu and pair it with a check on quality.",
+    "choosing-a-fair-comparison": "Start teams at different times in random order, so that the later ones show what would have happened without the change.",
+    "how-much-data-you-need": "Spotting a 20% cut in cycle time takes about 316 tasks in each group, so pool teams and be modest about small gains.",
+    "labelling-ai-work": "Ask authors to label each pull request as no AI, assisted or agent-led, then check a sample of the labels each month.",
+    "asking-people-how-its-going": "Ask what people finished, understood and could check. Estimates of hours saved are a poor guide.",
+    "cost-and-return": "Count only hours that moved to work you can name, set them against every cost, and expect a loss at first.",
+    "being-fair-to-people": "Measure teams and systems, tell people what you collect and why, and keep AI usage out of appraisals.",
+    "deciding-what-happens-next": "Agree in advance which results mean expand, pause, adjust or stop, and set the date when you will choose."
+  },
   "Part1": {
     "the-whole-thing-in-one-sentence": "A language model reads the context and repeatedly predicts the next token until its answer is complete.",
     "tokenisation": "Tokenisers divide text into chunks that determine how input size, output size and pricing are measured.",

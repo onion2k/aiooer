@@ -132,5 +132,8 @@
   "myth-the-cloud-agent-has-my-project": "Does a cloud agent have everything in my local project?",
   "myth-two-green-builds-mean-the-change-is-ready": "Can two passing builds prove a cross-repository change is ready?",
   "myth-the-better-average-tells-us-which-agent-to-use": "Should we always choose the agent with the best average score?",
-  "myth-everything-i-corrected-belongs-in-the-skill": "Should every correction become a skill instruction?"
+  "myth-everything-i-corrected-belongs-in-the-skill": "Should every correction become a skill instruction?",
+  "myth-everyone-says-they-are-saving-hours-so-it-must-be-working": "If everyone says AI saves them hours, does that prove it works?",
+  "myth-more-pull-requests-means-the-team-is-more-productive": "Do more pull requests mean a more productive team?",
+  "myth-the-return-on-ai-should-be-positive-from-the-first-month": "Should AI pay for itself in the first month?"
 }

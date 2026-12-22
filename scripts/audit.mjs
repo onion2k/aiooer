@@ -1052,11 +1052,12 @@ async function auditPage(file) {
         name: m.querySelector('.module-title')?.textContent.trim(),
         level: m.querySelector('.module-title')?.tagName,
         numericMeta:
-          /\b\d+ lessons?\s+· about \d+(?:\.5)? (?:hours?|minutes?)$/.test(m.querySelector('.label')?.textContent) ||
-          !m.querySelector('.guide-lessons a'),
+          /\b\d+ lessons?(?:, \d+ more to come)?\s+· about \d+(?:\.5)? (?:hours?|minutes?)$/.test(
+            m.querySelector('.label')?.textContent,
+          ) || !m.querySelector('.guide-lessons a'),
         cards: m.querySelectorAll('.guide-lessons li').length,
-        coming: m.querySelectorAll('.part-card.is-coming').length,
-        comingLinks: m.querySelectorAll('.part-card.is-coming a').length,
+        coming: m.querySelectorAll('.guide-lessons .is-coming').length,
+        comingLinks: m.querySelectorAll('.guide-lessons .is-coming a').length,
       })),
     }));
     await page.close();

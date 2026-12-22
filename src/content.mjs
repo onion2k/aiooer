@@ -20,6 +20,7 @@ import { HUE_COUNT } from './tokens.mjs';
 const MODULE_FILES = {
   'Intro to AI': 'Intro',
   'AI in the organisation': 'Org',
+  'Team playbook': 'Playbook',
   'Language models': 'Part',
   'Generative media': 'Media',
   'Running AI locally': 'Local',

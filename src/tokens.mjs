@@ -17,7 +17,7 @@
 //
 // The high contrast theme uses a single colour for every module.
 // The other themes keep the decoration within HUE_RANGE.
-export const HUE_NAMES = ['sand', 'coral', 'rose', 'sage', 'mint', 'periwinkle', 'apricot', 'aqua', 'lilac'];
+export const HUE_NAMES = ['sand', 'coral', 'rose', 'sage', 'mint', 'steel', 'periwinkle', 'apricot', 'aqua', 'lilac'];
 export const HUE_COUNT = HUE_NAMES.length;
 
 export const THEMES = {
@@ -63,10 +63,11 @@ export const THEMES = {
     hue3: '#F3BBD2', // rose
     hue4: '#C6D9A1', // sage
     hue5: '#A9E4C3', // mint
-    hue6: '#B7C6F5', // periwinkle
-    hue7: '#F7CB9E', // apricot
-    hue8: '#A3DCEA', // aqua
-    hue9: '#DCBCEE', // lilac
+    hue6: '#B9C8D0', // steel
+    hue7: '#B7C6F5', // periwinkle
+    hue8: '#F7CB9E', // apricot
+    hue9: '#A3DCEA', // aqua
+    hue10: '#DCBCEE', // lilac
   },
   white: {
     label: 'White',
@@ -110,10 +111,11 @@ export const THEMES = {
     hue3: '#F3BBD2', // rose
     hue4: '#C6D9A1', // sage
     hue5: '#A9E4C3', // mint
-    hue6: '#B7C6F5', // periwinkle
-    hue7: '#F7CB9E', // apricot
-    hue8: '#A3DCEA', // aqua
-    hue9: '#DCBCEE', // lilac
+    hue6: '#B9C8D0', // steel
+    hue7: '#B7C6F5', // periwinkle
+    hue8: '#F7CB9E', // apricot
+    hue9: '#A3DCEA', // aqua
+    hue10: '#DCBCEE', // lilac
   },
   dark: {
     label: 'Dark',
@@ -157,10 +159,11 @@ export const THEMES = {
     hue3: '#4B3340', // rose
     hue4: '#393F30', // sage
     hue5: '#2F4037', // mint
-    hue6: '#373C4A', // periwinkle
-    hue7: '#463A2D', // apricot
-    hue8: '#2F3F43', // aqua
-    hue9: '#423948', // lilac
+    hue6: '#374045', // steel
+    hue7: '#373C4A', // periwinkle
+    hue8: '#463A2D', // apricot
+    hue9: '#2F3F43', // aqua
+    hue10: '#423948', // lilac
   },
   contrast: {
     label: 'High contrast',
@@ -204,10 +207,11 @@ export const THEMES = {
     hue3: '#FFFFFF', // rose
     hue4: '#FFFFFF', // sage
     hue5: '#FFFFFF', // mint
-    hue6: '#FFFFFF', // periwinkle
-    hue7: '#FFFFFF', // apricot
-    hue8: '#FFFFFF', // aqua
-    hue9: '#FFFFFF', // lilac
+    hue6: '#FFFFFF', // steel
+    hue7: '#FFFFFF', // periwinkle
+    hue8: '#FFFFFF', // apricot
+    hue9: '#FFFFFF', // aqua
+    hue10: '#FFFFFF', // lilac
   },
 };
 
