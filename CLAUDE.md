@@ -34,8 +34,8 @@ September 2026. Team playbook (seven parts planned, files `Playbook N ….md`)
 follows AI in the organisation and is its practical companion: that module
 argues for the change and the playbook says how. Claude drafted it from a guide
 the author commissioned, rewritten for a general reader, on 22 December 2026.
-Only part 5, Measure, is written. Running AI locally (five parts, files `Local N ….md`) is
-the hands-on module: hardware, Hugging Face and model names, engines and
+Only part 5, Measure, is written. Running AI locally (five parts, files
+`Local N ….md`) is the hands-on module: hardware, Hugging Face and model names, engines and
 apps, agents and harnesses, and building on a local model. It was written by
 Claude from sources read in September 2026, names products throughout, and
 explains what tools do without giving commands, which date faster than
