@@ -6,7 +6,7 @@ const areas = [
   ['Getting started', ['Intro']],
   ['Using AI tools', ['Practical']],
   ['Working with AI', ['Working', 'Advanced']],
-  ['Leading a team', ['Org']],
+  ['Leading a team', ['Org', 'Playbook']],
   ['Understanding AI', ['Part', 'Other']],
   ['Exploring AI', ['Local', 'Media']],
 ];
@@ -17,6 +17,7 @@ export const moduleCards = {
   Working: ['check', 'Turn a task into a clear brief, delegate it to an agent and review the result.'],
   Advanced: ['build', 'Set goals, run agentic loops and coordinate changes across repositories.'],
   Org: ['team', 'Plan a pilot, measure the impact and share what works across teams.'],
+  Playbook: ['repair', 'Find out whether AI is helping your team, with measures to use and prompts to try.'],
   Part: ['book', 'Follow a word through a language model and see how it predicts the next one.'],
   Other: ['lens', 'Compare small models, world models and models that write by refining a draft.'],
   Local: ['telescope', 'Choose a model that fits your computer and run it yourself.'],

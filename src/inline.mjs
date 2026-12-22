@@ -67,6 +67,7 @@ export const PAGE_FILES = {
   'd6e2a95b-3f14': 'Org1',
   '3e89a4fc-a0bc': 'Org2',
   'bbb9efdd-e221': 'Org3',
+  'd7a41e60-5b05': 'Playbook5',
   '7c41d2a9-1e05': 'Media1',
   '4b1e90c7-3d28': 'Media2',
   '9a63f5d1-7c40': 'Media3',

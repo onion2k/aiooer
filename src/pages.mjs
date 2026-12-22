@@ -410,7 +410,7 @@ export function guideFile(intro) {
         `<section class="area-card module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})">
     <h2 class="area-title module-title" id="${anchor}">${sketch(picture)}<a href="page:mod-${m.slug}">${esc(m.name)}</a></h2>
     <p>${esc(about)}</p><p class="label">${esc(moduleMeta(m))}</p>
-    <details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></section>`,
+    <details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li${p.written ? '' : ' class="is-coming"'}>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : `${esc(p.shortTitle)} (coming)`}</li>`).join('')}</ol></details></section>`,
     )
     .join('');
   return collection(
