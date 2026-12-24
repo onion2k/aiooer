@@ -221,17 +221,16 @@ const columns = (list, scale, place) =>
 
 const tallest = (list, scale) => Math.max(...byMonth(list, scale).map((c) => c.models.length));
 
-const legend = (items) =>
-  `<ul class="tl-legend" role="list">${items
-    .map(([key, text]) => `<li><span class="tl-key ${key}" aria-hidden="true"></span>${text}</li>`)
-    .join('')}</ul>`;
+const swatch = (kind, text, when = '') =>
+  `<li${when}><span class="tl-key ${kind}" aria-hidden="true"></span>${text}</li>`;
 
-function sizeView(dir, scale, place) {
-  const { placed, ticks } = sizes(dir, scale);
+// What is said of one set of models on the picture of sizes: the largest so
+// far, the middle of each year, and both in words. It is drawn once for every
+// model and once for each ability, over the same marks, so that choosing an
+// ability gives that ability's own story and not everybody's with holes in it.
+function sizeStory(models, placed, up, scale, everybody) {
   const steps = records(placed);
   const years = middles(placed, scale);
-  const unsaid = dir.models.filter((m) => !parameters(m.size));
-  const hosted = unsaid.filter((m) => m.access === 'hosted').length;
   const [first, last] = [steps[0], steps.at(-1)];
   const [early, late] = [years[0], years.at(-1)];
 
@@ -272,38 +271,86 @@ function sizeView(dir, scale, place) {
       }`;
     })
     .join('');
+  const lines = `${years
+    .map(
+      (y) =>
+        `<span class="tl-middle" style="--x:${spot(y.start)};--w:${spot(y.width)};--y:${spot(up(y.count))}"></span>`,
+    )
+    .join('')}${stair}`;
 
-  const fact = `The largest size anybody has published went from ${inWords(first.count)} in ${esc(
-    first.model.name,
-  )}, in ${longMonth(first.model.released)}, to ${inWords(last.count)} in ${esc(last.model.name)}, in ${longMonth(
-    last.model.released,
-  )}. The middle model of ${early.year} was ${inWords(early.count)}. In ${late.year} it is ${inWords(late.count)}.`;
+  const at = (step) => `${inWords(step.count)} in ${esc(step.model.name)}, in ${longMonth(step.model.released)}`;
+  const middling = !early
+    ? ''
+    : early === late
+      ? ` The middle model of ${early.year} was ${inWords(early.count)}.`
+      : ` The middle model of ${early.year} was ${inWords(early.count)}. In ${late.year} it is ${inWords(late.count)}.`;
+  const largest = everybody ? 'The largest size anybody has published' : 'The largest';
+  const grew = !first
+    ? ''
+    : first === last
+      ? `${largest} is ${at(first)}.`
+      : `${largest} went from ${at(first)}, to ${at(last)}.`;
+  const say = everybody ? '' : `${placed.length} of the ${models.length} models that do this publish a size. `;
+  const fact = `${say}${grew}${middling}`;
 
-  const chart = `${legend([
-    ['is-mark', 'One model'],
-    ['is-stair', 'The largest so far'],
-    ['is-middle', 'The middle model of the year'],
-  ])}<div class="tl-chart tl-sizes" aria-hidden="true"><div class="tl-ticks">${ticks
+  const quiet = models.filter((m) => !parameters(m.size));
+  const hosted = quiet.filter((m) => m.access === 'hosted').length;
+  const unsaid = `${quiet.length} ${everybody ? 'models' : 'of the models that do this'}, ${hosted} of them hosted.`;
+  return { fact, lines, years, unsaid };
+}
+
+// Something on the page that belongs to a choice of ability, and shows only
+// while that is the choice. "all" is every model, which is how a page starts.
+const only = (keys, tag, cls, text) =>
+  `<${tag} class="${cls}" data-for="${keys}"${keys.split(' ').includes('all') ? '' : ' hidden'}>${text}</${tag}>`;
+
+function sizeView(dir, scale, place) {
+  const { placed, ticks, up } = sizes(dir, scale);
+  const unsaid = dir.models.filter((m) => !parameters(m.size));
+  const stories = [
+    { key: 'all', ...sizeStory(dir.models, placed, up, scale, true) },
+    ...dir.capabilities.map((key) => {
+      const does = (m) => m.does.includes(key);
+      const mine = placed.filter((p) => does(p.model));
+      return { key, ...sizeStory(dir.models.filter(does), mine, up, scale, false) };
+    }),
+  ];
+  const facts = Object.fromEntries(stories.map((s) => [s.key, s.fact]));
+
+  // Few abilities have enough models of known size in a year for that year to
+  // have a middle, and a legend does not explain a line that is not there.
+  const middled = stories.filter((s) => s.years.length).map((s) => s.key);
+  const chart = `<ul class="tl-legend" role="list">${swatch('is-mark', 'One model')}${swatch(
+    'is-stair',
+    'The largest so far',
+  )}${swatch(
+    'is-middle',
+    'The middle model of the year',
+    ` data-for="${middled.join(' ')}"`,
+  )}</ul><div class="tl-chart tl-sizes" aria-hidden="true"><div class="tl-ticks">${ticks
     .map((t) => `<span class="tl-tick" style="--y:${spot(t.y)}">${inWords(t.count)}</span>`)
     .join('')}</div><div class="tl-plot">${gridlines(scale)}${ticks
     .map((t) => `<span class="tl-line" style="--y:${spot(t.y)}"></span>`)
     .join('')}${placed
     .map((p) => `<i data-m="${place.get(p.model)}" style="--x:${spot(p.x)};--y:${spot(p.y)}"></i>`)
-    .join('')}${years
-    .map(
-      (y) =>
-        `<span class="tl-middle" style="--x:${spot(y.start)};--w:${spot(y.width)};--y:${spot(
-          sizes(dir, scale).up(y.count),
-        )}"></span>`,
-    )
-    .join('')}${stair}</div>${yearLabels(scale, (y) => {
-    const found = years.find((m) => m.year === y.year);
-    return found ? `<span class="tl-note"><span class="tl-wide">middle </span>${inWords(found.count)}</span>` : '';
-  })}</div><h3 class="tl-sub">Size not published</h3><p class="tl-fact">${unsaid.length} models, ${hosted} of them hosted. Each mark is one model in the month it came out.</p><div class="tl-chart tl-unsaid" aria-hidden="true"><div class="tl-plot" style="--n:${tallest(
+    .join('')}${stories.map((s) => only(s.key, 'div', 'tl-story', s.lines)).join('')}</div>${yearLabels(scale, (y) =>
+    stories
+      .map((s) => {
+        const found = s.years.find((m) => m.year === y.year);
+        return found
+          ? only(s.key, 'span', 'tl-note', `<span class="tl-wide">middle </span>${inWords(found.count)}`)
+          : '';
+      })
+      .join(''),
+  )}</div><h3 class="tl-sub">Size not published</h3><p class="tl-fact">${stories
+    .map((s) => only(s.key, 'span', 'tl-count', s.unsaid))
+    .join(
+      '',
+    )} Each mark is one model in the month it came out.</p><div class="tl-chart tl-unsaid" aria-hidden="true"><div class="tl-plot" style="--n:${tallest(
     unsaid,
     scale,
   )}">${gridlines(scale)}${columns(unsaid, scale, place)}</div>${yearLabels(scale)}</div>`;
-  return { fact, chart };
+  return { facts, chart };
 }
 
 // One row: what it is on the left, and its marks against time on the right.
@@ -334,7 +381,9 @@ function abilityView(dir, scale, place) {
     .map(({ key, models, first }) => {
       const icon = ICONS[`cap${key[0].toUpperCase()}${key.slice(1)}`];
       return lane(
-        `<h3 class="tl-title">${icon}<span>${esc(CAPABILITIES[key].label)}</span></h3><p>First here: ${esc(
+        `<h3 class="tl-title"><a class="tl-way" href="#by-ability-${key}">${icon}<span>${esc(
+          CAPABILITIES[key].label,
+        )}</span></a></h3><p>First here: ${esc(
           first.name,
         )}, ${longMonth(first.released)}. ${models.length} models in all.</p>`,
         `${gridlines(scale)}${columns(models, scale, place)}`,
@@ -342,7 +391,105 @@ function abilityView(dir, scale, place) {
       );
     })
     .join('');
-  return { fact, chart: lanes('tl-abilities', scale, rows) };
+  return { facts: { all: fact }, chart: lanes('tl-abilities', scale, rows) };
+}
+
+// The labs whose models do one thing, in the order their first one came out,
+// so that the picture reads as who arrived when. A long list keeps a row for
+// each lab with more than one such model, the busiest twenty at most, and the
+// rest share the last row, so that no model is left out.
+const ROWS = 20;
+
+export function makers(dir, ability) {
+  const does = dir.models.filter((m) => m.does.includes(ability));
+  const by = new Map();
+  for (const m of [...does].reverse()) by.set(m.provider, [...(by.get(m.provider) ?? []), m]);
+  const all = [...by].map(([name, models]) => ({ name, models }));
+  const busiest = all.toSorted((a, b) => b.models.length - a.models.length);
+  const own = all.length <= ROWS ? all : busiest.filter((lab) => lab.models.length > 1).slice(0, ROWS);
+  const rows = all.filter((lab) => own.includes(lab));
+  const rest = all.filter((lab) => !own.includes(lab));
+  return { does, all, busiest, rows, rest };
+}
+
+// The names written over a row of marks, as many as fit without one touching
+// another. A name ends at its own mark and runs back over the earlier ones, so
+// it is placed oldest first and climbs a line when the space is taken. What
+// does not fit in three lines is left to the pointer and the slider, and the
+// newest is in the words beside the row. The build cannot measure letters, so
+// it allows for wide ones on the narrowest row that shows names at all.
+const LINES = 3;
+const LETTER = 0.45 / 38;
+
+function tags(name, models, scale, place) {
+  const put = [];
+  const months = byMonth(models, scale).map((m) => ({ ...m, x: m.start + m.width / 2 }));
+  months.forEach(({ x, models: together }, i) => {
+    const model = together.at(-1);
+    // Under Midjourney's own name, Midjourney V5 need only say V5.
+    const short = model.name.startsWith(`${name} `) ? model.name.slice(name.length + 1) : model.name;
+    const text = together.length > 1 ? `${short} +${together.length - 1}` : short;
+    const wide = (text.length + 2) * LETTER;
+    // An early one has no room behind it, so its name runs forward instead,
+    // where that reaches no other mark.
+    const ahead = x < wide;
+    if (ahead && (months[i + 1]?.x ?? 1) < x + wide) return;
+    const [from, to] = ahead ? [x, x + wide] : [x - wide, x];
+    // A name higher up has a line down to its mark, which nothing may cross.
+    const free = (line) => !put.some((t) => (t.line === line && t.to > from) || (t.line > line && t.x > from));
+    const line = Array.from({ length: LINES }, (_, n) => n).find(free);
+    if (line === undefined) return;
+    const html = `<span class="tl-tag${ahead ? ' is-ahead' : ''}" data-m="${place.get(model)}" style="--x:${spot(
+      x,
+    )};--s:${together.length};--t:${line}"><b>${esc(text)}</b></span>`;
+    put.push({ x, to, line, html });
+  });
+  return { html: put.map((t) => t.html).join(''), lines: Math.max(0, ...put.map((t) => t.line + 1)) };
+}
+
+// One ability's own picture: a row for each lab, and a mark for each model.
+function ownView(dir, scale, place, ability) {
+  const { does, all, busiest, rows, rest } = makers(dir, ability);
+  const first = abilities(dir).find((a) => a.key === ability).first;
+  const [top, second] = busiest;
+  const most =
+    second && top.models.length === second.models.length
+      ? ''
+      : ` ${esc(top.name)} has made the most, with ${top.models.length}.`;
+  const fact = `${does.length} models, from ${all.length} labs. The first here is ${esc(first.name)}, from ${longMonth(
+    first.released,
+  )}.${most}`;
+  const about = `Each mark is a model, in the month it came out. The labs are in the order that their first one arrived.${
+    rest.length ? ` The other ${rest.length} labs, with fewer models each, share the last row.` : ''
+  }`;
+  const row = (name, said, models) => {
+    const named = tags(name, models.toReversed(), scale, place);
+    return lane(
+      `<h3 class="tl-title"><span>${esc(name)}</span></h3><p>${said}</p>`,
+      `${gridlines(scale)}${columns(models.toReversed(), scale, place)}${named.html}`,
+      `${tallest(models, scale)};--lines:${named.lines}`,
+    );
+  };
+  const drawn = rows.map(({ name, models }) => {
+    const newest = models.at(-1);
+    const said =
+      models.length === 1
+        ? `${esc(newest.name)}, ${longMonth(newest.released)}.`
+        : `${models.length} models. Latest: ${esc(newest.name)}.`;
+    return row(name, said, models);
+  });
+  if (rest.length) {
+    const others = rest.flatMap((lab) => lab.models);
+    const newest = does.find((m) => others.includes(m));
+    const models = does.filter((m) => others.includes(m)).reverse();
+    drawn.push(row('Everyone else', `${models.length} models. Latest: ${esc(newest.name)}.`, models));
+  }
+  return {
+    title: `${CAPABILITIES[ability].label}, lab by lab`,
+    about,
+    facts: { all: fact },
+    chart: lanes('tl-own', scale, drawn.join('')),
+  };
 }
 
 function labView(dir, scale, place) {
@@ -371,16 +518,16 @@ function labView(dir, scale, place) {
       );
     })
     .join('');
-  const chart = `${legend([
-    ['is-flagship', 'A flagship'],
-    ['is-wait', 'The wait for the next'],
-    ['is-other', 'Another model from the same lab'],
-  ])}${lanes('tl-labs', scale, rows)}`;
-  return { fact, chart };
+  const chart = `<ul class="tl-legend" role="list">${swatch('is-flagship', 'A flagship')}${swatch(
+    'is-wait',
+    'The wait for the next',
+  )}${swatch('is-other', 'Another model from the same lab')}</ul>${lanes('tl-labs', scale, rows)}`;
+  return { facts: { all: fact }, chart };
 }
 
-// The three pictures, by the name each view goes by, and the sentence that
-// says what each one shows, worked out from the same models as the marks.
+// The three pictures, by the name each view goes by, and one more for each
+// ability under "own". Each comes with the sentences that say what it shows,
+// worked out from the same models as the marks.
 export function timeline(dir) {
   const scale = timeScale(dir.models);
   const place = new Map(dir.models.map((m, i) => [m, i]));
@@ -388,5 +535,6 @@ export function timeline(dir) {
     size: sizeView(dir, scale, place),
     ability: abilityView(dir, scale, place),
     lab: labView(dir, scale, place),
+    own: Object.fromEntries(dir.capabilities.map((key) => [key, ownView(dir, scale, place, key)])),
   };
 }

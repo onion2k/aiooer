@@ -738,7 +738,13 @@
       count.textContent =
         shown === total ? 'Showing all ' + total + ' models.' : 'Showing ' + shown + ' of ' + total + ' models.';
       none.hidden = shown !== 0;
-      retell();
+      // One ability alone has pictures and words of its own. With none, or
+      // with several at once, the pictures are the ones of every model.
+      ability = does.length === 1 ? does[0] : 'all';
+      abilities.forEach(function (choice) {
+        choice.checked = does.length < 2 && choice.value === ability;
+      });
+      show(view ? view.getAttribute('data-view') : 'size');
     };
 
     // ---- The timeline: the same models drawn against time, in three views,
@@ -758,6 +764,11 @@
     [].slice.call(document.querySelectorAll('.tl-plot [data-m]')).forEach(function (mark) {
       marks[mark.getAttribute('data-m')].push(mark);
     });
+    var abilityPicker = document.querySelector('.ability-picker');
+    var abilities = [].slice.call(abilityPicker.querySelectorAll('input'));
+    var suited = [].slice.call(document.querySelectorAll('.tl-views [data-for]'));
+    var lanes = [].slice.call(document.querySelectorAll('.tl-labs .tl-lane, .tl-own .tl-lane'));
+    var ability = 'all';
     var view = null;
     var walk = [];
     var chosen = null;
@@ -823,6 +834,10 @@
         )
           walk.push(i);
       }
+      // A lab with nothing left to show gives up its row.
+      lanes.forEach(function (lane) {
+        lane.hidden = !lane.querySelector('[data-m]:not(.is-out)');
+      });
       slider.max = Math.max(1, walk.length);
       slider.disabled = !walk.length;
       if (walk.indexOf(chosen) === -1) tell(-1);
@@ -830,8 +845,12 @@
     };
 
     var show = function (key) {
+      suited.forEach(function (part) {
+        part.hidden = part.getAttribute('data-for').split(' ').indexOf(ability) === -1;
+      });
       views.forEach(function (section) {
-        section.hidden = section.getAttribute('data-view') !== key;
+        var suits = !section.hasAttribute('data-for') || section.getAttribute('data-for') === ability;
+        section.hidden = section.getAttribute('data-view') !== key || !suits;
         if (!section.hidden) view = section;
       });
       choices.forEach(function (choice) {
@@ -841,14 +860,22 @@
       retell();
     };
 
-    // An address can name a view, or a model in the list, as search and the
-    // rest of the guide do.
+    // Choosing an ability ticks it alone in the filters, which do the rest.
+    var choose = function (key) {
+      var boxes = filterForm.querySelectorAll('input[name="does"]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = boxes[i].value === key;
+      sift();
+    };
+
+    // An address can name a view, an ability's own picture, or a model in the
+    // list, as search and the rest of the guide do.
     var goToHash = function () {
       var id = decodeURIComponent(location.hash.slice(1));
       var target = id && document.getElementById(id);
       if (!target) return false;
       var section = target.closest('.model-view');
       if (!section) return false;
+      if (section.hasAttribute('data-for')) choose(section.getAttribute('data-for'));
       show(section.getAttribute('data-view'));
       target.scrollIntoView();
       return true;
@@ -857,7 +884,12 @@
     picker.hidden = false;
     picker.addEventListener('change', function (event) {
       show(event.target.value);
-      history.replaceState(null, '', '#by-' + event.target.value);
+      history.replaceState(null, '', '#' + view.id);
+    });
+    abilityPicker.hidden = false;
+    abilityPicker.addEventListener('change', function (event) {
+      choose(event.target.value);
+      history.replaceState(null, '', '#' + view.id);
     });
     window.addEventListener('hashchange', goToHash);
 

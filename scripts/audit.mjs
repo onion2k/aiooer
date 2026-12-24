@@ -145,6 +145,7 @@ const MUTATIONS = {
       const marks = document.querySelectorAll('.tl-sizes .tl-plot i');
       marks[0]?.remove();
       marks[1]?.style.setProperty('--x', '1.2');
+      document.querySelector('#by-ability-images .tl-plot i')?.remove();
       document.getElementById('by-list')?.removeAttribute('hidden');
     },
   },
@@ -336,10 +337,14 @@ async function open(file, { width = 1440, height = 900, asOpened = false } = {})
   // together, as they are for a reader without JavaScript. Otherwise the
   // checks would only ever see the one that it opens on. The list is drawn
   // too, since the browser leaves it until it is scrolled to, and its words
-  // measure as being where they are not until then.
+  // measure as being where they are not until then. The pictures of single
+  // abilities are one drawing made eleven times, so one stands for them here,
+  // and the timeline check looks at them all.
   if (!asOpened)
     await page.evaluate(() => {
-      document.querySelectorAll('.model-view').forEach((v) => v.removeAttribute('hidden'));
+      document.querySelectorAll('.model-view:not([id^="by-ability-"]), #by-ability-images').forEach((v) => {
+        v.removeAttribute('hidden');
+      });
       document.querySelector('.model-view .table-wrap')?.style.setProperty('content-visibility', 'visible');
     });
   await mutate(page);
@@ -1338,8 +1343,12 @@ async function auditPage(file) {
     const page = await open(file, { asOpened: true });
     const showing = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll('.model-view')].filter((v) => v.offsetParent).map((v) => v.dataset.view),
+        [...document.querySelectorAll('.model-view')].filter((v) => v.offsetParent).map((v) => v.id.replace('by-', '')),
       );
+    const lookAt = async (view, ability = 'all') => {
+      await page.check(`input[name=view][value=${view}]`);
+      await page.check(`input[name=ability][value="${ability}"]`);
+    };
     const first = await showing();
     if (!same(first, ['size'])) wrong.push(`opens on ${first.join(' and ')}, wanted size alone`);
     for (const key of ['ability', 'lab', 'list', 'size']) {
@@ -1362,6 +1371,12 @@ async function auditPage(file) {
         unsaid: ids(document, '.tl-unsaid i[data-m]'),
         abilities: lanes('.tl-abilities'),
         labs: lanes('.tl-labs'),
+        own: Object.fromEntries(
+          [...document.querySelectorAll('[id^="by-ability-"]')].map((v) => [
+            v.dataset.for,
+            { all: ids(v, 'i[data-m]'), rows: lanes(`#${CSS.escape(v.id)}`) },
+          ]),
+        ),
       };
     });
     const sized = where((m) => parameters(m.size));
@@ -1399,13 +1414,98 @@ async function auditPage(file) {
         wrong.push(`the row for ${lab} is not its models and flagships`);
     }
 
+    // Each ability's own picture holds every model that does it, once, and a
+    // row under a lab's name holds only that lab's, in the order they arrived.
+    for (const key of CATALOGUE.capabilities) {
+      const own = drawn.own[key];
+      const mine = where((m) => m.does.includes(key));
+      if (!same(own?.all ?? [], mine))
+        wrong.push(`the picture of ${key} has ${own?.all.length} models, wanted ${mine.length}`);
+      const named = (own?.rows ?? []).filter((r) => r.name !== 'Everyone else');
+      if (named.some((r) => r.all.some((m) => models[m].provider !== r.name)))
+        wrong.push(`the picture of ${key} has a model in another lab's row`);
+      const arrived = named.map((r) => models[r.all.at(-1)].released.slice(0, 7));
+      if (arrived.some((when, i) => i && when.length === 7 && arrived[i - 1].length === 7 && when < arrived[i - 1]))
+        wrong.push(`the picture of ${key} is not in the order its labs arrived`);
+    }
+
+    // Choosing an ability shows its own picture, keeps its models and fades
+    // the rest, says how many there are, and gives the picture of sizes that
+    // ability's own largest model. Its name in the picture of all of them
+    // leads to the same place.
+    for (const key of CATALOGUE.capabilities) {
+      await lookAt('ability', key);
+      const mine = where((m) => m.does.includes(key));
+      const got = await showing();
+      if (!same(got, [`ability-${key}`])) wrong.push(`choosing ${key} shows ${got.join(' and ')}`);
+      if (!page.url().endsWith(`#by-ability-${key}`)) wrong.push(`choosing ${key} leaves the address at ${page.url()}`);
+      await lookAt('size', key);
+      const told = await page.evaluate(() => ({
+        lit: [...document.querySelectorAll('#by-size i:not(.is-out)')]
+          .map((i) => Number(i.dataset.m))
+          .sort((a, b) => a - b),
+        count: document.querySelector('.model-count').textContent,
+        most: [...document.querySelectorAll('.tl-name.is-last')]
+          .filter((n) => n.offsetParent)
+          .map((n) => n.textContent),
+        facts: [...document.querySelectorAll('#by-size .tl-intro .tl-fact')].filter((f) => f.offsetParent).length,
+      }));
+      if (!same(told.lit, mine)) wrong.push(`choosing ${key} leaves ${told.lit.length} marks, wanted ${mine.length}`);
+      if (told.count !== `Showing ${mine.length} of ${models.length} models.`) wrong.push(`${key}: "${told.count}"`);
+      const top = Math.max(...mine.map((m) => parameters(models[m].size) ?? 0));
+      if (
+        told.most.length !== 1 ||
+        !mine.some((m) => parameters(models[m].size) === top && told.most[0].startsWith(models[m].name))
+      )
+        wrong.push(`the largest for ${key} is said to be ${told.most.join(' and ')}`);
+      if (told.facts !== 1) wrong.push(`${told.facts} sentences about ${key} at once`);
+    }
+    await lookAt('ability');
+    await page.click('.tl-way[href="#by-ability-music"]');
+    await page.waitForTimeout(60);
+    if (!same(await showing(), ['ability-music'])) wrong.push('the name Music does not lead to its picture');
+
+    // The buttons and the filters say the same thing. Two abilities at once
+    // are no single button, and the pictures go back to being of every model.
+    const pressed = () => page.evaluate(() => document.querySelector('input[name=ability]:checked')?.value ?? 'none');
+    await page.click('.filter-toggle');
+    if (!(await page.isChecked('#filter-does-music'))) wrong.push('the filters do not follow the ability chosen');
+    await page.check('#filter-does-audio');
+    if ((await pressed()) !== 'none' || !same(await showing(), ['ability']))
+      wrong.push(`two abilities at once show ${await showing()} with ${await pressed()} chosen`);
+    await page.uncheck('#filter-does-music');
+    if ((await pressed()) !== 'audio') wrong.push(`the buttons do not follow the filters: ${await pressed()}`);
+    await page.click('.filter-actions button');
+    await page.waitForTimeout(60);
+    if ((await pressed()) !== 'all') wrong.push('clearing the filters does not go back to everything');
+
+    // A lab with nothing left to show gives up its row.
+    await lookAt('lab');
+    await page.check('#filter-provider-midjourney');
+    const left = await page.evaluate(() =>
+      [...document.querySelectorAll('.tl-labs .tl-rows .tl-lane')]
+        .filter((l) => l.offsetParent)
+        .map((l) => l.querySelector('.tl-title').textContent),
+    );
+    if (!same(left, ['Midjourney'])) wrong.push(`Midjourney alone leaves ${left.length} rows`);
+    await page.click('.filter-actions button');
+    await page.click('.filter-toggle');
+    await page.waitForTimeout(60);
+
     // Where it is drawn. A later model is never left of an earlier one, a
     // larger one is never below a smaller, no mark leaves its picture, and no
     // name or year is over another, at any width or at the largest text.
     const order = models.map((m) => ({ when: m.released, count: parameters(m.size) }));
+    const everyWay = [
+      ...['size', 'ability', 'lab'].map((view) => [view, 'all']),
+      ...CATALOGUE.capabilities.flatMap((key) => [
+        ['size', key],
+        ['ability', key],
+      ]),
+    ];
     const placed = async (label) => {
-      for (const key of ['size', 'ability', 'lab']) {
-        await page.check(`input[name=view][value=${key}]`);
+      for (const [key, ability] of everyWay) {
+        await lookAt(key, ability);
         const bad = await page.evaluate((order) => {
           const out = [];
           const view = [...document.querySelectorAll('.model-view')].find((v) => v.offsetParent);
@@ -1436,7 +1536,7 @@ async function auditPage(file) {
                 out.push('a larger model is drawn below a smaller');
             }
           }
-          const words = [...view.querySelectorAll('.tl-name, .tl-long, .tl-short, .tl-note')].filter(
+          const words = [...view.querySelectorAll('.tl-name, .tl-tag b, .tl-long, .tl-short, .tl-note')].filter(
             (w) => w.offsetParent,
           );
           const boxes = words.map((w) => {
@@ -1456,7 +1556,7 @@ async function auditPage(file) {
           });
           return out;
         }, order);
-        if (bad.length) wrong.push(`${key} at ${label}: ${bad.slice(0, 3).join(', ')}`);
+        if (bad.length) wrong.push(`${key}, ${ability}, at ${label}: ${bad.slice(0, 3).join(', ')}`);
       }
     };
     for (const width of [1440, 1024, 768, 390, 320]) {
@@ -1474,7 +1574,7 @@ async function auditPage(file) {
     await page.setViewportSize({ width: 1440, height: 900 });
 
     // The slider names every model in turn, oldest first.
-    await page.check('input[name=view][value=size]');
+    await lookAt('size');
     const walk = () =>
       page.evaluate(() => {
         const slider = document.getElementById('tl-slider');

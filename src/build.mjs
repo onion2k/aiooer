@@ -229,7 +229,7 @@ function page({ title, description, helmet, body, vals, calculator }, record) {
 <meta name="description" content="${description}">
 ${metadata(record, intro)}
 ${helmet.replaceAll('url(art/', `url(${upTo(from)}art/`)}
-<noscript><style>.deep-body[hidden],#main-nav[hidden],#lesson-list[hidden],#toc-list[hidden],.toc-static{display:block}.menu-toggle,.settings-toggle,.toc-toggle{display:none}.deep-state{display:none}</style></noscript>
+<noscript><style>.deep-body[hidden],#main-nav[hidden],#lesson-list[hidden],#toc-list[hidden],.toc-static{display:block}.model-view[hidden]{display:block!important}.menu-toggle,.settings-toggle,.toc-toggle{display:none}.deep-state{display:none}</style></noscript>
 </head>
 <body>
 ${html}

@@ -176,6 +176,20 @@ was written on 19 September 2026 from what the code does at that date.
   name or year is over another at five widths and at the largest text.
   `--mutate timeline` loses a mark, moves one off its picture and shows two
   views at once.
+- **One ability at a time, next to the picture.** The author asked on
+  24 December 2026 to filter the charts by what a model does, or to have
+  charts of their own for things like images and music. The buttons headed
+  "What they do" do both. Choosing one filters every view, and in the view by
+  ability it brings up that ability's own picture, at `#by-ability-images`
+  and so on, with a row for each lab and the models named where there is room.
+  An ability's name in the picture of all of them is a link to the same place.
+  The picture of sizes draws that ability's own largest model and middle
+  model, and a lab with nothing left gives up its row. The buttons and the
+  filters' "What it does" are kept in step: the buttons ask for one thing, the
+  filters can ask for several at once, and several are no single button.
+  `timeline` holds all of it, for every ability, and the names on the pictures
+  clear of one another. The other checks see one ability's picture, images,
+  standing for the eleven, which are one drawing.
 - **A flagship is a judgement.** `"flagship": true` in `models.json` marks the
   model a lab led with on the day it came out, and the view by lab draws every
   lab with at least four. Claude chose them. The build allows a lab one a
@@ -316,7 +330,7 @@ Baselines as of 19 September 2026, on this machine:
 | `audit`, name       | 43 pages                                          | the heading's name wherever it is shown                                                | none           |
 | `audit`, hues       | every page, everywhere a hue is drawn             | 17 to 21 a page, each beside the words that say the same                               | none           |
 | `audit`, calculator | the one part that has a calculator                | every example, the keyboard, typing and Start again show what the rule gives           | none           |
-| `audit`, timeline   | the model directory's three pictures              | every model where the data says; filters, slider, click, no name over another          | none           |
+| `audit`, timeline   | the model directory's three pictures              | every model where the data says, for all and each ability; no name over another        | none           |
 | `audit`, learning   | the learning page                                 | every link in `learning.json`, in its section and order, one stop, says new tab        | none           |
 | `audit`, decor      | 43 pages × 1800, 1440 largest, 1280 smallest, 390 | no mark over any word; nothing tabbable, spoken or raised                              | none           |
 | `look`              | 43 pages                                          | no errors, no empty page                                                               | none           |
@@ -528,7 +542,11 @@ wanted again.
   and `labs` work out what each picture shows. Every position is a share of the
   picture, so one drawing serves every width. A mark carries only its model's
   place in the list, and `reader.js` reads the rest from that row. The words
-  over each view are in `views` in `models.json`.
+  over each view are in `views` in `models.json`. `makers` and `ownView` draw
+  an ability's own picture, `tags` finds room for the names on it, allowing for
+  wide letters since the build cannot measure any, and `sizeStory` is drawn
+  once for every model and once for each ability. `data-for` marks what belongs
+  to a choice, "all" being none, and `reader.js` shows only what suits it.
 - **The learning links** are `content/learning.json`: the page's own words
   in `about`, its `sections` in page order (a key, a heading and a sentence),
   and its `links`, each with a title, who made it, the section it is filed
@@ -615,7 +633,7 @@ What to copy the shape of, when building something new:
 - **A picture of the data:** the model directory's timeline. `timeline.mjs`
   draws it when the site builds, `.tl-*` in `styles.mjs` styles it from
   existing tokens, `view-picker` and `tl-readout` in `directory.mjs` are its
-  controls, `reader.js` works them, and `timeline` in `audit.mjs` holds it
+  controls with `ability-picker`, `reader.js` works them, and `timeline` in `audit.mjs` holds it
   against the data with `--mutate timeline`.
 - **A list of ways out:** the learning directory. `content/learning.json` is
   the data, `parseLearning` in `learning.mjs` refuses anything it does not
