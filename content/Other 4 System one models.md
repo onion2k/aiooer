@@ -6,7 +6,7 @@
 
 Reading time is about 30 minutes. See [Introduction](file/0a139f54-ef01) for reading routes.
 
-This lesson needs a warning that the others do not. "System One model" is a name coined by one company, TypeSafe AI, for a category that at the time of writing contains one product, its model Jev, announced on 15 September 2026, four days before this was written, and available only to people let in from a waiting list. Every performance figure here is the vendor's own. The lesson is in the guide because the idea behind the product is sound and older than the product, and is worth understanding whether or not this company or this name lasts. Read the description of Jev as an example, and the rest as the lesson.
+This lesson needs a warning that the others do not. "System One model" is a name coined by one company, TypeSafe AI, for a category that, when this was written, contained one product, its model Jev, announced four days earlier on 15 September 2026. It opened through a waiting list, and by 24 December 2026 anyone could sign up and pay for it by use. Every performance figure here is the vendor's own. The lesson is in the guide because the idea behind the product is sound and older than the product, and is worth understanding whether or not this company or this name lasts. Read the description of Jev as an example, and the rest as the lesson.
 
 ### What lesson 4 gives you
 
@@ -47,6 +47,8 @@ The input is a state, meaning the data to judge, which can include free text, an
 | Choice | Up to 255 options, each with a description | One of your options, with a probability for each |
 | Score | An ordered scale, with a description of each level | A level on your scale, with a confidence |
 
+By December 2026 the vendor had added a fourth type, called a Box, which gives the position of something in an image. It says that images and Box questions are not yet ready for production.
+
 A request, as an independent write-up shows it, looks like this.
 
 ```json
@@ -70,7 +72,7 @@ A request, as an independent write-up shows it, looks like this.
 }
 ```
 
-The reply would give `billing` with a probability for each of the three departments, and a probability for `is_urgent`. The field names are illustrative, since the interface is in early access and may change.
+The reply would give `billing` with a probability for each of the three departments, and a probability for `is_urgent`. The field names are illustrative, since the interface may change.
 
 ### What is different inside
 
@@ -141,7 +143,7 @@ If a model is miscalibrated in a consistent way, it can often be corrected after
 | Output | A label and a score | Text forced into a shape | A typed value and a probability |
 | Confidence | A real number, often needing calibration | Unreliable if asked for. Token probabilities where exposed | Claimed calibrated |
 | Can reason about the case | No | Yes, at a price | Little. No multi-step reasoning |
-| You can run it yourself | Yes | Yes, with open models | No. Hosted, early access |
+| You can run it yourself | Yes | Yes, with open models | No. Hosted only |
 
 ### The honest comparison
 
@@ -190,7 +192,7 @@ Treat it like any new instrument, and the house advice of this guide applies in 
 - **Label the outcomes**, and check accuracy and calibration on your own data as the deep dive describes.
 - **Set thresholds from your costs**, not from a default.
 - **Automate the low-risk, high-confidence paths first**, and widen from there.
-- **Keep measuring.** Your data will drift, and a vendor in early access will change its model.
+- **Keep measuring.** Your data will drift, and the vendor will bring out new versions of its model. Check your thresholds again before you move to one.
 - **Mind the dependency.** A hosted model from a young company, with no open weights, is a risk to plan for. Keep the old path working.
 
 ### The whiteboard version
@@ -256,8 +258,9 @@ Terms introduced in this lesson, in plain language and in alphabetical order.
 
 ## Sources
 
-This lesson describes one product from its vendor's announcement and one independent write-up, both read in September 2026, days after the launch. Every speed, price and quality figure is the vendor's, from tests it designed, and it says as much. No independent benchmark existed at the time of writing. The account of calibration, of how post-training affects it, and of classifiers rests on the drafter's general knowledge.
+This lesson describes one product from its vendor's announcement and one independent write-up, both read in September 2026, days after the launch. How to get it, its question types and its versions were brought up to date from the vendor's documentation on 24 December 2026. Every speed, price and quality figure is the vendor's, from tests it designed, and it says as much. No independent benchmark existed at the time of writing. The account of calibration, of how post-training affects it, and of classifiers rests on the drafter's general knowledge.
 
 - [Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), TypeSafe AI, September 2026, for the category, the three question types, the limit of 255 options, single-pass output, the training method's name, the latency and price, the basis of the 0% figure, the recommended and unsuitable uses, and early access
+- [Models](https://docs.typesafe.ai/models), [Box](https://docs.typesafe.ai/primitives/box) and [Pricing](https://typesafe.ai/pricing), TypeSafe AI, read on 24 December 2026, for sign-up and payment by use, new versions, the advice to check thresholds before changing version, and images and Box questions
 - [A deep dive into Jev, TypeSafe's System One model](https://flaviocopes.com/jev/), Flavio Copes, September 2026, for the shape of a request, the observation that calibration is an aggregate property, the tasks it handles badly, the caution about the vendor's comparisons, and adoption by shadow mode
 - *Thinking, Fast and Slow*, Daniel Kahneman, 2011, for System 1 and System 2

@@ -61,7 +61,9 @@ models, diffusion language models and system one models, each part
 standing alone. Claude wrote them from sources read in September 2026.
 Part 4 describes one vendor's product, Jev, announced four days before it
 was written, from the vendor's own figures and one independent write-up,
-and says so at its head; it is the part most likely to need rewriting. The
+and says so at its head; it is the part most likely to need rewriting. How to
+get it and what it accepts were brought up to date from the vendor's
+documentation on 24 December 2026. The
 module is expected to grow; a new part is a new row in its table, linked
 once its file exists. Across the
 generated modules, sources were checked to
