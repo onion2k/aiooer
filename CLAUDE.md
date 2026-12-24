@@ -208,6 +208,15 @@ was written on 19 September 2026 from what the code does at that date.
   that they stay narrow as the list grows. `--mutate timeline` loses a mark from every
   picture, moves one off its edge, shows two views at once and points a
   download at the wrong file.
+- **Every model in the picture of sizes can be seen for itself.** The author
+  found it a mess on 24 December 2026, with 1,563 marks in it. A mark is now
+  three or four pixels wide, sized by the page's width, and models of one month
+  that would touch spread out from the middle of it, five or so abreast, where
+  they used to share three places. The largest so far keep a larger mark, drawn
+  under its neighbours. A year on its own has larger marks and more room.
+  `timeline` holds that no mark is wholly covered at any width, and that no more
+  than one in fifty is half covered at 1024px or wider, with `--mutate crowd`.
+  Even steps are let off, since they press the small models onto the floor.
 - **One ability at a time, next to the picture.** The author asked on
   24 December 2026 to filter the charts by what a model does, or to have
   charts of their own for things like images and music. The buttons headed
@@ -479,7 +488,7 @@ The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,cor
 `--pages practical-ai/1-ai-chat/index.html,...`, `--jobs 4` for how many pages it audits at once, `--all` to audit pages it would skip, and `--mutate <name>`, which puts a known defect
 into every page (`contrast`, `focus`, `targets`, `measure`, `widths`,
 `reflow`, `spacing`, `sizes`, `phonesize`, `panels`, `headings`, `corners`, `grids`, `twelve`, `numerals`,
-`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `timeline`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
+`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `timeline`, `crowd`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
 prove the check that should catch it still does.
 A page that passed is skipped until its built file, the audit, the harness,
 the runtime, the packages, the introduction, the list of pages or the flags

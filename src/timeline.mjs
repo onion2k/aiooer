@@ -148,26 +148,35 @@ export function drawing({ labels, icons, views }) {
   };
 
   // Where each model of known size sits: across by its month, and up by its
-  // size. Dates are only good to a month, so models of a month spread out
-  // within it rather than on top of one another, the largest first.
-  const SLOTS = [0.27, 0.73, 0.5];
-  const WIDE_SLOTS = [0.2, 0.5, 0.8, 0.35, 0.65];
-  const APART = 0.022;
+  // size. Dates are only good to a month, so the models of a month that would
+  // touch spread out from the middle of it, side by side, and one with nothing
+  // near its size sits in the middle. A month has room for a few abreast, and
+  // when there are more they share it evenly. Marks are apart when the gap
+  // between them is the height of one, as a share of the picture at its
+  // shortest. A year on its own has wider months and larger marks.
+  const CROWD = { abreast: 5, apart: 0.0095 };
+  const YEAR_CROWD = { abreast: 7, apart: 0.016 };
 
   const place = (known, scale, up) =>
     byMonth(known, scale).flatMap(({ start, width, models }) => {
-      const slots = scale.only ? WIDE_SLOTS : SLOTS;
-      const taken = slots.map(() => []);
-      return [...models]
-        .sort((a, b) => b.count - a.count)
-        .map((m) => {
-          const y = up(m);
-          const room = taken.map((ys) => Math.min(1, ...ys.map((other) => Math.abs(other - y))));
-          let slot = room.findIndex((gap) => gap >= APART);
-          if (slot === -1) slot = room.indexOf(Math.max(...room));
-          taken[slot].push(y);
-          return { m, x: start + width * slots[slot], y };
-        });
+      const { abreast, apart } = scale.only ? YEAR_CROWD : CROWD;
+      const crowds = [];
+      let last = Infinity;
+      for (const m of [...models].sort((a, b) => b.count - a.count)) {
+        const y = up(m);
+        if (last - y >= apart) crowds.push({ marks: [], lanes: [] });
+        const { marks, lanes } = crowds[crowds.length - 1];
+        const free = lanes.findIndex((lowest) => lowest - y >= apart);
+        const lane = free === -1 ? lanes.length : free;
+        lanes[lane] = y;
+        marks.push({ m, y, lane });
+        last = y;
+      }
+      return crowds.flatMap(({ marks, lanes }) => {
+        const step = width / Math.max(abreast, lanes.length);
+        const centre = start + width / 2 - (lanes.length % 2 ? 0 : step / 2);
+        return marks.map(({ m, y, lane }) => ({ m, x: centre + step * (lane % 2 ? (lane + 1) / 2 : -lane / 2), y }));
+      });
     });
 
   // Each model that was the largest anybody had published the size of. Dates
@@ -415,9 +424,7 @@ export function drawing({ labels, icons, views }) {
       ticks = side.steps
         .map((step) => `<span class="tl-tick" style="--y:${spot(side.up(step))}">${word(step)}</span>`)
         .join('');
-      plot = `${side.steps
-        .map((step) => `<span class="tl-line" style="--y:${spot(side.up(step))}"></span>`)
-        .join('')}${placed.map((p) => `<i data-m="${p.m.i}" style="--x:${spot(p.x)};--y:${spot(p.y)}"></i>`).join('')}`;
+      plot = `${side.steps.map((step) => `<span class="tl-line" style="--y:${spot(side.up(step))}"></span>`).join('')}`;
     }
     const marks = placed.filter((p) => does(p.m));
     const steps = records(marks);
@@ -433,6 +440,12 @@ export function drawing({ labels, icons, views }) {
       const best = marks.filter((p) => yearOf(p.m) === y.year).sort((a, b) => b.m.count - a.m.count)[0];
       return best ? [{ y, best }] : [];
     });
+    // The marks the story is about are larger than the rest, and drawn first,
+    // so that one of these never hides a smaller model beside it.
+    const told = kind === 'middle' ? tops.map(({ best }) => best) : steps;
+    const dot = (p, top) => `<i${top} data-m="${p.m.i}" style="--x:${spot(p.x)};--y:${spot(p.y)}"></i>`;
+    plot += told.map((p) => dot(p, ' class="is-top"')).join('');
+    plot += placed.flatMap((p) => (told.includes(p) ? [] : [dot(p, '')])).join('');
 
     let story = '';
     if (kind === 'middle' && side)
@@ -522,7 +535,7 @@ export function drawing({ labels, icons, views }) {
     const noted = kind === 'middle' ? yearly : own;
     // A year in which nothing can be placed has no picture, only the words.
     const sized = side
-      ? `<div class="tl-chart tl-sizes${whole && kind !== 'middle' ? '' : ' is-busy'}" aria-hidden="true"><div class="tl-ticks">${ticks}</div><div class="tl-plot">${gridlines(
+      ? `<div class="tl-chart tl-sizes${whole && kind !== 'middle' ? '' : ' is-busy'}${year ? ' is-year' : ''}" aria-hidden="true"><div class="tl-ticks">${ticks}</div><div class="tl-plot">${gridlines(
           time,
         )}${plot}${story}</div>${edgeLabels(time, (y) => {
           const found = time.only ? null : noted.find((m) => m.year === y.year);

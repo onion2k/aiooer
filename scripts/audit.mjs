@@ -172,6 +172,9 @@ const MUTATIONS = {
       document.querySelector('.model-take a')?.setAttribute('href', 'index.md');
     },
   },
+  // Marks too large for the room a month gives them, as they were when the
+  // directory first reached two thousand models.
+  crowd: { css: '.tl-sizes .tl-plot i{--mark-size:0.5em!important}' },
   // A link dropped from the learning directory, and another marked as the
   // header's current page, which would say the reader is somewhere they are
   // not.
@@ -1831,6 +1834,39 @@ async function auditPage(file) {
           });
           return out;
         }, months);
+        // Every model can be seen for itself: no mark is wholly covered by another,
+        // and on a wide window hardly any lies half under one. Even steps are
+        // let off, since they press the small models onto the floor to show how
+        // far the giants have pulled away.
+        if (view === 'size' && ability === 'all' && scale !== 'even') {
+          const { marks, half, whole } = await own.evaluate(() => {
+            // From left to right, so each is measured only against the few
+            // that begin before it ends. What is drawn later is on top.
+            const marks = [...document.querySelectorAll('#by-size .tl-sizes i')]
+              .map((i, drawn) => {
+                const { left, right, top, bottom } = i.getBoundingClientRect();
+                return { left, right, top, bottom, drawn, under: 0 };
+              })
+              .sort((a, b) => a.left - b.left);
+            const covers = (a, area) => {
+              const share = area / ((a.right - a.left) * (a.bottom - a.top));
+              if (share > a.under) a.under = share;
+            };
+            marks.forEach((a, at) => {
+              for (let n = at + 1; n < marks.length && marks[n].left < a.right; n++) {
+                const b = marks[n];
+                const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                if (down <= 0) continue;
+                const area = (Math.min(a.right, b.right) - b.left) * down;
+                covers(a.drawn < b.drawn ? a : b, area);
+              }
+            });
+            const over = (share) => marks.filter((m) => m.under > share).length;
+            return { marks: marks.length, half: over(0.5), whole: over(0.95) };
+          });
+          if (whole) bad.push(`${whole} marks lie wholly under another`);
+          if (width >= 1024 && half > marks / 50) bad.push(`${half} of ${marks} marks lie half under another`);
+        }
         if (bad.length)
           wrong.push(`${way.join(', ')}, at ${width}px${text ? ` ${text}` : ''}: ${bad.slice(0, 3).join(', ')}`);
       }

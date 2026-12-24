@@ -488,7 +488,22 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 /* The marks. Each wears a hair of the ground around it, so two that touch
    still read as two. */
 .tl-plot i{display:block;background:var(--link);box-shadow:0 0 0 1px var(--bg)}
-.tl-sizes i{left:calc(var(--x) * 100%);bottom:calc(var(--y) * 100%);width:0.42em;height:0.42em;margin:0 0 -0.21em -0.21em}
+/* A month is a sixtieth of the picture and has room for five marks abreast,
+   so a mark is sized by the page's width as well as by its text. It is a
+   whole number of pixels, or the browser would round one mark up and the next
+   down. A year on its own has room for larger. The largest models of their time
+   are drawn larger too, or the line they stand on would hide them. */
+.tl-sizes{--mark-size:max(3px,min(0.2em,0.29cqi))}
+.tl-sizes.is-year{--mark-size:max(3px,min(0.36em,0.5cqi))}
+@supports (width:round(down,1.5px,1px)){
+  .tl-sizes{--mark-size:max(3px,round(down,min(0.26em,0.29cqi),1px))}
+  .tl-sizes.is-year{--mark-size:max(3px,round(down,min(0.42em,0.55cqi),1px))}
+}
+.tl-sizes .tl-plot{isolation:isolate}
+.tl-sizes i{left:calc(var(--x) * 100%);bottom:calc(var(--y) * 100%);width:var(--mark-size);height:var(--mark-size);margin:0 0 calc(var(--mark-size) / -2) calc(var(--mark-size) / -2)}
+.tl-sizes .tl-plot i{box-shadow:0 0 0 0.5px var(--bg)}
+.tl-sizes .tl-plot i.is-top{--mark-size:0.42em}
+.tl-sizes .tl-plot i.is-out{box-shadow:none;z-index:-1}
 /* Several models in one month stand on one another. */
 .tl-unsaid .tl-plot,.tl-abilities .tl-plot{height:calc(var(--n) * 0.3em + 0.3em)}
 .tl-col{--wide:max(var(--w) * 100%, 6px);left:calc((var(--x) + var(--w) / 2) * 100% - var(--wide) / 2);width:var(--wide);bottom:0;padding-inline:1px;display:flex;flex-direction:column-reverse;gap:0.08em}
@@ -513,7 +528,7 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 /* A name sits left of the step it belongs to, over the step before, where a
    line marking the largest so far leaves nothing above it to cover. */
 .tl-name{right:calc((1 - var(--x)) * 100% + 0.5em);bottom:calc(var(--y) * 100%);transform:translateY(50%);font-size:0.85em;line-height:1.15;white-space:nowrap}
-.tl-name:is(.is-start,.is-above){transform:none;margin-bottom:0.35em}
+.tl-name:is(.is-start,.is-above){transform:none;margin-bottom:0.45em}
 .tl-name.is-above{right:calc((1 - var(--x)) * 100%)}
 .tl-name:is(.is-start,.is-below){right:auto;left:calc(var(--x) * 100%)}
 .tl-name.is-below{transform:translateY(100%);margin-bottom:-0.6em}
@@ -544,7 +559,7 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
    against the rest. The one being read about is yellow inside a black edge. */
 .tl-plot i.is-out{background:var(--mark);box-shadow:none}
 .tl-plot i.is-on{background:var(--focus-bg);box-shadow:0 0 0 2px var(--ink);z-index:3}
-.tl-sizes .tl-plot i.is-on{transform:scale(1.6);box-shadow:0 0 0 1.5px var(--ink)}
+.tl-sizes .tl-plot i.is-on{--mark-size:0.6em;box-shadow:0 0 0 2px var(--ink)}
 /* What the mark is, and the slider that walks through them. It sits under
    the picture until a model is chosen. Then it keeps to the foot of the
    window, since a picture can be taller than the window and a mark is no use
@@ -571,7 +586,6 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
   .tl-sizes,.tl-unsaid{padding-left:2.6em}
   .tl-ticks{width:2.2em}
   .tl-sizes .tl-plot,.tl-ticks{height:22em}
-  .tl-sizes i{width:0.34em;height:0.34em;margin:0 0 -0.17em -0.17em}
   .tl-name.is-wide,.tl-wide,.tl-tag{display:none}
   .tl-own .tl-plot{height:calc(var(--n) * 0.58em + 0.3em)}
   .tl-col{padding-inline:0.5px}
