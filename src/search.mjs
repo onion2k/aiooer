@@ -4,7 +4,7 @@ import { sizeGuide } from './skills.mjs';
 import { slugify } from './content.mjs';
 import { askGuide, reference, block } from './editions.mjs';
 import { plainText, unescapeEntities } from './inline.mjs';
-import { CAPABILITIES, ACCESS } from './models.mjs';
+import { CAPABILITIES, ACCESS, modelId } from './models.mjs';
 
 function prose(markdown) {
   return unescapeEntities(
@@ -123,7 +123,7 @@ export function searchIndex(pages, intro) {
         m.name,
         m.provider,
         [m.notes, ACCESS[m.access].label, ...m.does.map((k) => CAPABILITIES[k].label)].join(' '),
-        'entry-' + slugify(m.name),
+        modelId(m.name),
       );
     for (const s of directory?.sections || [])
       for (const l of s.links) add('Resource', l.title, l.by, l.about, 'resource-' + slugify(l.title));

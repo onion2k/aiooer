@@ -8,6 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { slugify } from './content.mjs';
 
 // What a model can do, and the icon that stands for it. The label is the
 // words beside the icon, because an icon never says anything on its own here.
@@ -43,6 +44,24 @@ export const STATUS = {
   retired: 'Retired',
 };
 
+// Where a model's row is on the page, which is what search, the size guide and
+// a shared link all point at. The plus is spelled out because it is sometimes
+// the whole of the difference: Command R and Command R+ are two models, and
+// dropping it would send a reader looking for one to the other.
+export const modelId = (name) => `entry-${slugify(name.replace(/\+/g, ' plus '))}`;
+
+// The facts a model's details list, which are only the ones the file holds. A
+// field left out is one nobody found, and saying "Not published" for it would
+// be a claim about the maker that nobody checked. Where somebody looked and
+// the maker does not say, the file says so itself.
+export const modelFacts = (m) =>
+  [
+    ['Context', m.context],
+    ['Price', m.price],
+    ['Cutoff', m.cutoff],
+    ['Licence', m.licence],
+  ].filter(([, v]) => v);
+
 const REQUIRED = ['name', 'provider', 'access', 'size', 'released', 'does', 'notes', 'status', 'source'];
 const ALLOWED = [...REQUIRED, 'licence', 'context', 'price', 'cutoff'];
 
@@ -63,6 +82,7 @@ export function parseModels(dir) {
     if (typeof p !== 'string' || p.trim().length < 20) throw new Error(`models.json has an empty "about" paragraph`);
 
   const seen = new Set();
+  const ids = new Map();
   const models = raw.models.map((m, i) => {
     const where = m.name ? `"${m.name}"` : `the model at position ${i + 1}`;
     for (const key of Object.keys(m))
@@ -70,6 +90,11 @@ export function parseModels(dir) {
     for (const key of REQUIRED) if (m[key] === undefined || m[key] === '') throw new Error(`${where} has no ${key}`);
     if (seen.has(m.name)) throw new Error(`${where} is listed twice`);
     seen.add(m.name);
+    // Two names can differ and still land on one address, and then every link
+    // to the second would open the first.
+    const id = modelId(m.name);
+    if (ids.has(id)) throw new Error(`${where} and "${ids.get(id)}" would share the address #${id}`);
+    ids.set(id, m.name);
     if (!ACCESS[m.access])
       throw new Error(`${where} is "${m.access}", which is not ${Object.keys(ACCESS).join(' or ')}`);
     if (!RELEASED.test(m.released))

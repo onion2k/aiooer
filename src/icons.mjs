@@ -91,3 +91,21 @@ const EXTRA_CLASS = { chevron: 'chev', external: 'icon-ext' };
 export const ICONS = Object.fromEntries(
   Object.entries(ICON_NAMES).map(([key, name]) => [key, svg(loadIcon(name), EXTRA_CLASS[key])]),
 );
+
+// A long table repeats the same few icons thousands of times, and writing each
+// one out in full was a third of the model directory's page. This draws each
+// once, in a sheet that is never shown, and points every use of it there.
+export function shareIcons(html) {
+  const sheet = new Map();
+  const body = html.replace(
+    /<svg class="(icon[^"]*)"([^>]*?) viewBox="([^"]+)"([^>]*)>(.*?)<\/svg>/gs,
+    (_, ...found) => {
+      const [cls, before, viewBox, after, drawing] = found;
+      const symbol = `viewBox="${viewBox}">${drawing}`;
+      if (!sheet.has(symbol)) sheet.set(symbol, `icon-${sheet.size + 1}`);
+      return `<svg class="${cls}"${before}${after}><use href="#${sheet.get(symbol)}"/></svg>`;
+    },
+  );
+  const symbols = [...sheet].map(([symbol, id]) => `<symbol id="${id}" ${symbol}</symbol>`).join('');
+  return `<svg class="icon-sheet" aria-hidden="true" focusable="false">${symbols}</svg>${body}`;
+}

@@ -443,6 +443,7 @@ html:has(.site-search[open]){overflow:hidden}
    half of the panel. */
 .filter-group{margin:0;padding:0;border:0;min-width:0}
 .filter-group .choices{display:flex;flex-wrap:wrap;gap:0.5em}
+.filter-rest{margin:0.8em 0 0}
 .filter-actions{display:flex}
 .filter-choice{min-height:44px}
 .search-field{display:flex;align-items:center;gap:0.5em;padding:0 0.7em;background:var(--bg);border:var(--bw) solid var(--edge)}
@@ -455,11 +456,18 @@ html:has(.site-search[open]){overflow:hidden}
    so it takes all twelve columns. */
 .directory-layout .table-wrap{--start:1;--span:12;max-width:none;margin-top:0.8em}
 .models{font-size:0.95em}
+/* The list runs to thousands, and stacked into cards on a phone it froze for
+   ten seconds while every one was laid out. A card out of sight is left until
+   it is scrolled to, searched for or linked to; the height is a card's own, so
+   the scrollbar is right before they are drawn. A row of a real table cannot
+   be put off this way, and a desktop does not need it to be. */
+@container page (width < 44em){.model-row,.model-extra{content-visibility:auto;contain-intrinsic-size:auto 29em}}
 @container page (44em <= width < 56em){
   .models :is(th,td):not(:last-child){padding-right:0.45em}
   .models .access-mark{white-space:normal}
   .models .model-toggle{padding-inline:0.3em}
 }
+@container page (44em <= width < 50em){.models{--least:5.5em}}
 /* The columns are sized so a model's name does not wrap and the list of what
    it does has room to run across rather than down. Only while the table is a
    table: below 44em every row becomes a card, and a width meant for a column
@@ -473,6 +481,9 @@ html:has(.site-search[open]){overflow:hidden}
   .models th:nth-child(6){width:11%}
   .models th:nth-child(7){width:14%}
   .models th:nth-child(8){width:11%}
+  /* One long word for a name, or in a size, would push the table off the
+     side. It breaks only where its column has no more to give. */
+  .models tbody th,.model-provider,.model-size{overflow-wrap:anywhere;min-width:var(--least,7.5em)}
 }
 /* The control sits in the model's row; what it opens is the row beneath,
    spanning every column, because a panel inside one cell was a column wide
@@ -482,6 +493,10 @@ html:has(.site-search[open]){overflow:hidden}
 .model-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .model-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .model-extra[data-shut]{display:none}
+/* Shut from the start where there is a script to open them, so the browser
+   never lays out thousands of panels only to put them away. */
+@media (scripting: enabled){.models:not([data-ready]) .model-extra{display:none}}
+.icon-sheet{display:none}
 .model-extra > td{padding-top:0;padding-bottom:0.9em}
 .models tbody th{vertical-align:top}
 .models td{vertical-align:top}

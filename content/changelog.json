@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-24",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "Model directory",
+        "text": "The directory now covers models released since 2019, with 2,371 entries where it had 107. Krea 2 Raw, which is the base model, and Krea 2 Turbo are among them. 31 earlier entries were brought up to date, including 6 for models that have since been switched off."
+      },
+      {
+        "page": "Models",
+        "title": "Find a provider",
+        "text": "The filters list the 25 providers with the most models. Type any other provider’s name in the search box to see its models."
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "changes": [
       {

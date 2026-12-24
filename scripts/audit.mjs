@@ -137,6 +137,26 @@ const MUTATIONS = {
       document.querySelector('.model-row')?.remove();
     },
   },
+  // Every card in the directory drawn at once, as though the list were short.
+  modelrows: { css: '.models .model-row,.models .model-extra{content-visibility:visible!important}' },
+  // The rule that keeps every panel shut until the script is ready, put on a
+  // page that has no script.
+  modelpanels: { css: '.models:not([data-ready]) .model-extra{display:none}' },
+  // A panel that says a provider will not tell, when it is only that nobody
+  // asked.
+  modelfacts: {
+    js: () => {
+      document.querySelector('.model-facts')?.insertAdjacentHTML('beforeend', '<dt>Speed</dt><dd>Not published</dd>');
+    },
+  },
+  // A provider's box gone from the filters, with nothing to say so.
+  providers: {
+    js: () => {
+      document.querySelector('.filters input[name="provider"]')?.closest('label').remove();
+    },
+  },
+  // Every name in the directory kept whole, however long.
+  modelnames: { css: '.models tbody th,.model-provider,.model-size{overflow-wrap:normal!important}' },
   // A link dropped from the learning directory, and another marked as the
   // header's current page, which would say the reader is somewhere they are
   // not.
@@ -330,7 +350,14 @@ async function open(file, { width = 1440, height = 900 } = {}) {
 async function mutate(page) {
   if (!mutation) return;
   const m = MUTATIONS[mutation];
-  if (m.css) await page.addStyleTag({ content: m.css });
+  // Put in by hand, since addStyleTag waits for the style to say it has loaded,
+  // and on a page with JavaScript off it never does.
+  if (m.css)
+    await page.evaluate((css) => {
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.append(style);
+    }, m.css);
   if (m.js) await page.evaluate(m.js);
 }
 
@@ -373,6 +400,32 @@ async function runAxe(page, label) {
     (current.getStore() || results).axe.push(
       `note ${label}: needs review: ${r.incomplete.map((v) => `${v.id} x${v.n}`).join(', ')}`,
     );
+}
+
+// axe takes longer over a table the longer the table is, and by more than its
+// length: the whole directory took it a minute, twelve times over. So the
+// table is cut down to some of its rows first. Given a range, those are the
+// rows; given none, enough of them to have one of every kind, which is what a
+// change of theme or of width could tell apart.
+const ROWS_AT_ONCE = 100;
+async function cutRows(page, from, to) {
+  return page.evaluate(
+    ([start, end]) => {
+      const body = document.querySelector('table.models tbody');
+      window.allRows ??= [...body.querySelectorAll('.model-row')].map((row) => [row, row.nextElementSibling]);
+      const met = new Set();
+      const kept = window.allRows.filter(([row], i) => {
+        if (start !== undefined) return i >= start && i < end;
+        const { access, status, does } = row.dataset;
+        const kinds = [access, status, ...does.split(' ')].filter((kind) => !met.has(kind));
+        for (const kind of kinds) met.add(kind);
+        return i < 20 || kinds.length > 0;
+      });
+      body.replaceChildren(...kept.flat());
+      return window.allRows.length;
+    },
+    [from, to],
+  );
 }
 
 // The longest line of running text, counted in characters, found by
@@ -938,6 +991,16 @@ async function auditPage(file) {
       await runAxe(page, `${file} ${theme} overview`);
       await page.locator('.skim').click();
     }
+    if (file === DIRECTORY) {
+      // Every row is read once, in the first theme, a hundred at a time.
+      const rows = theme === THEMES[0] ? await cutRows(page, 0, ROWS_AT_ONCE) : 0;
+      for (let from = 0; from < rows; from += ROWS_AT_ONCE) {
+        const to = Math.min(from + ROWS_AT_ONCE, rows);
+        await cutRows(page, from, to);
+        await runAxe(page, `${file} ${theme}, models ${from + 1} to ${to}`);
+      }
+      await cutRows(page);
+    }
     await runAxe(page, `${file} ${theme}`);
     await setSetting(page, 'deep', 'open');
     await runAxe(page, `${file} ${theme}, settings and deep dives open`);
@@ -1233,6 +1296,29 @@ async function auditPage(file) {
     // Every panel starts shut, and each one's button says so.
     if (seen.shut !== want.length) wrong.push(`${seen.shut} panels shut at rest, wanted ${want.length}`);
     if (seen.count !== `Showing all ${want.length} models.`) wrong.push(`count says "${seen.count}"`);
+    // A reader without JavaScript has no way to open a panel, so has to find
+    // every one of them open already.
+    const plain = await site.browser.newPage({ javaScriptEnabled: false });
+    await plain.goto(site.url(file));
+    await mutate(plain);
+    const unfolded = await plain.locator('.model-extra:visible').count();
+    await plain.close();
+    if (unfolded !== want.length) wrong.push(`${unfolded} panels open without JavaScript, wanted ${want.length}`);
+    // Each panel gives the facts the file holds and no others. A field the file
+    // leaves out is one nobody found, and a panel that filled the gap with
+    // "Not published" would be putting words in the maker's mouth.
+    const facts = await page.evaluate(() =>
+      [...document.querySelectorAll('.model-extra')].map((row) =>
+        [...row.querySelectorAll('.model-facts dt')].map((dt) => [dt.textContent, dt.nextElementSibling.textContent]),
+      ),
+    );
+    const FACTS = { Context: 'context', Price: 'price', Cutoff: 'cutoff', Licence: 'licence' };
+    const astray = CATALOGUE.models.filter((m, i) => {
+      const held = Object.entries(FACTS).flatMap(([label, key]) => (m[key] ? [[label, m[key]]] : []));
+      return JSON.stringify(facts[i]) !== JSON.stringify(held);
+    });
+    if (astray.length)
+      wrong.push(`${astray.length} panels give facts the file does not, the first of them ${astray[0].name}`);
     // The filters start folded, so a reader meets the table and not a screen
     // of controls. The count sits outside the fold and stays visible.
     if (!seen.filtersFolded) wrong.push('the filters are not folded as the page opens');
@@ -1253,6 +1339,40 @@ async function auditPage(file) {
       const expected = CATALOGUE.models.filter((m) => m.does.includes(key)).length;
       if (got !== expected) wrong.push(`${CAPABILITIES[key].label} shows ${got}, wanted ${expected}`);
     }
+    // The providers with the most models have a box each, and there are never
+    // more of them than a reader can take in: a box for every provider would
+    // be hundreds to tab through and a panel many screens long on a phone. The
+    // rest are found by name, so the page has to say so, and the search has to
+    // bring back every one of a provider's models.
+    const tally = new Map();
+    for (const m of CATALOGUE.models) tally.set(m.provider, (tally.get(m.provider) ?? 0) + 1);
+    const biggest = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+    const boxed = biggest.slice(0, 25).sort();
+    const others = biggest.slice(25);
+    const given = await page.evaluate(() => ({
+      boxes: [...document.querySelectorAll('.filters input[name="provider"]')].map((el) =>
+        el.closest('label').textContent.trim(),
+      ),
+      hint: document.querySelector('.filter-rest')?.textContent.trim() ?? '',
+    }));
+    if (JSON.stringify(given.boxes) !== JSON.stringify(boxed))
+      wrong.push(`${given.boxes.length} provider boxes, wanted the ${boxed.length} with the most models`);
+    if (others.length ? !given.hint.includes(` ${others.length} `) : given.hint)
+      wrong.push(`${others.length} providers have no box, and the page says "${given.hint}"`);
+    const smallest = others.at(-1);
+    if (smallest) {
+      await page.evaluate(() => document.querySelector('.filters').reset());
+      await page.fill('#model-search', smallest);
+      await page.waitForTimeout(30);
+      const found = await page.evaluate(
+        (name) =>
+          [...document.querySelectorAll('.model-row')].filter((r) => !r.hidden && r.dataset.provider === name).length,
+        smallest.toLowerCase(),
+      );
+      if (found !== tally.get(smallest))
+        wrong.push(`a search for ${smallest} shows ${found} of its ${tally.get(smallest)} models`);
+    }
+
     // The button in a model's row opens the area beneath it, and says so.
     // The loop above leaves its last filter on, so the rows come back first:
     // clicking a row a filter is hiding would wait for a button that is not
@@ -1288,6 +1408,41 @@ async function auditPage(file) {
     if (empty.rows !== 0 || !empty.told)
       wrong.push(`a search matching nothing shows ${empty.rows} rows, told ${empty.told}`);
     await page.close();
+
+    // Between a phone and a wide desktop the columns are at their tightest,
+    // and one long word for a name is enough to push the table off the side.
+    // Reflow looks at 320px and at a zoomed window, where the rows are cards.
+    for (const width of [890, 1024, 1280]) {
+      const between = await open(file, { width, height: 900 });
+      const over = await between.evaluate(() => {
+        const table = document.querySelector('table.models').getBoundingClientRect();
+        return Math.round(table.right - document.querySelector('.models').parentElement.getBoundingClientRect().right);
+      });
+      if (over > 1) wrong.push(`at ${width}px the table runs ${over}px past its column`);
+      await between.close();
+    }
+
+    // On a phone each model is a card, and there are far too many to lay out
+    // at once: a card out of sight has to be left undrawn, or the page stops
+    // answering while it opens. It still has to be found, so a link to the
+    // last model in the list has to land on it, and draw it.
+    const phone = await open(file, { width: 390, height: 844 });
+    const last = await phone.evaluate(async () => {
+      const row = [...document.querySelectorAll('.model-row')].at(-1);
+      // Asked of the name and not the card: the card is there either way, and
+      // it is what is inside it that is left undrawn.
+      const name = row.querySelector('.model-name-text');
+      const drawn = () => name.checkVisibility({ contentVisibilityAuto: true });
+      const before = drawn();
+      location.hash = row.id;
+      for (let n = 0; n < 5; n++) await new Promise((r) => requestAnimationFrame(r));
+      const { top, bottom } = name.getBoundingClientRect();
+      return { name: row.id, before, after: drawn(), inView: top >= 0 && bottom <= innerHeight };
+    });
+    if (last.before) wrong.push(`at 390px ${last.name} is drawn while it is out of sight`);
+    if (!last.after || !last.inView)
+      wrong.push(`at 390px a link to ${last.name} does not land on it: drawn ${last.after}, in view ${last.inView}`);
+    await phone.close();
     if (wrong.length) fail('directory', `${file}: ${wrong.join('; ')}`);
     else
       pass(

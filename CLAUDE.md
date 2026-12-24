@@ -146,6 +146,33 @@ was written on 19 September 2026 from what the code does at that date.
   JavaScript off still gets every model and everything known about it;
   searching and filtering are a convenience over a list already complete.
   `--mutate models` drops a row to prove the check bites.
+  The table is long enough to hold up a phone, so where it stacks into cards
+  the browser skips any card that is off screen, by `content-visibility` in
+  `styles.mjs`. A link to a model's `#entry-…` still lands on it: `directory`
+  holds both at 390px, and `--mutate modelrows` draws every card to prove it.
+  Two names that would share an address stop the build.
+  Every panel is open in the markup, for a reader without JavaScript, and the
+  stylesheet keeps them all shut from the first paint where there is a script,
+  until `reader.js` marks the table `data-ready`: laying out thousands of panels
+  only to put them away doubled the time the page took to open. `directory`
+  holds that all of them are open without JavaScript, with
+  `--mutate modelpanels`.
+  `axe` reads every row once, a hundred at a time in the first theme, and in
+  the other themes and views reads enough rows to have one of every kind: over
+  the whole table at once it took more than twelve minutes, and now takes under
+  one.
+  A details panel lists the facts the file holds and no others, on the page and
+  in its Markdown edition. A field left out is one nobody found; "Not
+  published" is written in the file, and only where somebody looked and the
+  maker does not say. `directory` holds it, with `--mutate modelfacts`.
+  The 25 providers with the most models have a box in the filters, and a line
+  beneath sends a reader to the search for the rest, since a box for every
+  provider would be hundreds to tab through. `directory` works out which 25
+  from the data and searches for the smallest of the others, with
+  `--mutate providers`.
+  A long name breaks inside a word before it pushes the table past its column,
+  which `directory` measures at 890, 1024 and 1280px, the widths no other check
+  looks at, with `--mutate modelnames`.
   The filters fold away behind a summary, and start folded at every width, so
   that what a reader meets is the table and not a screen of controls. They are
   open in the markup and folded by `reader.js`, so a reader without it has
@@ -300,11 +327,13 @@ Baselines as of 19 September 2026, on this machine:
 `perf` weighs every page from one load, four at a time, and times three
 pages that stand for the rest, five runs each: the home page, the heaviest
 part and the model directory. It takes 15 to 25 seconds. On this machine, on
-21 September 2026, over two runs: fonts 99 KB on every page, downloads 245 KB
-for the home page, 311 KB for the heaviest part and 668 KB for the
-directory; render with fonts 288 to 393 ms; a theme change 35 to 43 ms and
-opening every deep dive 22 to 28 ms, most of each the wait for the next
-frame; and scrolling 0.01 to 0.04 ms a step.
+24 December 2026, over three runs: fonts 99 KB on every page, downloads,
+before any compression, of 890 KB for the home page, 645 KB for the heaviest
+part and 8.7 MB for the directory, whose page a server sends compressed as
+about 590 KB; render with fonts 265 to 461 ms, and 1.35 to 1.8 s for the
+directory, whose 2,371 models are all in its HTML; a theme change 34 to 45 ms,
+and 230 to 274 ms there; opening every deep dive 21 to 46 ms, most of each the
+wait for the next frame; and scrolling 0.02 ms a step or less.
 
 The scroll figure is the page's own script, style and layout, without paint.
 Headless Chromium draws sixty frames a second whether there is work or not,
@@ -359,8 +388,9 @@ model that is missing.
 What a new model needs before it can go in `content/models.json` is in
 `src/models.mjs`, and the build refuses anything short of it: a name, a
 provider, how it is got hold of, a size, a release date, what it does, a
-status, notes, and a source. Say "Not published" rather than guessing, and
-prefer the model card as the source where one exists.
+status, notes, and a source. Say "Not published" rather than guessing; the
+context, price and cutoff can be left out where nobody has looked. Prefer the
+model card as the source where one exists.
 
 ## Commands
 
@@ -379,7 +409,7 @@ The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,cor
 `--pages practical-ai/1-ai-chat/index.html,...`, `--jobs 4` for how many pages it audits at once, `--all` to audit pages it would skip, and `--mutate <name>`, which puts a known defect
 into every page (`contrast`, `focus`, `targets`, `measure`, `widths`,
 `reflow`, `spacing`, `sizes`, `phonesize`, `panels`, `headings`, `corners`, `grids`, `twelve`, `numerals`,
-`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
+`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
 prove the check that should catch it still does.
 A page that passed is skipped until its built file, the audit, the harness,
 the runtime, the packages, the introduction, the list of pages or the flags
@@ -480,6 +510,9 @@ wanted again.
   it never changes; its label and colours can.
 - `src/icons.mjs` inlines IBM Carbon's 32px icons from `@carbon/icons` by
   name when the site builds, and stops the build if a name is missing.
+  `shareIcons` there is for a page that repeats a few icons thousands of times,
+  which only the model directory does: it draws each once in a hidden sheet and
+  points every use of it there.
 - `src/models.mjs` is the model directory without its picture:
   `content/models.json` into a list the page can draw, with `CAPABILITIES`
   and `ACCESS` naming what a model can do and how it is got hold of. Nothing

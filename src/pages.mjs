@@ -24,6 +24,7 @@ import { stylesheet, FONT_LINK } from './styles.mjs';
 import { startingVals } from './logic.mjs';
 import { ICONS } from './icons.mjs';
 import { directory } from './directory.mjs';
+import { modelId } from './models.mjs';
 import { decorRails, decorTag } from './decor.mjs';
 
 // A section of the introduction, by its heading. The home page is built out
@@ -433,7 +434,7 @@ function modelSizeGuide() {
   const rows = sizeGuide.examples
     .map(
       ({ tier, model, text }) =>
-        `<li><strong>${tier}</strong> · <a href="page:Models#entry-${slugify(model)}">${esc(model)}</a><p>${esc(text)}</p></li>`,
+        `<li><strong>${tier}</strong> · <a href="page:Models#${modelId(model)}">${esc(model)}</a><p>${esc(text)}</p></li>`,
     )
     .join('');
   return `<details class="size-guide"><summary>${sizeGuide.title}</summary>

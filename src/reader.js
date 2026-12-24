@@ -689,6 +689,10 @@
         button.setAttribute('aria-expanded', shut ? 'true' : 'false');
       });
     });
+    // The stylesheet keeps every panel shut until this says each has its own
+    // answer, so that none is laid out only to be put away.
+    var modelTable = document.querySelector('table.models');
+    if (modelTable) modelTable.setAttribute('data-ready', '');
 
     // The filters are open in the markup so that they are there without this
     // script, and start folded with it, so what a reader meets is the table.

@@ -7,7 +7,7 @@ import { readingRoutes, guideCards, guideFeature, homeIntro, paths, skillIntro, 
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
 import { delivery } from './calculator.mjs';
-import { ACCESS, CAPABILITIES, STATUS } from './models.mjs';
+import { ACCESS, CAPABILITIES, STATUS, modelFacts, modelId } from './models.mjs';
 
 export const site = 'https://ai.ooer.com/';
 export const reference = readSkill('consult-ai-field-guide');
@@ -41,7 +41,7 @@ function modelSizeGuide(addresses) {
     sizeGuide.intro,
     ...sizeGuide.examples.map(
       ({ tier, model, text }) =>
-        '**' + tier + '** · [' + model + '](' + site + 'models/#entry-' + slugify(model) + ')\n\n' + text,
+        '**' + tier + '** · [' + model + '](' + site + 'models/#' + modelId(model) + ')\n\n' + text,
     ),
     sizeGuide.meaning,
     sizeGuide.test,
@@ -123,11 +123,7 @@ function directory(data) {
           [m.provider, ACCESS[m.access].label, m.size, m.released, STATUS[m.status]].join(' · '),
           m.does.map((k) => CAPABILITIES[k].label).join(', '),
           m.notes,
-          list(
-            ['context', 'price', 'cutoff', 'licence'].map(
-              (k) => k[0].toUpperCase() + k.slice(1) + ' — ' + (m[k] || 'Not published'),
-            ),
-          ),
+          list(modelFacts(m).map(([label, value]) => label + ' — ' + value)),
           '[Source](' + m.source + ')',
         ]),
       )
