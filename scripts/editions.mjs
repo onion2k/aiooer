@@ -209,7 +209,10 @@ try {
     await windowGuide.locator('.btn').click();
     await windowGuide.getByRole('button', { name: 'Back', exact: true }).click();
     assert.equal(await active.locator('.shelf-total b').innerText(), '3,500');
+    // A lesson opens in full, so its takeaways show once Quick read is chosen.
     await page.goto(preview.url(pages.get('Org2')));
+    assert.equal(await page.locator('.takeaway:visible').count(), 0);
+    await page.locator('.skim').click();
     assert.equal(await page.locator('.takeaway:visible').count(), 11);
     assert.equal(await page.locator('.sec .plain:visible').count(), 0);
     await page.locator('.toc-toggle[aria-controls=toc-list]').click();
