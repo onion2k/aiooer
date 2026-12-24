@@ -2,8 +2,30 @@
   "checked": "2026-12-24",
   "about": [
     "A directory of the AI models released since 2019 that a reader could get hold of: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does. Models that were only ever described in a paper are left out.",
-    "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. Claude gathered most of these entries in December 2026. When 48 of them, picked at random, were checked against their sources, 9 had a mistake that mattered. Those were corrected, but expect others, and follow the source before relying on anything."
+    "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. Claude gathered most of these entries in December 2026. When 48 of them, picked at random, were checked against their sources, 9 had a mistake that mattered. Those were corrected, but expect others, and follow the source before relying on anything. In the pictures, a model dated only by its year sits in the middle of that year."
   ],
+  "views": {
+    "size": {
+      "choice": "By size",
+      "title": "How big models are",
+      "about": "A model whose maker gives several sizes sits at the largest, and a mixture of experts at its whole size and not the part that works on each word."
+    },
+    "ability": {
+      "choice": "By ability",
+      "title": "When each ability arrived",
+      "about": "Each mark is a model, in the month it came out, on the row for each thing it can do. A model that does four things is on four rows. Chat includes the models that only carried a text on, as the earliest did. A date here is when an ability reached this directory, which may be later than its first appearance anywhere."
+    },
+    "lab": {
+      "choice": "By lab",
+      "title": "How often labs replace their flagship",
+      "about": "A flagship is the model a lab led with on the day it came out. The labs here are the ones with at least four, the quickest first. A lab's smaller releases hang below its line. Where a release is missing from the directory, the wait around it looks longer than it was."
+    },
+    "list": {
+      "choice": "As a list",
+      "title": "Every model",
+      "about": "Newest first. Open a row for its notes, its price, its licence and where the facts came from."
+    }
+  },
   "models": [
     {
       "name": "Claude Fable 5.2",
@@ -22,8 +44,9 @@
       "context": "1M tokens, up to 128K output",
       "price": "$8 / $40 per million tokens",
       "cutoff": "June 2026",
-      "notes": "The top of Anthropic's range, released on 9 November 2026 as the successor to Fable 5.1 and a fifth cheaper than it. It is for demanding reasoning and agent sessions that run for hours; Anthropic's own advice is to start with Opus 5.5 and move here only when that model at higher effort still falls short. Thinking is adaptive and always on, forced tool use is refused, and a request that edits earlier turns of a conversation now fails rather than quietly losing the model's reasoning. Claude Mythos 5.2 is the same model without some safeguards, offered only to organisations Anthropic has verified.",
-      "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+      "notes": "The top of Anthropic's range, released on 9 November 2026 as the successor to Fable 5.1 and a fifth cheaper than it. It is for demanding reasoning and agent sessions that run for hours; Anthropic's own advice is to start with Opus 5.6 and move here only when that model at higher effort still falls short. Thinking is adaptive and always on, forced tool use is refused, and a request that edits earlier turns of a conversation now fails rather than quietly losing the model's reasoning. Claude Mythos 5.2 is the same model without some safeguards, offered only to organisations Anthropic has verified.",
+      "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "flagship": true
     },
     {
       "name": "Claude Fable 5.1",
@@ -43,7 +66,8 @@
       "price": "$10 / $50 per million tokens",
       "cutoff": "June 2026",
       "notes": "The top of Anthropic's range, above Opus 5, for demanding reasoning and long-horizon agentic work. Its thinking is adaptive and always on, and cache reads cost a quarter of the usual rate. Anthropic's own advice is to start with Opus 5 and move here only when that model at higher effort still falls short.",
-      "source": "https://platform.claude.com/docs/en/models/fable-5-1/overview"
+      "source": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+      "flagship": true
     },
     {
       "name": "Claude Opus 5.5",
@@ -162,7 +186,8 @@
       "price": "$4 / $20 per million tokens",
       "cutoff": "February 2026",
       "notes": "The top of OpenAI's workhorse tier from July to September 2026, and the model behind most paid ChatGPT conversations in that time. It came with two cheaper siblings, Terra as the balanced default and Luna as the fast one, whose prices were cut in July 2026. GPT-6 Sol replaced it at half the price.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "flagship": true
     },
     {
       "name": "o3",
@@ -182,7 +207,8 @@
       "price": "Was $2 / $8 per million tokens",
       "cutoff": "June 2024",
       "notes": "A reasoning model that works through a problem in text, code and images before answering, aimed at maths, science and visual reasoning. OpenAI shut it down on 11 December 2026 and names GPT-6.2 Sol as the replacement.",
-      "source": "https://developers.openai.com/api/docs/models/o3"
+      "source": "https://developers.openai.com/api/docs/models/o3",
+      "flagship": true
     },
     {
       "name": "GPT-4.1",
@@ -221,7 +247,8 @@
       "price": "$2.50 / $10 per million tokens",
       "cutoff": "October 2023",
       "notes": "The model that made speech in and speech out ordinary, and brought native multimodal handling to the GPT-4 line. It was withdrawn from ChatGPT in April 2026, and its last API snapshots shut down on 14 January 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4o"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o",
+      "flagship": true
     },
     {
       "name": "Whisper large-v3",
@@ -292,7 +319,8 @@
       "price": "Was $1.25 / $10 per million tokens up to 200K, $2.50 / $15 above",
       "cutoff": "January 2025",
       "notes": "Google's reasoning model in the 2.5 family, which thinks before answering and takes long documents, code and video. Google retired it on 1 December 2026, and requests that name it are now sent to a newer Gemini model.",
-      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "flagship": true
     },
     {
       "name": "Gemini 2.5 Flash",
@@ -383,7 +411,8 @@
       "price": "Was $3 / $15 per million tokens",
       "cutoff": "Not published",
       "notes": "xAI's flagship of mid 2025, with native tool use and live search over X and the web. It was retired from the API on 15 May 2026; the old name still resolves but is served by Grok 4.3 and billed at its rates.",
-      "source": "https://docs.x.ai/developers/migration/may-15-retirement"
+      "source": "https://docs.x.ai/developers/migration/may-15-retirement",
+      "flagship": true
     },
     {
       "name": "Nova Pro",
@@ -421,7 +450,8 @@
       "cutoff": "Not published",
       "licence": "CC-BY-NC with Cohere terms",
       "notes": "Cohere's enterprise model for retrieval, tool use and multilingual work. Unusually for its size it runs on as few as two datacentre cards, which is why organisations pick it for private deployment. It has been overtaken by Command A+.",
-      "source": "https://docs.cohere.com/docs/models"
+      "source": "https://docs.cohere.com/docs/models",
+      "flagship": true
     },
     {
       "name": "Kimi K3",
@@ -442,7 +472,8 @@
       "cutoff": "Not published",
       "licence": "Kimi K3",
       "notes": "An open-weight mixture-of-experts model with native image and video understanding, built for long agentic coding and research sessions. It has 896 experts with 16 active per token, and is the first open-weight model in the trillion-parameter class to be published at this scale. Kimi K3.1 Pro followed it in November 2026.",
-      "source": "https://huggingface.co/moonshotai/Kimi-K3"
+      "source": "https://huggingface.co/moonshotai/Kimi-K3",
+      "flagship": true
     },
     {
       "name": "Qwen3.8-Max",
@@ -462,7 +493,8 @@
       "cutoff": "Not published",
       "licence": "Qwen3.8-Max",
       "notes": "The largest model Qwen has published, and the first of its Max tier released as weights rather than kept behind the API. Thinking mode is always on, so every reply begins with reasoning. The hosted version adds multimodal input the open weights do not have. Qwen4-Max, which is hosted, followed it in November 2026.",
-      "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+      "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+      "flagship": true
     },
     {
       "name": "DeepSeek-V4-Flash",
@@ -501,7 +533,8 @@
       "cutoff": "Not published",
       "licence": "MIT",
       "notes": "A reasoning model built on the V3 architecture and trained with reinforcement learning, which works through a chain of thought before answering. It was the first widely available open-weight model to match OpenAI's o1 on reasoning, and shipped with six smaller distilled versions.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+      "flagship": true
     },
     {
       "name": "DeepSeek-V3",
@@ -520,7 +553,8 @@
       "cutoff": "Not published",
       "licence": "DeepSeek Model License",
       "notes": "A mixture-of-experts chat model pre-trained on 14.8 trillion tokens in FP8. Its interest was cost: near-frontier quality for a fraction of the usual training compute. The original weights carry DeepSeek's own licence, not the MIT that arrived with the March 2025 refresh.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+      "flagship": true
     },
     {
       "name": "Llama 3.1 405B",
@@ -539,7 +573,8 @@
       "cutoff": "December 2023",
       "licence": "Llama 3.1 Community",
       "notes": "The first openly released model at frontier scale, trained on about 15 trillion tokens across eight languages. Running it needs several hundred gigabytes of accelerator memory, so most people reach it through a host rather than their own hardware.",
-      "source": "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct"
+      "source": "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct",
+      "flagship": true
     },
     {
       "name": "Llama 3.1 70B",
@@ -597,7 +632,8 @@
       "cutoff": "Not published",
       "licence": "Qwen",
       "notes": "The largest of the Qwen2.5 series, covering more than 29 languages and strong at code, mathematics and structured output. It reaches its long window by extrapolation rather than native training. Unlike the smaller Qwen2.5 models it is not Apache-licensed.",
-      "source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct"
+      "source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+      "flagship": true
     },
     {
       "name": "Qwen 2.5 Coder 32B",
@@ -651,7 +687,8 @@
       "cutoff": "Not published",
       "licence": "Apache-2.0",
       "notes": "A sparse mixture of experts in which a router picks two of eight expert groups per token, so it costs about as much to run as a 13B model while holding far more. It made open-weight mixture-of-experts designs ordinary.",
-      "source": "https://mistral.ai/news/mixtral-of-experts/"
+      "source": "https://mistral.ai/news/mixtral-of-experts/",
+      "flagship": true
     },
     {
       "name": "Phi-4",
@@ -705,7 +742,8 @@
       "price": "Not published",
       "cutoff": "Not published",
       "notes": "One flow model covering image generation and editing, text to video, image to video and video to video with native audio up to twenty seconds. It launched in early access through the API; open weights for its image side followed in October 2026 as FLUX 3 Image Klein.",
-      "source": "https://bfl.ai/blog/flux-3"
+      "source": "https://bfl.ai/blog/flux-3",
+      "flagship": true
     },
     {
       "name": "FLUX.1 [dev]",
@@ -722,7 +760,8 @@
       "cutoff": "Not published",
       "licence": "FLUX.1 [dev] Non-Commercial",
       "notes": "A rectified flow transformer distilled from the hosted model, so it runs in fewer steps. At release it was the largest openly available text to image model, and notably better at text inside an image than what came before. The licence forbids commercial and production use.",
-      "source": "https://huggingface.co/black-forest-labs/FLUX.1-dev"
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "flagship": true
     },
     {
       "name": "Stable Diffusion 3.5 Large",
@@ -795,7 +834,8 @@
       "price": "$2 / $12 per million tokens up to 200K, $4 / $18 above",
       "cutoff": "Not published",
       "notes": "Google's top general model until Gemini 4, taking text, images, audio, video and whole code repositories and answering in text. It is built for long reasoning and agentic work, with a Deep Think mode for harder problems. It was still labelled a preview in the Gemini API when this was checked.",
-      "source": "https://deepmind.google/models/model-cards/gemini-3-1-pro/"
+      "source": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+      "flagship": true
     },
     {
       "name": "Gemma 3 27B",
@@ -873,7 +913,8 @@
       "price": "Was $1.25 / $10 per million tokens",
       "cutoff": "September 2024",
       "notes": "OpenAI's August 2025 flagship, built as a router that sends a request either to a fast general model or to a deeper reasoning one, with reasoning effort as a dial. OpenAI shut it down on 11 December 2026. The system card at openai.com refuses to be fetched, so this rests on the developer documentation.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5",
+      "flagship": true
     },
     {
       "name": "GPT-5.4 Thinking",
@@ -893,7 +934,8 @@
       "price": "$2.50 / $15 per million tokens",
       "cutoff": "August 2025",
       "notes": "OpenAI's model for professional work from March 2026, folding the Codex line's coding ability into the main series and adding computer use. Thinking is the reasoning variant. Prompts over 272K tokens are charged at double the input rate for the whole session.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.4"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "flagship": true
     },
     {
       "name": "Claude Opus 4.7",
@@ -913,7 +955,8 @@
       "price": "$5 / $25 per million tokens",
       "cutoff": "January 2026",
       "notes": "Anthropic's top model of April 2026, for complex agentic coding and enterprise work. It introduced the tokenizer the current Claude models still use, so a million of its tokens holds rather more text than on earlier models. Anthropic lists it as legacy and still available.",
-      "source": "https://platform.claude.com/docs/en/models/opus-4-7/overview"
+      "source": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+      "flagship": true
     },
     {
       "name": "Claude Sonnet 4.6",
@@ -950,7 +993,8 @@
       "cutoff": "December 2017",
       "licence": "Modified MIT",
       "notes": "A text completion model trained on a corpus drawn from 45 million links posted to Reddit. OpenAI released it in stages through 2019 because it feared the largest version would be misused, and that decision set off the first serious public argument about whether weights should be published.",
-      "source": "https://github.com/openai/gpt-2/blob/master/model_card.md"
+      "source": "https://github.com/openai/gpt-2/blob/master/model_card.md",
+      "flagship": true
     },
     {
       "name": "GPT-3",
@@ -966,7 +1010,8 @@
       "price": "No longer sold",
       "cutoff": "Not published",
       "notes": "The first very large language model sold as a service, reachable only through an API under controlled access. Its demonstration that a model could learn a task from a few examples in the prompt, with no fine-tuning, is what made prompting a discipline. The base models were shut down in January 2024.",
-      "source": "https://github.com/openai/gpt-3/blob/master/model-card.md"
+      "source": "https://github.com/openai/gpt-3/blob/master/model-card.md",
+      "flagship": true
     },
     {
       "name": "GPT-4",
@@ -976,7 +1021,6 @@
       "released": "2023-03",
       "does": [
         "chat",
-        "reasoning",
         "tools",
         "code",
         "vision"
@@ -986,7 +1030,8 @@
       "price": "Was $30 / $60 per million tokens",
       "cutoff": "September 2021",
       "notes": "The model that made language models ordinary office equipment, passing professional exams and accepting images as well as text. Its system card described the safety testing but withheld the architecture, parameter count and training data, which marked the point where frontier labs stopped describing their models. Its last snapshot shut down on 23 October 2026.",
-      "source": "https://cdn.openai.com/papers/gpt-4-system-card.pdf"
+      "source": "https://cdn.openai.com/papers/gpt-4-system-card.pdf",
+      "flagship": true
     },
     {
       "name": "CLIP",
@@ -1054,7 +1099,8 @@
       "cutoff": "September 2022",
       "licence": "Llama 2 Community",
       "notes": "The largest of Meta's second Llama release, pretrained on two trillion tokens and offered as a base model and a chat-tuned one. Unlike the first Llama it came with a licence permitting commercial use, which is the moment open-weight models became a serious alternative to hosted APIs for ordinary work.",
-      "source": "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/"
+      "source": "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+      "flagship": true
     },
     {
       "name": "OPT-175B",
@@ -1071,7 +1117,8 @@
       "cutoff": "Not published",
       "licence": "OPT-175B non-commercial research",
       "notes": "Meta's open replication of GPT-3, released to researchers with the training code and a logbook of what went wrong during the run. That logbook was as valuable as the weights: it was the first candid public account of what training a model at that scale actually involves.",
-      "source": "https://arxiv.org/abs/2205.01068"
+      "source": "https://arxiv.org/abs/2205.01068",
+      "flagship": true
     },
     {
       "name": "GALACTICA",
@@ -1098,7 +1145,6 @@
       "released": "2023-05",
       "does": [
         "chat",
-        "reasoning",
         "code"
       ],
       "status": "retired",
@@ -1106,7 +1152,8 @@
       "price": "No longer sold",
       "cutoff": "Not published",
       "notes": "The model behind Bard and Google's first generation of hosted language APIs, sold in four sizes named Gecko, Otter, Bison and Unicorn. Its technical report withheld the parameter count, the dataset size and the context length, which drew criticism at the time. Google replaced it with Gemini and shut the API down in 2024.",
-      "source": "https://arxiv.org/abs/2305.10403"
+      "source": "https://arxiv.org/abs/2305.10403",
+      "flagship": true
     },
     {
       "name": "Claude 3 Opus",
@@ -1116,7 +1163,6 @@
       "released": "2024-03",
       "does": [
         "chat",
-        "reasoning",
         "tools",
         "code",
         "vision"
@@ -1126,7 +1172,8 @@
       "price": "No longer sold",
       "cutoff": "August 2023",
       "notes": "The largest of the three Claude 3 models and the first Anthropic model to read images as well as text. Its long window and its writing made it the model many people reached for when a task needed long documents held in mind at once. It was retired in January 2026, the first model to go through Anthropic's full preservation and retirement process.",
-      "source": "https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf"
+      "source": "https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf",
+      "flagship": true
     },
     {
       "name": "GPT-6 Astra",
@@ -1146,7 +1193,8 @@
       "price": "$10 / $50 per million tokens",
       "cutoff": "April 2026",
       "notes": "OpenAI's flagship, at the top of its range for long work carried to completion: multi-step reasoning, software engineering, computer use and research. It takes text and images and returns text only, so it generates no media itself, though it can call image generation and other tools. What separates it from the GPT-5.6 tier is that it is built to finish a task over many steps rather than answer one turn well. GPT-6.2 Astra replaced it as OpenAI's flagship on 17 November 2026.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "flagship": true
     },
     {
       "name": "Krea 2",
@@ -1248,7 +1296,8 @@
       "price": "Subscription, no published per-image rate",
       "cutoff": "Not published",
       "notes": "Midjourney's default model until V9 took over in December 2026, reached through its web app and Discord rather than a public API. It generates at 1024 by 1024 by default and doubles that through its upscalers. It is bought as a subscription, so there is no published per-image rate.",
-      "source": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+      "flagship": true
     },
     {
       "name": "Qwen-Image",
@@ -1298,7 +1347,8 @@
       "price": "Credits on a subscription, no published per-second rate",
       "cutoff": "Not published",
       "notes": "Runway's flagship video model, aimed at film and advertising work rather than short social clips. It is sold through credits on the paid plans rather than a per-second rate. Runway is unusually open about its limits, naming object permanence and causal reasoning as things it still gets wrong.",
-      "source": "https://runway.com/research/introducing-runway-gen-4.5"
+      "source": "https://runway.com/research/introducing-runway-gen-4.5",
+      "flagship": true
     },
     {
       "name": "Kling Video 3.0",
@@ -1315,7 +1365,8 @@
       "price": "Subscription, no published per-second rate",
       "cutoff": "Not published",
       "notes": "Kuaishou's video model, and the main non-Western entrant most readers will meet. It generates speech in several languages and accents with separate control of each speaker, and handles multi-shot sequences of up to fifteen seconds. Kling 4.0 followed it in October 2026.",
-      "source": "https://www.globenewswire.com/news-release/2026/02/05/3232837/0/en/kling-ai-launches-3-0-model-ushering-in-an-era-where-everyone-can-be-a-director.html"
+      "source": "https://www.globenewswire.com/news-release/2026/02/05/3232837/0/en/kling-ai-launches-3-0-model-ushering-in-an-era-where-everyone-can-be-a-director.html",
+      "flagship": true
     },
     {
       "name": "Wan 2.2 T2V",
@@ -1364,10 +1415,11 @@
       ],
       "status": "retired",
       "context": "Not applicable",
-      "price": "Subscription with credits, no published per-song rate",
+      "price": "No longer sold",
       "cutoff": "Not published",
-      "notes": "The music model most general listeners have actually encountered, generating whole songs with vocals from a text description. This version added singing in a subscriber's own verified voice, and custom models trained on a user's own tracks. It is sold by subscription with credits. Suno announced in September 2026 that it was retiring its older models as v6 rolled out.",
-      "source": "https://suno.com/blog/v5-5"
+      "notes": "The music model that most general listeners met in the middle of 2026, generating whole songs with vocals from a text description. This version added singing in a subscriber's own verified voice, and custom models trained on a user's own tracks. Suno retired it, with all its earlier models, when v6 came out in September 2026.",
+      "source": "https://suno.com/blog/v5-5",
+      "flagship": true
     },
     {
       "name": "Eleven v3",
@@ -1506,7 +1558,8 @@
       "price": "$2 / $6 per million tokens up to 200K, $4 / $12 above",
       "cutoff": "Not published",
       "notes": "xAI's new flagship, built on a larger base model than Grok 4.6 and trained with a longer reinforcement learning run weighted toward problems that take many hours, aimed at coding, engineering and long office work. Its training mix was supplemented with SpaceX's own engineering records. It reaches Cursor, Grok Build, GitHub Copilot and the xAI API at once, without a waitlist, at an unchanged price.",
-      "source": "https://media.x.ai/v1/website/4p7card-5eccc980.pdf"
+      "source": "https://media.x.ai/v1/website/4p7card-5eccc980.pdf",
+      "flagship": true
     },
     {
       "name": "DeepSeek-V4.1-Flash",
@@ -1550,7 +1603,8 @@
       "cutoff": "Not published",
       "licence": "MIT",
       "notes": "Xiaomi's largest open model yet, and by its own benchmarks the strongest open-weights model at release, close to Claude Opus 5 and GPT-5.6 Sol on agent tasks. It reads text, images, video and audio, though it answers only in text, and comes from one mixed reinforcement learning run across coding, general agent, visual and cybersecurity tasks rather than a separate run per domain. A cheaper Flash sibling and an UltraSpeed variant, about twenty times faster, were released alongside it, and Xiaomi also opened over 7,000 of its RL training environments.",
-      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "flagship": true
     },
     {
       "name": "GPT Image 2.6",
@@ -1729,7 +1783,8 @@
       "price": "$4 / $20 per million tokens",
       "cutoff": "Not published",
       "notes": "Meta's first closed frontier model, aimed at agent work. It is offered through Meta's Model API and its Muse Code product, and carries memory across conversations and a habit of asking before consequential actions. A larger sibling, Muse Wonder Full, is limited to Muse Code subscribers and is not in the API. The benchmark claims so far are Meta's own.",
-      "source": "https://letsdatascience.com/news/meta-launches-muse-wonder-and-muse-wonder-full-for-agentic-t-41113cca"
+      "source": "https://letsdatascience.com/news/meta-launches-muse-wonder-and-muse-wonder-full-for-agentic-t-41113cca",
+      "flagship": true
     },
     {
       "name": "Muse Ember",
@@ -1805,7 +1860,8 @@
       "price": "$8 / $40 per million tokens up to 272K, $16 / $60 above",
       "cutoff": "May 2026",
       "notes": "OpenAI's flagship for complex professional work, released on 17 November 2026 as the successor to GPT-6 Astra, nearly two months after OpenAI withdrew an earlier update to strengthen its safeguards. OpenAI reports gains over GPT-6 Astra while using fewer output tokens; one independent index found its coding-agent score flat against its predecessor, and early reviewers said it sometimes stopped too soon on real builds. The price, window and cutoff here come from third-party summaries, as OpenAI's model page could not be fetched. GPT-6.3 Astra replaced it as OpenAI's flagship on 11 December 2026.",
-      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "flagship": true
     },
     {
       "name": "GPT-6.2 Sol",
@@ -1964,7 +2020,8 @@
       "price": "$8 / $40 per million tokens up to 272K, $16 / $60 above",
       "cutoff": "May 2026",
       "notes": "OpenAI's flagship from 11 December 2026, which OpenAI presents as a turn towards more general models after GPT-6.2. It is the first in the line to take audio and video in natively, and adds a persistent mode in Codex and the Responses API that lets it work on one problem for up to 24 hours. Prices are unchanged from GPT-6.2 Astra. Figures here come from third-party summaries, as OpenAI's model page could not be fetched, and the performance claims so far are OpenAI's own.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "flagship": true
     },
     {
       "name": "Muse Ember 1.1",
@@ -2029,7 +2086,8 @@
       "status": "retired",
       "price": "No longer sold",
       "notes": "A GPT-3.5 text completion model offered through the API just before ChatGPT, able to take harder instructions and write longer answers than earlier GPT-3 models. It was shut down in January 2024.",
-      "source": "https://techcrunch.com/2022/12/01/while-anticipation-builds-for-gpt-4-openai-quietly-releases-gpt-3-5/"
+      "source": "https://techcrunch.com/2022/12/01/while-anticipation-builds-for-gpt-4-openai-quietly-releases-gpt-3-5/",
+      "flagship": true
     },
     {
       "name": "GPT-3.5 Turbo",
@@ -2066,7 +2124,8 @@
       "price": "Was $10 / $30 per million tokens",
       "cutoff": "December 2023",
       "notes": "A later and cheaper version of GPT-4 with a 128,000 token context window. The API stopped serving it on 23 October 2026.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4-turbo"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4-turbo",
+      "flagship": true
     },
     {
       "name": "GPT-4o mini",
@@ -2104,7 +2163,8 @@
       "price": "Was $75 / $150 per million tokens",
       "cutoff": "October 2023",
       "notes": "A large chat model released as a research preview, without step by step reasoning, and priced far above the rest of the range. It was shut down in July 2025, five months after release.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4.5-preview"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.5-preview",
+      "flagship": true
     },
     {
       "name": "GPT-4.1 mini",
@@ -2160,7 +2220,8 @@
       "price": "Was $15 / $60 per million tokens",
       "cutoff": "October 2023",
       "notes": "A preview of OpenAI's first model trained with reinforcement learning to reason before answering. It reads text only. It was shut down in July 2025, after the full o1 had arrived.",
-      "source": "https://developers.openai.com/api/docs/models/o1-preview"
+      "source": "https://developers.openai.com/api/docs/models/o1-preview",
+      "flagship": true
     },
     {
       "name": "o1-mini",
@@ -2554,7 +2615,8 @@
       "price": "$1.25 / $10 per million tokens",
       "cutoff": "September 2024",
       "notes": "The first revision of GPT-5, for coding and agent tasks, with reasoning effort that can be turned off for quick replies. It is deprecated and due to shut down on 1 April 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.1"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.1",
+      "flagship": true
     },
     {
       "name": "GPT-5.2",
@@ -2574,7 +2636,8 @@
       "price": "$1.75 / $14 per million tokens",
       "cutoff": "August 2025",
       "notes": "A flagship model for professional work, released at the end of 2025 with an extra high reasoning setting. It remains in the API as a previous model, with newer ones recommended.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.2"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.2",
+      "flagship": true
     },
     {
       "name": "GPT-5.2 Pro",
@@ -2693,7 +2756,8 @@
       "price": "$5 / $30 per million tokens",
       "cutoff": "December 2025",
       "notes": "An April 2026 flagship for coding and professional work, at twice the input and output price of GPT-5.4, with a window of about a million tokens and adjustable reasoning effort.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.5"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.5",
+      "flagship": true
     },
     {
       "name": "GPT-5.5 Pro",
@@ -2915,7 +2979,8 @@
       "status": "retired",
       "price": "No longer sold",
       "notes": "Anthropic's first Claude model offered to the public, reached through a chat interface and an API and presented as helpful, honest and harmless. Its 1.x versions were retired in November 2024.",
-      "source": "https://www.anthropic.com/news/introducing-claude"
+      "source": "https://www.anthropic.com/news/introducing-claude",
+      "flagship": true
     },
     {
       "name": "Claude Instant",
@@ -2946,7 +3011,8 @@
       "context": "100K tokens",
       "price": "No longer sold",
       "notes": "A model with longer answers than the first Claude, offered through the API and the claude.ai site, and able to take up to 100,000 tokens in one prompt. It was retired in July 2025.",
-      "source": "https://www.anthropic.com/news/claude-2"
+      "source": "https://www.anthropic.com/news/claude-2",
+      "flagship": true
     },
     {
       "name": "Claude 2.1",
@@ -2963,7 +3029,8 @@
       "context": "200K tokens",
       "price": "No longer sold",
       "notes": "A revision of Claude 2 with a 200,000 token window, fewer made-up statements, system prompts and an early form of tool use. It was retired from the API in July 2025.",
-      "source": "https://www.anthropic.com/news/claude-2-1"
+      "source": "https://www.anthropic.com/news/claude-2-1",
+      "flagship": true
     },
     {
       "name": "Claude 3 Sonnet",
@@ -3017,7 +3084,8 @@
       "context": "200K tokens",
       "price": "Was $3 / $15 per million tokens",
       "notes": "A mid-sized model that Anthropic said outdid the larger Claude 3 Opus on many tests at a fifth of the price, with gains in coding and visual reasoning. It was retired in October 2025.",
-      "source": "https://www.anthropic.com/news/claude-3-5-sonnet"
+      "source": "https://www.anthropic.com/news/claude-3-5-sonnet",
+      "flagship": true
     },
     {
       "name": "Claude 3.5 Sonnet (upgraded)",
@@ -3070,7 +3138,8 @@
       "price": "Was $3 / $15 per million tokens",
       "cutoff": "October 2024",
       "notes": "Anthropic's first hybrid reasoning model, which could answer at once or think at length, with the caller setting how much. Claude Code was launched alongside it. It was retired in February 2026.",
-      "source": "https://www.anthropic.com/news/claude-3-7-sonnet"
+      "source": "https://www.anthropic.com/news/claude-3-7-sonnet",
+      "flagship": true
     },
     {
       "name": "Claude Sonnet 4",
@@ -3109,7 +3178,8 @@
       "price": "Was $15 / $75 per million tokens",
       "cutoff": "January 2025",
       "notes": "The top model of the Claude 4 generation, built for long coding and agent tasks. It could think while calling tools and keep memory files. It was retired from the Claude API in June 2026.",
-      "source": "https://www.anthropic.com/news/claude-4"
+      "source": "https://www.anthropic.com/news/claude-4",
+      "flagship": true
     },
     {
       "name": "Claude Opus 4.1",
@@ -3127,7 +3197,8 @@
       "status": "retired",
       "price": "Was $15 / $75 per million tokens",
       "notes": "An upgrade to Claude Opus 4 at the same price, with better agentic tasks, real-world coding and reasoning. Anthropic retired it from its own API in August 2026.",
-      "source": "https://www.anthropic.com/news/claude-opus-4-1"
+      "source": "https://www.anthropic.com/news/claude-opus-4-1",
+      "flagship": true
     },
     {
       "name": "Claude Sonnet 4.5",
@@ -3147,7 +3218,8 @@
       "price": "Was $3 / $15 per million tokens",
       "cutoff": "January 2025",
       "notes": "A Sonnet that Anthropic presented as its strongest model for coding, agents and computer use, released with the Claude Agent SDK. It was retired from the Claude API in November 2026.",
-      "source": "https://www.anthropic.com/news/claude-sonnet-4-5"
+      "source": "https://www.anthropic.com/news/claude-sonnet-4-5",
+      "flagship": true
     },
     {
       "name": "Claude Opus 4.5",
@@ -3167,7 +3239,8 @@
       "price": "$5 / $25 per million tokens",
       "cutoff": "May 2025",
       "notes": "An Opus model priced at a third of the earlier Opus models, with a setting for how much effort to spend. It is deprecated, and retires on 22 January 2027.",
-      "source": "https://platform.claude.com/docs/en/models/opus-4-5/overview"
+      "source": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
+      "flagship": true
     },
     {
       "name": "Claude Opus 4.6",
@@ -3187,7 +3260,8 @@
       "price": "$5 / $25 per million tokens",
       "cutoff": "May 2025",
       "notes": "An Opus model with a window of a million tokens and adaptive thinking, which decides for itself how long to think. It is still served as a legacy model.",
-      "source": "https://platform.claude.com/docs/en/models/opus-4-6/overview"
+      "source": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+      "flagship": true
     },
     {
       "name": "Claude Opus 4.8",
@@ -3207,7 +3281,8 @@
       "price": "$5 / $25 per million tokens",
       "cutoff": "January 2026",
       "notes": "An Opus model with a million token window, now served as a legacy model. It also answers in place of Claude Fable 5 when that model's safeguards refuse a topic.",
-      "source": "https://platform.claude.com/docs/en/models/opus-4-8/overview"
+      "source": "https://platform.claude.com/docs/en/models/opus-4-8/overview",
+      "flagship": true
     },
     {
       "name": "Claude Mythos Preview",
@@ -3245,7 +3320,8 @@
       "price": "$10 / $50 per million tokens",
       "cutoff": "January 2026",
       "notes": "A Mythos-class model open to general use, with safeguards that send some security and biology requests to a lesser model. Claude Fable 5.1 followed it.",
-      "source": "https://platform.claude.com/docs/en/models/fable-5/overview"
+      "source": "https://platform.claude.com/docs/en/models/fable-5/overview",
+      "flagship": true
     },
     {
       "name": "Claude Mythos 5",
@@ -3381,7 +3457,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "xAI's first large model, a mixture of experts whose raw base checkpoint was published under Apache 2.0 in March 2024. It is not tuned for dialogue and needs a multi-GPU machine.",
-      "source": "https://x.ai/news/grok-os"
+      "source": "https://x.ai/news/grok-os",
+      "flagship": true
     },
     {
       "name": "Grok-1.5",
@@ -3391,13 +3468,13 @@
       "released": "2024-03",
       "does": [
         "chat",
-        "code",
-        "reasoning"
+        "code"
       ],
       "status": "superseded",
       "context": "128K tokens",
       "notes": "An update to Grok-1 with better reasoning and a window of 128,000 tokens. It was offered to early testers and users of X in 2024. Grok-2 followed it.",
-      "source": "https://x.ai/news/grok-1.5"
+      "source": "https://x.ai/news/grok-1.5",
+      "flagship": true
     },
     {
       "name": "Grok-2",
@@ -3416,7 +3493,8 @@
       "price": "Free to run",
       "licence": "xAI Community License",
       "notes": "A chat, coding and reasoning model first offered on X and later through an API. xAI afterwards published its weights, about 500GB of files, under its own community licence.",
-      "source": "https://huggingface.co/xai-org/grok-2"
+      "source": "https://huggingface.co/xai-org/grok-2",
+      "flagship": true
     },
     {
       "name": "Grok-2 mini",
@@ -3450,7 +3528,8 @@
       "context": "1M tokens",
       "price": "No longer sold",
       "notes": "A far larger training run than earlier Grok models, with a million token window and a mode that thinks before answering. The API retired it in May 2026, and the old name now runs Grok 4.3.",
-      "source": "https://x.ai/news/grok-3"
+      "source": "https://x.ai/news/grok-3",
+      "flagship": true
     },
     {
       "name": "Grok 3 mini",
@@ -3535,7 +3614,8 @@
       ],
       "status": "superseded",
       "notes": "A revision of Grok 4 aimed at creative, emotional and collaborative conversation, rolled out to grok.com, X and the phone apps.",
-      "source": "https://x.ai/news/grok-4-1"
+      "source": "https://x.ai/news/grok-4-1",
+      "flagship": true
     },
     {
       "name": "Grok 4.1 Fast",
@@ -3646,7 +3726,8 @@
       "context": "500K tokens",
       "price": "$2 / $6 per million tokens up to 200K, $4 / $12 above",
       "notes": "A model for coding, agentic software and engineering work, offered in the API with adjustable reasoning effort and a window of 500,000 tokens. Grok 4.6 followed it.",
-      "source": "https://docs.x.ai/developers/models/grok-4.5"
+      "source": "https://docs.x.ai/developers/models/grok-4.5",
+      "flagship": true
     },
     {
       "name": "Grok 4.6",
@@ -3665,7 +3746,8 @@
       "context": "500K tokens",
       "price": "$2 / $6 per million tokens up to 200K, $4 / $12 above",
       "notes": "A further model for coding, agents and knowledge work, at the same price as Grok 4.5 and with a window of 500,000 tokens. Grok 4.7 followed it.",
-      "source": "https://docs.x.ai/developers/models/grok-4.6"
+      "source": "https://docs.x.ai/developers/models/grok-4.6",
+      "flagship": true
     },
     {
       "name": "Titan Text Express",
@@ -5741,7 +5823,6 @@
       "released": "2023-12",
       "does": [
         "chat",
-        "reasoning",
         "code",
         "vision",
         "audio",
@@ -5766,7 +5847,8 @@
       "status": "retired",
       "price": "No longer sold",
       "notes": "The middle size of the first Gemini release. The Gemini API release notes record that it is no longer supported.",
-      "source": "https://arxiv.org/abs/2312.11805"
+      "source": "https://arxiv.org/abs/2312.11805",
+      "flagship": true
     },
     {
       "name": "Gemini 1.0 Nano",
@@ -5799,7 +5881,8 @@
       "context": "Up to 2M tokens",
       "price": "No longer sold",
       "notes": "A multimodal model able to reason over millions of tokens, including hours of video and audio or many long documents at once. Google has shut it down in the Gemini API.",
-      "source": "https://arxiv.org/abs/2403.05530"
+      "source": "https://arxiv.org/abs/2403.05530",
+      "flagship": true
     },
     {
       "name": "Gemini 1.5 Flash",
@@ -5839,7 +5922,8 @@
       "context": "1M tokens",
       "price": "No longer sold",
       "notes": "The Flash model of the Gemini 2.0 generation. Google has shut it down in the Gemini API, and names later Flash models as its replacement.",
-      "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "flagship": true
     },
     {
       "name": "Gemini 2.0 Flash-Lite",
@@ -5932,7 +6016,8 @@
       "price": "No longer sold",
       "cutoff": "January 2025",
       "notes": "The first model of the Gemini 3 series, a natively multimodal reasoning model for long and difficult work. It was only offered as a preview in the Gemini API and was shut down in March 2026 in favour of Gemini 3.1 Pro.",
-      "source": "https://deepmind.google/models/model-cards/gemini-3-pro/"
+      "source": "https://deepmind.google/models/model-cards/gemini-3-pro/",
+      "flagship": true
     },
     {
       "name": "Gemini 3 Flash",
@@ -6105,7 +6190,8 @@
       "price": "No longer sold",
       "cutoff": "March 2026",
       "notes": "The first Gemini 4 model, for software engineering, knowledge work and cybersecurity. Google deprecated it in December 2026 and routes requests to Gemini 4 Carbon.",
-      "source": "https://deepmind.google/models/model-cards/gemini-4-argon/"
+      "source": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "flagship": true
     },
     {
       "name": "Gemini 4 Carbon",
@@ -6127,7 +6213,8 @@
       "price": "$4 / $20 per million tokens",
       "cutoff": "March 2026",
       "notes": "Based on Gemini 4 Argon and meant for long-running agent work across knowledge work, engineering, cybersecurity and science. It is the successor Google names for Argon.",
-      "source": "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+      "source": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+      "flagship": true
     },
     {
       "name": "Gemini 4 Hydrogen",
@@ -6832,7 +6919,8 @@
       ],
       "status": "superseded",
       "notes": "The first model from Meta Superintelligence Labs: a multimodal reasoning model with tool use and several agents working together. Muse Spark 1.1 followed.",
-      "source": "https://ai.meta.com/blog/introducing-muse-spark-msl/"
+      "source": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+      "flagship": true
     },
     {
       "name": "Muse Spark 1.1",
@@ -6853,7 +6941,8 @@
       "context": "1M tokens",
       "price": "$1.25 / $4.25 per million tokens",
       "notes": "The Muse Spark that developers could try through Meta's self-serve Model API public preview, tuned for coding and agent work. Later versions followed.",
-      "source": "https://developer.meta.com/ai/resources/blog/build-with-muse-spark/"
+      "source": "https://developer.meta.com/ai/resources/blog/build-with-muse-spark/",
+      "flagship": true
     },
     {
       "name": "Muse Spark 1.2",
@@ -6874,7 +6963,8 @@
       "context": "1M tokens",
       "price": "$1.25 / $4.25 per million tokens",
       "notes": "A version of Muse Spark still listed in Meta's Model API beside 1.1 and 1.3, taking text, images, video, audio and PDFs and answering in text.",
-      "source": "https://ai.developer.meta.com/docs/models/"
+      "source": "https://ai.developer.meta.com/docs/models/",
+      "flagship": true
     },
     {
       "name": "Muse Spark 1.3",
@@ -6895,7 +6985,8 @@
       "context": "1M tokens",
       "price": "$1.25 / $4.25 per million tokens",
       "notes": "Meta's newest Muse Spark, for agentic and coding work, taking text, images, video, audio and PDFs and answering in text.",
-      "source": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+      "source": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+      "flagship": true
     },
     {
       "name": "Muse Glimmer",
@@ -6954,7 +7045,8 @@
       "price": "Free to run",
       "licence": "LLaMA non-commercial research",
       "notes": "Base models trained only on public data, of which the 13B beat GPT-3 on most benchmarks. They were released to the research community. Llama 2 followed.",
-      "source": "https://arxiv.org/abs/2302.13971"
+      "source": "https://arxiv.org/abs/2302.13971",
+      "flagship": true
     },
     {
       "name": "Llama 2 7B and 13B",
@@ -7006,7 +7098,8 @@
       "cutoff": "March 2023 for the 8B, December 2023 for the 70B",
       "licence": "Llama 3 Community",
       "notes": "The first Llama 3 models, released as base and instruction-tuned versions under Meta's community licence. Llama 3.1 followed them.",
-      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md"
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama3/MODEL_CARD.md",
+      "flagship": true
     },
     {
       "name": "Llama 3.2 1B and 3B",
@@ -7081,7 +7174,8 @@
       "cutoff": "August 2024",
       "licence": "Llama 4 Community",
       "notes": "The larger of the two Llama 4 models released at launch, a mixture of experts that takes text and images and writes text.",
-      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
+      "source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+      "flagship": true
     },
     {
       "name": "Llama Guard",
@@ -7419,8 +7513,7 @@
       "size": "7B to 70B",
       "released": "2023-08",
       "does": [
-        "chat",
-        "reasoning"
+        "chat"
       ],
       "status": "superseded",
       "price": "Free to run",
@@ -7450,8 +7543,7 @@
       "size": "7B and 13B",
       "released": "2023-11",
       "does": [
-        "chat",
-        "reasoning"
+        "chat"
       ],
       "status": "superseded",
       "context": "4K tokens (13B)",
@@ -7518,7 +7610,6 @@
       "released": "2024-04",
       "does": [
         "chat",
-        "reasoning",
         "code"
       ],
       "status": "superseded",
@@ -7555,7 +7646,6 @@
       "released": "2024-08",
       "does": [
         "chat",
-        "reasoning",
         "code",
         "vision"
       ],
@@ -7789,7 +7879,7 @@
       "source": "https://huggingface.co/microsoft/Florence-2-large"
     },
     {
-      "name": "Magma",
+      "name": "Magma 8B",
       "provider": "Microsoft",
       "access": "open",
       "size": "8B",
@@ -8424,7 +8514,8 @@
       ],
       "status": "superseded",
       "notes": "Alibaba Cloud's large language model, unveiled in April 2023 with Chinese and English abilities. Alibaba said it would first be deployed on DingTalk, its workplace app, and on Tmall Genie smart home devices.",
-      "source": "https://www.alibabacloud.com/blog/alibaba-cloud-unveils-new-ai-model-to-support-enterprises-intelligence-transformation_599877"
+      "source": "https://www.alibabacloud.com/blog/alibaba-cloud-unveils-new-ai-model-to-support-enterprises-intelligence-transformation_599877",
+      "flagship": true
     },
     {
       "name": "Qwen-7B",
@@ -8475,7 +8566,8 @@
       "price": "Free to run",
       "licence": "Tongyi Qianwen",
       "notes": "A 72B model pretrained on more than three trillion tokens of Chinese, English, multilingual, code and maths text, released with a chat version. It comes under Alibaba's Tongyi Qianwen licence, which is not Apache.",
-      "source": "https://huggingface.co/Qwen/Qwen-72B"
+      "source": "https://huggingface.co/Qwen/Qwen-72B",
+      "flagship": true
     },
     {
       "name": "Qwen-1.8B",
@@ -8526,7 +8618,8 @@
       "price": "Free to run",
       "licence": "Tongyi Qianwen",
       "notes": "Described by Alibaba as the beta of Qwen2: a set of dense models plus a mixture-of-experts one, with stable 32K context at every size and support built into the Transformers library. A 110B size was added later.",
-      "source": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat"
+      "source": "https://huggingface.co/Qwen/Qwen1.5-72B-Chat",
+      "flagship": true
     },
     {
       "name": "Qwen1.5-MoE-A2.7B",
@@ -8575,7 +8668,8 @@
       "price": "Free to run",
       "licence": "Tongyi Qianwen; some sizes Apache-2.0",
       "notes": "A series of base and instruction-tuned models from 0.5B to 72B, including one mixture-of-experts model. The licence differs between sizes, so check the card for the one you download. Qwen2.5 followed in September 2024.",
-      "source": "https://huggingface.co/Qwen/Qwen2-72B-Instruct"
+      "source": "https://huggingface.co/Qwen/Qwen2-72B-Instruct",
+      "flagship": true
     },
     {
       "name": "Qwen2-VL",
@@ -8602,7 +8696,7 @@
       "size": "1.5B, 7B and 72B",
       "released": "2024-08",
       "does": [
-        "reasoning"
+        "chat"
       ],
       "status": "superseded",
       "context": "4K tokens (72B)",
@@ -8618,7 +8712,7 @@
       "size": "1.5B, 7B and 72B",
       "released": "2024-09",
       "does": [
-        "reasoning",
+        "chat",
         "code"
       ],
       "status": "superseded",
@@ -8730,7 +8824,8 @@
       "status": "retired",
       "price": "No longer sold",
       "notes": "A large mixture-of-experts model pretrained on over 20 trillion tokens, then further trained with human feedback. It was offered through Qwen Chat and Alibaba Cloud's API under the name qwen-max-2025-01-25. Alibaba retired qwen-max-2025-01-25 on Model Studio in May 2026.",
-      "source": "https://qwenlm.github.io/blog/qwen2.5-max/"
+      "source": "https://qwenlm.github.io/blog/qwen2.5-max/",
+      "flagship": true
     },
     {
       "name": "Qwen3",
@@ -8749,7 +8844,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "A family of dense and mixture-of-experts models under Apache-2.0 with work on reasoning, instruction following, agent use and languages. One model can think before answering or be told not to with a switch in the prompt.",
-      "source": "https://huggingface.co/Qwen/Qwen3-235B-A22B"
+      "source": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+      "flagship": true
     },
     {
       "name": "Qwen3-Coder",
@@ -8821,7 +8917,8 @@
       "status": "retired",
       "price": "No longer sold",
       "notes": "Qwen's largest model when announced, with over a trillion parameters and pretraining on 36 trillion tokens. It was offered through Alibaba Cloud's API and Qwen Chat, with a reasoning variant called Qwen3-Max-Thinking.",
-      "source": "https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621"
+      "source": "https://www.alibabacloud.com/blog/qwen3-max-just-scale-it_602621",
+      "flagship": true
     },
     {
       "name": "Qwen3Guard",
@@ -8908,7 +9005,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "A generation that handles text and images in one model. The 397B size, with 17B active, is also offered as the hosted Qwen3.5-Plus with a longer window and built-in tools; for text-only work the vision encoder can be skipped.",
-      "source": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+      "source": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "flagship": true
     },
     {
       "name": "Qwen3.6-Plus",
@@ -8983,7 +9081,8 @@
       "context": "1M tokens",
       "price": "$2.50 / $7.50 per million tokens",
       "notes": "A proprietary model for agent work: writing and debugging code, office automation and long autonomous runs of hundreds or thousands of steps. Its API can speak Anthropic's protocol, so it works inside Claude Code.",
-      "source": "https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154"
+      "source": "https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154",
+      "flagship": true
     },
     {
       "name": "Qwen3.7-Plus",
@@ -9098,7 +9197,8 @@
       "context": "1M tokens",
       "price": "$1.50 / $4.50 per million tokens",
       "notes": "Alibaba's flagship when announced in November 2026, a mixture of experts with 2.4 trillion parameters, built-in vision and a million-token window, aimed at coding, agent tasks and research. It is offered as a service.",
-      "source": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max"
+      "source": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max",
+      "flagship": true
     },
     {
       "name": "Qwen4-35B-A3B",
@@ -9203,7 +9303,8 @@
       "price": "Free to run",
       "licence": "DeepSeek Model License",
       "notes": "A general language model trained from scratch on two trillion tokens of English and Chinese, released in 7B and 67B sizes, as base and chat versions, to support research.",
-      "source": "https://huggingface.co/deepseek-ai/deepseek-llm-67b-chat"
+      "source": "https://huggingface.co/deepseek-ai/deepseek-llm-67b-chat",
+      "flagship": true
     },
     {
       "name": "DeepSeek-MoE",
@@ -9228,7 +9329,7 @@
       "size": "7B",
       "released": "2024-02",
       "does": [
-        "reasoning"
+        "chat"
       ],
       "status": "superseded",
       "context": "4K tokens",
@@ -9269,7 +9370,8 @@
       "price": "Free to run",
       "licence": "DeepSeek Model License",
       "notes": "A mixture-of-experts model built for cheap training and inference, activating 21B of 236B parameters. It introduced multi-head latent attention, which shrinks the key-value cache that otherwise limits serving.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
+      "flagship": true
     },
     {
       "name": "DeepSeek-Coder-V2",
@@ -9294,7 +9396,7 @@
       "size": "7B",
       "released": "2024-08",
       "does": [
-        "reasoning"
+        "code"
       ],
       "status": "superseded",
       "context": "4K tokens",
@@ -9319,7 +9421,8 @@
       "price": "Free to run",
       "licence": "DeepSeek Model License",
       "notes": "An upgrade that combined DeepSeek-V2-Chat and DeepSeek-Coder-V2-Instruct into one model with both general and coding abilities, including function calling. Commercial use is allowed under DeepSeek's model licence.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2.5"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2.5",
+      "flagship": true
     },
     {
       "name": "DeepSeek-VL2",
@@ -9405,7 +9508,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A hybrid model that supports both a thinking and a non-thinking mode, switched by changing the chat template. DeepSeek presented it as an upgrade on the previous version in several respects, tool use among them.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
+      "flagship": true
     },
     {
       "name": "DeepSeek-V3.2-Exp",
@@ -9443,7 +9547,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A model that aimed to combine efficiency with strong reasoning and agent work, using sparse attention and scaled-up reinforcement learning. It revised the format for tool calls and can think while using tools.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "flagship": true
     },
     {
       "name": "DeepSeek-V3.2-Speciale",
@@ -9525,7 +9630,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "The large model of the V4 family, a mixture of experts with 1.6 trillion parameters, 49B active, and a million-token window, under the MIT licence. It was first published as a preview and the weights carry no Jinja chat template.",
-      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+      "flagship": true
     },
     {
       "name": "DeepSeek-V4-Flash-Vision-Exp",
@@ -9561,7 +9667,8 @@
       ],
       "status": "superseded",
       "notes": "A multimodal model trained with reinforcement learning, described in a report of January 2025 along with ways of using long chains of thought to improve short ones. The report did not come with published weights.",
-      "source": "https://arxiv.org/abs/2501.12599"
+      "source": "https://arxiv.org/abs/2501.12599",
+      "flagship": true
     },
     {
       "name": "Moonlight",
@@ -9629,7 +9736,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "A mixture-of-experts model with a trillion parameters, 32B of them active, trained with the Muon optimiser and tuned especially for agent work: reasoning, coding and calling tools. Its licence is a modified MIT one.",
-      "source": "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+      "source": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+      "flagship": true
     },
     {
       "name": "Kimi Linear",
@@ -9662,7 +9770,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "The thinking version of K2, trained to interleave reasoning with function calls so that research, coding and writing jobs can run for hundreds of steps without drifting. Its licence is a modified MIT one.",
-      "source": "https://huggingface.co/moonshotai/Kimi-K2-Thinking"
+      "source": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+      "flagship": true
     },
     {
       "name": "Kimi K2.5",
@@ -9683,7 +9792,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "A natively multimodal agent model built by continuing to train Kimi K2's base on about 15 trillion tokens of images and text. It can break a task into parts and hand them to a swarm of sub-agents working in parallel.",
-      "source": "https://huggingface.co/moonshotai/Kimi-K2.5"
+      "source": "https://huggingface.co/moonshotai/Kimi-K2.5",
+      "flagship": true
     },
     {
       "name": "Kimi K2.6",
@@ -9704,7 +9814,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "A multimodal agent model aimed at long end-to-end coding, design driven by code, autonomous work and coordinating swarms of agents. Moonshot says it works best with its Kimi Code command line tool.",
-      "source": "https://huggingface.co/moonshotai/Kimi-K2.6"
+      "source": "https://huggingface.co/moonshotai/Kimi-K2.6",
+      "flagship": true
     },
     {
       "name": "Kimi K2.7 Code",
@@ -9744,7 +9855,8 @@
       "price": "Free to run",
       "licence": "Kimi K3.1 Pro",
       "notes": "An open-weight multimodal model further trained from Kimi K3 across many domains, the first of the K3.1 series, with gains in coding, 3D creation, financial research and factual accuracy. At this size few can run it themselves.",
-      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "flagship": true
     },
     {
       "name": "Kimi K3.2 Flash",
@@ -9779,7 +9891,8 @@
       "price": "Free to run",
       "licence": "GLM-130B License",
       "notes": "A 130B bilingual model from the GLM team, an attempt to open a model at least as good as GPT-3 and to show how to train one. It can be quantised to run on four consumer graphics cards. The weights have their own licence.",
-      "source": "https://arxiv.org/abs/2210.02414"
+      "source": "https://arxiv.org/abs/2210.02414",
+      "flagship": true
     },
     {
       "name": "ChatGLM-6B",
@@ -9795,7 +9908,8 @@
       "price": "Free to run",
       "licence": "ChatGLM Model License",
       "notes": "An open bilingual chat model of 6.2B parameters on the General Language Model design. With quantisation it runs on a consumer graphics card, needing as little as 6GB of video memory, which put local chat within reach of many.",
-      "source": "https://huggingface.co/zai-org/chatglm-6b"
+      "source": "https://huggingface.co/zai-org/chatglm-6b",
+      "flagship": true
     },
     {
       "name": "ChatGLM2-6B",
@@ -9879,7 +9993,8 @@
       "context": "128K tokens",
       "price": "No longer sold",
       "notes": "Zhipu's hosted flagship of January 2024. Its chief executive said it was a large step up on the previous model and approached the capabilities of GPT-4. It was announced alongside a fund for open-source models. Zhipu's model list and API no longer offer the plain GLM-4.",
-      "source": "https://www.chinadaily.com.cn/a/202401/22/WS65ae31d7a3105f21a507dacb.html"
+      "source": "https://www.chinadaily.com.cn/a/202401/22/WS65ae31d7a3105f21a507dacb.html",
+      "flagship": true
     },
     {
       "name": "GLM-4-9B",
@@ -10002,7 +10117,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A foundation model for agents, with 355B parameters of which 32B are active, unifying reasoning, coding and agent abilities. It has a thinking mode for hard problems and tool use and a direct mode for quick answers.",
-      "source": "https://huggingface.co/zai-org/GLM-4.5"
+      "source": "https://huggingface.co/zai-org/GLM-4.5",
+      "flagship": true
     },
     {
       "name": "GLM-4.5-Air",
@@ -10060,7 +10176,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "An update to GLM-4.5 that widened the context window from 128K to 200K tokens for longer agent tasks, with better coding, reasoning and tool use and closer fit with agent frameworks.",
-      "source": "https://huggingface.co/zai-org/GLM-4.6"
+      "source": "https://huggingface.co/zai-org/GLM-4.6",
+      "flagship": true
     },
     {
       "name": "GLM-4.6V",
@@ -10115,7 +10232,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A coding-led update to GLM-4.6 with clear gains in agent work across programming languages and in the terminal. It thinks before every reply and tool call and can keep that reasoning across turns.",
-      "source": "https://huggingface.co/zai-org/GLM-4.7"
+      "source": "https://huggingface.co/zai-org/GLM-4.7",
+      "flagship": true
     },
     {
       "name": "GLM-4.7-Flash",
@@ -10168,7 +10286,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "Zhipu's model for complex systems engineering and long agent tasks. It is larger than the generation before and uses DeepSeek Sparse Attention to cut the cost of serving while keeping its long context.",
-      "source": "https://huggingface.co/zai-org/GLM-5"
+      "source": "https://huggingface.co/zai-org/GLM-5",
+      "flagship": true
     },
     {
       "name": "GLM-5.1",
@@ -10187,7 +10306,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A flagship for agentic engineering with much stronger coding than GLM-5, built to stay effective over far longer tasks instead of running out of ideas early. It is an open-weight model under the MIT licence.",
-      "source": "https://huggingface.co/zai-org/GLM-5.1"
+      "source": "https://huggingface.co/zai-org/GLM-5.1",
+      "flagship": true
     },
     {
       "name": "GLM-5.2",
@@ -10206,7 +10326,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A flagship for long-horizon tasks and the first GLM its makers describe as having a solid million-token context. It offers several levels of thinking effort and reuses sparse attention indexes to cut computation.",
-      "source": "https://huggingface.co/zai-org/GLM-5.2"
+      "source": "https://huggingface.co/zai-org/GLM-5.2",
+      "flagship": true
     },
     {
       "name": "GLM-5.3",
@@ -10225,7 +10346,8 @@
       "price": "Free to run",
       "licence": "GLM-5.3",
       "notes": "A model on the same base as GLM-5.2, with every gain coming from further training. It is much better at complex coding and long tasks, and Zhipu noted that its cyber security ability rose sharply too.",
-      "source": "https://huggingface.co/zai-org/GLM-5.3"
+      "source": "https://huggingface.co/zai-org/GLM-5.3",
+      "flagship": true
     },
     {
       "name": "GLM-5.3-Flash",
@@ -10266,7 +10388,8 @@
       "price": "Free to run",
       "licence": "GLM-5.4",
       "notes": "Zhipu's first flagship on what it calls the Loop Transformer architecture, aimed at using code to solve a much wider range of tasks. The weights carry Zhipu's own GLM-5.4 licence, so read it first.",
-      "source": "https://huggingface.co/zai-org/GLM-5.4"
+      "source": "https://huggingface.co/zai-org/GLM-5.4",
+      "flagship": true
     },
     {
       "name": "MiniMax-Text-01",
@@ -10283,7 +10406,8 @@
       "price": "Free to run",
       "licence": "MiniMax Model License",
       "notes": "A language model with 456B parameters, 45.9B active per token, on a hybrid of Lightning Attention, ordinary softmax attention and mixture of experts, designed to make very long context practical.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01",
+      "flagship": true
     },
     {
       "name": "MiniMax-VL-01",
@@ -10319,7 +10443,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "An open-weight reasoning model on a hybrid of lightning attention and mixture of experts, released with 40K and 80K thinking budgets. MiniMax said it needs a quarter of DeepSeek R1's computation on very long answers.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k",
+      "flagship": true
     },
     {
       "name": "MiniMax-M2",
@@ -10338,7 +10463,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "A compact, cheap mixture of experts for coding and agent work, with 230B parameters and only 10B active. MiniMax stressed multi-file edits, loops of running and fixing code, and repairs checked by tests.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
+      "flagship": true
     },
     {
       "name": "MiniMax-M2.1",
@@ -10357,7 +10483,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "An update to M2 tuned for robustness in coding, tool use, instruction following and long-range planning, with gains over M2 in such work as writing tests, optimising code and reviewing it.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1",
+      "flagship": true
     },
     {
       "name": "MiniMax-M2.5",
@@ -10376,7 +10503,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "A model trained with reinforcement learning in hundreds of thousands of realistic environments, for coding, tool use, search and office work. It needed about a fifth fewer rounds than M2.1 on several agent tasks.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
+      "flagship": true
     },
     {
       "name": "MiniMax-M2.7",
@@ -10395,7 +10523,8 @@
       "price": "Free to run",
       "licence": "MiniMax Non-Commercial",
       "notes": "A model MiniMax calls its first to take part deeply in its own development, updating its memory and building skills during training. It works in agent teams. Commercial use of the weights needs written permission.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+      "flagship": true
     },
     {
       "name": "MiniMax-M3",
@@ -10416,7 +10545,8 @@
       "price": "Free to run",
       "licence": "MiniMax Community",
       "notes": "A natively multimodal model with a million-token window, about 428B parameters and 23B active, trained on text, images and video together from the start, using MiniMax's own sparse attention.",
-      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "flagship": true
     },
     {
       "name": "MiniMax-M3.1-Flash",
@@ -10457,7 +10587,8 @@
       "context": "1M tokens",
       "price": "$0.80 / $3.10 per million tokens",
       "notes": "A natively multimodal model with 2.74 trillion parameters, 66B active and a million-token window, which MiniMax called the most intelligent it had trained. It said the weights would follow after safety evaluations.",
-      "source": "https://www.minimax.io/blog/m4"
+      "source": "https://www.minimax.io/blog/m4",
+      "flagship": true
     },
     {
       "name": "Doubao",
@@ -11100,7 +11231,6 @@
       "released": "2024-07",
       "does": [
         "chat",
-        "reasoning",
         "code",
         "tools"
       ],
@@ -11635,7 +11765,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "Xiaomi's 7B reasoning model, trained with reinforcement learning to improve maths and code together in a small model, which its authors say had been thought hard when most such work used models of 32B or more.",
-      "source": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL"
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL",
+      "flagship": true
     },
     {
       "name": "MiMo-VL-7B",
@@ -11687,7 +11818,8 @@
       "cutoff": "December 2024",
       "licence": "MIT",
       "notes": "A mixture of experts with 309B total and 15B active parameters for fast reasoning and agent work, using a hybrid attention design and multi-token prediction to cut the cost of running it.",
-      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash"
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+      "flagship": true
     },
     {
       "name": "MiMo-V2-Pro",
@@ -11705,7 +11837,8 @@
       "context": "1M tokens",
       "price": "No longer sold",
       "notes": "A model with about a trillion parameters, 42B active, and a million-token window, announced in March 2026 with an omni-modal sibling. It mixes global and sliding-window attention and was offered through Xiaomi's API. Xiaomi switched it off in June 2026.",
-      "source": "https://mimo.mi.com/docs/en-US/updates/model"
+      "source": "https://mimo.mi.com/docs/en-US/updates/model",
+      "flagship": true
     },
     {
       "name": "MiMo-V2.5",
@@ -11746,7 +11879,8 @@
       "price": "Free to run",
       "licence": "MIT",
       "notes": "A mixture of experts with 1.02T total and 42B active parameters for demanding software engineering and long agent tasks, under the MIT licence. Xiaomi retired it from its API in October 2026 in favour of V2.6.",
-      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
+      "flagship": true
     },
     {
       "name": "Ling",
@@ -16124,8 +16258,7 @@
       "size": "1.9B",
       "released": "2024-03",
       "does": [
-        "vision",
-        "reasoning"
+        "vision"
       ],
       "status": "superseded",
       "price": "Free to run",
@@ -17272,7 +17405,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "A 7B model from Mistral in base and instruction forms, released for download under Apache 2.0, which the company reported as outperforming Llama 2 13B.",
-      "source": "https://huggingface.co/mistralai/Mistral-7B-v0.1"
+      "source": "https://huggingface.co/mistralai/Mistral-7B-v0.1",
+      "flagship": true
     },
     {
       "name": "Mistral Medium 1.0",
@@ -17304,7 +17438,8 @@
       "context": "32K tokens",
       "price": "No longer sold",
       "notes": "The first Mistral Large, launched in February 2024 and offered through Mistral's own service and Azure. It was fluent in five European languages and supported function calling. It was retired in June 2025.",
-      "source": "https://mistral.ai/news/mistral-large"
+      "source": "https://mistral.ai/news/mistral-large",
+      "flagship": true
     },
     {
       "name": "Mixtral 8x22B",
@@ -17348,8 +17483,7 @@
       "size": "7B",
       "released": "2024-07",
       "does": [
-        "chat",
-        "reasoning"
+        "chat"
       ],
       "status": "superseded",
       "price": "Free to run",
@@ -17408,7 +17542,8 @@
       "price": "Free to run",
       "licence": "Mistral Research License",
       "notes": "A 123B dense model sized for inference on a single node, with stronger code, mathematics, language support and function calling. The weights came under Mistral's research licence.",
-      "source": "https://mistral.ai/news/mistral-large-2407"
+      "source": "https://mistral.ai/news/mistral-large-2407",
+      "flagship": true
     },
     {
       "name": "Pixtral 12B",
@@ -17542,7 +17677,8 @@
       "status": "retired",
       "price": "No longer sold",
       "notes": "A hosted mid-priced model that Mistral aimed at coding and business work, which companies could also deploy on their own systems by arrangement. Mistral Medium 3.1 followed it.",
-      "source": "https://mistral.ai/news/mistral-medium-3"
+      "source": "https://mistral.ai/news/mistral-medium-3",
+      "flagship": true
     },
     {
       "name": "Devstral Small",
@@ -17712,7 +17848,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "A sparse mixture of experts released under Apache 2.0 in base and instruction forms, with image input, trained with 41 billion active parameters. Mistral Large 4 followed it.",
-      "source": "https://mistral.ai/news/mistral-3"
+      "source": "https://mistral.ai/news/mistral-3",
+      "flagship": true
     },
     {
       "name": "Ministral 3",
@@ -17790,7 +17927,8 @@
       "price": "Free to run",
       "licence": "Modified MIT",
       "notes": "A dense 128B model handling chat, reasoning and coding in one set of weights, with adjustable reasoning effort and image input, released under a modified MIT licence.",
-      "source": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+      "source": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+      "flagship": true
     },
     {
       "name": "Leanstral 1.5",
@@ -17845,7 +17983,8 @@
       "price": "$0.70 / $2.10 per million tokens",
       "licence": "Mistral Ecosystem Open-Weight License",
       "notes": "A mixture of experts of about a trillion parameters, joining reasoning, coding and agent work in one model, which Mistral says it trained from scratch in Europe.",
-      "source": "https://mistral.ai/news/mistral-large-4"
+      "source": "https://mistral.ai/news/mistral-large-4",
+      "flagship": true
     },
     {
       "name": "Mistral 5 Flash",
@@ -17903,7 +18042,8 @@
       "price": "Free to run",
       "licence": "CC-BY-NC-4.0",
       "notes": "A Cohere model optimised for conversation and long-context tasks, with tool use and answers from supplied documents. The hosted March 2024 version was deprecated in September 2025.",
-      "source": "https://huggingface.co/CohereLabs/c4ai-command-r-v01"
+      "source": "https://huggingface.co/CohereLabs/c4ai-command-r-v01",
+      "flagship": true
     },
     {
       "name": "Command R+",
@@ -17921,7 +18061,8 @@
       "price": "Free to run",
       "licence": "CC-BY-NC-4.0",
       "notes": "The larger companion to Command R, for complex retrieval over long documents and multi-step tool use. The hosted April 2024 version was deprecated in September 2025.",
-      "source": "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
+      "source": "https://huggingface.co/CohereLabs/c4ai-command-r-plus",
+      "flagship": true
     },
     {
       "name": "Command R 08-2024",
@@ -18063,7 +18204,8 @@
       "price": "Free to run",
       "licence": "Apache-2.0",
       "notes": "A mixture of experts putting reasoning, image input, translation and tool use in one set of weights across 48 languages. It was released under Apache 2.0 and is the last Command A model.",
-      "source": "https://docs.cohere.com/v2/changelog/command-a-plus-05-2026"
+      "source": "https://docs.cohere.com/v2/changelog/command-a-plus-05-2026",
+      "flagship": true
     },
     {
       "name": "North Mini Code",
@@ -19176,7 +19318,6 @@
       "size": "7B and 34B",
       "released": "2023-10",
       "does": [
-        "reasoning",
         "tools",
         "code"
       ],
@@ -19675,7 +19816,8 @@
       "price": "Free to run",
       "licence": "EXAONE AI Model License (non-commercial)",
       "notes": "LG AI Research's first openly released EXAONE, a 7.8B instruction-tuned model that is bilingual and particularly strong in Korean. EXAONE 3.5 followed it.",
-      "source": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct"
+      "source": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct",
+      "flagship": true
     },
     {
       "name": "EXAONE 3.5",
@@ -19691,7 +19833,8 @@
       "price": "Free to run",
       "licence": "EXAONE AI Model License (non-commercial)",
       "notes": "Instruction-tuned models from LG AI Research, bilingual in English and Korean, from an on-device 2.4B size to 32B, all able to process long contexts.",
-      "source": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-32B-Instruct"
+      "source": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-32B-Instruct",
+      "flagship": true
     },
     {
       "name": "EXAONE Deep",
@@ -19728,7 +19871,8 @@
       "price": "Free to run",
       "licence": "EXAONE AI Model License (non-commercial)",
       "notes": "A model from LG AI Research with both a reasoning mode and a quicker non-reasoning mode in one, built with agentic tool use in mind.",
-      "source": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B"
+      "source": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B",
+      "flagship": true
     },
     {
       "name": "K-EXAONE",
@@ -19748,7 +19892,8 @@
       "cutoff": "December 2024",
       "licence": "K-EXAONE AI Model License",
       "notes": "LG AI Research's large multilingual mixture of experts, with 23 billion of its 236 billion parameters active, for reasoning, agent work and long inputs.",
-      "source": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B"
+      "source": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B",
+      "flagship": true
     },
     {
       "name": "EXAONE 4.5",
@@ -19788,7 +19933,8 @@
       "cutoff": "Q2 2025",
       "licence": "Apache-2.0",
       "notes": "K-EXAONE scaled to more than three times its size by upcycling and then trained further, a multilingual mixture of experts from LG AI Research.",
-      "source": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+      "source": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+      "flagship": true
     },
     {
       "name": "HyperCLOVA",
@@ -26863,7 +27009,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "The first Suno model its makers called capable of radio-quality music, making full two-minute songs in seconds with more styles and closer following of prompts than before. Suno has since retired it.",
-      "source": "https://suno.com/blog/v3"
+      "source": "https://suno.com/blog/v3",
+      "flagship": true
     },
     {
       "name": "Suno v3.5",
@@ -26879,7 +27026,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "A Suno update that generates songs of four minutes in one go, with two-minute extensions and better song structure. Suno has since retired it.",
-      "source": "https://suno.com/release-notes"
+      "source": "https://suno.com/release-notes",
+      "flagship": true
     },
     {
       "name": "Suno v4",
@@ -26895,7 +27043,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "A Suno update with cleaner audio, sharper lyrics and livelier song structures, plus a way to remaster tracks made with older models. Suno has since retired it.",
-      "source": "https://suno.com/blog/v4"
+      "source": "https://suno.com/blog/v4",
+      "flagship": true
     },
     {
       "name": "Suno v4.5",
@@ -26911,7 +27060,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "A Suno update with greater variety and accuracy across genres, richer vocals and prompts that may use evocative description, with a helper to expand them. Suno has since retired it.",
-      "source": "https://suno.com/blog/introducing-v4-5"
+      "source": "https://suno.com/blog/introducing-v4-5",
+      "flagship": true
     },
     {
       "name": "Suno v5",
@@ -26927,7 +27077,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "A Suno model with clearer audio, more natural vocals, more creative control and better grasp of genre, able to remaster older tracks. Suno has since retired it.",
-      "source": "https://suno.com/release-notes"
+      "source": "https://suno.com/release-notes",
+      "flagship": true
     },
     {
       "name": "Suno v6",
@@ -26943,7 +27094,8 @@
       "context": "Not applicable",
       "price": "Subscription: Pro $10 a month, Premier $30",
       "notes": "The first Suno model family built with licensing partners, in a steady flagship, a more unpredictable wild version and a faster mini. Suno retired its earlier models as it rolled out.",
-      "source": "https://suno.com/release-notes"
+      "source": "https://suno.com/release-notes",
+      "flagship": true
     },
     {
       "name": "Suno v6.1",
@@ -26959,7 +27111,8 @@
       "context": "Not applicable",
       "price": "Subscription: Pro $10 a month, Premier $30",
       "notes": "Suno’s latest model, which follows detailed prompts and instructions more closely than v6, with crisper sound and better duets. A wild variant gives more variety.",
-      "source": "https://suno.com/release-notes"
+      "source": "https://suno.com/release-notes",
+      "flagship": true
     },
     {
       "name": "Suno Speech",
@@ -27768,7 +27921,8 @@
       "price": "Free to run",
       "licence": "FLUX Non-Commercial",
       "notes": "The large open-weight model of the FLUX.2 family, making images and editing them from one or several reference pictures in a single checkpoint. The licence does not allow commercial use of the model without a paid agreement. FLUX 3 Image Klein followed as the newer open model.",
-      "source": "https://bfl.ai/blog/flux-2"
+      "source": "https://bfl.ai/blog/flux-2",
+      "flagship": true
     },
     {
       "name": "FLUX.2 [klein] 4B",
@@ -29534,7 +29688,8 @@
       "price": "Free to run",
       "licence": "Ideogram 4 Non-Commercial",
       "notes": "Ideogram's first open-weight model. It takes structured JSON prompts with bounding boxes and colour codes, and works up to 2K. The weights are gated and for non-commercial use. Ideogram 4.6 dev has since replaced it.",
-      "source": "https://huggingface.co/ideogram-ai/ideogram-4-fp8"
+      "source": "https://huggingface.co/ideogram-ai/ideogram-4-fp8",
+      "flagship": true
     },
     {
       "name": "Ideogram 4.6 dev",
@@ -30818,7 +30973,8 @@
       "context": "Not applicable",
       "price": "$0.04 per image",
       "notes": "An October 2024 successor to FLUX.1 [pro] that the maker said generated six times faster while improving quality, prompt following and variety. It launched alongside the maker's beta API.",
-      "source": "https://bfl.ai/blog/24-10-02-flux"
+      "source": "https://bfl.ai/blog/24-10-02-flux",
+      "flagship": true
     },
     {
       "name": "FLUX1.1 [pro] Ultra",
@@ -31337,7 +31493,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "A February 2024 model for text to image, announced with strong text rendering and a Magic Prompt feature that helps write prompts. It is retired in Ideogram's app but still priced in the API.",
-      "source": "https://siliconangle.com/2024/02/29/ideogram-raises-80m-releases-text-image-model/"
+      "source": "https://siliconangle.com/2024/02/29/ideogram-raises-80m-releases-text-image-model/",
+      "flagship": true
     },
     {
       "name": "Ideogram 4.5",
@@ -31353,7 +31510,8 @@
       "context": "Not applicable",
       "price": "from $0.008 per image",
       "notes": "A model for generating and precisely editing images, released in late September 2026, that aims to stop artefacts and colour changes building up over repeated edits. It accepts an optional mask.",
-      "source": "https://ideogram.ai/models/4.5/"
+      "source": "https://ideogram.ai/models/4.5/",
+      "flagship": true
     },
     {
       "name": "Ideogram 4.6",
@@ -31369,7 +31527,8 @@
       "context": "Not applicable",
       "price": "from $0.008 per image",
       "notes": "An Ideogram model released in November 2026 for generating and precisely editing pictures at up to 4K. An open-weight version, 4.6 Dev, can be run on a user's own hardware.",
-      "source": "https://ideogram.ai/models/4.6/"
+      "source": "https://ideogram.ai/models/4.6/",
+      "flagship": true
     },
     {
       "name": "Ideogram Vector",
@@ -32144,7 +32303,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "The first numbered Midjourney model, from February 2022. Midjourney makes images from written prompts and was run through Discord and later a website. V2 followed in April.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V2",
@@ -32159,7 +32319,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "The second Midjourney model, launched in April 2022, a few months before the service opened its public beta in July. V3 followed it that month.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V3",
@@ -32174,7 +32335,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "The Midjourney model released on 25 July 2022, shortly after the service entered open beta. V4 followed it in November.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V4",
@@ -32189,7 +32351,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "A Midjourney model released as an alpha in November 2022. From this version on, Midjourney's models were trained on Google's TPU chips. V5 followed in March 2023.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V5",
@@ -32204,7 +32367,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "A Midjourney model released as an alpha on 15 March 2023, making images from written prompts. V5.1 followed in May.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V5.1",
@@ -32219,7 +32383,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "A May 2023 version of V5 that applied more of Midjourney's own styling to pictures, with a RAW variant that worked better with literal prompts.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V5.2",
@@ -32234,7 +32399,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "A June 2023 version that brought a new aesthetics system and the ability to zoom out, generating surroundings for an existing picture. V6 followed in December.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V6",
@@ -32249,7 +32415,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "Trained from scratch over nine months and released as an alpha in December 2023, V6 rendered text in pictures better and interpreted prompts more literally.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V6.1",
@@ -32264,7 +32431,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "An update to Midjourney V6 released on 31 July 2024, making images from written prompts. V7 followed it in April 2025.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V7",
@@ -32279,7 +32447,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "Released as an alpha in April 2025, Midjourney's first new image model in nearly a year. V8 followed it in March 2026.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V8",
@@ -32294,7 +32463,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "Released as an alpha in March 2026, the start of the V8 line of Midjourney image models. V8.1 followed in April and V8.2 in July.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Midjourney V8.1",
@@ -32325,7 +32495,8 @@
       "context": "Not applicable",
       "price": "By subscription",
       "notes": "A Midjourney release of 9 December 2026 with live previews, a 4K upscaler, a new editing model, improved typography and a thinking mode for complicated prompts.",
-      "source": "https://en.wikipedia.org/wiki/Midjourney"
+      "source": "https://en.wikipedia.org/wiki/Midjourney",
+      "flagship": true
     },
     {
       "name": "Niji",
@@ -32432,7 +32603,8 @@
       "context": "Not applicable",
       "price": "$0.05 to $0.08 per image",
       "notes": "Released in August 2024 with an iOS app and a developer API. It brought better realism and new features to Ideogram, which was known for drawing text in pictures. Ideogram 3.0 followed.",
-      "source": "https://decrypt.co/245823/ideogram-2-release-realism-flux-midjourney"
+      "source": "https://decrypt.co/245823/ideogram-2-release-realism-flux-midjourney",
+      "flagship": true
     },
     {
       "name": "Ideogram 2a",
@@ -32462,7 +32634,8 @@
       "context": "Not applicable",
       "price": "$0.03 to $0.09 per image",
       "notes": "The March 2025 model that joined convincing photography with legible text, and added style references, style presets, negative prompts and colour palettes. Newer versions have passed it, but it remains the only Ideogram model with those style controls.",
-      "source": "https://ideogram.ai/models/3.0/"
+      "source": "https://ideogram.ai/models/3.0/",
+      "flagship": true
     },
     {
       "name": "Stable Diffusion 3 Large",
@@ -33635,7 +33808,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "A video to video model that restyled existing footage to match a picture or a prompt, turned mock-ups into stylised renders and could restyle only chosen regions. Gen-2 followed. Runway retired it in April 2025.",
-      "source": "https://runwayml.com/research/gen-1"
+      "source": "https://runwayml.com/research/gen-1",
+      "flagship": true
     },
     {
       "name": "Runway Gen-2",
@@ -33651,7 +33825,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "Generates new video from text, a picture or a video clip, with modes for restyling footage and turning mock-ups into renders. It was opened to the public on the web in June 2023.",
-      "source": "https://runwayml.com/research/gen-2"
+      "source": "https://runwayml.com/research/gen-2",
+      "flagship": true
     },
     {
       "name": "Runway Gen-3 Alpha",
@@ -33667,7 +33842,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "Runway's first model trained on its new large-scale multimodal infrastructure, presented as a major step over Gen-2 in fidelity, consistency and motion. Runway retired it in July 2026.",
-      "source": "https://runwayml.com/research/introducing-gen-3-alpha"
+      "source": "https://runwayml.com/research/introducing-gen-3-alpha",
+      "flagship": true
     },
     {
       "name": "Runway Gen-3 Alpha Turbo",
@@ -33699,7 +33875,8 @@
       "context": "Not applicable",
       "price": "12 credits a second, on a Runway plan",
       "notes": "Built for consistency: the same characters, places and objects can be carried across scenes from reference images while keeping the style and mood. Gen-4.5 followed.",
-      "source": "https://runway.com/research/introducing-runway-gen-4"
+      "source": "https://runway.com/research/introducing-runway-gen-4",
+      "flagship": true
     },
     {
       "name": "Runway Gen-4 Turbo",
@@ -33795,7 +33972,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "Luma's text to video model, which also works from still pictures and was noted for capturing motion realistically. Critics remarked on a lack of openness about its training data. Luma now calls it deprecated and no longer offers it, Ray having replaced it.",
-      "source": "https://en.wikipedia.org/wiki/Dream_Machine_(text-to-video_model)"
+      "source": "https://en.wikipedia.org/wiki/Dream_Machine_(text-to-video_model)",
+      "flagship": true
     },
     {
       "name": "Ray2",
@@ -33811,7 +33989,8 @@
       "context": "Not applicable",
       "price": "$1.50 a second at 720p, $0.75 at 540p, on Amazon Bedrock",
       "notes": "Luma's second generation video model, which added camera motion controls a few months after release. Ray3 followed it.",
-      "source": "https://lumalabs.ai/changelog"
+      "source": "https://lumalabs.ai/changelog",
+      "flagship": true
     },
     {
       "name": "Ray3",
@@ -33828,7 +34007,8 @@
       "context": "Not applicable",
       "price": "No longer sold",
       "notes": "Luma calls it a reasoning video model, able to think through a request, and says it was the first to output 16-bit high dynamic range footage. A draft mode is for quick exploring. Luma no longer lists it among the models it sells.",
-      "source": "https://lumalabs.ai/news/ray3"
+      "source": "https://lumalabs.ai/news/ray3",
+      "flagship": true
     },
     {
       "name": "Ray3.14",
@@ -33844,7 +34024,8 @@
       "context": "Not applicable",
       "price": "100 credits for 5 seconds at 720p, on a Luma plan",
       "notes": "A faster and cheaper revision of Ray3 that generates native 1080p video, with better prompt following and steadier video to video modification.",
-      "source": "https://lumalabs.ai/news/ray3_14"
+      "source": "https://lumalabs.ai/news/ray3_14",
+      "flagship": true
     },
     {
       "name": "Ray3.2",
@@ -33860,7 +34041,8 @@
       "context": "Not applicable",
       "price": "100 credits for 5 seconds at 720p",
       "notes": "A Ray3 update designed for direction, letting users steer a video frame by frame, and offered through an API as well. It was developed with advertising, film and game creators.",
-      "source": "https://lumalabs.ai/news/introducing-ray-3-2"
+      "source": "https://lumalabs.ai/news/introducing-ray-3-2",
+      "flagship": true
     },
     {
       "name": "Kling 1.0",
@@ -33875,7 +34057,8 @@
       "status": "superseded",
       "context": "Not applicable",
       "notes": "Kuaishou's first Kling model, which turns text into video and was presented as able to show large movements and follow the physics of the real world.",
-      "source": "https://www.prnewswire.com/apac/news-releases/kuaishou-unveils-proprietary-video-generation-model-kling-testing-now-available-302168760.html"
+      "source": "https://www.prnewswire.com/apac/news-releases/kuaishou-unveils-proprietary-video-generation-model-kling-testing-now-available-302168760.html",
+      "flagship": true
     },
     {
       "name": "Kling 1.5",
@@ -33905,7 +34088,8 @@
       "status": "superseded",
       "context": "Not applicable",
       "notes": "A December 2024 update with better response to text, visual quality and coherence of motion, offered in standard and high-quality modes.",
-      "source": "https://pandaily.com/kuaishou-kling-1-6-model-releases"
+      "source": "https://pandaily.com/kuaishou-kling-1-6-model-releases",
+      "flagship": true
     },
     {
       "name": "Kling 2.0",
@@ -33920,7 +34104,8 @@
       "status": "superseded",
       "context": "Not applicable",
       "notes": "A new generation of the video model, launched together with a new image model, which Kuaishou said had passed 22 million users by then. Kling 2.1 followed.",
-      "source": "https://mrem.bernama.com/viewsm.php?idm=50794"
+      "source": "https://mrem.bernama.com/viewsm.php?idm=50794",
+      "flagship": true
     },
     {
       "name": "Kling 2.1",
@@ -33951,7 +34136,8 @@
       "context": "Not applicable",
       "price": "$0.042 a second at 720p, $0.07 at 1080p",
       "notes": "An update to both text to video and image to video that Kuaishou said improved quality while lowering the price. Kling 2.6 followed.",
-      "source": "https://mrem.bernama.com/viewsm.php?idm=52282"
+      "source": "https://mrem.bernama.com/viewsm.php?idm=52282",
+      "flagship": true
     },
     {
       "name": "Kling O1",
@@ -34035,7 +34221,8 @@
       "context": "Not applicable",
       "price": "$0.157 a second at 720p, $0.235 at 1080p, without input video",
       "notes": "Makes clips of up to 30 seconds with a focus on intense motion and complex camera work, accepts up to 15 reference inputs and can output 4K.",
-      "source": "https://bernama.com/en/press/news.php?id=2622471"
+      "source": "https://bernama.com/en/press/news.php?id=2622471",
+      "flagship": true
     },
     {
       "name": "Kling 4.5",
@@ -34052,7 +34239,8 @@
       "context": "Not applicable",
       "price": "$0.066 a second at 480p, $0.246 at 1080p",
       "notes": "Released as a preview, it generates up to 45 seconds in one pass from text or a picture, with a cheaper 480p Draft Mode for trying ideas before a 1080p render.",
-      "source": "https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/"
+      "source": "https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/",
+      "flagship": true
     },
     {
       "name": "Seedance 1.0",
@@ -39756,6 +39944,544 @@
       "licence": "Apache-2.0",
       "notes": "An early 3B checkpoint from Pleias, trained from scratch on synthetic data, that calls tools and answers questions about long documents, with an adjustable amount of reasoning.",
       "source": "https://huggingface.co/PleIAs/testo-3b"
+    },
+    {
+      "name": "GPT-Ada",
+      "provider": "OpenAI",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "chat",
+        "reasoning",
+        "tools",
+        "code",
+        "vision",
+        "audio"
+      ],
+      "status": "current",
+      "notes": "A research model that OpenAI announced on 21 December 2026 as the first in Voyager, a programme giving chosen partners early access. It is by invitation only and is not in ChatGPT, so most readers cannot use it. It takes text, images and audio and answers in text, and is meant for long engineering problems such as chip design. OpenAI says it beats GPT-6.3 Astra on most of the tests it reported; those claims are OpenAI's own. Figures here come from search summaries of OpenAI's announcement and secondary coverage, as the page itself could not be fetched.",
+      "source": "https://openai.com/index/voyager/"
+    },
+    {
+      "name": "Muse Realtime Voice",
+      "provider": "Meta",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-12",
+      "does": [
+        "audio"
+      ],
+      "status": "current",
+      "context": "Sessions of up to 60 minutes",
+      "price": "$0.02 per minute of session",
+      "notes": "Meta's speech to speech model for voice agents, opened to developers on 17 December 2026. It works in eleven languages. It does not call tools itself: it hands that work to the developer's own agent or to another Muse model, which is billed separately. The charge runs for as long as the session is open, silence included. Figures here come from search summaries of Meta's documentation, as the page itself could not be fetched.",
+      "source": "https://dev.meta.ai/docs/muse-realtime-voice"
+    },
+    {
+      "name": "Keye-VL-2.0",
+      "provider": "Kuaishou",
+      "access": "open",
+      "size": "30B total, 3B active",
+      "released": "2026-05",
+      "does": [
+        "chat",
+        "reasoning",
+        "vision",
+        "video"
+      ],
+      "status": "current",
+      "context": "256K tokens",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "A model for understanding short video, from a company that serves a great deal of it. Kuaishou has also published a much larger version, of 671 billion parameters.",
+      "source": "https://github.com/Kwai-Keye/Keye"
+    },
+    {
+      "name": "XVERSE-65B",
+      "provider": "XVERSE",
+      "access": "open",
+      "size": "65B",
+      "released": "2023-11",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "16K tokens",
+      "price": "Free to run",
+      "licence": "XVERSE Model License",
+      "notes": "A large multilingual model from a Shenzhen games and 3D company, trained from nothing on more than 40 languages. It was free for companies to use on request.",
+      "source": "https://github.com/xverse-ai/XVERSE-65B"
+    },
+    {
+      "name": "Open-Sora Plan",
+      "provider": "Peking University",
+      "access": "open",
+      "size": "8.5B",
+      "released": "2024-04",
+      "does": [
+        "video"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "MIT",
+      "notes": "An open attempt to rebuild what OpenAI had shown with Sora, publishing the code, data and weights as it went. The latest version is 1.5, from June 2025. It is not the same project as Open-Sora.",
+      "source": "https://github.com/PKU-YuanGroup/Open-Sora-Plan"
+    },
+    {
+      "name": "Aria",
+      "provider": "Rhymes AI",
+      "access": "open",
+      "size": "25.3B total, 3.9B active",
+      "released": "2024-10",
+      "does": [
+        "chat",
+        "vision",
+        "video",
+        "code"
+      ],
+      "status": "current",
+      "context": "64K tokens",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "A mixture-of-experts model that reads text, pictures and video, and one of the first of its kind to be open in all of them from the start.",
+      "source": "https://github.com/rhymes-ai/Aria"
+    },
+    {
+      "name": "Kandinsky 5.0 Video Pro",
+      "provider": "Sber",
+      "access": "open",
+      "size": "19B, and a 2B Lite version",
+      "released": "2025-11",
+      "does": [
+        "video"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "MIT",
+      "notes": "Makes HD video from prompts in Russian or English, with control over how the camera moves. The Lite version came out in September 2025 and an image model shares the name.",
+      "source": "https://github.com/kandinskylab/kandinsky-5"
+    },
+    {
+      "name": "Kyutai STT",
+      "provider": "Kyutai",
+      "access": "open",
+      "size": "1B and 2.6B",
+      "released": "2025-06",
+      "does": [
+        "audio"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "CC-BY-4.0",
+      "notes": "Writes speech down as it is spoken. The smaller size handles English and French and knows when somebody has finished their turn, and the larger does English alone more accurately.",
+      "source": "https://github.com/kyutai-labs/delayed-streams-modeling"
+    },
+    {
+      "name": "MAGMA",
+      "provider": "Aleph Alpha",
+      "access": "open",
+      "size": "Not published",
+      "released": "2021-12",
+      "does": [
+        "vision",
+        "chat"
+      ],
+      "status": "superseded",
+      "price": "Free to run",
+      "licence": "MIT",
+      "notes": "An early way of giving a language model sight without training it again, by adding small adapters to a finished one. It came from a German start-up that later turned from models to services for government.",
+      "source": "https://github.com/Aleph-Alpha/magma"
+    },
+    {
+      "name": "Meditron-70B",
+      "provider": "EPFL",
+      "access": "open",
+      "size": "7B and 70B",
+      "released": "2023-11",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "4K tokens",
+      "price": "Free to run",
+      "cutoff": "August 2023",
+      "licence": "Llama 2 Community",
+      "notes": "Llama 2 trained further on medical papers and clinical guidelines, by a Swiss university. Its makers warn against using it for patients without much more testing.",
+      "source": "https://github.com/epfLLM/meditron"
+    },
+    {
+      "name": "GPT-NeoXT-Chat-Base-20B",
+      "provider": "Together",
+      "access": "open",
+      "size": "20B",
+      "released": "2023-03",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "2K tokens",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "The chat model at the heart of OpenChatKit, an early open answer to ChatGPT, tuned from GPT-NeoX-20B to follow instructions.",
+      "source": "https://github.com/togethercomputer/OpenChatKit"
+    },
+    {
+      "name": "Cosmos-Predict2.5",
+      "provider": "NVIDIA",
+      "access": "open",
+      "size": "2B and 14B",
+      "released": "2025-10",
+      "does": [
+        "video"
+      ],
+      "status": "superseded",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "NVIDIA Open Model",
+      "notes": "A world model for robots and self-driving cars: given a scene and an instruction, it makes video of what would happen next, for training other machines. Cosmos 3 has replaced it.",
+      "source": "https://github.com/nvidia-cosmos/cosmos-predict2.5"
+    },
+    {
+      "name": "StableLM 3B",
+      "provider": "Stability AI",
+      "access": "open",
+      "size": "3B",
+      "released": "2023-09",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "4K tokens",
+      "price": "Free to run",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "A small language model from a company better known for pictures, trained on four trillion tokens, which was a great deal for its size.",
+      "source": "https://github.com/Stability-AI/StableLM"
+    },
+    {
+      "name": "Stable Fast 3D",
+      "provider": "Stability AI",
+      "access": "open",
+      "size": "Not published",
+      "released": "2024-08",
+      "does": [
+        "3d"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "Stability AI Community",
+      "notes": "Turns one picture into a textured 3D object in about half a second, with the lighting in the photograph taken back out of the surface.",
+      "source": "https://github.com/Stability-AI/stable-fast-3d"
+    },
+    {
+      "name": "FramePack",
+      "provider": "Stanford University",
+      "access": "open",
+      "size": "13B",
+      "released": "2025-04",
+      "does": [
+        "video"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "A way of making long video on a small machine, by squeezing older frames harder the further back they are. It makes a minute of video on a laptop with 6GB of graphics memory, using a tuned HunyuanVideo.",
+      "source": "https://github.com/lllyasviel/FramePack"
+    },
+    {
+      "name": "FireRedASR",
+      "provider": "Xiaohongshu",
+      "access": "open",
+      "size": "1.1B and 8.3B",
+      "released": "2025-01",
+      "does": [
+        "audio"
+      ],
+      "status": "superseded",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "Speech recognition for Mandarin, its dialects and English, from the company behind Xiaohongshu. A second version came in February 2026.",
+      "source": "https://github.com/FireRedTeam/FireRedASR"
+    },
+    {
+      "name": "OpenVLA",
+      "provider": "Stanford University",
+      "access": "open",
+      "size": "7B",
+      "released": "2024-06",
+      "does": [
+        "vision",
+        "tools"
+      ],
+      "status": "superseded",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "MIT",
+      "notes": "A model that turns a camera picture and an instruction into the movements of a robot arm. It was the first good one of its kind to be open, and learned from nearly a million demonstrations on many kinds of robot.",
+      "source": "https://github.com/openvla/openvla"
+    },
+    {
+      "name": "π0.5",
+      "provider": "Physical Intelligence",
+      "access": "open",
+      "size": "Not published",
+      "released": "2025-09",
+      "does": [
+        "vision",
+        "tools"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "A model for robots that has tidied kitchens and made beds in homes it had not seen before. The date is that of the open weights. The company published π0, its first, in February 2025.",
+      "source": "https://github.com/Physical-Intelligence/openpi"
+    },
+    {
+      "name": "GR00T N1.7",
+      "provider": "NVIDIA",
+      "access": "open",
+      "size": "3B",
+      "released": "2026",
+      "does": [
+        "vision",
+        "tools"
+      ],
+      "status": "current",
+      "context": "Not applicable",
+      "price": "Free to run",
+      "licence": "NVIDIA Open Model, Apache-2.0 for the code",
+      "notes": "A base model for humanoid robots, taking in what the robot sees and what it has been told, and giving out movement. It has a slow part that thinks and a fast part that moves.",
+      "source": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    {
+      "name": "Vidu Q3",
+      "provider": "Shengshu",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2026-01",
+      "does": [
+        "video",
+        "audio"
+      ],
+      "status": "superseded",
+      "context": "Not applicable",
+      "price": "Credits on a subscription, no published per-second rate",
+      "notes": "Makes up to 16 seconds of video at once with its own sound. The company grew out of Tsinghua University, and a preview of Q4 has since followed. The maker's page could not be read for this entry, which rests on search summaries of the maker's page and on general knowledge.",
+      "source": "https://www.vidu.com/vidu-q3"
+    },
+    {
+      "name": "Pika 1.0",
+      "provider": "Pika",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2023-11",
+      "does": [
+        "video"
+      ],
+      "status": "retired",
+      "context": "Not applicable",
+      "price": "No longer sold",
+      "notes": "Text to video with editing tools, from two Stanford students who had left their doctorates. It drew half a million people while it was still a bot on Discord. The maker's page could not be read for this entry, which rests on search summaries of news reports and on general knowledge.",
+      "source": "https://www.tomsguide.com/news/pika-labs-begins-rollout-of-its-new-ai-video-model-heres-why-this-is-big"
+    },
+    {
+      "name": "Swallow 70B",
+      "provider": "Tokyo Institute of Technology",
+      "access": "open",
+      "size": "7B, 13B and 70B",
+      "released": "2023-12",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "4K tokens",
+      "price": "Free to run",
+      "licence": "Llama 2 Community",
+      "notes": "Meta's Llama 2 given a long course of Japanese. The same group has since done this for each new Llama, and for models from Google and Alibaba.",
+      "source": "https://huggingface.co/tokyotech-llm/Swallow-70b-instruct-hf"
+    },
+    {
+      "name": "Typhoon 2 70B",
+      "provider": "SCB 10X",
+      "access": "open",
+      "size": "70B",
+      "released": "2024-12",
+      "does": [
+        "chat",
+        "tools"
+      ],
+      "status": "current",
+      "context": "90K tokens",
+      "price": "Free to run",
+      "licence": "Llama 3.1 Community",
+      "notes": "A model for Thai from the technology arm of one of Thailand's largest banks, built on Llama 3.1.",
+      "source": "https://huggingface.co/typhoon-ai/llama3.1-typhoon2-70b-instruct"
+    },
+    {
+      "name": "InkubaLM 0.4B",
+      "provider": "Lelapa AI",
+      "access": "open",
+      "size": "0.4B",
+      "released": "2024-05",
+      "does": [
+        "chat"
+      ],
+      "status": "current",
+      "price": "Free to run",
+      "licence": "CC-BY-NC-4.0",
+      "notes": "A very small model for African languages, among them Swahili, Hausa, Yoruba, isiZulu and isiXhosa, made in South Africa for places where computers and data are both scarce.",
+      "source": "https://arxiv.org/abs/2408.17024"
+    },
+    {
+      "name": "LatamGPT 70B",
+      "provider": "CENIA",
+      "access": "open",
+      "size": "70B",
+      "released": "2026-05",
+      "does": [
+        "chat"
+      ],
+      "status": "current",
+      "price": "Free to run",
+      "licence": "Llama 3.1 Community",
+      "notes": "Made across Latin America and led from Chile, with the region's own books, records and ways of speaking added to Llama 3.1. It works in Spanish, Portuguese and English.",
+      "source": "https://huggingface.co/latam-gpt/Llama-3.1-70B-LatamGPT-SFT-1.0"
+    },
+    {
+      "name": "DeepCoder 14B",
+      "provider": "Agentica and Together AI",
+      "access": "open",
+      "size": "14B",
+      "released": "2025-04",
+      "does": [
+        "code",
+        "reasoning"
+      ],
+      "status": "current",
+      "context": "128K tokens",
+      "price": "Free to run",
+      "licence": "MIT",
+      "notes": "Showed that a small model could match OpenAI's o3-mini at programming contests after enough practice, and published the whole recipe. It started from a DeepSeek R1 distillation.",
+      "source": "https://huggingface.co/agentica-org/DeepCoder-14B-Preview"
+    },
+    {
+      "name": "Palmyra Large",
+      "provider": "Writer",
+      "access": "open",
+      "size": "20B",
+      "released": "2023",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "2K tokens",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "An early model for business writing. Its makers now advise against using it.",
+      "source": "https://huggingface.co/Writer/palmyra-large"
+    },
+    {
+      "name": "SQLCoder 70B",
+      "provider": "Defog",
+      "access": "open",
+      "size": "70B",
+      "released": "2024-01",
+      "does": [
+        "code"
+      ],
+      "status": "current",
+      "price": "Free to run",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "Turns a question in plain English into a database query, the one thing it is for. It was tuned from Code Llama.",
+      "source": "https://huggingface.co/defog/sqlcoder-70b-alpha"
+    },
+    {
+      "name": "BioMedLM",
+      "provider": "Stanford University",
+      "access": "open",
+      "size": "2.7B",
+      "released": "2022-12",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "1K tokens",
+      "price": "Free to run",
+      "licence": "BigScience BLOOM RAIL 1.0",
+      "notes": "Read nothing but medical papers and abstracts, and did well on medical exam questions for its size. It was called PubMedGPT until the owner of that name objected.",
+      "source": "https://huggingface.co/stanford-crfm/BioMedLM"
+    },
+    {
+      "name": "Guanaco 65B",
+      "provider": "University of Washington",
+      "access": "open",
+      "size": "7B to 65B",
+      "released": "2023-05",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "2K tokens",
+      "price": "Free to run",
+      "licence": "LLaMA, non-commercial",
+      "notes": "Tuned from LLaMA in one day on one graphics card. The method behind it, QLoRA, is how most people outside large companies have tuned models since.",
+      "source": "https://arxiv.org/abs/2305.14314"
+    },
+    {
+      "name": "Cerebras-GPT 13B",
+      "provider": "Cerebras",
+      "access": "open",
+      "size": "111M to 13B",
+      "released": "2023-03",
+      "does": [
+        "chat"
+      ],
+      "status": "superseded",
+      "context": "2K tokens",
+      "price": "Free to run",
+      "licence": "Apache-2.0",
+      "notes": "Seven sizes put out together by a maker of very large chips, to show that its machines could train them.",
+      "source": "https://arxiv.org/abs/2304.03208"
+    },
+    {
+      "name": "Skywork-R1V3",
+      "provider": "Skywork",
+      "access": "open",
+      "size": "38B",
+      "released": "2025-07",
+      "does": [
+        "reasoning",
+        "vision",
+        "chat"
+      ],
+      "status": "superseded",
+      "price": "Free to run",
+      "licence": "MIT",
+      "notes": "Reasons about pictures step by step, for the kind of question an exam sets beside a diagram or a graph.",
+      "source": "https://github.com/SkyworkAI/Skywork-R1V"
+    },
+    {
+      "name": "GLM-4-Plus",
+      "provider": "Z.ai (Zhipu AI)",
+      "access": "hosted",
+      "size": "Not published",
+      "released": "2024-08",
+      "does": [
+        "chat",
+        "tools",
+        "code"
+      ],
+      "status": "superseded",
+      "notes": "The top of the GLM-4 family, sold as a service by the company then known outside China as Zhipu AI.",
+      "source": "https://en.wikipedia.org/wiki/Zhipu_AI",
+      "flagship": true
     }
   ]
 }

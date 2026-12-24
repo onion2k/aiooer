@@ -63,7 +63,12 @@ export const modelFacts = (m) =>
   ].filter(([, v]) => v);
 
 const REQUIRED = ['name', 'provider', 'access', 'size', 'released', 'does', 'notes', 'status', 'source'];
-const ALLOWED = [...REQUIRED, 'licence', 'context', 'price', 'cutoff'];
+const ALLOWED = [...REQUIRED, 'licence', 'context', 'price', 'cutoff', 'flagship'];
+
+// The ways of looking at the directory, in the order the page offers them.
+// The words for each are in models.json, under "views", with the rest of what
+// the page says about itself.
+export const VIEWS = ['size', 'ability', 'lab', 'list'];
 
 // A release date, as the provider gave it: a year, or a year and a month.
 // Nothing here pretends to a day, because most providers do not give one.
@@ -81,8 +86,16 @@ export function parseModels(dir) {
   for (const p of raw.about)
     if (typeof p !== 'string' || p.trim().length < 20) throw new Error(`models.json has an empty "about" paragraph`);
 
+  for (const key of Object.keys(raw.views ?? {}))
+    if (!VIEWS.includes(key)) throw new Error(`models.json has words for a view called "${key}"`);
+  for (const key of VIEWS)
+    for (const field of ['choice', 'title', 'about'])
+      if (typeof raw.views?.[key]?.[field] !== 'string' || !raw.views[key][field].trim())
+        throw new Error(`models.json has no "${field}" for the view "${key}"`);
+
   const seen = new Set();
   const ids = new Map();
+  const led = new Map();
   const models = raw.models.map((m, i) => {
     const where = m.name ? `"${m.name}"` : `the model at position ${i + 1}`;
     for (const key of Object.keys(m))
@@ -107,6 +120,17 @@ export function parseModels(dir) {
     // left to guess: it decides whether they may use the model at all.
     if (m.access === 'open' && !m.licence) throw new Error(`${where} has open weights but no licence`);
     if (!STATUS[m.status]) throw new Error(`${where} is "${m.status}", which is not ${Object.keys(STATUS).join(', ')}`);
+    // A flagship is the model its lab led with on the day it came out, and
+    // the line between them is how the page shows a lab's rhythm. So a month
+    // can hold one, and it has to say which month.
+    if (m.flagship !== undefined) {
+      if (m.flagship !== true) throw new Error(`${where} has a "flagship" that is not true; leave it out instead`);
+      if (m.released.length !== 7) throw new Error(`${where} is a flagship, so its release needs a month`);
+      const month = `${m.provider} ${m.released}`;
+      if (led.has(month))
+        throw new Error(`${where} and "${led.get(month)}" are both ${m.provider}'s flagship that month`);
+      led.set(month, m.name);
+    }
     // A claim about somebody else's product needs somewhere a reader can go
     // and check it, which is the whole difference between this and hearsay.
     if (!/^https:\/\/[^\s"]+$/.test(m.source)) throw new Error(`${where} has no source to check it against`);
@@ -120,5 +144,5 @@ export function parseModels(dir) {
   const providers = [...new Set(models.map((m) => m.provider))].sort();
   const statuses = Object.keys(STATUS).filter((k) => models.some((m) => m.status === k));
   const capabilities = Object.keys(CAPABILITIES).filter((k) => models.some((m) => m.does.includes(k)));
-  return { checked: raw.checked, about: raw.about, models, providers, capabilities, statuses };
+  return { checked: raw.checked, about: raw.about, views: raw.views, models, providers, capabilities, statuses };
 }

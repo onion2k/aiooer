@@ -411,7 +411,7 @@ export function guideFile(intro) {
         `<section class="area-card module" id="module-${m.slug}" style="--hue:var(--hue-${m.hue})">
     <h2 class="area-title module-title" id="${anchor}">${sketch(picture)}<a href="page:mod-${m.slug}">${esc(m.name)}</a></h2>
     <p>${esc(about)}</p><p class="label">${esc(moduleMeta(m))}</p>
-    <details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : esc(p.shortTitle)}</li>`).join('')}</ol></details></section>`,
+    <details class="lesson-links"><summary>Lessons<span class="sr-only"> in ${esc(m.name)}</span></summary><ol class="guide-lessons">${m.parts.map((p) => `<li${p.written ? '' : ' class="is-coming"'}>${p.written ? `<a href="page:${p.out}">${esc(p.shortTitle)}</a>` : `${esc(p.shortTitle)} (coming)`}</li>`).join('')}</ol></details></section>`,
     )
     .join('');
   return collection(
@@ -622,7 +622,7 @@ export function directoryFile(dir, intro) {
   const checked = longDate(dir.checked);
   const main = `<main id="main" tabindex="-1"><div class="shell directory-layout grid-12"><div class="hero directory-hero">${pageCrumbs('Models', 'Models')}${sketch('lens')}<p class="eyebrow label">Reference</p><h1 class="title" id="directory-title">Models</h1><ul class="hero-meta label" role="list"><li>${
     ICONS.models
-  }<span>${dir.models.length} models</span></li><li>${ICONS.calendar}<span>Checked ${esc(checked)}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede">${dir.about.map((p) => `<p>${esc(smartPlain(p))}</p>`).join('')}</div>${directory(
+  }<span>${dir.models.length} models</span></li><li>${ICONS.calendar}<span>Checked ${esc(checked)}</span></li></ul>${tools('directory')}</div><div class="module-lede directory-lede"><p>${esc(smartPlain(dir.about[0]))}</p></div>${directory(
     dir,
   )}</div></main>`;
   const body = `${header(course, 'Models')}${main}${footer(intro.modules, currencyNote(intro), course)}`;

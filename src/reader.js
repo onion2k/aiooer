@@ -718,6 +718,7 @@
       var providers = ticked('provider');
       var states = ticked('status');
       var shown = 0;
+      year = picked('year') === 'all' ? '' : picked('year');
       for (var i = 0; i < modelRows.length; i++) {
         var row = modelRows[i];
         var name = row.getAttribute('data-name');
@@ -728,7 +729,8 @@
           (!words || name.indexOf(words) !== -1 || provider.indexOf(words) !== -1) &&
           (!kinds.length || kinds.indexOf(row.getAttribute('data-access')) !== -1) &&
           (!providers.length || providers.indexOf(slug) !== -1) &&
-          (!states.length || states.indexOf(row.getAttribute('data-status')) !== -1);
+          (!states.length || states.indexOf(row.getAttribute('data-status')) !== -1) &&
+          (!year || row.getAttribute('data-released').indexOf(year) === 0);
         // Every capability ticked has to be present, not just one of them:
         // asking for chat and vision means a model that does both.
         for (var d = 0; ok && d < does.length; d++) if (can.indexOf(does[d]) === -1) ok = false;
@@ -742,13 +744,301 @@
       count.textContent =
         shown === total ? 'Showing all ' + total + ' models.' : 'Showing ' + shown + ' of ' + total + ' models.';
       none.hidden = shown !== 0;
+      // One ability alone has pictures and words of its own. With none, or
+      // with several at once, the pictures are the ones of every model.
+      ability = does.length === 1 ? does[0] : 'all';
+      abilities.forEach(function (choice) {
+        choice.checked = does.length < 2 && choice.value === ability;
+      });
+      show(view ? view.getAttribute('data-view') : 'size');
     };
 
-    filterForm.addEventListener('input', sift);
-    filterForm.addEventListener('change', sift);
+    // ---- The timeline: the same models drawn against time, in three views,
+    // with the list as a fourth. The build draws the pictures the page opens
+    // with, and window.TIMELINE, the same code, draws the rest as they are
+    // asked for: one ability, one year, or another scale. It is given what the
+    // list says, so the page holds no second copy of the data, and a mark says
+    // which model it is by its place in that list.
+    var models = modelRows.map(function (row, i) {
+      return {
+        i: i,
+        name: row.querySelector('.model-name-text').textContent,
+        provider: row.querySelector('.model-provider').lastChild.textContent,
+        released: row.getAttribute('data-released'),
+        count: Number(row.getAttribute('data-count')) || null,
+        hosted: row.getAttribute('data-access') === 'hosted',
+        does: row.getAttribute('data-does').split(' '),
+        flagship: row.hasAttribute('data-flagship'),
+      };
+    });
+    // What each view shows now. The picture by ability is not one of them: its
+    // names lead somewhere once there is a script, so it is drawn again.
+    var drawn = { size: 'all  tenfold', lab: 'all  ' };
+    var views = [].slice.call(document.querySelectorAll('.model-view'));
+    var picker = document.querySelector('.view-picker');
+    var readout = document.querySelector('.tl-readout');
+    var slider = document.getElementById('tl-slider');
+    var open = document.querySelector('.tl-open');
+    var hint = [readout.querySelector('.tl-model').textContent, readout.querySelector('.tl-facts').textContent];
+    var marks = [];
+    var abilityPicker = document.querySelector('.ability-picker');
+    var abilities = [].slice.call(abilityPicker.querySelectorAll('input'));
+    var yearPicker = document.querySelector('.year-picker');
+    var scalePicker = document.querySelector('.scale-picker');
+    var pictures = document.querySelector('.tl-views');
+    var year = '';
+    var ability = 'all';
+    var view = null;
+    var walk = [];
+    var chosen = null;
+    // A click holds a model still, so that the pointer can cross other marks
+    // on its way to the button that opens it.
+    var held = false;
+
+    // The value of a row of buttons, and pressing one of them.
+    var picked = function (name) {
+      var on = document.querySelector('input[name="' + name + '"]:checked');
+      return on ? on.value : 'all';
+    };
+    var press = function (name, value) {
+      [].slice.call(document.querySelectorAll('input[name="' + name + '"]')).forEach(function (choice) {
+        choice.checked = choice.value === value;
+      });
+    };
+
+    var cellText = function (row, name) {
+      var cell = row.querySelector(name).cloneNode(true);
+      var label = cell.querySelector('.cell-label');
+      if (label) label.remove();
+      return cell.textContent.trim();
+    };
+
+    var tell = function (m) {
+      if (m === chosen) return;
+      if (chosen > -1 && chosen !== null && marks[chosen])
+        marks[chosen].forEach(function (mark) {
+          mark.classList.remove('is-on');
+        });
+      chosen = m;
+      var name = hint[0];
+      var facts = hint[1];
+      if (m !== -1) {
+        var row = modelRows[m];
+        name = row.querySelector('.model-name-text').textContent;
+        var size = cellText(row, '.model-size');
+        facts = [
+          cellText(row, '.model-provider'),
+          cellText(row, '.model-released'),
+          size === 'Not published' ? 'size not published' : size,
+          cellText(row, '.model-access').toLowerCase(),
+        ].join(' · ');
+        marks[m].forEach(function (mark) {
+          mark.classList.add('is-on');
+        });
+        slider.value = walk.indexOf(m) + 1;
+        slider.setAttribute('aria-valuetext', name + ', ' + facts.split(' · ').join(', '));
+      } else {
+        held = false;
+        slider.value = slider.max;
+        slider.setAttribute('aria-valuetext', 'No model chosen');
+      }
+      readout.querySelector('.tl-model').textContent = name;
+      readout.querySelector('.tl-facts').textContent = facts;
+      open.hidden = m === -1;
+      readout.classList.toggle('is-live', m !== -1);
+    };
+
+    // What the slider walks through: every model that the filters allow and
+    // this view draws, oldest first. The list runs newest first, so it is
+    // read from the end.
+    var retell = function () {
+      walk = [];
+      marks = modelRows.map(function () {
+        return [];
+      });
+      [].slice.call(view.querySelectorAll('.tl-plot [data-m]')).forEach(function (mark) {
+        var m = Number(mark.getAttribute('data-m'));
+        marks[m].push(mark);
+        mark.classList.toggle('is-out', modelRows[m].hidden);
+        mark.classList.toggle('is-on', m === chosen && !modelRows[m].hidden);
+      });
+      for (var i = modelRows.length - 1; i >= 0; i--) if (!modelRows[i].hidden && marks[i].length) walk.push(i);
+      // A lab with nothing left to show gives up its row.
+      [].slice.call(view.querySelectorAll(':is(.tl-labs, .tl-own) .tl-lane')).forEach(function (lane) {
+        lane.hidden = !lane.querySelector('[data-m]:not(.is-out)');
+      });
+      slider.max = Math.max(1, walk.length);
+      slider.disabled = !walk.length;
+      if (walk.indexOf(chosen) === -1) tell(-1);
+      else slider.value = walk.indexOf(chosen) + 1;
+    };
+
+    var show = function (key) {
+      views.forEach(function (section) {
+        section.hidden = section.getAttribute('data-view') !== key;
+        if (!section.hidden) view = section;
+      });
+      press('view', key);
+      scalePicker.hidden = key !== 'size';
+      readout.hidden = key === 'list';
+      var scale = key === 'size' ? picked('scale') : '';
+      var wanted = [ability, year, scale].join(' ');
+      if (key !== 'list' && drawn[key] !== wanted) {
+        view.innerHTML = window.TIMELINE.picture(models, {
+          view: key,
+          ability: ability,
+          year: Number(year) || null,
+          scale: scale,
+          live: true,
+        });
+        drawn[key] = wanted;
+      }
+      retell();
+    };
+
+    // Choosing an ability ticks it alone in the filters, which do the rest.
+    var choose = function (key) {
+      var boxes = filterForm.querySelectorAll('input[name="does"]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = boxes[i].value === key;
+      sift();
+    };
+
+    // The address says what is being looked at, so that it can be shared:
+    // #by-size-images-2025-even. What is not chosen is left out of it.
+    var SCALES = ['tenfold', 'even', 'middle'];
+    var sayWhere = function () {
+      var scale = view.id === 'by-size' ? picked('scale') : SCALES[0];
+      var parts = [view.id, ability === 'all' ? '' : ability, year, scale === SCALES[0] ? '' : scale];
+      history.replaceState(null, '', '#' + parts.filter(Boolean).join('-'));
+    };
+
+    // An address can name a view and what it shows, or a model in the list, as
+    // search and the rest of the guide do.
+    var goToHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var row = id && document.getElementById(id);
+      if (row && row.matches('.model-row')) {
+        if (row.hidden) {
+          filterForm.reset();
+          sift();
+        }
+        show('list');
+        row.scrollIntoView();
+        return true;
+      }
+      var parts = id.split('-');
+      var section = parts.shift() === 'by' && document.getElementById('by-' + parts.shift());
+      if (!section) return false;
+      var asked = { does: 'all', year: 'all', scale: SCALES[0] };
+      for (var i = 0; i < parts.length; i++) {
+        var name = SCALES.indexOf(parts[i]) !== -1 ? 'scale' : /^\d+$/.test(parts[i]) ? 'year' : 'does';
+        var known = document.querySelector('input[name="' + name + '"][value="' + CSS.escape(parts[i]) + '"]');
+        if (!known) return false;
+        asked[name] = parts[i];
+      }
+      press('year', asked.year);
+      press('scale', asked.scale);
+      choose(asked.does);
+      show(section.getAttribute('data-view'));
+      section.scrollIntoView();
+      return true;
+    };
+
+    picker.hidden = false;
+    picker.addEventListener('change', function (event) {
+      show(event.target.value);
+      sayWhere();
+    });
+    abilityPicker.hidden = false;
+    abilityPicker.addEventListener('change', function (event) {
+      choose(event.target.value);
+      sayWhere();
+    });
+    yearPicker.hidden = false;
+    yearPicker.addEventListener('change', function () {
+      sift();
+      sayWhere();
+    });
+    scalePicker.addEventListener('change', function () {
+      show(view.getAttribute('data-view'));
+      sayWhere();
+    });
+    // Going somewhere by a link in a picture takes away the link, so the focus
+    // moves to the heading of what it led to, and is not lost.
+    window.addEventListener('hashchange', function () {
+      if (goToHash() && view.getAttribute('data-view') !== 'list')
+        view.querySelector('.tl-heading').focus({ preventScroll: true });
+    });
+
+    // Reaching the slider by keyboard names the model it rests on, or the
+    // first press of an arrow would pass over that one unread.
+    slider.addEventListener('focus', function () {
+      if (chosen === -1 && walk.length) tell(walk[slider.value - 1]);
+    });
+    slider.addEventListener('input', function () {
+      held = false;
+      if (walk.length) tell(walk[slider.value - 1]);
+    });
+
+    // The mark nearest the pointer, so that nobody has to land on one a few
+    // pixels wide.
+    var nearest = function (event, reach) {
+      var best = -1;
+      var least = reach * reach;
+      var plot = event.target.closest('.tl-plot');
+      if (!plot) return best;
+      var all = plot.querySelectorAll('i:not(.is-out)');
+      for (var i = 0; i < all.length; i++) {
+        var box = all[i].getBoundingClientRect();
+        var x = Math.max(box.left - event.clientX, 0, event.clientX - box.right);
+        var y = Math.max(box.top - event.clientY, 0, event.clientY - box.bottom);
+        var away = x * x + y * y;
+        if (away < least) {
+          least = away;
+          best = Number(all[i].getAttribute('data-m'));
+        }
+      }
+      return best;
+    };
+    pictures.addEventListener('pointermove', function (event) {
+      if (held || event.pointerType !== 'mouse') return;
+      var m = nearest(event, 24);
+      if (m !== -1) tell(m);
+    });
+    pictures.addEventListener('click', function (event) {
+      if (!event.target.closest('.tl-plot')) return;
+      var m = nearest(event, 40);
+      if (m === -1) return tell(-1);
+      held = !(held && m === chosen);
+      tell(m);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !readout.hidden) tell(-1);
+    });
+
+    // From a mark to everything known about it.
+    open.addEventListener('click', function () {
+      var row = modelRows[chosen];
+      var button = row.querySelector('.model-toggle');
+      show('list');
+      history.replaceState(null, '', '#' + row.id);
+      if (button.getAttribute('aria-expanded') !== 'true') button.click();
+      row.scrollIntoView();
+      button.focus({ preventScroll: true });
+    });
+
+    if (!goToHash()) show('size');
+
+    // The filters change what an address in use should say.
+    var resift = function () {
+      sift();
+      if (/^#by-/.test(location.hash)) sayWhere();
+    };
+    filterForm.addEventListener('input', resift);
+    filterForm.addEventListener('change', resift);
     // A reset empties the fields after this event, so the sift waits a tick.
     filterForm.addEventListener('reset', function () {
-      window.setTimeout(sift, 0);
+      window.setTimeout(resift, 0);
     });
     // The form does nothing on its own; filtering happens as you type.
     filterForm.addEventListener('submit', function (event) {
@@ -910,9 +1200,12 @@
         query.value = '';
         workflowSearch.querySelector('button').click();
       }
-      if (target?.hidden && target.matches('.model-row')) {
-        filterForm.reset();
-        sift();
+      if (target?.matches('.model-row')) {
+        if (target.hidden) {
+          filterForm.reset();
+          sift();
+        }
+        show('list');
       }
     });
     document.addEventListener('keydown', (event) => {

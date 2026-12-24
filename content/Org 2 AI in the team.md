@@ -133,6 +133,8 @@ Start with the behaviour the team agreed and the tests that demonstrate it. Then
 | Medium | Ordinary product features behind a flag | A person reviews the approach and the tests, and skims the rest |
 | High | Payments and balances, authentication, personal data, regulated logic such as responsible-gambling controls, infrastructure permissions, data migrations | Full human review with a second reviewer, exactly as today |
 
+Sampling the lowest tier is where this leads, not where it has to begin. The [team playbook](file/d7a41e60-5b07#how-much-review-each-change-needs) starts with one person on every change, and relaxes the lowest tier only once a team's own escape rate supports it.
+
 Agree the tiers with security and compliance before you use them. Encode them as path-based ownership rules in the repository, so that tooling enforces the policy and nobody has to remember it. In a regulated business, this written policy is also what you show an auditor.
 
 ### What must be true first
@@ -324,7 +326,7 @@ Then ask the only question that matters: how closely does the setting match your
 
 ### Deep dive (optional): DORA and SPACE with AI in the picture
 
-DORA's delivery measures are deployment frequency, lead time for changes, change failure rate and time to restore service, with rework rate added more recently. They measure the system and not individuals, which is why they hold up well when AI inflates individual activity.
+DORA's delivery measures are deployment frequency, change lead time, change fail rate, failed deployment recovery time and deployment rework rate. The recovery measure was called time to restore service until 2023, when DORA [narrowed it](https://dora.dev/guides/dora-metrics/history/) to failures caused by a deployment. Rework rate was added in 2024. They measure the system and not individuals, which is why they hold up well when AI inflates individual activity.
 
 SPACE is a framework for developer productivity with five dimensions: satisfaction, performance, activity, communication and efficiency. Its central advice is never to rely on one dimension. That advice matters more now, because AI specifically inflates the activity dimension while leaving the others untouched. A balanced set would take cycle time for efficiency, change failure rate for performance, a survey for satisfaction and review wait for communication, and would treat activity counts as context only.
 
@@ -615,7 +617,7 @@ Terms introduced in this lesson, in plain language and in alphabetical order. Ea
 | Constraint (bottleneck) | The stage of a process that limits the output of the whole |
 | Cycle time | The elapsed time from starting work on a change to releasing it |
 | Defect escape rate | The share of defects found in production and not before it |
-| DORA measures | Four widely used measures of software delivery: deployment frequency, lead time, change failure rate and time to restore |
+| DORA measures | Five widely used measures of software delivery: deployment frequency, change lead time, change fail rate, failed deployment recovery time and deployment rework rate |
 | Effort-saving mode | Using AI to do the same work in the same way with less personal effort |
 | Feature flag | A switch that turns a feature on or off in production without a new release |
 | Flow efficiency | The share of elapsed time in which someone is actively working on an item |

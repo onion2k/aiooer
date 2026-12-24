@@ -4,8 +4,18 @@
     "changes": [
       {
         "page": "Models",
-        "title": "Model directory",
-        "text": "The directory now covers models released since 2019, with 2,371 entries where it had 107. Krea 2 Raw, which is the base model, and Krea 2 Turbo are among them. 31 earlier entries were brought up to date, including 6 for models that have since been switched off."
+        "title": "See the models on a timeline",
+        "text": "The directory now opens on a picture. See how models have grown, when each ability arrived, and how often each lab replaces its flagship. The list is still there, and the filters work on every view."
+      },
+      {
+        "page": "Models",
+        "title": "Narrow the charts, and take the data away",
+        "text": "Choose one thing that models do, such as making images or music, for a chart of its own. Look at one year at a time, change how sizes are measured, and download everything as CSV or JSON."
+      },
+      {
+        "page": "Models",
+        "title": "Look further back, and at smaller labs",
+        "text": "The directory has gone from 107 models to 2,404, reaching back to 2019. Krea 2 Raw, which is the base model, and Krea 2 Turbo are among them. Each one links to where its facts came from. Of the first 107, 34 were brought up to date, and 6 of those have since been switched off."
       },
       {
         "page": "Models",
@@ -16,6 +26,26 @@
         "page": "Other4",
         "title": "Jev is open to everyone",
         "text": "Jev no longer has a waiting list: anyone can sign up and pay by use. The lesson also notes its new question type for images, and says to check your thresholds before moving to a new version."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "changes": [
+      {
+        "page": "mod-team-playbook",
+        "title": "Use the full team playbook",
+        "text": "All seven lessons are here. Follow a piece of work from planning to release, agree how closely each change is reviewed and bring your team along in stages. Each lesson has prompts to copy."
+      },
+      {
+        "page": "Playbook7",
+        "title": "Agree what AI may see and do",
+        "text": "Adapt three tables: what may go into a prompt, how much review each change needs and what an agent may do. Settle four questions before you start."
+      },
+      {
+        "page": "Playbook5",
+        "title": "Find out whether AI is making a difference",
+        "text": "Define six measures, plan a fair comparison, copy the prompts and work through an example of the cost and return."
       }
     ]
   },

@@ -30,9 +30,12 @@ models work, then images, video, music and audio, and 3D, then shaping
 models and prompting. The media parts were drafted by Claude in the
 author's voice. Parts 1, 6 and 7 grew out of a three-part image module the
 author had accepted; parts 3 to 5 were written from sources read in
-September 2026. Running AI locally (five parts, files `Local N ….md`) is
-the hands-on module: hardware, Hugging Face and model names, engines and
-apps, agents and harnesses, and building on a local model. It was written by
+September 2026. Team playbook (seven parts, files `Playbook N ….md`)
+follows AI in the organisation and is its practical companion: that module
+argues for the change and the playbook says how. Claude drafted it from a guide
+the author commissioned, rewritten for a general reader, on 22 December 2026.
+Running AI locally (five parts, files `Local N ….md`) is the hands-on
+module: hardware, Hugging Face and model names, engines and apps, agents and harnesses, and building on a local model. It was written by
 Claude from sources read in September 2026, names products throughout, and
 explains what tools do without giving commands, which date faster than
 anything else here. Practical AI (nine parts, files `Practical N ….md`)
@@ -185,6 +188,56 @@ was written on 19 September 2026 from what the code does at that date.
   `reader.js` for the same reason. Shut is its own attribute rather than
   `hidden`, which the filters use, so a model a filter hides comes back as it
   was left.
+- **The directory opens on a picture, not a list.** The author asked for this
+  on 24 December 2026, when the directory reached 668 models. `/models/` draws
+  the same data against time in three views, by size, by ability and by lab,
+  with the list as a fourth, and an address can name one: `#by-size`,
+  `#by-ability`, `#by-lab`, `#by-list`. Every mark is one model. The slider
+  names each in turn, so the pictures can be read by keyboard and by a screen
+  reader; pointing at a mark names it, a click holds it, and a button leads to
+  its row in the list. The filters work on every view, and fade what they leave
+  out rather than remove it. Without JavaScript all four views show, one after
+  another. The sentence in bold over each picture is worked out from the data
+  with the picture. The browser does not lay the list out until it is
+  wanted (`content-visibility`), which is what keeps the page at about half a
+  second to load rather than two. `audit`'s `timeline` holds all but that
+  last, working the expectation out from `models.json`, and also holds that no
+  name or year is over another, in about a hundred of the pictures, at five
+  widths and at the largest text. The early years are drawn a quarter as wide,
+  until one holds a twenty-fifth of all the models: a share and not a count, so
+  that they stay narrow as the list grows. `--mutate timeline` loses a mark from every
+  picture, moves one off its edge, shows two views at once and points a
+  download at the wrong file.
+- **One ability at a time, next to the picture.** The author asked on
+  24 December 2026 to filter the charts by what a model does, or to have
+  charts of their own for things like images and music. The buttons headed
+  "What they do" do both. Choosing one filters every view, and in the view by
+  ability it brings up that ability's own picture, at `#by-ability-images`
+  and so on, with a row for each lab and the models named where there is room.
+  An ability's name in the picture of all of them is a link to the same place.
+  The picture of sizes draws that ability's own largest model and middle
+  model, and a lab with nothing left gives up its row. The buttons and the
+  filters' "What it does" are kept in step: the buttons ask for one thing, the
+  filters can ask for several at once, and several are no single button.
+  `timeline` holds all of it, for every ability, and the names on the pictures
+  clear of one another. The other checks see one ability's picture, images,
+  standing for the eleven, which are one drawing.
+- **One year at a time, three scales, and the data to take away.** The author
+  asked for these on 24 December 2026. A year fills the whole picture, in
+  months, and filters every view and the list; clearing the filters goes back
+  to all of them. The picture of sizes goes up in tenfold steps, in even steps,
+  or against the median, where each model is measured by the middle one of all
+  the models of its own year, and a year with fewer than ten sizes has no
+  middle and is left out, which the page says. An address keeps every choice,
+  as `#by-size-images-2025-even`. The data is `models/models.csv` and
+  `models/models.json`, every model whatever is chosen, each with the count of
+  parameters the picture is drawn from. `timeline` holds every year, that each
+  scale puts each model where its size says, the address and both files.
+- **A flagship is a judgement.** `"flagship": true` in `models.json` marks the
+  model a lab led with on the day it came out, and the view by lab draws every
+  lab with at least four. Claude chose them. The build allows a lab one a
+  month, since two would share a mark. A new model that replaces its lab's
+  lead model needs the field, or the lab looks slower than it is.
 - **Learning lists every link in the data, and says each opens a new tab.**
   `/learning/` is a hand-picked directory of places to learn more, all of
   them somebody else's: a section for each kind (on 22 September 2026,
@@ -320,6 +373,7 @@ Baselines as of 19 September 2026, on this machine:
 | `audit`, name       | 43 pages                                          | the heading's name wherever it is shown                                                | none           |
 | `audit`, hues       | every page, everywhere a hue is drawn             | 17 to 21 a page, each beside the words that say the same                               | none           |
 | `audit`, calculator | the one part that has a calculator                | every example, the keyboard, typing and Start again show what the rule gives           | none           |
+| `audit`, timeline   | the model directory's three pictures              | every model where the data says, by ability, year and scale; no name over another      | none           |
 | `audit`, learning   | the learning page                                 | every link in `learning.json`, in its section and order, one stop, says new tab        | none           |
 | `audit`, decor      | 43 pages × 1800, 1440 largest, 1280 smallest, 390 | no mark over any word; nothing tabbable, spoken or raised                              | none           |
 | `look`              | 43 pages                                          | no errors, no empty page                                                               | none           |
@@ -330,12 +384,17 @@ Baselines as of 19 September 2026, on this machine:
 pages that stand for the rest, five runs each: the home page, the heaviest
 part and the model directory. It takes 15 to 25 seconds. On this machine, on
 24 December 2026, over three runs: fonts 99 KB on every page, downloads,
-before any compression, of 890 KB for the home page, 645 KB for the heaviest
-part and 8.7 MB for the directory, whose page a server sends compressed as
-about 590 KB; render with fonts 265 to 461 ms, and 1.35 to 1.8 s for the
-directory, whose 2,371 models are all in its HTML; a theme change 34 to 45 ms,
-and 230 to 274 ms there; opening every deep dive 21 to 46 ms, most of each the
-wait for the next frame; and scrolling 0.02 ms a step or less.
+before any compression, of 915 KB for the home page, 671 KB for the heaviest
+part and 9.1 MB for the directory, whose page a server sends compressed as
+about 650 KB; render with fonts 267 to 407 ms, and 526 to 670 ms for the
+directory, whose 2,404 models are all in its HTML; a theme change 35 to 39 ms,
+and 20 to 30 ms there; opening every deep dive 21 to 32 ms, most of each the
+wait for the next frame; and scrolling 0.01 ms a step or less. Before its list
+was left until wanted, the directory of 2,371 took 1.35 to 1.8 s to render.
+
+On 24 December 2026, in a Linux container, the directory of 668 models rendered
+with fonts in 2,102 ms before its list was left until wanted, and 593 ms after. It
+is 3.9 MB of HTML, 286 KB as it travels.
 
 The scroll figure is the page's own script, style and layout, without paint.
 Headless Chromium draws sixty frames a second whether there is work or not,
@@ -393,6 +452,15 @@ provider, how it is got hold of, a size, a release date, what it does, a
 status, notes, and a source. Say "Not published" rather than guessing; the
 context, price and cutoff can be left out where nobody has looked. Prefer the
 model card as the source where one exists.
+A model that its lab leads with also needs `"flagship": true`.
+
+Two sessions widened the directory on 24 December 2026 and were joined the same
+day. Where both had a model, the entry kept is the one whose facts had been
+checked against its source a second time; 33 models came from the other alone.
+In a last random check of 48 entries, 35 were right in full and 9 had a mistake
+that mattered. Midjourney's facts rest on Wikipedia, some Chinese hosted models
+on press reports, and many hosted prices are blank; those are the ones to check
+first.
 
 ## Commands
 
@@ -407,11 +475,11 @@ model card as the source where one exists.
     npm run perf           every page's weight, and timings on three pages; ~20 s
     npm run links          every outside address the guide cites: gone fails it, refused or slow is listed (~2 min, needs the network)
 
-The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,corners,grids,storage,panels,numerals,spy,modules,name,calculator,directory,learning,decor`,
+The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,corners,grids,storage,panels,numerals,spy,modules,name,calculator,directory,timeline,learning,decor`,
 `--pages practical-ai/1-ai-chat/index.html,...`, `--jobs 4` for how many pages it audits at once, `--all` to audit pages it would skip, and `--mutate <name>`, which puts a known defect
 into every page (`contrast`, `focus`, `targets`, `measure`, `widths`,
 `reflow`, `spacing`, `sizes`, `phonesize`, `panels`, `headings`, `corners`, `grids`, `twelve`, `numerals`,
-`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
+`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `timeline`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
 prove the check that should catch it still does.
 A page that passed is skipped until its built file, the audit, the harness,
 the runtime, the packages, the introduction, the list of pages or the flags
@@ -521,6 +589,21 @@ wanted again.
   trusts the file, since a tool will write it: an unknown field, an unknown
   capability, a missing value, a duplicate name or open weights without a
   licence all stop the build. `src/directory.mjs` draws it.
+- `src/timeline.mjs` draws the directory's pictures as HTML, with no library.
+  There are several hundred, one for each mix of view, ability, year and
+  scale, so the build draws the three a page opens with and the page draws the
+  rest as they are asked for, with the same code: `drawing` is one function
+  that names nothing outside itself, `drawingSource` writes it into the page
+  by its source, as the calculator's rule is, and the build stops if that copy
+  draws anything differently. `reader.js` gives it the models as the list has
+  them, so the page holds no second copy of the data. Inside it, `timeScale`
+  gives every month its place, `sizeView`, `abilityView`, `ownView` and
+  `labView` make the views, and `picture` puts the words over them, which are
+  in `views` in `models.json`. Every position is a share of the picture, so one
+  drawing serves every width. `nameMarks` and `tags` find room for the names,
+  allowing for wide letters since nothing can be measured, and a name that only
+  fits where there is room is hidden where there is not. `downloads` makes the
+  two files of data.
 - **The learning links** are `content/learning.json`: the page's own words
   in `about`, its `sections` in page order (a key, a heading and a sentence),
   and its `links`, each with a title, who made it, the section it is filed
@@ -604,6 +687,11 @@ What to copy the shape of, when building something new:
   `build.mjs` serves it at `models/`, `.filters` and `.models` in
   `styles.mjs` style it, the filtering is in `reader.js`, and `directory` in
   `audit.mjs` holds it against the data with `--mutate models`.
+- **A picture of the data:** the model directory's timeline. `timeline.mjs`
+  draws it when the site builds, `.tl-*` in `styles.mjs` styles it from
+  existing tokens, `view-picker` and `tl-readout` in `directory.mjs` are its
+  controls with `ability-picker`, `year-picker` and `scale-picker`, `reader.js` works them, and `timeline` in `audit.mjs` holds it
+  against the data with `--mutate timeline`.
 - **A list of ways out:** the learning directory. `content/learning.json` is
   the data, `parseLearning` in `learning.mjs` refuses anything it does not
   know, `learningFile` in `pages.mjs` draws a section per kind and a card per

@@ -14,7 +14,7 @@ Lessons open in full. On a reading route, selected sections open in full and opt
 
 ## The modules
 
-The guide has nine modules. Start with the optional primer if you are new to AI. Lesson numbers start at 1 in each module. A link to “lesson 3” points to the third lesson in the same module unless it names another module.
+The guide has ten modules. Start with the optional primer if you are new to AI. Lesson numbers start at 1 in each module. A link to “lesson 3” points to the third lesson in the same module unless it names another module.
 
 ### Intro to AI (optional)
 
@@ -85,6 +85,20 @@ For practice without code, follow [a weekly report](file/c03b8f42-9e21) through 
 | [Lesson 3: Strategy and communication](file/bbb9efdd-e221) | Make and defend an AI investment case to any audience | 45 min |
 
 If AI makes one job faster, what happens to the work waiting for review? [Find the delay](file/3e89a4fc-a0bc#where-the-time-goes), [share a proven workflow](file/3e89a4fc-a0bc#standardising-skills-and-workflows-across-teams) or [make the investment case](file/bbb9efdd-e221#the-investment-case).
+
+### Team playbook
+
+| Lesson | After it you can | Time |
+| --- | --- | --- |
+| [Lesson 1: Plan](file/d7a41e60-5b01) | Turn an idea into work that is ready to build, with AI's help and without its inventions | 25 min |
+| [Lesson 2: Build](file/d7a41e60-5b02) | Choose between assistance, an agent and your own hands for a piece of coding | 25 min |
+| [Lesson 3: Check](file/d7a41e60-5b03) | Share review, testing and security between AI and people, according to risk | 20 min |
+| [Lesson 4: Run](file/d7a41e60-5b04) | Release, watch and repair a live service with AI's help and a person in charge | 25 min |
+| [Lesson 5: Measure](file/d7a41e60-5b05) | Find out whether AI is making a difference, using six measures, a fair comparison and an honest account of the cost | 30 min |
+| [Lesson 6: Adopt](file/d7a41e60-5b06) | Change how a team works at a pace people can keep up with | 20 min |
+| [Lesson 7: Guardrails](file/d7a41e60-5b07) | Decide what AI may see and do, and how closely each change is reviewed | 20 min |
+
+Pick the lesson closest to your day job and try one prompt this week. Leading the change? [Agree the guardrails](file/d7a41e60-5b07#how-much-review-each-change-needs), [learn six measures](file/d7a41e60-5b05#six-measures-every-team-should-know) and [take it in stages](file/d7a41e60-5b06#four-stages-at-a-comfortable-pace). The playbook puts the argument of AI in the organisation into practice.
 
 ### Language models
 
@@ -175,4 +189,4 @@ Pick a route to read the sections that fit your goal. Each route also has a Quic
 
 ## A note on currency
 
-The guide was written in September 2026, with Working with AI added in December 2026. The mechanisms the guide explains change slowly. Products, prices and regulation change quickly. All prices are illustrative, and the regulatory detail in lesson 3 of the AI in the organisation module is correct only as of September 2026. Section 7 of that lesson describes a quarterly habit for keeping your own picture up to date.
+The guide was written in September 2026, with Working with AI and the Team playbook added in December 2026. The mechanisms the guide explains change slowly. Products, prices and regulation change quickly. All prices are illustrative, and the regulatory detail in lesson 3 of the AI in the organisation module is correct only as of September 2026. Section 7 of that lesson describes a quarterly habit for keeping your own picture up to date.
