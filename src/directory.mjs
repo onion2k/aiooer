@@ -8,9 +8,10 @@
 // convenience over a list that is already complete.
 
 import { slugify } from './content.mjs';
-import { esc, longDate, longMonth } from './inline.mjs';
+import { esc, longDate, longMonth, smartPlain } from './inline.mjs';
 import { ICONS } from './icons.mjs';
-import { CAPABILITIES, ACCESS, STATUS } from './models.mjs';
+import { CAPABILITIES, ACCESS, STATUS, VIEWS } from './models.mjs';
+import { timeline } from './timeline.mjs';
 
 const cap = (key) => ICONS[`cap${key === '3d' ? '3d' : key[0].toUpperCase() + key.slice(1)}`];
 const access = (key) => ICONS[`access${key[0].toUpperCase() + key.slice(1)}`];
@@ -121,9 +122,53 @@ function row(m, i, checked) {
 </tr>`;
 }
 
+// The choice of view. It is hidden until src/reader.js shows it, because
+// without the script every view is on the page, one after another, and there
+// is nothing to choose.
+function picker(dir) {
+  return `<fieldset class="view-picker" hidden><legend class="setting-legend label">Show the models</legend><div class="choices">${VIEWS.map(
+    (key, i) =>
+      `<label class="choice"><input type="radio" name="view" value="${key}"${
+        i ? '' : ' checked'
+      }><span class="choice-label">${esc(dir.views[key].choice)}</span></label>`,
+  ).join('')}</div></fieldset>`;
+}
+
+// What the directory says about itself. The first paragraph opens the page.
+// The rest sits between the pictures and the list, so that it is read after a
+// picture and before the list, and neither pushes the other down the page.
+const notes = (dir) =>
+  dir.about.length > 1
+    ? `<section class="directory-notes" aria-labelledby="directory-notes"><h2 class="tl-heading" id="directory-notes">About this directory</h2>${dir.about
+        .slice(1)
+        .map((p) => `<p>${esc(smartPlain(p))}</p>`)
+        .join('')}</section>`
+    : '';
+
+// Which model a mark is, said in words, and a slider that walks through them
+// in the order they came out. The slider is what makes a picture of several
+// hundred marks one stop on the keyboard rather than several hundred, and it
+// is hidden until the script that works it is there.
+const readout = `<div class="tl-readout" hidden><label class="tl-walk"><span class="label">Walk through time</span><input type="range" id="tl-slider" min="1" max="1" value="1" step="1"></label><p class="tl-said"><strong class="tl-model">Point at a mark, or move the slider</strong><span class="tl-facts">to see which model it is.</span></p><button type="button" class="btn-line tl-open" hidden><span>Open in the list</span></button></div>`;
+
 export function directory(dir) {
   const rows = dir.models.map((m, i) => row(m, i, longDate(dir.checked))).join('');
-  return `${filters(dir)}<p class="model-count" role="status" aria-live="polite" data-total="${
+  const drawn = timeline(dir);
+  const view = (key, body) =>
+    `<section class="model-view" id="by-${key}" data-view="${key}" aria-labelledby="view-${key}"><h2 class="tl-heading" id="view-${key}">${esc(
+      dir.views[key].title,
+    )}</h2><div class="tl-intro grid-12">${body.fact ? `<p class="tl-fact">${body.fact}</p>` : ''}<p class="tl-about">${esc(
+      smartPlain(dir.views[key].about),
+    )}</p></div>${body.chart}</section>`;
+  return `${picker(dir)}${filters(dir)}<p class="model-count" role="status" aria-live="polite" data-total="${
     dir.models.length
-  }">Showing all ${dir.models.length} models.</p><div class="table-wrap"><table class="data models" role="table" aria-labelledby="directory-title"><thead role="rowgroup"><tr role="row"><th scope="col">Model</th><th scope="col">Provider</th><th scope="col">How you get it</th><th scope="col">Size</th><th scope="col">Released</th><th scope="col">Status</th><th scope="col">What it does</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody role="rowgroup">${rows}</tbody></table></div><p class="model-none" hidden>No model matches those filters.</p>`;
+  }">Showing all ${
+    dir.models.length
+  } models.</p><p class="model-none" hidden>No model matches those filters.</p><div class="tl-views">${VIEWS.filter(
+    (key) => key !== 'list',
+  )
+    .map((key) => view(key, drawn[key]))
+    .join('')}${readout}</div>${notes(dir)}${view('list', {
+    chart: `<div class="table-wrap"><table class="data models" role="table" aria-labelledby="directory-title"><thead role="rowgroup"><tr role="row"><th scope="col">Model</th><th scope="col">Provider</th><th scope="col">How you get it</th><th scope="col">Size</th><th scope="col">Released</th><th scope="col">Status</th><th scope="col">What it does</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>`,
+  })}`;
 }

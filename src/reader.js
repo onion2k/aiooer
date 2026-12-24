@@ -738,7 +738,188 @@
       count.textContent =
         shown === total ? 'Showing all ' + total + ' models.' : 'Showing ' + shown + ' of ' + total + ' models.';
       none.hidden = shown !== 0;
+      retell();
     };
+
+    // ---- The timeline: the same models drawn against time, in three views,
+    // with the list as a fourth. A mark says which model it is by its place in
+    // the list, so what to say about it is read off that model's own row and
+    // the page holds no second copy.
+    var views = [].slice.call(document.querySelectorAll('.model-view'));
+    var picker = document.querySelector('.view-picker');
+    var choices = [].slice.call(picker.querySelectorAll('input'));
+    var readout = document.querySelector('.tl-readout');
+    var slider = document.getElementById('tl-slider');
+    var open = document.querySelector('.tl-open');
+    var hint = [readout.querySelector('.tl-model').textContent, readout.querySelector('.tl-facts').textContent];
+    var marks = modelRows.map(function () {
+      return [];
+    });
+    [].slice.call(document.querySelectorAll('.tl-plot [data-m]')).forEach(function (mark) {
+      marks[mark.getAttribute('data-m')].push(mark);
+    });
+    var view = null;
+    var walk = [];
+    var chosen = null;
+    // A click holds a model still, so that the pointer can cross other marks
+    // on its way to the button that opens it.
+    var held = false;
+
+    var cellText = function (row, name) {
+      var cell = row.querySelector(name).cloneNode(true);
+      var label = cell.querySelector('.cell-label');
+      if (label) label.remove();
+      return cell.textContent.trim();
+    };
+
+    var tell = function (m) {
+      if (m === chosen) return;
+      if (chosen > -1 && chosen !== null)
+        marks[chosen].forEach(function (mark) {
+          mark.classList.remove('is-on');
+        });
+      chosen = m;
+      var name = hint[0];
+      var facts = hint[1];
+      if (m !== -1) {
+        var row = modelRows[m];
+        name = row.querySelector('.model-name-text').textContent;
+        var size = cellText(row, '.model-size');
+        facts = [
+          cellText(row, '.model-provider'),
+          cellText(row, '.model-released'),
+          size === 'Not published' ? 'size not published' : size,
+          cellText(row, '.model-access').toLowerCase(),
+        ].join(' · ');
+        marks[m].forEach(function (mark) {
+          mark.classList.add('is-on');
+        });
+        slider.value = walk.indexOf(m) + 1;
+        slider.setAttribute('aria-valuetext', name + ', ' + facts.split(' · ').join(', '));
+      } else {
+        held = false;
+        slider.value = slider.max;
+        slider.setAttribute('aria-valuetext', 'No model chosen');
+      }
+      readout.querySelector('.tl-model').textContent = name;
+      readout.querySelector('.tl-facts').textContent = facts;
+      open.hidden = m === -1;
+      readout.classList.toggle('is-live', m !== -1);
+    };
+
+    // What the slider walks through: every model that the filters allow and
+    // this view draws, oldest first. The list runs newest first, so it is
+    // read from the end.
+    var retell = function () {
+      walk = [];
+      for (var i = modelRows.length - 1; i >= 0; i--) {
+        var out = modelRows[i].hidden;
+        for (var j = 0; j < marks[i].length; j++) marks[i][j].classList.toggle('is-out', out);
+        if (
+          !out &&
+          marks[i].some(function (mark) {
+            return view && view.contains(mark);
+          })
+        )
+          walk.push(i);
+      }
+      slider.max = Math.max(1, walk.length);
+      slider.disabled = !walk.length;
+      if (walk.indexOf(chosen) === -1) tell(-1);
+      else slider.value = walk.indexOf(chosen) + 1;
+    };
+
+    var show = function (key) {
+      views.forEach(function (section) {
+        section.hidden = section.getAttribute('data-view') !== key;
+        if (!section.hidden) view = section;
+      });
+      choices.forEach(function (choice) {
+        choice.checked = choice.value === key;
+      });
+      readout.hidden = key === 'list';
+      retell();
+    };
+
+    // An address can name a view, or a model in the list, as search and the
+    // rest of the guide do.
+    var goToHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      if (!target) return false;
+      var section = target.closest('.model-view');
+      if (!section) return false;
+      show(section.getAttribute('data-view'));
+      target.scrollIntoView();
+      return true;
+    };
+
+    picker.hidden = false;
+    picker.addEventListener('change', function (event) {
+      show(event.target.value);
+      history.replaceState(null, '', '#by-' + event.target.value);
+    });
+    window.addEventListener('hashchange', goToHash);
+
+    // Reaching the slider by keyboard names the model it rests on, or the
+    // first press of an arrow would pass over that one unread.
+    slider.addEventListener('focus', function () {
+      if (chosen === -1 && walk.length) tell(walk[slider.value - 1]);
+    });
+    slider.addEventListener('input', function () {
+      held = false;
+      if (walk.length) tell(walk[slider.value - 1]);
+    });
+
+    // The mark nearest the pointer, so that nobody has to land on one a few
+    // pixels wide.
+    var nearest = function (event, reach) {
+      var best = -1;
+      var least = reach * reach;
+      var plot = event.target.closest('.tl-plot');
+      if (!plot) return best;
+      var all = plot.querySelectorAll('i:not(.is-out)');
+      for (var i = 0; i < all.length; i++) {
+        var box = all[i].getBoundingClientRect();
+        var x = Math.max(box.left - event.clientX, 0, event.clientX - box.right);
+        var y = Math.max(box.top - event.clientY, 0, event.clientY - box.bottom);
+        var away = x * x + y * y;
+        if (away < least) {
+          least = away;
+          best = Number(all[i].getAttribute('data-m'));
+        }
+      }
+      return best;
+    };
+    var pictures = document.querySelector('.tl-views');
+    pictures.addEventListener('pointermove', function (event) {
+      if (held || event.pointerType !== 'mouse') return;
+      var m = nearest(event, 24);
+      if (m !== -1) tell(m);
+    });
+    pictures.addEventListener('click', function (event) {
+      if (!event.target.closest('.tl-plot')) return;
+      var m = nearest(event, 40);
+      if (m === -1) return tell(-1);
+      held = !(held && m === chosen);
+      tell(m);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !readout.hidden) tell(-1);
+    });
+
+    // From a mark to everything known about it.
+    open.addEventListener('click', function () {
+      var row = modelRows[chosen];
+      var button = row.querySelector('.model-toggle');
+      show('list');
+      history.replaceState(null, '', '#' + row.id);
+      if (button.getAttribute('aria-expanded') !== 'true') button.click();
+      row.scrollIntoView();
+      button.focus({ preventScroll: true });
+    });
+
+    if (!goToHash()) show('size');
 
     filterForm.addEventListener('input', sift);
     filterForm.addEventListener('change', sift);
@@ -906,9 +1087,12 @@
         query.value = '';
         workflowSearch.querySelector('button').click();
       }
-      if (target?.hidden && target.matches('.model-row')) {
-        filterForm.reset();
-        sift();
+      if (target?.matches('.model-row')) {
+        if (target.hidden) {
+          filterForm.reset();
+          sift();
+        }
+        show('list');
       }
     });
     document.addEventListener('keydown', (event) => {
