@@ -9,6 +9,11 @@
       },
       {
         "page": "Models",
+        "title": "Narrow the charts, and take the data away",
+        "text": "Choose one thing that models do, such as making images or music, for a chart of its own. Look at one year at a time, change how sizes are measured, and download everything as CSV or JSON."
+      },
+      {
+        "page": "Models",
         "title": "Look further back, and at smaller labs",
         "text": "The directory has gone from 126 models to 668, reaching back to 2019. Each one links to where its facts came from."
       }

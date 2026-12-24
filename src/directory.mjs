@@ -11,7 +11,7 @@ import { slugify } from './content.mjs';
 import { esc, longDate, longMonth, smartPlain } from './inline.mjs';
 import { ICONS } from './icons.mjs';
 import { CAPABILITIES, ACCESS, STATUS, VIEWS } from './models.mjs';
-import { timeline } from './timeline.mjs';
+import { drawable, parameters, pictures, yearsOf } from './timeline.mjs';
 
 const cap = (key) => ICONS[`cap${key === '3d' ? '3d' : key[0].toUpperCase() + key.slice(1)}`];
 const access = (key) => ICONS[`access${key[0].toUpperCase() + key.slice(1)}`];
@@ -82,7 +82,9 @@ function row(m, i, checked) {
   // that does nothing.
   return `<tr class="model-row" id="entry-${slugify(m.name)}" data-name="${esc(m.name.toLowerCase())}" data-provider="${esc(
     m.provider.toLowerCase(),
-  )}" data-access="${m.access}" data-status="${m.status}" data-does="${esc(m.does.join(' '))}">
+  )}" data-access="${m.access}" data-status="${m.status}" data-does="${esc(m.does.join(' '))}" data-released="${m.released}" data-count="${
+    parameters(m.size) ?? ''
+  }"${m.flagship ? ' data-flagship' : ''}>
 <th scope="row" class="model-name">${label('Model')}<span class="model-name-text">${esc(m.name)}</span></th>
 <td class="model-provider">${label('Provider')}${esc(m.provider)}</td>
 <td class="model-access">${label('How you get it')}<span class="access-mark">${access(m.access)}<span>${esc(
@@ -134,6 +136,54 @@ function picker(dir) {
   ).join('')}</div></fieldset>`;
 }
 
+// The choice of ability, one at a time. The filters can ask for a model that
+// does two things at once; this is the quicker question, asked next to the
+// picture it changes, and the two are kept in step.
+function abilityPicker(dir) {
+  const button = (key, label, icon) =>
+    `<label class="choice"><input type="radio" name="ability" value="${key}"${
+      key === 'all' ? ' checked' : ''
+    }>${icon}<span class="choice-label">${esc(label)}</span></label>`;
+  return `<fieldset class="ability-picker" hidden><legend class="setting-legend label">What they do</legend><div class="choices">${button(
+    'all',
+    'Everything',
+    '',
+  )}${dir.capabilities.map((key) => button(key, CAPABILITIES[key].label, cap(key))).join('')}</div></fieldset>`;
+}
+
+// The choice of year, which every view follows, and of how the picture of
+// sizes measures them, which only that picture has. The years belong to the
+// filters' form, wherever they stand on the page, so that clearing the filters
+// goes back to all of them.
+const years = (dir) =>
+  `<fieldset class="year-picker" hidden><legend class="setting-legend label">Year</legend><div class="choices">${[
+    'all',
+    ...yearsOf(dir),
+  ]
+    .map(
+      (year, i) =>
+        `<label class="choice"><input type="radio" name="year" value="${year}" form="model-filters"${
+          i ? '' : ' checked'
+        }><span class="choice-label">${i ? year : 'All'}</span></label>`,
+    )
+    .join('')}</div></fieldset>`;
+
+const scales = `<fieldset class="scale-picker" hidden><legend class="setting-legend label">Scale</legend><div class="choices">${Object.entries(
+  { tenfold: 'Tenfold steps', even: 'Even steps', middle: 'Against the median' },
+)
+  .map(
+    ([key, label], i) =>
+      `<label class="choice"><input type="radio" name="scale" value="${key}"${
+        i ? '' : ' checked'
+      }><span class="choice-label">${label}</span></label>`,
+  )
+  .join('')}</div></fieldset>`;
+
+// Everything the pictures are drawn from, to take away. A spreadsheet opens
+// the first, and a program reads the second.
+const take = (dir) =>
+  `<div class="model-take"><p class="label" id="model-take">Download the data</p><a class="btn-line" href="models.csv" download="ai-models.csv" aria-describedby="model-take">${ICONS.arrowDown}<span>CSV</span><span class="sr-only"> of all ${dir.models.length} models</span></a><a class="btn-line" href="models.json" download="ai-models.json" aria-describedby="model-take">${ICONS.arrowDown}<span>JSON</span><span class="sr-only"> of all ${dir.models.length} models</span></a></div>`;
+
 // What the directory says about itself. The first paragraph opens the page.
 // The rest sits between the pictures and the list, so that it is read after a
 // picture and before the list, and neither pushes the other down the page.
@@ -153,22 +203,22 @@ const readout = `<div class="tl-readout" hidden><label class="tl-walk"><span cla
 
 export function directory(dir) {
   const rows = dir.models.map((m, i) => row(m, i, longDate(dir.checked))).join('');
-  const drawn = timeline(dir);
-  const view = (key, body) =>
-    `<section class="model-view" id="by-${key}" data-view="${key}" aria-labelledby="view-${key}"><h2 class="tl-heading" id="view-${key}">${esc(
-      dir.views[key].title,
-    )}</h2><div class="tl-intro grid-12">${body.fact ? `<p class="tl-fact">${body.fact}</p>` : ''}<p class="tl-about">${esc(
-      smartPlain(dir.views[key].about),
-    )}</p></div>${body.chart}</section>`;
-  return `${picker(dir)}${filters(dir)}<p class="model-count" role="status" aria-live="polite" data-total="${
+  const picture = pictures(dir);
+  const models = drawable(dir);
+  const section = (key, inside) =>
+    `<section class="model-view" id="by-${key}" data-view="${key}" aria-labelledby="view-${key}">${inside}</section>`;
+  const list = `<h2 class="tl-heading" id="view-list" tabindex="-1">${esc(
+    dir.views.list.title,
+  )}</h2><div class="tl-intro grid-12"><p class="tl-about">${esc(
+    smartPlain(dir.views.list.about),
+  )}</p></div><div class="table-wrap"><table class="data models" role="table" aria-labelledby="directory-title"><thead role="rowgroup"><tr role="row"><th scope="col">Model</th><th scope="col">Provider</th><th scope="col">How you get it</th><th scope="col">Size</th><th scope="col">Released</th><th scope="col">Status</th><th scope="col">What it does</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>`;
+  return `${picker(dir)}${filters(dir)}${abilityPicker(dir)}${years(dir)}${scales}<p class="model-count" role="status" aria-live="polite" data-total="${
     dir.models.length
-  }">Showing all ${
-    dir.models.length
-  } models.</p><p class="model-none" hidden>No model matches those filters.</p><div class="tl-views">${VIEWS.filter(
+  }">Showing all ${dir.models.length} models.</p>${take(
+    dir,
+  )}<p class="model-none" hidden>No model matches those filters.</p><div class="tl-views">${VIEWS.filter(
     (key) => key !== 'list',
   )
-    .map((key) => view(key, drawn[key]))
-    .join('')}${readout}</div>${notes(dir)}${view('list', {
-    chart: `<div class="table-wrap"><table class="data models" role="table" aria-labelledby="directory-title"><thead role="rowgroup"><tr role="row"><th scope="col">Model</th><th scope="col">Provider</th><th scope="col">How you get it</th><th scope="col">Size</th><th scope="col">Released</th><th scope="col">Status</th><th scope="col">What it does</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>`,
-  })}`;
+    .map((view) => section(view, picture(models, { view })))
+    .join('')}${readout}</div>${notes(dir)}${section('list', list)}`;
 }

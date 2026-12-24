@@ -9,7 +9,7 @@
     "size": {
       "choice": "By size",
       "title": "How big models are",
-      "about": "Each step up the side is ten times the one below. A model whose maker gives several sizes sits at the largest, and a mixture of experts at its whole size and not the part that works on each word. The first years are drawn narrower than the rest, because so few of the models here come from them."
+      "about": "A model whose maker gives several sizes sits at the largest, and a mixture of experts at its whole size and not the part that works on each word."
     },
     "ability": {
       "choice": "By ability",
