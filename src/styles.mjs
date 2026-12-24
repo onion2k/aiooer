@@ -424,13 +424,154 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
   .data td.is-empty{display:none}
 }
 
+/* The model directory as a timeline: the same models drawn against time, by
+   size, by ability and by lab. Everything is placed as a share of the
+   picture, --x across and --y up, so one drawing fits every width and every
+   text size. A mark is a square, like everything else here, and its colour is
+   the link's, since a mark leads to a model. */
+.view-picker{--start:1;--span:7;margin:1.4em 0 0;padding:0;border:0;min-width:0}
+/* The choice of view and the filters share a row, to bring the picture up the
+   page. Open, the filters need the whole width and take a row of their own. */
+.filter-panel:not([open]){--start:8;--span:5;align-self:end}
+.view-picker[hidden] + .filter-panel{--start:1;--span:12}
+.view-picker .choices{background:none}
+.model-view{--start:1;--span:12;margin-top:1.6em}
+.tl-views{--start:1;--span:12}
+.tl-views .model-view + .model-view{margin-top:4em}
+/* The list is long, and laying it out took most of a page load that opens on
+   a picture. The browser leaves it until it is wanted, which a search of the
+   page, a link into the list and a reader without JavaScript all bring on. */
+.model-view .table-wrap{content-visibility:auto;contain-intrinsic-height:auto 45000px}
+.directory-notes{--start:1;--span:12;margin-top:3em}
+.directory-notes p{max-width:var(--measure);margin:0.8em 0 0}
+.tl-heading{font-family:var(--font-display);font-weight:900;font-size:1.7em;line-height:1.1;letter-spacing:-0.02em;margin:0}
+.tl-sub{font-family:var(--font-display);font-weight:800;font-size:1.15em;line-height:1.2;margin:1.8em 0 0}
+.tl-intro{margin-top:0.7em;row-gap:0.6em}
+.tl-intro p,.tl-sub + .tl-fact{max-width:var(--measure);margin:0}
+.tl-intro .tl-fact{--start:1;--span:5;font-weight:700}
+.tl-intro .tl-about{--start:6;--span:7}
+.tl-intro .tl-about:first-child{--start:1;--span:9}
+.tl-legend{list-style:none;display:flex;flex-wrap:wrap;gap:0.3em 1.6em;margin:1em 0 0;padding:0;font-size:0.9em}
+.tl-legend li{display:flex;align-items:center;gap:0.55em;margin:0}
+.tl-key{flex:none;width:1.6em;height:0;border-top:2px solid var(--ink)}
+.tl-key.is-mark,.tl-key.is-flagship,.tl-key.is-other{border:0;background:var(--link);width:0.5em;height:0.5em}
+.tl-key.is-flagship{width:0.75em;height:0.75em}
+.tl-key.is-other{background:var(--past);width:0.9em;height:0.25em}
+.tl-key.is-middle{border-top-style:dashed;border-color:var(--ink-2)}
+.tl-chart{position:relative;margin-top:1.4em}
+.tl-sizes,.tl-unsaid{padding-left:3.2em}
+.tl-plot{position:relative}
+.tl-sizes .tl-plot{height:28em;border-bottom:var(--bw) solid var(--ink)}
+.tl-unsaid .tl-plot{border-bottom:var(--bw) solid var(--ink)}
+.tl-unsaid{margin-top:0.8em}
+.tl-year,.tl-line,.tl-along,.tl-rise,.tl-middle,.tl-name,.tl-col,.tl-line-up,.tl-plot i{position:absolute}
+.tl-year{left:calc(var(--x) * 100%);top:0;bottom:0;border-left:1px solid var(--rule)}
+.tl-line{left:0;right:0;bottom:calc(var(--y) * 100%);border-top:1px solid var(--rule)}
+.tl-ticks{position:absolute;left:0;top:0;width:2.7em;height:28em;font-family:var(--font-mono);font-size:1em}
+.tl-tick{position:absolute;right:0;bottom:calc(var(--y) * 100%);transform:translateY(50%);font-size:0.8em;line-height:1;color:var(--ink-2)}
+.tl-years{position:relative;height:2.7em;font-family:var(--font-mono)}
+.tl-unsaid .tl-years,.tl-edge .tl-years{height:1.5em}
+.tl-when{position:absolute;left:calc(var(--x) * 100%);width:calc(var(--w) * 100%);top:0.35em;display:flex;flex-direction:column;align-items:center;font-size:0.8em;line-height:1.35;white-space:nowrap}
+.tl-note{color:var(--ink-2)}
+.tl-short{display:none}
+/* The marks. Each wears a hair of the ground around it, so two that touch
+   still read as two. */
+.tl-plot i{display:block;background:var(--link);box-shadow:0 0 0 1px var(--bg)}
+.tl-sizes i{left:calc(var(--x) * 100%);bottom:calc(var(--y) * 100%);width:0.42em;height:0.42em;margin:0 0 -0.21em -0.21em}
+/* Several models in one month stand on one another. */
+.tl-unsaid .tl-plot,.tl-abilities .tl-plot{height:calc(var(--n) * 0.3em + 0.3em)}
+.tl-col{left:calc(var(--x) * 100%);width:calc(var(--w) * 100%);min-width:6px;bottom:0;padding-inline:1px;display:flex;flex-direction:column-reverse;gap:0.08em}
+.tl-col i{position:static;height:0.22em;box-shadow:none}
+.tl-along{left:calc(var(--x) * 100%);width:calc(var(--w) * 100%);bottom:calc(var(--y) * 100%);border-top:2px solid var(--ink)}
+.tl-rise{left:calc(var(--x) * 100%);height:calc(var(--h) * 100%);bottom:calc(var(--y) * 100%);border-left:2px solid var(--ink)}
+.tl-middle{left:calc(var(--x) * 100%);width:calc(var(--w) * 100%);bottom:calc(var(--y) * 100%);border-top:2px dashed var(--ink-2)}
+/* A name sits left of the step it belongs to, over the step before, where a
+   line marking the largest so far leaves nothing above it to cover. */
+.tl-name{right:calc((1 - var(--x)) * 100% + 0.5em);bottom:calc(var(--y) * 100%);transform:translateY(50%);font-size:0.85em;line-height:1.15;white-space:nowrap}
+.tl-name:is(.is-start,.is-above){transform:none;margin-bottom:0.35em}
+.tl-name.is-above{right:calc((1 - var(--x)) * 100%)}
+.tl-name:is(.is-start,.is-below){right:auto;left:calc(var(--x) * 100%)}
+.tl-name.is-below{transform:translateY(100%);margin-bottom:-0.6em}
+/* The rows of the other two pictures. */
+.tl-rows{list-style:none;margin:0;padding:0}
+.tl-lane{margin:0;border-top:1px solid var(--ink);align-items:end}
+.tl-rows .tl-lane:last-child{border-bottom:1px solid var(--ink)}
+.tl-lanes{margin-top:1.4em}
+.tl-head{--start:1;--span:4;padding:0.5em 0;align-self:start}
+.tl-head p{margin:0;font-size:0.85em;line-height:1.35;color:var(--ink-2)}
+.tl-title{display:flex;align-items:center;gap:0.45em;margin:0;font-family:var(--font-display);font-weight:800;font-size:1.05em;line-height:1.25}
+.tl-title .icon{width:1.1em;height:1.1em;flex:none}
+.tl-lane .tl-plot,.tl-edge .tl-years{--start:5;--span:8}
+.tl-abilities .tl-plot{min-height:100%}
+/* A lab's flagships sit on its line and everything else hangs below it. */
+.tl-labs .tl-lane{align-items:stretch}
+.tl-labs .tl-plot{min-height:calc(var(--n) * 0.3em + 2em)}
+.tl-labs .tl-col{bottom:auto;top:1.5em;flex-direction:column}
+.tl-labs .tl-col i{background:var(--past)}
+.tl-line-up{left:calc(var(--x) * 100%);width:calc(var(--w) * 100%);top:0.9em;margin-top:-1px;border-top:2px solid var(--ink)}
+.tl-plot i.is-flagship{left:calc(var(--x) * 100%);top:0.9em;width:0.6em;height:0.6em;margin:-0.3em 0 0 -0.3em}
+/* A model the filters leave out stays as a ghost, so what is left can be seen
+   against the rest. The one being read about is yellow inside a black edge. */
+.tl-plot i.is-out{background:var(--mark);box-shadow:none}
+.tl-plot i.is-on{background:var(--focus-bg);box-shadow:0 0 0 2px var(--ink);z-index:3}
+.tl-sizes .tl-plot i.is-on{transform:scale(1.6);box-shadow:0 0 0 1.5px var(--ink)}
+/* What the mark is, and the slider that walks through them. It sits under
+   the picture until a model is chosen. Then it keeps to the foot of the
+   window, since a picture can be taller than the window and a mark is no use
+   without its name. */
+.tl-readout{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0.4em var(--gutter);align-items:center;margin-top:1.4em;padding:0.6em 0.9em;background:var(--surface);border:var(--bw) solid var(--edge)}
+.tl-readout[hidden],.tl-open[hidden],.model-view[hidden],.view-picker[hidden]{display:none}
+.tl-walk{display:block}
+.tl-walk .label{display:block;color:var(--ink-2)}
+.tl-walk input{display:block;width:100%;height:44px;margin:0;accent-color:var(--link);cursor:pointer}
+.tl-walk input:focus-visible{outline:3px solid var(--focus);outline-offset:-2px}
+.tl-said{margin:0;padding-right:11em;min-height:3em;line-height:1.4}
+.tl-model{display:block}
+.tl-open{position:absolute;right:0.9em;top:50%;transform:translateY(-50%)}
+@media (min-height:26em){.tl-readout.is-live{position:sticky;bottom:0}}
+@container page (width < 62em){
+  .tl-intro > p{grid-column:1 / -1}
+  .tl-lane{display:block}
+  .tl-head{padding-bottom:0.2em}
+  .tl-abilities .tl-plot{min-height:0;margin-top:0.3em}
+}
+@container page (width < 48em){
+  .tl-sizes,.tl-unsaid{padding-left:2.6em}
+  .tl-ticks{width:2.2em}
+  .tl-sizes .tl-plot,.tl-ticks{height:22em}
+  .tl-sizes i{width:0.34em;height:0.34em;margin:0 0 -0.17em -0.17em}
+  .tl-name.is-minor,.tl-wide{display:none}
+  .tl-col{padding-inline:0.5px}
+  .tl-readout{grid-template-columns:minmax(0,1fr);gap:0;padding:0.5em 0.7em 0.6em}
+  .tl-said{padding-right:7em;min-height:4.2em}
+  .tl-open{top:auto;bottom:0.7em;right:0.7em;width:6.4em;transform:none}
+}
+@container page (width < 32em){
+  .tl-long{display:none}
+  .tl-short{display:inline}
+  /* The first label stands for several years, so it says the first of them,
+     and starts where they do rather than in the middle. */
+  .tl-when:first-child{align-items:flex-start}
+  .tl-name.is-below{display:none}
+}
+/* A phone at the largest text. The picture has no room for names, for a
+   figure under each year or for the first, narrow years, and all of those are
+   in the words above it. */
+@container page (width < 20em){
+  .tl-name:not(.is-last),.tl-years .tl-note,.tl-when:first-child{display:none}
+  .tl-years{height:1.6em}
+  .tl-said{padding:0;min-height:0}
+  .tl-open{position:static;width:auto;margin-top:0.5em;justify-self:start}
+}
+@media print{.tl-plot i,.tl-key{print-color-adjust:exact;-webkit-print-color-adjust:exact}.view-picker,.tl-readout{display:none}}
+
 /* The model directory. A table of reference, so it is denser than the prose
    pages and sits across the whole grid rather than in a reading column. */
 .directory-layout .directory-lede,.learning-layout .directory-lede{--start:1;--span:9}
 /* The filters fold away, and start folded at every width: a reader comes to
    the directory to look at models, and meets the table rather than a screen
    of controls. */
-.filter-panel{--start:1;--span:12;margin:2em 0 0}
+.filter-panel{--start:1;--span:12;margin:1.4em 0 0}
 .filter-toggle{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:48px;padding:0.4em 1em;border:var(--bw) solid var(--edge);border-radius:var(--r);background:var(--surface);font-weight:800;cursor:pointer;list-style:none}
 .filter-toggle::-webkit-details-marker{display:none}
 .filter-toggle:hover{background:var(--ink);color:var(--bg)}
@@ -518,6 +659,7 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .model-facts dt{font-family:var(--font-mono);font-size:0.82em;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-2);line-height:1.45}
 .model-facts dd{margin:0}
 @container page (width < 62em){
+  .view-picker,.filter-panel:not([open]){grid-column:1 / -1}
   .directory-layout .directory-lede,.learning-layout .directory-lede{--span:12}
 }
 
@@ -1329,6 +1471,9 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
 @media (forced-colors:active){
   .calc-bar-after{background:CanvasText;forced-color-adjust:none}
   .calc-bar-now,.calc-days,.calc-result{border-color:CanvasText}
+  .tl-plot i,.tl-key.is-mark,.tl-key.is-flagship,.tl-key.is-other{forced-color-adjust:none;background:CanvasText;box-shadow:0 0 0 1px Canvas}
+  .tl-plot i.is-out{background:GrayText}
+  .tl-plot i.is-on{background:Highlight;box-shadow:0 0 0 2px CanvasText}
   .header-btn,.choice,.btn-line,.toc-toggle,.deep-state,.pager-link,.part-card,.learn-card,.flow-box,.plain,.deep,.myth,.figure,.setting,.parts-item,.path-card,.legend li{border-color:CanvasText}
   .reader :focus-visible{outline-color:Highlight}
   .seq-step{border-bottom-color:CanvasText}

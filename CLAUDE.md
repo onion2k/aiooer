@@ -159,6 +159,28 @@ was written on 19 September 2026 from what the code does at that date.
   `reader.js` for the same reason. Shut is its own attribute rather than
   `hidden`, which the filters use, so a model a filter hides comes back as it
   was left.
+- **The directory opens on a picture, not a list.** The author asked for this
+  on 24 December 2026, when the directory reached 668 models. `/models/` draws
+  the same data against time in three views, by size, by ability and by lab,
+  with the list as a fourth, and an address can name one: `#by-size`,
+  `#by-ability`, `#by-lab`, `#by-list`. Every mark is one model. The slider
+  names each in turn, so the pictures can be read by keyboard and by a screen
+  reader; pointing at a mark names it, a click holds it, and a button leads to
+  its row in the list. The filters work on every view, and fade what they leave
+  out rather than remove it. Without JavaScript all four views show, one after
+  another. The sentence in bold over each picture is worked out from the data
+  when the site builds. The browser does not lay the list out until it is
+  wanted (`content-visibility`), which is what keeps the page at about half a
+  second to load rather than two. `audit`'s `timeline` holds all but that
+  last, working the expectation out from `models.json`, and also holds that no
+  name or year is over another at five widths and at the largest text.
+  `--mutate timeline` loses a mark, moves one off its picture and shows two
+  views at once.
+- **A flagship is a judgement.** `"flagship": true` in `models.json` marks the
+  model a lab led with on the day it came out, and the view by lab draws every
+  lab with at least four. Claude chose them. The build allows a lab one a
+  month, since two would share a mark. A new model that replaces its lab's
+  lead model needs the field, or the lab looks slower than it is.
 - **Learning lists every link in the data, and says each opens a new tab.**
   `/learning/` is a hand-picked directory of places to learn more, all of
   them somebody else's: a section for each kind (on 22 September 2026,
@@ -294,6 +316,7 @@ Baselines as of 19 September 2026, on this machine:
 | `audit`, name       | 43 pages                                          | the heading's name wherever it is shown                                                | none           |
 | `audit`, hues       | every page, everywhere a hue is drawn             | 17 to 21 a page, each beside the words that say the same                               | none           |
 | `audit`, calculator | the one part that has a calculator                | every example, the keyboard, typing and Start again show what the rule gives           | none           |
+| `audit`, timeline   | the model directory's three pictures              | every model where the data says; filters, slider, click, no name over another          | none           |
 | `audit`, learning   | the learning page                                 | every link in `learning.json`, in its section and order, one stop, says new tab        | none           |
 | `audit`, decor      | 43 pages × 1800, 1440 largest, 1280 smallest, 390 | no mark over any word; nothing tabbable, spoken or raised                              | none           |
 | `look`              | 43 pages                                          | no errors, no empty page                                                               | none           |
@@ -308,6 +331,10 @@ for the home page, 311 KB for the heaviest part and 668 KB for the
 directory; render with fonts 288 to 393 ms; a theme change 35 to 43 ms and
 opening every deep dive 22 to 28 ms, most of each the wait for the next
 frame; and scrolling 0.01 to 0.04 ms a step.
+
+On 24 December 2026, in a Linux container, the directory of 668 models rendered
+with fonts in 2,102 ms before its list was left until wanted, and 593 ms after. It
+is 3.9 MB of HTML, 274 KB as it travels.
 
 The scroll figure is the page's own script, style and layout, without paint.
 Headless Chromium draws sixty frames a second whether there is work or not,
@@ -363,7 +390,14 @@ What a new model needs before it can go in `content/models.json` is in
 `src/models.mjs`, and the build refuses anything short of it: a name, a
 provider, how it is got hold of, a size, a release date, what it does, a
 status, notes, and a source. Say "Not published" rather than guessing, and
-prefer the model card as the source where one exists.
+prefer the model card as the source where one exists. A model that its lab
+leads with also needs `"flagship": true`.
+
+On 24 December 2026 the directory went from 126 models to 668, back to 2019,
+to take in the smaller labs. The added entries rest on makers' pages, Hugging
+Face cards and Wikipedia's tables of versions, with general knowledge in the
+notes. 53 entries have Wikipedia as their source, and 67 say that their
+maker's page could not be read; those are the ones to check first.
 
 ## Commands
 
@@ -378,11 +412,11 @@ prefer the model card as the source where one exists.
     npm run perf           every page's weight, and timings on three pages; ~20 s
     npm run links          every outside address the guide cites: gone fails it, refused or slow is listed (~2 min, needs the network)
 
-The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,corners,grids,storage,panels,numerals,spy,modules,name,calculator,directory,learning,decor`,
+The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,corners,grids,storage,panels,numerals,spy,modules,name,calculator,directory,timeline,learning,decor`,
 `--pages practical-ai/1-ai-chat/index.html,...`, `--jobs 4` for how many pages it audits at once, `--all` to audit pages it would skip, and `--mutate <name>`, which puts a known defect
 into every page (`contrast`, `focus`, `targets`, `measure`, `widths`,
 `reflow`, `spacing`, `sizes`, `phonesize`, `panels`, `headings`, `corners`, `grids`, `twelve`, `numerals`,
-`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
+`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `timeline`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
 prove the check that should catch it still does.
 A page that passed is skipped until its built file, the audit, the harness,
 the runtime, the packages, the introduction, the list of pages or the flags
@@ -489,6 +523,12 @@ wanted again.
   trusts the file, since a tool will write it: an unknown field, an unknown
   capability, a missing value, a duplicate name or open weights without a
   licence all stop the build. `src/directory.mjs` draws it.
+- `src/timeline.mjs` draws the directory's three pictures as HTML, with no
+  library: `timeScale` gives every month its place, and `sizes`, `abilities`
+  and `labs` work out what each picture shows. Every position is a share of the
+  picture, so one drawing serves every width. A mark carries only its model's
+  place in the list, and `reader.js` reads the rest from that row. The words
+  over each view are in `views` in `models.json`.
 - **The learning links** are `content/learning.json`: the page's own words
   in `about`, its `sections` in page order (a key, a heading and a sentence),
   and its `links`, each with a title, who made it, the section it is filed
@@ -572,6 +612,11 @@ What to copy the shape of, when building something new:
   `build.mjs` serves it at `models/`, `.filters` and `.models` in
   `styles.mjs` style it, the filtering is in `reader.js`, and `directory` in
   `audit.mjs` holds it against the data with `--mutate models`.
+- **A picture of the data:** the model directory's timeline. `timeline.mjs`
+  draws it when the site builds, `.tl-*` in `styles.mjs` styles it from
+  existing tokens, `view-picker` and `tl-readout` in `directory.mjs` are its
+  controls, `reader.js` works them, and `timeline` in `audit.mjs` holds it
+  against the data with `--mutate timeline`.
 - **A list of ways out:** the learning directory. `content/learning.json` is
   the data, `parseLearning` in `learning.mjs` refuses anything it does not
   know, `learningFile` in `pages.mjs` draws a section per kind and a card per

@@ -75,6 +75,7 @@ import {
 import { RESULTS, STATIC_SITE, ROOT, CONTENT_DIR } from '../src/paths.mjs';
 import { STORE_KEY, DEFAULTS, SETTINGS } from '../src/logic.mjs';
 import { parseModels, CAPABILITIES } from '../src/models.mjs';
+import { parameters } from '../src/timeline.mjs';
 import { parseLearning } from '../src/learning.mjs';
 import { smartPlain } from '../src/inline.mjs';
 import { delivery } from '../src/calculator.mjs';
@@ -135,6 +136,16 @@ const MUTATIONS = {
   models: {
     js: () => {
       document.querySelector('.model-row')?.remove();
+    },
+  },
+  // A model missing from the picture it belongs in, another drawn off the
+  // edge of it, and a second view left on show beside the first.
+  timeline: {
+    js: () => {
+      const marks = document.querySelectorAll('.tl-sizes .tl-plot i');
+      marks[0]?.remove();
+      marks[1]?.style.setProperty('--x', '1.2');
+      document.getElementById('by-list')?.removeAttribute('hidden');
     },
   },
   // A link dropped from the learning directory, and another marked as the
@@ -299,6 +310,7 @@ const KINDS = [
   'calculator',
   'hues',
   'directory',
+  'timeline',
   'learning',
   'decor',
 ];
@@ -311,7 +323,7 @@ const current = new AsyncLocalStorage();
 const fail = (kind, msg) => (current.getStore() || results)[kind].push('FAIL ' + msg);
 const pass = (kind, msg) => (current.getStore() || results)[kind].push('ok   ' + msg);
 
-async function open(file, { width = 1440, height = 900 } = {}) {
+async function open(file, { width = 1440, height = 900, asOpened = false } = {}) {
   const errors = [];
   const page = await openPage(site, file, { width, height, errors });
   if (errors.length) fail('axe', `${file}: page errors ${errors.join('; ')}`);
@@ -320,6 +332,16 @@ async function open(file, { width = 1440, height = 900 } = {}) {
     if (document.querySelector('.article.skimming')) document.querySelector('.skim').click();
     document.querySelectorAll('.myth details,.guide-notes').forEach((d) => (d.open = true));
   });
+  // The model directory shows one view at a time, so every view is brought out
+  // together, as they are for a reader without JavaScript. Otherwise the
+  // checks would only ever see the one that it opens on. The list is drawn
+  // too, since the browser leaves it until it is scrolled to, and its words
+  // measure as being where they are not until then.
+  if (!asOpened)
+    await page.evaluate(() => {
+      document.querySelectorAll('.model-view').forEach((v) => v.removeAttribute('hidden'));
+      document.querySelector('.model-view .table-wrap')?.style.setProperty('content-visibility', 'visible');
+    });
   await mutate(page);
   return page;
 }
@@ -380,7 +402,7 @@ async function runAxe(page, label) {
 async function longestLine(page) {
   return page.evaluate(() => {
     const blocks = document.querySelectorAll(
-      '.article p, .prose-list > li, .article dd, .plain-summary, .plain-who, .home-section p, .home-lede, .module-lede p, .lesson-summary, .qa p',
+      '.article p, .prose-list > li, .article dd, .plain-summary, .plain-who, .home-section p, .home-lede, .module-lede p, .lesson-summary, .qa p, .tl-intro p, .directory-notes p',
     );
     let max = 0;
     let where = '';
@@ -927,7 +949,7 @@ const SPACING_CSS = `.reader *{line-height:1.5!important;letter-spacing:0.12em!i
 async function auditPage(file) {
   // axe in every theme, first as the page opens, then with the settings
   // panel and every deep dive open so nothing hidden escapes the check.
-  for (const theme of run('axe') ? THEMES : []) {
+  const inTheme = async (theme) => {
     const page = await open(file);
     if (theme !== 'paper') {
       await setSetting(page, 'theme', theme);
@@ -947,7 +969,11 @@ async function auditPage(file) {
     for (const toggle of await page.locator('.toc-toggle').all()) await toggle.click();
     await runAxe(page, `${file} ${theme}, mobile navigation open`);
     await page.close();
-  }
+  };
+  // The model directory is by far the largest page, and axe takes half a
+  // minute over each look at it, so its themes are read side by side.
+  if (run('axe') && file === DIRECTORY) await Promise.all(THEMES.map(inTheme));
+  else for (const theme of run('axe') ? THEMES : []) await inTheme(theme);
 
   // Line length. Short is the setting that holds AAA's 80 characters (1.4.8),
   // in both typefaces and at the largest text: offering it is the mechanism
@@ -1238,7 +1264,9 @@ async function auditPage(file) {
     // of controls. The count sits outside the fold and stays visible.
     if (!seen.filtersFolded) wrong.push('the filters are not folded as the page opens');
 
-    // Everything below drives the filters, which means opening them first.
+    // Everything below works the list, as a reader who has chosen it would,
+    // and drives the filters, which means opening them first.
+    await page.check('input[name=view][value=list]');
     await page.click('.filter-toggle');
     await page.waitForTimeout(40);
 
@@ -1260,10 +1288,10 @@ async function auditPage(file) {
     // there, which is what this check did when it was first written.
     await page.evaluate(() => document.querySelector('.filters').reset());
     await page.waitForTimeout(40);
-    await page.click('.model-row:first-child .model-toggle');
+    await page.locator('.model-row .model-toggle').first().click();
     await page.waitForTimeout(40);
     const opened = await page.evaluate(() => {
-      const button = document.querySelector('.model-row:first-child .model-toggle');
+      const button = document.querySelector('.model-row .model-toggle');
       const area = document.getElementById(button.getAttribute('aria-controls'));
       return {
         says: button.getAttribute('aria-expanded'),
@@ -1294,6 +1322,223 @@ async function auditPage(file) {
       pass(
         'directory',
         `${file}: ${want.length} models, each with details; ${CATALOGUE.capabilities.length} filters show what the data says`,
+      );
+  }
+
+  // The timeline draws the models the data holds: every one once by size, on
+  // the row of each thing it does by ability, and in its maker's row by lab.
+  // The expectation comes from models.json. Then it is worked as a reader
+  // works it: one view at a time, the filters, the slider, a click, Escape and
+  // the way into the list.
+  if (run('timeline') && file === DIRECTORY) {
+    const wrong = [];
+    const { models } = CATALOGUE;
+    const same = (got, want) => got.length === want.length && got.every((m, i) => m === want[i]);
+    const where = (test) => models.flatMap((m, i) => (test(m) ? [i] : []));
+    const page = await open(file, { asOpened: true });
+    const showing = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.model-view')].filter((v) => v.offsetParent).map((v) => v.dataset.view),
+      );
+    const first = await showing();
+    if (!same(first, ['size'])) wrong.push(`opens on ${first.join(' and ')}, wanted size alone`);
+    for (const key of ['ability', 'lab', 'list', 'size']) {
+      await page.check(`input[name=view][value=${key}]`);
+      const got = await showing();
+      if (!same(got, [key])) wrong.push(`choosing ${key} shows ${got.join(' and ')}`);
+    }
+
+    // What is drawn, against what the data says.
+    const drawn = await page.evaluate(() => {
+      const ids = (root, sel) => [...root.querySelectorAll(sel)].map((i) => Number(i.dataset.m)).sort((a, b) => a - b);
+      const lanes = (sel) =>
+        [...document.querySelectorAll(`${sel} .tl-rows .tl-lane`)].map((l) => ({
+          name: l.querySelector('.tl-title').textContent.trim(),
+          all: ids(l, 'i[data-m]'),
+          flagships: ids(l, 'i.is-flagship'),
+        }));
+      return {
+        sized: ids(document, '.tl-sizes i[data-m]'),
+        unsaid: ids(document, '.tl-unsaid i[data-m]'),
+        abilities: lanes('.tl-abilities'),
+        labs: lanes('.tl-labs'),
+      };
+    });
+    const sized = where((m) => parameters(m.size));
+    if (!same(drawn.sized, sized)) wrong.push(`${drawn.sized.length} models drawn by size, wanted ${sized.length}`);
+    const unsaid = where((m) => !parameters(m.size));
+    if (!same(drawn.unsaid, unsaid))
+      wrong.push(`${drawn.unsaid.length} models drawn without a size, wanted ${unsaid.length}`);
+    if (drawn.abilities.length !== CATALOGUE.capabilities.length)
+      wrong.push(`${drawn.abilities.length} abilities, wanted ${CATALOGUE.capabilities.length}`);
+    for (const key of CATALOGUE.capabilities) {
+      const row = drawn.abilities.find((l) => l.name === CAPABILITIES[key].label);
+      if (
+        !same(
+          row?.all ?? [],
+          where((m) => m.does.includes(key)),
+        )
+      )
+        wrong.push(`the row for ${CAPABILITIES[key].label} is not the models that do it`);
+    }
+    const leaders = CATALOGUE.providers.filter((p) => where((m) => m.provider === p && m.flagship).length >= 4);
+    if (drawn.labs.length !== leaders.length) wrong.push(`${drawn.labs.length} labs, wanted ${leaders.length}`);
+    for (const lab of leaders) {
+      const row = drawn.labs.find((l) => l.name === lab);
+      if (
+        !row ||
+        !same(
+          row.all,
+          where((m) => m.provider === lab),
+        ) ||
+        !same(
+          row.flagships,
+          where((m) => m.provider === lab && m.flagship),
+        )
+      )
+        wrong.push(`the row for ${lab} is not its models and flagships`);
+    }
+
+    // Where it is drawn. A later model is never left of an earlier one, a
+    // larger one is never below a smaller, no mark leaves its picture, and no
+    // name or year is over another, at any width or at the largest text.
+    const order = models.map((m) => ({ when: m.released, count: parameters(m.size) }));
+    const placed = async (label) => {
+      for (const key of ['size', 'ability', 'lab']) {
+        await page.check(`input[name=view][value=${key}]`);
+        const bad = await page.evaluate((order) => {
+          const out = [];
+          const view = [...document.querySelectorAll('.model-view')].find((v) => v.offsetParent);
+          for (const plot of view.querySelectorAll('.tl-plot')) {
+            const edge = plot.getBoundingClientRect();
+            const marks = [...plot.querySelectorAll('i')].map((i) => {
+              const b = i.getBoundingClientRect();
+              return { ...order[i.dataset.m], b, x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 };
+            });
+            const stray = marks.filter(
+              ({ b }) =>
+                b.left < edge.left - 9 ||
+                b.right > edge.right + 9 ||
+                b.top < edge.top - 9 ||
+                b.bottom > edge.bottom + 9,
+            );
+            if (stray.length) out.push(`${stray.length} marks outside their picture`);
+            // A model dated only by its year sits in the middle of it, so the
+            // order is held for the ones that have a month.
+            const months = {};
+            for (const m of marks) if (m.when.length === 7) (months[m.when] ??= []).push(m.x);
+            const inTime = Object.keys(months).sort();
+            if (inTime.some((k, i) => i && Math.min(...months[k]) < Math.max(...months[inTime[i - 1]]) - 1))
+              out.push('a later model is drawn before an earlier one');
+            if (plot.closest('.tl-sizes')) {
+              const bySize = marks.toSorted((a, b) => a.count - b.count);
+              if (bySize.some((m, i) => i && m.y > bySize[i - 1].y + 1))
+                out.push('a larger model is drawn below a smaller');
+            }
+          }
+          const words = [...view.querySelectorAll('.tl-name, .tl-long, .tl-short, .tl-note')].filter(
+            (w) => w.offsetParent,
+          );
+          const boxes = words.map((w) => {
+            const range = document.createRange();
+            range.selectNodeContents(w);
+            return { b: range.getBoundingClientRect(), text: w.textContent };
+          });
+          boxes.forEach((p, i) => {
+            // A box is a little taller than the letters in it, so two may
+            // meet at their edges without a word being touched.
+            for (const q of boxes.slice(i + 1)) {
+              const across = Math.min(p.b.right, q.b.right) - Math.max(p.b.left, q.b.left);
+              const down = Math.min(p.b.bottom, q.b.bottom) - Math.max(p.b.top, q.b.top);
+              if (across > 1 && down > p.b.height / 4) out.push(`"${p.text}" is over "${q.text}"`);
+            }
+            if (p.b.left < 0 || p.b.right > innerWidth) out.push(`"${p.text}" leaves the page`);
+          });
+          return out;
+        }, order);
+        if (bad.length) wrong.push(`${key} at ${label}: ${bad.slice(0, 3).join(', ')}`);
+      }
+    };
+    for (const width of [1440, 1024, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await placed(`${width}px`);
+    }
+    await setSetting(page, 'size', 'largest');
+    await page.keyboard.press('Escape');
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await placed(`${width}px in the largest text`);
+    }
+    await setSetting(page, 'size', 'standard');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // The slider names every model in turn, oldest first.
+    await page.check('input[name=view][value=size]');
+    const walk = () =>
+      page.evaluate(() => {
+        const slider = document.getElementById('tl-slider');
+        const said = [];
+        for (let v = 1; v <= Number(slider.max); v++) {
+          slider.value = v;
+          slider.dispatchEvent(new Event('input', { bubbles: true }));
+          const name = document.querySelector('.tl-model').textContent;
+          const lit = document.querySelectorAll('#by-size i.is-on');
+          said.push(
+            slider.getAttribute('aria-valuetext').startsWith(name + ',') && lit.length === 1 ? name : `(${name})`,
+          );
+        }
+        return said;
+      });
+    const oldest = models.map((m) => m.name).reverse();
+    if (!same(await walk(), oldest)) wrong.push('the slider does not name every model, oldest first');
+
+    // A filter fades what it leaves out, and the slider passes over it.
+    await page.click('.filter-toggle');
+    await page.check('#filter-does-reasoning');
+    await page.waitForTimeout(40);
+    const faded = await page.evaluate(() =>
+      [...document.querySelectorAll('#by-size i.is-out')].map((i) => Number(i.dataset.m)).sort((a, b) => a - b),
+    );
+    if (
+      !same(
+        faded,
+        where((m) => !m.does.includes('reasoning')),
+      )
+    )
+      wrong.push(`the reasoning filter fades ${faded.length} marks`);
+    const reasoners = models.filter((m) => m.does.includes('reasoning')).map((m) => m.name);
+    if (!same(await walk(), reasoners.reverse())) wrong.push('the slider stops at models that the filter leaves out');
+    await page.evaluate(() => document.querySelector('.filters').reset());
+    await page.click('.filter-toggle');
+    await page.waitForTimeout(40);
+
+    // A click on a mark names it, Escape lets it go, and the button leads to
+    // that model in the list with its details open and the focus on it.
+    const target = where((m) => m.name === 'GPT-3')[0];
+    const mark = page.locator(`#by-size i[data-m="${target}"]`);
+    const named = () => page.evaluate(() => document.querySelector('.tl-model').textContent);
+    await mark.click({ force: true });
+    if ((await named()) !== 'GPT-3') wrong.push(`clicking GPT-3 names ${await named()}`);
+    await page.keyboard.press('Escape');
+    if (!(await page.locator('.tl-open').isHidden())) wrong.push('Escape does not let a model go');
+    await mark.click({ force: true });
+    await page.click('.tl-open');
+    const led = await page.evaluate(() => {
+      const row = document.activeElement.closest('.model-row');
+      return [
+        row?.querySelector('.model-name-text').textContent,
+        document.activeElement.getAttribute('aria-expanded'),
+        document.querySelector('.model-view:not([hidden])').dataset.view,
+      ].join(', ');
+    });
+    if (led !== 'GPT-3, true, list') wrong.push(`opening GPT-3 in the list leads to ${led}`);
+    await page.close();
+    if (wrong.length) fail('timeline', `${file}: ${wrong.join('; ')}`);
+    else
+      pass(
+        'timeline',
+        `${file}: ${sized.length} models by size and ${unsaid.length} without one, ${CATALOGUE.capabilities.length} abilities, ${leaders.length} labs, all as the data says; filters, slider, click and the way to the list work`,
       );
   }
 

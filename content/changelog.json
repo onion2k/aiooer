@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-24",
+    "changes": [
+      {
+        "page": "Models",
+        "title": "See the models on a timeline",
+        "text": "The directory now opens on a picture. See how models have grown, when each ability arrived, and how often each lab replaces its flagship. The list is still there, and the filters work on every view."
+      },
+      {
+        "page": "Models",
+        "title": "Look further back, and at smaller labs",
+        "text": "The directory has gone from 126 models to 668, reaching back to 2019. Each one links to where its facts came from."
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "changes": [
       {
