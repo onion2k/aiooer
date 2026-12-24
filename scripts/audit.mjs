@@ -1088,9 +1088,7 @@ async function auditPage(file) {
       cards: document.querySelectorAll('.part-card').length,
       comingCards: document.querySelectorAll('.part-card.is-coming').length,
       comingCardLinks: document.querySelectorAll('.part-card.is-coming a').length,
-      guideLinks: [...document.querySelectorAll('.home-hero + .guide-feature:has(+ .choices) a')].map(
-        (a) => a.pathname,
-      ),
+      guideLinks: [...document.querySelectorAll('.home-hero + .choices + .guide-feature a')].map((a) => a.pathname),
       home: [...document.querySelectorAll('.area-card')].map((m) => ({
         name: m.querySelector('.module-title')?.textContent.trim(),
         level: m.querySelector('.module-title')?.tagName,
@@ -1193,7 +1191,7 @@ async function auditPage(file) {
       file === 'index.html' &&
       (seen.home.length || seen.guideLinks.join(',') !== '/guide/,/guide/routes/' || !seen.links.includes('/skills/'))
     )
-      wrong.push('Home must link to the guide and reading routes together before the workflow choices');
+      wrong.push('Home must link to the guide and reading routes together, straight after the starting choices');
     if (wrong.length) fail('modules', `${file}: ${wrong.join('; ')}`);
     else
       pass(
