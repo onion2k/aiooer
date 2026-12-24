@@ -434,14 +434,18 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
    page. Open, the filters need the whole width and take a row of their own. */
 .filter-panel:not([open]){--start:8;--span:5;align-self:end}
 .view-picker[hidden] + .filter-panel{--start:1;--span:12}
-.view-picker .choices,.ability-picker .choices{background:none}
+:is(.view-picker,.ability-picker,.year-picker,.scale-picker) .choices{background:none}
 /* The choice of ability wears the same icons as the rows and the list, in
    place of a radio button's dot. The one chosen is filled in, and its weight
    stays as it was, so that choosing never moves the rest along. */
-.ability-picker{--start:1;--span:12;margin:1.2em 0 0;padding:0;border:0;min-width:0}
-.ability-picker .choice{position:relative;min-height:44px;gap:0.45em;padding:0.3em 0.75em;font-weight:700}
-.ability-picker .choice:has(input:checked){font-weight:700}
-.ability-picker .choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+:is(.ability-picker,.year-picker,.scale-picker){--start:1;--span:12;margin:1.2em 0 0;padding:0;border:0;min-width:0}
+.year-picker{--span:7}
+.year-picker .choices{gap:0.4em}
+.scale-picker{--start:8;--span:5}
+:is(.ability-picker,.year-picker,.scale-picker) .choice{position:relative;min-height:44px;min-width:48px;justify-content:center;gap:0.45em;padding:0.3em 0.75em;font-weight:700}
+.year-picker .choice{padding-inline:0.6em}
+:is(.ability-picker,.year-picker,.scale-picker) .choice:has(input:checked){font-weight:700}
+:is(.ability-picker,.year-picker,.scale-picker) .choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .model-view{--start:1;--span:12;margin-top:1.6em}
 .tl-views{--start:1;--span:12}
 .tl-views .model-view:not([hidden]) ~ .model-view{margin-top:4em}
@@ -457,7 +461,7 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .tl-intro p,.tl-sub + .tl-fact{max-width:var(--measure);margin:0}
 .tl-intro .tl-fact{--start:1;--span:5;font-weight:700}
 .tl-intro .tl-about{--start:6;--span:7}
-.tl-intro:not(:has(.tl-fact:not([hidden]))) .tl-about{--start:1;--span:9}
+.tl-intro:not(:has(.tl-fact)) .tl-about{--start:1;--span:9}
 .tl-legend{list-style:none;display:flex;flex-wrap:wrap;gap:0.3em 1.6em;margin:1em 0 0;padding:0;font-size:0.9em}
 .tl-legend li{display:flex;align-items:center;gap:0.55em;margin:0}
 .tl-key{flex:none;width:1.6em;height:0;border-top:2px solid var(--ink)}
@@ -513,9 +517,9 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .tl-name.is-above{right:calc((1 - var(--x)) * 100%)}
 .tl-name:is(.is-start,.is-below){right:auto;left:calc(var(--x) * 100%)}
 .tl-name.is-below{transform:translateY(100%);margin-bottom:-0.6em}
-/* With an ability chosen, a name can fall over marks that are only there for
+/* With a choice made, a name can fall over marks that are only there for
    comparison, so it brings some ground with it. */
-.tl-story:not([data-for="all"]) .tl-name:not(.is-below){background:var(--bg);box-shadow:0 0 0 0.15em var(--bg)}
+.tl-sizes.is-busy .tl-name:not(.is-below){background:var(--bg);box-shadow:0 0 0 0.15em var(--bg)}
 /* The rows of the other two pictures. */
 .tl-rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--ink)}
 .tl-lane{margin:0;border-top:1px solid var(--ink);align-items:end}
@@ -546,7 +550,7 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
    window, since a picture can be taller than the window and a mark is no use
    without its name. */
 .tl-readout{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0.4em var(--gutter);align-items:center;margin-top:1.4em;padding:0.6em 0.9em;background:var(--surface);border:var(--bw) solid var(--edge)}
-.tl-readout[hidden],.tl-open[hidden],.model-view[hidden],.view-picker[hidden],.ability-picker[hidden],.tl-views [data-for][hidden],.tl-lane[hidden]{display:none}
+.tl-readout[hidden],.tl-open[hidden],.model-view[hidden],.view-picker[hidden],.ability-picker[hidden],.year-picker[hidden],.scale-picker[hidden],.tl-lane[hidden]{display:none}
 .tl-walk{display:block}
 .tl-walk .label{display:block;color:var(--ink-2)}
 .tl-walk input{display:block;width:100%;height:44px;margin:0;accent-color:var(--link);cursor:pointer}
@@ -561,13 +565,14 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
   .tl-head{padding-bottom:0.2em}
   .tl-abilities .tl-plot{min-height:0;margin-top:0.3em}
   .tl-own .tl-plot{min-height:0}
+  .tl-name.is-full{display:none}
 }
 @container page (width < 48em){
   .tl-sizes,.tl-unsaid{padding-left:2.6em}
   .tl-ticks{width:2.2em}
   .tl-sizes .tl-plot,.tl-ticks{height:22em}
   .tl-sizes i{width:0.34em;height:0.34em;margin:0 0 -0.17em -0.17em}
-  .tl-name.is-minor,.tl-wide,.tl-tag{display:none}
+  .tl-name.is-wide,.tl-wide,.tl-tag{display:none}
   .tl-own .tl-plot{height:calc(var(--n) * 0.58em + 0.3em)}
   .tl-col{padding-inline:0.5px}
   .tl-readout{grid-template-columns:minmax(0,1fr);gap:0;padding:0.5em 0.7em 0.6em}
@@ -577,25 +582,28 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 @container page (width < 32em){
   /* A phone has room for the names alone, three to a line. */
   .ability-picker .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2em,1fr));gap:0.35em}
-  .ability-picker .choice{justify-content:center;padding:0.3em;text-align:center;font-size:0.95em}
+  .year-picker .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(3.4em,44px),1fr));gap:0.35em}
+  .scale-picker .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2em,1fr));gap:0.35em}
+  :is(.ability-picker,.year-picker,.scale-picker) .choice{justify-content:center;padding:0.3em;text-align:center;font-size:0.95em}
   .ability-picker .icon{display:none}
+  .model-take .label{flex:1 0 100%}
   .tl-long{display:none}
   .tl-short{display:inline}
   /* The first label stands for several years, so it says the first of them,
      and starts where they do rather than in the middle. */
-  .tl-when:first-child{align-items:flex-start}
+  .tl-years:not(.is-months) .tl-when:first-child{align-items:flex-start}
   .tl-name.is-below{display:none}
 }
 /* The narrowest phones, and any phone at the largest text. The picture has no
    room for names, for a figure under each year or for the first, narrow
    years, and all of those are in the words above it. */
 @container page (width < 22em){
-  .tl-name:not(.is-last),.tl-years .tl-note,.tl-when:first-child{display:none}
+  .tl-name.is-roomy,.tl-years .tl-note,.tl-years:not(.is-months) .tl-when:first-child{display:none}
   .tl-years{height:1.6em}
   .tl-said{padding:0;min-height:0}
   .tl-open{position:static;width:auto;margin-top:0.5em;justify-self:start}
 }
-@media print{.tl-plot i,.tl-key{print-color-adjust:exact;-webkit-print-color-adjust:exact}.view-picker,.tl-readout{display:none}}
+@media print{.tl-plot i,.tl-key{print-color-adjust:exact;-webkit-print-color-adjust:exact}:is(.view-picker,.ability-picker,.year-picker,.scale-picker,.model-take),.tl-readout{display:none}}
 
 /* The model directory. A table of reference, so it is denser than the prose
    pages and sits across the whole grid rather than in a reading column. */
@@ -623,7 +631,9 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .search-field input{flex:1;min-height:44px;padding:0.3em 0;border:0;background:none;color:var(--ink);font:inherit;font-size:1em}
 .search-field input:focus-visible{outline:3px solid var(--focus);outline-offset:-1px}
 .search-field input{min-width:0}
-.model-count{--start:1;--span:12;margin:1.2em 0 0;font-family:var(--font-mono);font-size:0.9em;color:var(--ink-2)}
+.model-count{--start:1;--span:6;align-self:center;margin:1.2em 0 0;font-family:var(--font-mono);font-size:0.9em;color:var(--ink-2)}
+.model-take{--start:7;--span:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0.4em 0.6em;margin:1.2em 0 0}
+.model-take .label{margin:0 0.3em 0 0}
 .model-none{--start:1;--span:12;margin:1.5em 0 0}
 /* A table inside prose is capped at the reading width. This one is the page,
    so it takes all twelve columns. */
@@ -691,7 +701,8 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .model-facts dt{font-family:var(--font-mono);font-size:0.82em;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-2);line-height:1.45}
 .model-facts dd{margin:0}
 @container page (width < 62em){
-  .view-picker,.filter-panel:not([open]){grid-column:1 / -1}
+  :is(.view-picker,.year-picker,.scale-picker,.model-count,.model-take),.filter-panel:not([open]){grid-column:1 / -1}
+  .model-take{justify-content:flex-start}
   .directory-layout .directory-lede,.learning-layout .directory-lede{--span:12}
 }
 
@@ -1506,7 +1517,7 @@ main:has(.activity:target) > .directory-layout .hero > :not(h1){display:none}
   .tl-plot i,.tl-key.is-mark,.tl-key.is-flagship,.tl-key.is-other{forced-color-adjust:none;background:CanvasText;box-shadow:0 0 0 1px Canvas}
   .tl-plot i.is-out{background:GrayText}
   .tl-plot i.is-on{background:Highlight;box-shadow:0 0 0 2px CanvasText}
-  .ability-picker .choice:has(input:checked){forced-color-adjust:none;background:Highlight;color:HighlightText}
+  :is(.ability-picker,.year-picker,.scale-picker) .choice:has(input:checked){forced-color-adjust:none;background:Highlight;color:HighlightText}
   .header-btn,.choice,.btn-line,.toc-toggle,.deep-state,.pager-link,.part-card,.learn-card,.flow-box,.plain,.deep,.myth,.figure,.setting,.parts-item,.path-card,.legend li{border-color:CanvasText}
   .reader :focus-visible{outline-color:Highlight}
   .seq-step{border-bottom-color:CanvasText}

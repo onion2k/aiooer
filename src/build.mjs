@@ -39,6 +39,7 @@ import { DIAGRAMS } from './diagrams.mjs';
 import { expand } from './template.mjs';
 import { CONTENT_DIR, STATIC_SITE as OUT, ROOT } from './paths.mjs';
 import * as rule from './calculator.mjs';
+import { downloads, drawingSource } from './timeline.mjs';
 
 const READER = path.join(ROOT, 'src', 'reader.js');
 
@@ -211,6 +212,10 @@ const calcRule = `<script>window.CALC_RULE={${[rule.cleanDays, rule.cleanSaving,
   .map((fn) => `${fn.name}:${String(fn)}`)
   .join(',')}};</script>`;
 
+// The model directory's drawing, by its source, for the page to draw any of
+// the pictures the build did not.
+const timeline = `<script>window.TIMELINE=${drawingSource(catalogue)};</script>`;
+
 function page({ title, description, helmet, body, vals, calculator }, record) {
   const from = record.url;
   const html = expand(body, vals)
@@ -229,11 +234,11 @@ function page({ title, description, helmet, body, vals, calculator }, record) {
 <meta name="description" content="${description}">
 ${metadata(record, intro)}
 ${helmet.replaceAll('url(art/', `url(${upTo(from)}art/`)}
-<noscript><style>.deep-body[hidden],#main-nav[hidden],#lesson-list[hidden],#toc-list[hidden],.toc-static{display:block}.model-view[hidden]{display:block!important}.menu-toggle,.settings-toggle,.toc-toggle{display:none}.deep-state{display:none}</style></noscript>
+<noscript><style>.deep-body[hidden],#main-nav[hidden],#lesson-list[hidden],#toc-list[hidden],.toc-static{display:block}.menu-toggle,.settings-toggle,.toc-toggle{display:none}.deep-state{display:none}</style></noscript>
 </head>
 <body>
 ${html}
-${calculator ? calcRule : ''}<script src="${upTo(from)}reader.js" defer></script>
+${calculator ? calcRule : ''}${record.url === 'models/' ? timeline : ''}<script src="${upTo(from)}reader.js" defer></script>
 ${html.includes('data-install=') ? `<script src="${upTo(from)}install.js" data-digest="${digest}" defer></script>` : ''}
 </body>
 </html>
@@ -280,7 +285,7 @@ for (const record of pages) {
   written.push(name);
 }
 
-const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages), ...skills]);
+const assets = new Map([...editions(pages, addresses, intro), ...discovery(pages), ...skills, ...downloads(catalogue)]);
 for (const w of workflowItems)
   for (const [name, source] of Object.entries(w.files)) assets.set(w.path + name + '.txt', source + '\n');
 assets.set('search.json', JSON.stringify(searchIndex(pages, intro)));

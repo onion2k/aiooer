@@ -169,13 +169,14 @@ was written on 19 September 2026 from what the code does at that date.
   its row in the list. The filters work on every view, and fade what they leave
   out rather than remove it. Without JavaScript all four views show, one after
   another. The sentence in bold over each picture is worked out from the data
-  when the site builds. The browser does not lay the list out until it is
+  with the picture. The browser does not lay the list out until it is
   wanted (`content-visibility`), which is what keeps the page at about half a
   second to load rather than two. `audit`'s `timeline` holds all but that
   last, working the expectation out from `models.json`, and also holds that no
-  name or year is over another at five widths and at the largest text.
-  `--mutate timeline` loses a mark, moves one off its picture and shows two
-  views at once.
+  name or year is over another, in about a hundred of the pictures, at five
+  widths and at the largest text. `--mutate timeline` loses a mark from every
+  picture, moves one off its edge, shows two views at once and points a
+  download at the wrong file.
 - **One ability at a time, next to the picture.** The author asked on
   24 December 2026 to filter the charts by what a model does, or to have
   charts of their own for things like images and music. The buttons headed
@@ -190,6 +191,17 @@ was written on 19 September 2026 from what the code does at that date.
   `timeline` holds all of it, for every ability, and the names on the pictures
   clear of one another. The other checks see one ability's picture, images,
   standing for the eleven, which are one drawing.
+- **One year at a time, three scales, and the data to take away.** The author
+  asked for these on 24 December 2026. A year fills the whole picture, in
+  months, and filters every view and the list; clearing the filters goes back
+  to all of them. The picture of sizes goes up in tenfold steps, in even steps,
+  or against the median, where each model is measured by the middle one of all
+  the models of its own year, and a year with fewer than ten sizes has no
+  middle and is left out, which the page says. An address keeps every choice,
+  as `#by-size-images-2025-even`. The data is `models/models.csv` and
+  `models/models.json`, every model whatever is chosen, each with the count of
+  parameters the picture is drawn from. `timeline` holds every year, that each
+  scale puts each model where its size says, the address and both files.
 - **A flagship is a judgement.** `"flagship": true` in `models.json` marks the
   model a lab led with on the day it came out, and the view by lab draws every
   lab with at least four. Claude chose them. The build allows a lab one a
@@ -330,7 +342,7 @@ Baselines as of 19 September 2026, on this machine:
 | `audit`, name       | 43 pages                                          | the heading's name wherever it is shown                                                | none           |
 | `audit`, hues       | every page, everywhere a hue is drawn             | 17 to 21 a page, each beside the words that say the same                               | none           |
 | `audit`, calculator | the one part that has a calculator                | every example, the keyboard, typing and Start again show what the rule gives           | none           |
-| `audit`, timeline   | the model directory's three pictures              | every model where the data says, for all and each ability; no name over another        | none           |
+| `audit`, timeline   | the model directory's three pictures              | every model where the data says, by ability, year and scale; no name over another      | none           |
 | `audit`, learning   | the learning page                                 | every link in `learning.json`, in its section and order, one stop, says new tab        | none           |
 | `audit`, decor      | 43 pages × 1800, 1440 largest, 1280 smallest, 390 | no mark over any word; nothing tabbable, spoken or raised                              | none           |
 | `look`              | 43 pages                                          | no errors, no empty page                                                               | none           |
@@ -348,7 +360,7 @@ frame; and scrolling 0.01 to 0.04 ms a step.
 
 On 24 December 2026, in a Linux container, the directory of 668 models rendered
 with fonts in 2,102 ms before its list was left until wanted, and 593 ms after. It
-is 3.9 MB of HTML, 274 KB as it travels.
+is 3.9 MB of HTML, 286 KB as it travels.
 
 The scroll figure is the page's own script, style and layout, without paint.
 Headless Chromium draws sixty frames a second whether there is work or not,
@@ -537,16 +549,21 @@ wanted again.
   trusts the file, since a tool will write it: an unknown field, an unknown
   capability, a missing value, a duplicate name or open weights without a
   licence all stop the build. `src/directory.mjs` draws it.
-- `src/timeline.mjs` draws the directory's three pictures as HTML, with no
-  library: `timeScale` gives every month its place, and `sizes`, `abilities`
-  and `labs` work out what each picture shows. Every position is a share of the
-  picture, so one drawing serves every width. A mark carries only its model's
-  place in the list, and `reader.js` reads the rest from that row. The words
-  over each view are in `views` in `models.json`. `makers` and `ownView` draw
-  an ability's own picture, `tags` finds room for the names on it, allowing for
-  wide letters since the build cannot measure any, and `sizeStory` is drawn
-  once for every model and once for each ability. `data-for` marks what belongs
-  to a choice, "all" being none, and `reader.js` shows only what suits it.
+- `src/timeline.mjs` draws the directory's pictures as HTML, with no library.
+  There are several hundred, one for each mix of view, ability, year and
+  scale, so the build draws the three a page opens with and the page draws the
+  rest as they are asked for, with the same code: `drawing` is one function
+  that names nothing outside itself, `drawingSource` writes it into the page
+  by its source, as the calculator's rule is, and the build stops if that copy
+  draws anything differently. `reader.js` gives it the models as the list has
+  them, so the page holds no second copy of the data. Inside it, `timeScale`
+  gives every month its place, `sizeView`, `abilityView`, `ownView` and
+  `labView` make the views, and `picture` puts the words over them, which are
+  in `views` in `models.json`. Every position is a share of the picture, so one
+  drawing serves every width. `nameMarks` and `tags` find room for the names,
+  allowing for wide letters since nothing can be measured, and a name that only
+  fits where there is room is hidden where there is not. `downloads` makes the
+  two files of data.
 - **The learning links** are `content/learning.json`: the page's own words
   in `about`, its `sections` in page order (a key, a heading and a sentence),
   and its `links`, each with a title, who made it, the section it is filed
@@ -633,7 +650,7 @@ What to copy the shape of, when building something new:
 - **A picture of the data:** the model directory's timeline. `timeline.mjs`
   draws it when the site builds, `.tl-*` in `styles.mjs` styles it from
   existing tokens, `view-picker` and `tl-readout` in `directory.mjs` are its
-  controls with `ability-picker`, `reader.js` works them, and `timeline` in `audit.mjs` holds it
+  controls with `ability-picker`, `year-picker` and `scale-picker`, `reader.js` works them, and `timeline` in `audit.mjs` holds it
   against the data with `--mutate timeline`.
 - **A list of ways out:** the learning directory. `content/learning.json` is
   the data, `parseLearning` in `learning.mjs` refuses anything it does not

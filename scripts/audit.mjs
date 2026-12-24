@@ -75,7 +75,7 @@ import {
 import { RESULTS, STATIC_SITE, ROOT, CONTENT_DIR } from '../src/paths.mjs';
 import { STORE_KEY, DEFAULTS, SETTINGS } from '../src/logic.mjs';
 import { parseModels, CAPABILITIES } from '../src/models.mjs';
-import { parameters } from '../src/timeline.mjs';
+import { drawable, parameters, pictures } from '../src/timeline.mjs';
 import { parseLearning } from '../src/learning.mjs';
 import { smartPlain } from '../src/inline.mjs';
 import { delivery } from '../src/calculator.mjs';
@@ -138,15 +138,18 @@ const MUTATIONS = {
       document.querySelector('.model-row')?.remove();
     },
   },
-  // A model missing from the picture it belongs in, another drawn off the
-  // edge of it, and a second view left on show beside the first.
+  // A model missing from the picture it belongs in, and from every picture
+  // drawn after it, another drawn off the edge, a second view left on show
+  // beside the first, and a download that is not the data.
   timeline: {
     js: () => {
       const marks = document.querySelectorAll('.tl-sizes .tl-plot i');
       marks[0]?.remove();
       marks[1]?.style.setProperty('--x', '1.2');
-      document.querySelector('#by-ability-images .tl-plot i')?.remove();
+      const real = window.TIMELINE?.picture;
+      if (real) window.TIMELINE.picture = (...asked) => real(...asked).replace(/<i [^>]*data-m="[^>]*><\/i>/, '');
       document.getElementById('by-list')?.removeAttribute('hidden');
+      document.querySelector('.model-take a')?.setAttribute('href', 'index.md');
     },
   },
   // A link dropped from the learning directory, and another marked as the
@@ -335,18 +338,27 @@ async function open(file, { width = 1440, height = 900, asOpened = false } = {})
   });
   // The model directory shows one view at a time, so every view is brought out
   // together, as they are for a reader without JavaScript. Otherwise the
-  // checks would only ever see the one that it opens on. The list is drawn
-  // too, since the browser leaves it until it is scrolled to, and its words
-  // measure as being where they are not until then. The pictures of single
-  // abilities are one drawing made eleven times, so one stands for them here,
-  // and the timeline check looks at them all.
-  if (!asOpened)
-    await page.evaluate(() => {
-      document.querySelectorAll('.model-view:not([id^="by-ability-"]), #by-ability-images').forEach((v) => {
-        v.removeAttribute('hidden');
-      });
-      document.querySelector('.model-view .table-wrap')?.style.setProperty('content-visibility', 'visible');
-    });
+  // checks would only ever see the one that it opens on. Each is looked at
+  // first, since the page may draw it differently from the build. The list is
+  // drawn too, since the browser leaves it until it is scrolled to, and its
+  // words measure as being where they are not until then. The picture of one
+  // ability takes another's place, so one is put beside them here, and the
+  // timeline check looks at them all.
+  if (!asOpened && file === DIRECTORY)
+    await page.evaluate(
+      (own) => {
+        for (const view of ['lab', 'ability', 'size'])
+          document.querySelector(`input[name=view][value=${view}]`).click();
+        const section = document.createElement('section');
+        section.className = 'model-view';
+        section.setAttribute('aria-labelledby', 'view-own');
+        section.innerHTML = own.replace('id="view-ability"', 'id="view-own"');
+        document.getElementById('by-ability').after(section);
+        document.querySelectorAll('.model-view').forEach((v) => v.removeAttribute('hidden'));
+        document.querySelector('.model-view .table-wrap').style.setProperty('content-visibility', 'visible');
+      },
+      pictures(CATALOGUE)(drawable(CATALOGUE), { view: 'ability', ability: 'images', live: true }),
+    );
   await mutate(page);
   return page;
 }
@@ -1047,7 +1059,7 @@ async function auditPage(file) {
     const written = COURSE.parts.filter((p) => p.written);
     const built = new Set([
       ...FULL_PAGES,
-      ...fs.readdirSync(STATIC_SITE, { recursive: true }).filter((f) => /\.(md|txt|yaml)$/.test(f)),
+      ...fs.readdirSync(STATIC_SITE, { recursive: true }).filter((f) => /\.(md|txt|yaml|csv|json)$/.test(f)),
     ]);
     const part = written.find((p) => fileOf(p.out) === file);
     const page = await open(file);
@@ -1331,24 +1343,59 @@ async function auditPage(file) {
   }
 
   // The timeline draws the models the data holds: every one once by size, on
-  // the row of each thing it does by ability, and in its maker's row by lab.
-  // The expectation comes from models.json. Then it is worked as a reader
-  // works it: one view at a time, the filters, the slider, a click, Escape and
-  // the way into the list.
+  // the row of each thing it does by ability, and in its maker's row by lab,
+  // for everything and for each ability, year and scale. The expectation comes
+  // from models.json. Then it is worked as a reader works it: one view at a
+  // time, the filters, the slider, a click, Escape, an address, the download
+  // and the way into the list.
   if (run('timeline') && file === DIRECTORY) {
     const wrong = [];
     const { models } = CATALOGUE;
     const same = (got, want) => got.length === want.length && got.every((m, i) => m === want[i]);
     const where = (test) => models.flatMap((m, i) => (test(m) ? [i] : []));
+    const count = (m) => parameters(m.size);
+    const years = [...new Set(models.map((m) => m.released.slice(0, 4)))].sort();
+    const of = (year) => (m) => year === 'all' || m.released.startsWith(year);
     const page = await open(file, { asOpened: true });
     const showing = () =>
       page.evaluate(() =>
         [...document.querySelectorAll('.model-view')].filter((v) => v.offsetParent).map((v) => v.id.replace('by-', '')),
       );
-    const lookAt = async (view, ability = 'all') => {
-      await page.check(`input[name=view][value=${view}]`);
-      await page.check(`input[name=ability][value="${ability}"]`);
-    };
+    // Presses the buttons that differ from what is wanted, then reads what is
+    // drawn, by row where the picture has rows.
+    const lookAt = (view, ability = 'all', year = 'all', scale = 'tenfold', on = page) =>
+      on.evaluate(
+        (wanted) => {
+          for (const [name, value] of Object.entries(wanted)) {
+            const button = document.querySelector(`input[name=${name}][value="${value}"]`);
+            if (!button.checked) button.click();
+          }
+          const view = document.getElementById(`by-${wanted.view}`);
+          const ids = (root, sel) =>
+            [...root.querySelectorAll(sel)].map((i) => Number(i.dataset.m)).sort((a, b) => a - b);
+          return {
+            title: view.querySelector('.tl-heading').textContent,
+            facts: view.querySelectorAll('.tl-fact').length,
+            fact: view.querySelector('.tl-intro .tl-fact')?.textContent ?? '',
+            all: ids(view, 'i[data-m]'),
+            lit: ids(view, 'i:not(.is-out)[data-m]'),
+            sized: ids(view, '.tl-sizes i[data-m]'),
+            unsaid: ids(view, '.tl-unsaid i[data-m]'),
+            most: [...view.querySelectorAll('.tl-name.is-last')].map((n) => n.textContent),
+            rows: [...view.querySelectorAll('.tl-rows .tl-lane')]
+              .filter((l) => l.offsetParent)
+              .map((l) => ({
+                name: l.querySelector('.tl-title').textContent.trim(),
+                all: ids(l, 'i[data-m]'),
+                flagships: ids(l, 'i.is-flagship'),
+              })),
+            count: document.querySelector('.model-count').textContent,
+            address: location.hash,
+            listed: [...document.querySelectorAll('.model-row')].flatMap((r, i) => (r.hidden ? [] : [i])),
+          };
+        },
+        { view, ability, year, scale },
+      );
     const first = await showing();
     if (!same(first, ['size'])) wrong.push(`opens on ${first.join(' and ')}, wanted size alone`);
     for (const key of ['ability', 'lab', 'list', 'size']) {
@@ -1357,163 +1404,237 @@ async function auditPage(file) {
       if (!same(got, [key])) wrong.push(`choosing ${key} shows ${got.join(' and ')}`);
     }
 
-    // What is drawn, against what the data says.
-    const drawn = await page.evaluate(() => {
-      const ids = (root, sel) => [...root.querySelectorAll(sel)].map((i) => Number(i.dataset.m)).sort((a, b) => a - b);
-      const lanes = (sel) =>
-        [...document.querySelectorAll(`${sel} .tl-rows .tl-lane`)].map((l) => ({
-          name: l.querySelector('.tl-title').textContent.trim(),
-          all: ids(l, 'i[data-m]'),
-          flagships: ids(l, 'i.is-flagship'),
-        }));
-      return {
-        sized: ids(document, '.tl-sizes i[data-m]'),
-        unsaid: ids(document, '.tl-unsaid i[data-m]'),
-        abilities: lanes('.tl-abilities'),
-        labs: lanes('.tl-labs'),
-        own: Object.fromEntries(
-          [...document.querySelectorAll('[id^="by-ability-"]')].map((v) => [
-            v.dataset.for,
-            { all: ids(v, 'i[data-m]'), rows: lanes(`#${CSS.escape(v.id)}`) },
-          ]),
-        ),
-      };
-    });
-    const sized = where((m) => parameters(m.size));
-    if (!same(drawn.sized, sized)) wrong.push(`${drawn.sized.length} models drawn by size, wanted ${sized.length}`);
-    const unsaid = where((m) => !parameters(m.size));
-    if (!same(drawn.unsaid, unsaid))
-      wrong.push(`${drawn.unsaid.length} models drawn without a size, wanted ${unsaid.length}`);
-    if (drawn.abilities.length !== CATALOGUE.capabilities.length)
-      wrong.push(`${drawn.abilities.length} abilities, wanted ${CATALOGUE.capabilities.length}`);
-    for (const key of CATALOGUE.capabilities) {
-      const row = drawn.abilities.find((l) => l.name === CAPABILITIES[key].label);
-      if (
-        !same(
-          row?.all ?? [],
-          where((m) => m.does.includes(key)),
-        )
-      )
-        wrong.push(`the row for ${CAPABILITIES[key].label} is not the models that do it`);
-    }
+    // What is drawn, against what the data says, for all the years together
+    // and for each on its own.
     const leaders = CATALOGUE.providers.filter((p) => where((m) => m.provider === p && m.flagship).length >= 4);
-    if (drawn.labs.length !== leaders.length) wrong.push(`${drawn.labs.length} labs, wanted ${leaders.length}`);
-    for (const lab of leaders) {
-      const row = drawn.labs.find((l) => l.name === lab);
-      if (
-        !row ||
-        !same(
-          row.all,
-          where((m) => m.provider === lab),
-        ) ||
-        !same(
-          row.flagships,
-          where((m) => m.provider === lab && m.flagship),
+    for (const year of ['all', ...years]) {
+      const mine = of(year);
+      const size = await lookAt('size', 'all', year);
+      const sized = where((m) => mine(m) && count(m));
+      const unsaid = where((m) => mine(m) && !count(m));
+      if (!same(size.sized, sized))
+        wrong.push(`${size.sized.length} models by size in ${year}, wanted ${sized.length}`);
+      if (!same(size.unsaid, unsaid))
+        wrong.push(`${size.unsaid.length} models without a size in ${year}, wanted ${unsaid.length}`);
+      if (!same(size.listed, where(mine))) wrong.push(`the list has ${size.listed.length} models for ${year}`);
+      const said = year === 'all' ? `all ${models.length}` : `${where(mine).length} of ${models.length}`;
+      if (size.count !== `Showing ${said} models.`) wrong.push(`${year}: "${size.count}"`);
+      if (size.address !== (year === 'all' ? '#by-size' : `#by-size-${year}`) && year !== 'all')
+        wrong.push(`choosing ${year} leaves the address at ${size.address}`);
+      const { rows: abilities } = await lookAt('ability', 'all', year);
+      for (const key of CATALOGUE.capabilities) {
+        const { label } = CAPABILITIES[key];
+        const want = where((m) => mine(m) && m.does.includes(key));
+        if (!same(abilities.find((l) => l.name === label)?.all ?? [], want))
+          wrong.push(`the row for ${label} in ${year} is not the models that do it`);
+      }
+      const { rows: labs } = await lookAt('lab', 'all', year);
+      for (const lab of leaders) {
+        const row = labs.find((l) => l.name === lab) ?? { all: [], flagships: [] };
+        const theirs = (m) => mine(m) && m.provider === lab;
+        if (
+          !same(row.all, where(theirs)) ||
+          !same(
+            row.flagships,
+            where((m) => theirs(m) && m.flagship),
+          )
         )
-      )
-        wrong.push(`the row for ${lab} is not its models and flagships`);
+          wrong.push(`the row for ${lab} in ${year} is not its models and flagships`);
+      }
+      if (labs.some((l) => !leaders.includes(l.name))) wrong.push(`a lab too many in ${year}`);
     }
+
+    // Each scale puts every model where its size says, up a side that is
+    // even in what it measures, and leaves out only what it says it does.
+    const median = (list) => {
+      const s = list.toSorted((a, b) => a - b);
+      return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2;
+    };
+    const middles = Object.fromEntries(
+      years
+        .map((y) => [y, models.filter((m) => of(y)(m) && count(m)).map(count)])
+        .filter(([, all]) => all.length >= 10),
+    );
+    for (const y in middles) middles[y] = median(middles[y]);
+    const against = (m) => count(m) / middles[m.released.slice(0, 4)];
+    for (const year of ['all', years.at(-2)])
+      for (const [scale, value] of [
+        ['tenfold', (m) => Math.log10(count(m))],
+        ['even', count],
+        ['middle', (m) => Math.log10(against(m))],
+      ]) {
+        const got = await lookAt('size', 'all', year, scale);
+        const want = where((m) => of(year)(m) && count(m) && (scale !== 'middle' || against(m)));
+        if (!same(got.sized, want))
+          wrong.push(`${scale} in ${year} has ${got.sized.length} marks, wanted ${want.length}`);
+        const up = await page.evaluate(() =>
+          Object.fromEntries(
+            [...document.querySelectorAll('#by-size .tl-sizes i')].map((i) => {
+              const box = i.getBoundingClientRect();
+              return [i.dataset.m, (box.top + box.bottom) / 2];
+            }),
+          ),
+        );
+        const order = want.toSorted((a, b) => value(models[a]) - value(models[b]));
+        const [low, high] = [order[0], order.at(-1)];
+        const share = (m) => (value(models[m]) - value(models[low])) / (value(models[high]) - value(models[low]));
+        const off = order.filter((m) => Math.abs(up[low] + share(m) * (up[high] - up[low]) - up[m]) > 1.5);
+        if (off.length) wrong.push(`${scale} in ${year}: ${off.length} models not where their size says`);
+        if (scale === 'middle') {
+          const line = await page.evaluate(() =>
+            [...document.querySelectorAll('#by-size .tl-middle')].map((l) => l.getBoundingClientRect().top + 1),
+          );
+          const zero =
+            up[low] + (-value(models[low]) / (value(models[high]) - value(models[low]))) * (up[high] - up[low]);
+          if (!line.length || line.some((y) => Math.abs(y - zero) > 2)) wrong.push('the median is not drawn at 1');
+        }
+      }
 
     // Each ability's own picture holds every model that does it, once, and a
     // row under a lab's name holds only that lab's, in the order they arrived.
+    // Every view follows the choice, and the picture of sizes names that
+    // ability's own largest model.
     for (const key of CATALOGUE.capabilities) {
-      const own = drawn.own[key];
       const mine = where((m) => m.does.includes(key));
-      if (!same(own?.all ?? [], mine))
-        wrong.push(`the picture of ${key} has ${own?.all.length} models, wanted ${mine.length}`);
-      const named = (own?.rows ?? []).filter((r) => r.name !== 'Everyone else');
+      const own = await lookAt('ability', key);
+      if (!same(own.all, mine)) wrong.push(`the picture of ${key} has ${own.all.length} models, wanted ${mine.length}`);
+      if (own.title !== `${CAPABILITIES[key].label}, lab by lab`) wrong.push(`choosing ${key} shows "${own.title}"`);
+      if (own.address !== `#by-ability-${key}`) wrong.push(`choosing ${key} leaves the address at ${own.address}`);
+      const named = own.rows.filter((r) => r.all.length && r.name !== 'Everyone else');
       if (named.some((r) => r.all.some((m) => models[m].provider !== r.name)))
         wrong.push(`the picture of ${key} has a model in another lab's row`);
       const arrived = named.map((r) => models[r.all.at(-1)].released.slice(0, 7));
       if (arrived.some((when, i) => i && when.length === 7 && arrived[i - 1].length === 7 && when < arrived[i - 1]))
         wrong.push(`the picture of ${key} is not in the order its labs arrived`);
-    }
-
-    // Choosing an ability shows its own picture, keeps its models and fades
-    // the rest, says how many there are, and gives the picture of sizes that
-    // ability's own largest model. Its name in the picture of all of them
-    // leads to the same place.
-    for (const key of CATALOGUE.capabilities) {
-      await lookAt('ability', key);
-      const mine = where((m) => m.does.includes(key));
-      const got = await showing();
-      if (!same(got, [`ability-${key}`])) wrong.push(`choosing ${key} shows ${got.join(' and ')}`);
-      if (!page.url().endsWith(`#by-ability-${key}`)) wrong.push(`choosing ${key} leaves the address at ${page.url()}`);
-      await lookAt('size', key);
-      const told = await page.evaluate(() => ({
-        lit: [...document.querySelectorAll('#by-size i:not(.is-out)')]
-          .map((i) => Number(i.dataset.m))
-          .sort((a, b) => a - b),
-        count: document.querySelector('.model-count').textContent,
-        most: [...document.querySelectorAll('.tl-name.is-last')]
-          .filter((n) => n.offsetParent)
-          .map((n) => n.textContent),
-        facts: [...document.querySelectorAll('#by-size .tl-intro .tl-fact')].filter((f) => f.offsetParent).length,
-      }));
+      const told = await lookAt('size', key);
       if (!same(told.lit, mine)) wrong.push(`choosing ${key} leaves ${told.lit.length} marks, wanted ${mine.length}`);
       if (told.count !== `Showing ${mine.length} of ${models.length} models.`) wrong.push(`${key}: "${told.count}"`);
-      const top = Math.max(...mine.map((m) => parameters(models[m].size) ?? 0));
+      const top = Math.max(...mine.map((m) => count(models[m]) ?? 0));
       if (
         told.most.length !== 1 ||
-        !mine.some((m) => parameters(models[m].size) === top && told.most[0].startsWith(models[m].name))
+        !mine.some((m) => count(models[m]) === top && told.most[0].startsWith(models[m].name))
       )
         wrong.push(`the largest for ${key} is said to be ${told.most.join(' and ')}`);
-      if (told.facts !== 1) wrong.push(`${told.facts} sentences about ${key} at once`);
+      const both = await lookAt('ability', key, years.at(-1));
+      const want = mine.filter((m) => of(years.at(-1))(models[m]));
+      if (!same(both.all, want)) wrong.push(`${key} in ${years.at(-1)} has ${both.all.length}, wanted ${want.length}`);
     }
     await lookAt('ability');
     await page.click('.tl-way[href="#by-ability-music"]');
     await page.waitForTimeout(60);
-    if (!same(await showing(), ['ability-music'])) wrong.push('the name Music does not lead to its picture');
+    const [gone] = await page.evaluate(() => [document.activeElement.textContent]);
+    if (gone !== 'Music, lab by lab') wrong.push(`the name Music leads to "${gone.slice(0, 40)}"`);
 
     // The buttons and the filters say the same thing. Two abilities at once
     // are no single button, and the pictures go back to being of every model.
-    const pressed = () => page.evaluate(() => document.querySelector('input[name=ability]:checked')?.value ?? 'none');
+    const pressed = (name = 'ability') =>
+      page.evaluate((n) => document.querySelector(`input[name=${n}]:checked`)?.value ?? 'none', name);
+    const heading = () => page.evaluate(() => document.querySelector('#by-ability .tl-heading').textContent);
     await page.click('.filter-toggle');
     if (!(await page.isChecked('#filter-does-music'))) wrong.push('the filters do not follow the ability chosen');
     await page.check('#filter-does-audio');
-    if ((await pressed()) !== 'none' || !same(await showing(), ['ability']))
-      wrong.push(`two abilities at once show ${await showing()} with ${await pressed()} chosen`);
+    if ((await pressed()) !== 'none' || (await heading()) !== CATALOGUE.views.ability.title)
+      wrong.push(`two abilities at once show "${await heading()}" with ${await pressed()} chosen`);
     await page.uncheck('#filter-does-music');
     if ((await pressed()) !== 'audio') wrong.push(`the buttons do not follow the filters: ${await pressed()}`);
+    await page.check('input[name=year][value="2024"]');
     await page.click('.filter-actions button');
     await page.waitForTimeout(60);
-    if ((await pressed()) !== 'all') wrong.push('clearing the filters does not go back to everything');
+    if ((await pressed()) !== 'all' || (await pressed('year')) !== 'all')
+      wrong.push('clearing the filters does not go back to everything in every year');
 
     // A lab with nothing left to show gives up its row.
     await lookAt('lab');
     await page.check('#filter-provider-midjourney');
-    const left = await page.evaluate(() =>
-      [...document.querySelectorAll('.tl-labs .tl-rows .tl-lane')]
-        .filter((l) => l.offsetParent)
-        .map((l) => l.querySelector('.tl-title').textContent),
-    );
+    const left = (await lookAt('lab')).rows.map((r) => r.name);
     if (!same(left, ['Midjourney'])) wrong.push(`Midjourney alone leaves ${left.length} rows`);
     await page.click('.filter-actions button');
     await page.click('.filter-toggle');
     await page.waitForTimeout(60);
 
-    // Where it is drawn. A later model is never left of an earlier one, a
-    // larger one is never below a smaller, no mark leaves its picture, and no
-    // name or year is over another, at any width or at the largest text.
-    const order = models.map((m) => ({ when: m.released, count: parameters(m.size) }));
+    // An address brings back what it was copied from.
+    const shared = await open(`${file}#by-size-images-2025-even`, { asOpened: true });
+    const back = await shared.evaluate(() =>
+      ['view', 'ability', 'year', 'scale'].map((n) => document.querySelector(`input[name=${n}]:checked`)?.value),
+    );
+    if (!same(back, ['size', 'images', '2025', 'even'])) wrong.push(`an address brings back ${back.join(', ')}`);
+    await shared.close();
+
+    // The downloads are the data: every model in both, with the number that
+    // the picture of sizes is drawn from.
+    const [table, data] = await page.evaluate(() =>
+      Promise.all([...document.querySelectorAll('.model-take a')].map((a) => fetch(a.href).then((r) => r.text()))),
+    );
+    const cells = [...table.matchAll(/("(?:[^"]|"")*"|[^,\r\n]*)(,|\r\n)/g)].map(([, cell, end]) => [
+      cell.replace(/^"|"$/g, '').replaceAll('""', '"'),
+      end,
+    ]);
+    const lines = [[]];
+    for (const [cell, end] of cells) {
+      lines.at(-1).push(cell);
+      if (end !== ',') lines.push([]);
+    }
+    const [fields, ...body] = lines.slice(0, -1);
+    const column = (name) => body.map((line) => line[fields.indexOf(name)]);
+    if (body.length !== models.length || body.some((line) => line.length !== fields.length))
+      wrong.push(`the CSV has ${body.length} models, wanted ${models.length}`);
+    else
+      for (const [name, value] of [
+        ['notes', (m) => m.notes],
+        ['released', (m) => m.released],
+        ['does', (m) => m.does.join('; ')],
+        ['parameters', (m) => String(count(m) ?? '')],
+      ])
+        if (!same(column(name), models.map(value))) wrong.push(`the CSV has the wrong ${name}`);
+    const parsed = data.startsWith('{') ? JSON.parse(data).models : [];
+    if (
+      parsed.length !== models.length ||
+      parsed.some((m, i) => m.parameters !== count(models[i]) || Object.keys(models[i]).some((k) => !(k in m)))
+    )
+      wrong.push(`the JSON is not the ${models.length} models`);
+
+    // Where it is drawn. A later model is never left of an earlier one, no
+    // mark leaves its picture, and no name or year is over another, at any
+    // width or at the largest text, each in a page of its own.
+    const [last, before] = [years.at(-1), years.at(-2)];
     const everyWay = [
-      ...['size', 'ability', 'lab'].map((view) => [view, 'all']),
+      ...['all', ...years].flatMap((year) => [
+        ['size', 'all', year],
+        ['size', 'all', year, 'middle'],
+      ]),
+      ['size', 'all', 'all', 'even'],
+      ['size', 'all', before, 'even'],
+      ['ability'],
+      ['ability', 'all', last],
+      ['lab'],
+      ['lab', 'all', last],
       ...CATALOGUE.capabilities.flatMap((key) => [
         ['size', key],
+        ['size', key, 'all', 'even'],
+        ['size', key, 'all', 'middle'],
+        ['size', key, before],
         ['ability', key],
+        ['ability', key, before],
       ]),
     ];
-    const placed = async (label) => {
-      for (const [key, ability] of everyWay) {
-        await lookAt(key, ability);
-        const bad = await page.evaluate((order) => {
+    const months = models.map((m) => m.released);
+    const placed = async (width, text) => {
+      const own = await open(file, { asOpened: true, width });
+      if (text) {
+        await setSetting(own, 'size', text);
+        await own.keyboard.press('Escape');
+      }
+      for (const way of everyWay) {
+        const [view, ability = 'all', year = 'all', scale = 'tenfold'] = way;
+        await lookAt(view, ability, year, scale, own);
+        const bad = await own.evaluate((months) => {
           const out = [];
           const view = [...document.querySelectorAll('.model-view')].find((v) => v.offsetParent);
           for (const plot of view.querySelectorAll('.tl-plot')) {
             const edge = plot.getBoundingClientRect();
             const marks = [...plot.querySelectorAll('i')].map((i) => {
               const b = i.getBoundingClientRect();
-              return { ...order[i.dataset.m], b, x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 };
+              return { when: months[i.dataset.m], b, x: (b.left + b.right) / 2 };
             });
             const stray = marks.filter(
               ({ b }) =>
@@ -1525,20 +1646,15 @@ async function auditPage(file) {
             if (stray.length) out.push(`${stray.length} marks outside their picture`);
             // A model dated only by its year sits in the middle of it, so the
             // order is held for the ones that have a month.
-            const months = {};
-            for (const m of marks) if (m.when.length === 7) (months[m.when] ??= []).push(m.x);
-            const inTime = Object.keys(months).sort();
-            if (inTime.some((k, i) => i && Math.min(...months[k]) < Math.max(...months[inTime[i - 1]]) - 1))
+            const by = {};
+            for (const m of marks) if (m.when.length === 7) (by[m.when] ??= []).push(m.x);
+            const inTime = Object.keys(by).sort();
+            if (inTime.some((k, i) => i && Math.min(...by[k]) < Math.max(...by[inTime[i - 1]]) - 1))
               out.push('a later model is drawn before an earlier one');
-            if (plot.closest('.tl-sizes')) {
-              const bySize = marks.toSorted((a, b) => a.count - b.count);
-              if (bySize.some((m, i) => i && m.y > bySize[i - 1].y + 1))
-                out.push('a larger model is drawn below a smaller');
-            }
           }
-          const words = [...view.querySelectorAll('.tl-name, .tl-tag b, .tl-long, .tl-short, .tl-note')].filter(
-            (w) => w.offsetParent,
-          );
+          const words = [
+            ...view.querySelectorAll('.tl-name, .tl-tag b, .tl-long, .tl-short, .tl-note, .tl-tick'),
+          ].filter((w) => w.offsetParent);
           const boxes = words.map((w) => {
             const range = document.createRange();
             range.selectNodeContents(w);
@@ -1555,23 +1671,16 @@ async function auditPage(file) {
             if (p.b.left < 0 || p.b.right > innerWidth) out.push(`"${p.text}" leaves the page`);
           });
           return out;
-        }, order);
-        if (bad.length) wrong.push(`${key}, ${ability}, at ${label}: ${bad.slice(0, 3).join(', ')}`);
+        }, months);
+        if (bad.length)
+          wrong.push(`${way.join(', ')}, at ${width}px${text ? ` ${text}` : ''}: ${bad.slice(0, 3).join(', ')}`);
       }
+      await own.close();
     };
-    for (const width of [1440, 1024, 768, 390, 320]) {
-      await page.setViewportSize({ width, height: 900 });
-      await placed(`${width}px`);
-    }
-    await setSetting(page, 'size', 'largest');
-    await page.keyboard.press('Escape');
-    for (const width of [1440, 390]) {
-      await page.setViewportSize({ width, height: 900 });
-      await placed(`${width}px in the largest text`);
-    }
-    await setSetting(page, 'size', 'standard');
-    await page.keyboard.press('Escape');
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await Promise.all([
+      ...[1440, 1024, 768, 390, 320].map((width) => placed(width)),
+      ...[1440, 390].map((width) => placed(width, 'largest')),
+    ]);
 
     // The slider names every model in turn, oldest first.
     await lookAt('size');
@@ -1595,20 +1704,17 @@ async function auditPage(file) {
 
     // A filter fades what it leaves out, and the slider passes over it.
     await page.click('.filter-toggle');
-    await page.check('#filter-does-reasoning');
-    await page.waitForTimeout(40);
-    const faded = await page.evaluate(() =>
-      [...document.querySelectorAll('#by-size i.is-out')].map((i) => Number(i.dataset.m)).sort((a, b) => a - b),
-    );
+    await page.check('#filter-access-open');
+    const faded = (await lookAt('size')).lit;
     if (
       !same(
         faded,
-        where((m) => !m.does.includes('reasoning')),
+        where((m) => m.access === 'open'),
       )
     )
-      wrong.push(`the reasoning filter fades ${faded.length} marks`);
-    const reasoners = models.filter((m) => m.does.includes('reasoning')).map((m) => m.name);
-    if (!same(await walk(), reasoners.reverse())) wrong.push('the slider stops at models that the filter leaves out');
+      wrong.push(`the open weights filter leaves ${faded.length} marks`);
+    const opened = models.filter((m) => m.access === 'open').map((m) => m.name);
+    if (!same(await walk(), opened.reverse())) wrong.push('the slider stops at models that the filter leaves out');
     await page.evaluate(() => document.querySelector('.filters').reset());
     await page.click('.filter-toggle');
     await page.waitForTimeout(40);
@@ -1634,11 +1740,11 @@ async function auditPage(file) {
     });
     if (led !== 'GPT-3, true, list') wrong.push(`opening GPT-3 in the list leads to ${led}`);
     await page.close();
-    if (wrong.length) fail('timeline', `${file}: ${wrong.join('; ')}`);
+    if (wrong.length) fail('timeline', `${file}: ${wrong.length} wrong: ${wrong.slice(0, 40).join('; ')}`);
     else
       pass(
         'timeline',
-        `${file}: ${sized.length} models by size and ${unsaid.length} without one, ${CATALOGUE.capabilities.length} abilities, ${leaders.length} labs, all as the data says; filters, slider, click and the way to the list work`,
+        `${file}: ${models.length} models, ${CATALOGUE.capabilities.length} abilities, ${leaders.length} labs, ${years.length} years and 3 scales, all as the data says; ${everyWay.length} pictures at 7 sizes with no name over another; filters, slider, click, address, downloads and the way to the list work`,
       );
   }
 
