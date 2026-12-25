@@ -256,6 +256,22 @@ try {
       await page.goto(href);
       assert.equal(await page.locator('.model-row:target .model-name-text').textContent(), name);
     }
+    // The Markdown edition lists the dates the page does, each with the whole
+    // address of its model.
+    await page.goto(preview.url(pages.get('Models')));
+    const dated = await page.locator('.directory-dates [data-what]').evaluateAll((rows) =>
+      rows.map((row) => {
+        const a = row.querySelector('a');
+        return [row.closest('[data-on]').querySelector('time').textContent, a.textContent, a.hash, row.textContent];
+      }),
+    );
+    const inMarkdown = await (await page.request.get(preview.url(pages.get('Models') + 'index.md'))).text();
+    assert.ok(dated.length, 'No announced dates to compare');
+    for (const [day, name, hash, says] of dated)
+      assert.ok(
+        inMarkdown.includes(`${day} — [${name}](${origin}models/${hash})${says.slice(name.length)}`),
+        'The Markdown edition leaves out ' + says,
+      );
     await page.goto(preview.url(pages.get('Skills')));
     const workflows = await page.locator('.workflow:has(.assignment)').evaluateAll((items) =>
       items.map((item) => ({

@@ -74,7 +74,7 @@ import {
 } from './harness.mjs';
 import { RESULTS, STATIC_SITE, ROOT, CONTENT_DIR } from '../src/paths.mjs';
 import { STORE_KEY, DEFAULTS, SETTINGS } from '../src/logic.mjs';
-import { parseModels, CAPABILITIES } from '../src/models.mjs';
+import { parseModels, CAPABILITIES, STATUS } from '../src/models.mjs';
 import { drawable, parameters, pictures } from '../src/timeline.mjs';
 import { parseLearning } from '../src/learning.mjs';
 import { smartPlain } from '../src/inline.mjs';
@@ -139,6 +139,23 @@ const MUTATIONS = {
     },
   },
   // Every card in the directory drawn at once, as though the list were short.
+  // The list of announced dates loses its first, and the next leads to a model
+  // that is not the one it names.
+  dates: {
+    js: () => {
+      const rows = [...document.querySelectorAll('.directory-dates [data-what]')];
+      rows[0]?.remove();
+      const link = rows[1]?.querySelector('a');
+      if (link) link.hash = document.querySelector('.model-row:last-of-type, .model-row').id;
+    },
+  },
+  // One row says a model is something its file does not.
+  modelstatus: {
+    js: () => {
+      const cell = document.querySelector('.model-row .model-state');
+      if (cell) cell.textContent = cell.textContent.includes('Retired') ? 'Current' : 'Retired';
+    },
+  },
   modelrows: { css: '.models .model-row,.models .model-extra{content-visibility:visible!important}' },
   // The rule that keeps every panel shut until the script is ready, put on a
   // page that has no script.
@@ -470,12 +487,24 @@ async function cutRows(page, from, to) {
   );
 }
 
+// A date in words by the platform's own calendar, not the site's, so that the
+// two can disagree.
+function spoken(iso) {
+  const [y, m = 1, d = 1] = iso.split('-').map(Number);
+  const shape = {
+    year: 'numeric',
+    ...(iso.length > 4 && { month: 'long' }),
+    ...(iso.length > 7 && { day: 'numeric' }),
+  };
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { ...shape, timeZone: 'UTC' });
+}
+
 // The longest line of running text, counted in characters, found by
 // grouping each word under the line box it sits on.
 async function longestLine(page) {
   return page.evaluate(() => {
     const blocks = document.querySelectorAll(
-      '.article p, .prose-list > li, .article dd, .plain-summary, .plain-who, .home-section p, .home-lede, .module-lede p, .lesson-summary, .qa p, .tl-intro p, .directory-notes p',
+      '.article p, .prose-list > li, .article dd, .plain-summary, .plain-who, .home-section p, .home-lede, .module-lede p, .lesson-summary, .qa p, .tl-intro p, .directory-notes p, .directory-dates > p, .directory-dates [data-what]',
     );
     let max = 0;
     let where = '';
@@ -1347,6 +1376,7 @@ async function auditPage(file) {
     await plain.goto(site.url(file));
     await mutate(plain);
     const unfolded = await plain.locator('.model-extra:visible').count();
+    const datesPlain = await plain.locator('.directory-dates [data-what]:visible').count();
     await plain.close();
     if (unfolded !== want.length) wrong.push(`${unfolded} panels open without JavaScript, wanted ${want.length}`);
     // Each panel gives the facts the file holds and no others. A field the file
@@ -1357,13 +1387,74 @@ async function auditPage(file) {
         [...row.querySelectorAll('.model-facts dt')].map((dt) => [dt.textContent, dt.nextElementSibling.textContent]),
       ),
     );
-    const FACTS = { Context: 'context', Price: 'price', Cutoff: 'cutoff', Licence: 'licence' };
+    const FACTS = {
+      'End of service': (m) => m.ends && spoken(m.ends),
+      Context: (m) => m.context,
+      Price: (m) => m.price,
+      Cutoff: (m) => m.cutoff,
+      Licence: (m) => m.licence,
+    };
     const astray = CATALOGUE.models.filter((m, i) => {
-      const held = Object.entries(FACTS).flatMap(([label, key]) => (m[key] ? [[label, m[key]]] : []));
+      const held = Object.entries(FACTS).flatMap(([label, value]) => (value(m) ? [[label, value(m)]] : []));
       return JSON.stringify(facts[i]) !== JSON.stringify(held);
     });
     if (astray.length)
       wrong.push(`${astray.length} panels give facts the file does not, the first of them ${astray[0].name}`);
+    // The dates makers have announced, each under its own, worked out here from
+    // the file and not by the code that drew them. Read without JavaScript as
+    // well, since a list of dates is no use to a reader who cannot see it.
+    const announced = CATALOGUE.models
+      .filter((m) => m.status !== 'retired')
+      .flatMap((m) => [
+        ...(m.ends ? [{ on: m.ends, what: 'ends', m, says: `${m.name}, end of service` }] : []),
+        ...(m.priceChange ? [{ on: m.priceChange, what: 'price', m, says: `${m.name}, price: ${m.price}` }] : []),
+      ])
+      // Filling a month or a year out to a 31st sorts it by its end.
+      .map((d) => ({ ...d, by: d.on + '-12-31'.slice(d.on.length - 4) }))
+      .sort((a, b) =>
+        a.by !== b.by
+          ? a.by < b.by
+            ? -1
+            : 1
+          : b.on.length - a.on.length || a.m.name.localeCompare(b.m.name) || (a.what < b.what ? -1 : 1),
+      )
+      .map((d) => [d.on, spoken(d.on), d.what, d.says, d.m.name]);
+    const readDates = () =>
+      [...document.querySelectorAll('.directory-dates [data-what]')].map((el) => {
+        const time = el.closest('[data-on]').querySelector('time');
+        const target = document.getElementById(el.querySelector('a').hash.slice(1));
+        return [
+          time.dateTime,
+          time.textContent,
+          el.dataset.what,
+          el.textContent,
+          target?.querySelector('.model-name-text')?.textContent.trim() ?? null,
+        ];
+      });
+    const listed = await page.evaluate(readDates);
+    if (JSON.stringify(listed) !== JSON.stringify(announced)) {
+      const at = announced.findIndex((d, i) => JSON.stringify(d) !== JSON.stringify(listed[i]));
+      wrong.push(
+        `${listed.length} announced dates, wanted ${announced.length}, astray from ${announced[at]?.at(-1) ?? 'the end'}`,
+      );
+    }
+    const heading = await page.evaluate(() => document.querySelector('.directory-dates h2')?.textContent ?? null);
+    if (announced.length ? !heading?.includes(spoken(CATALOGUE.checked)) : heading !== null)
+      wrong.push(`the dates are headed "${heading}", with ${announced.length} to list`);
+    if (datesPlain !== announced.length)
+      wrong.push(`${datesPlain} announced dates without JavaScript, wanted ${announced.length}`);
+
+    // The status a row gives is the first thing a reader goes on, and it is
+    // what the filter of the same name has to agree with.
+    const states = await page.evaluate(() =>
+      [...document.querySelectorAll('.model-row')].map((row) => {
+        const cell = row.querySelector('.model-state').cloneNode(true);
+        cell.querySelector('.cell-label')?.remove();
+        return cell.textContent.trim();
+      }),
+    );
+    const misstated = CATALOGUE.models.filter((m, i) => states[i] !== STATUS[m.status]);
+    if (misstated.length) wrong.push(`${misstated.length} rows give the wrong status, first ${misstated[0].name}`);
     // The filters start folded, so a reader meets the table and not a screen
     // of controls. The count sits outside the fold and stays visible.
     if (!seen.filtersFolded) wrong.push('the filters are not folded as the page opens');
@@ -1385,6 +1476,17 @@ async function auditPage(file) {
       );
       const expected = CATALOGUE.models.filter((m) => m.does.includes(key)).length;
       if (got !== expected) wrong.push(`${CAPABILITIES[key].label} shows ${got}, wanted ${expected}`);
+    }
+    for (const key of CATALOGUE.statuses) {
+      await page.evaluate(() => document.querySelector('.filters').reset());
+      await page.check(`#filter-status-${key}`);
+      await page.waitForTimeout(30);
+      const got = await page.evaluate(() =>
+        [...document.querySelectorAll('.model-row')].flatMap((r, i) => (r.hidden ? [] : [i])),
+      );
+      const expected = CATALOGUE.models.flatMap((m, i) => (m.status === key ? [i] : []));
+      if (JSON.stringify(got) !== JSON.stringify(expected))
+        wrong.push(`${STATUS[key]} shows ${got.length}, wanted ${expected.length}`);
     }
     // The providers with the most models have a box each, and there are never
     // more of them than a reader can take in: a box for every provider would
@@ -1468,6 +1570,31 @@ async function auditPage(file) {
       if (over > 1) wrong.push(`at ${width}px the table runs ${over}px past its column`);
       await between.close();
     }
+
+    // A date's link has to reach its model even from a picture, with a filter
+    // on that hides it, at both ends of the list and both sizes of screen.
+    for (const width of announced.length ? [1440, 390] : [])
+      for (const end of ['first', 'last']) {
+        const away = await open(file, { width, height: 900 });
+        const name = (end === 'first' ? announced[0] : announced.at(-1)).at(-1);
+        await away.evaluate(() => {
+          document.querySelector('details.filter-panel').open = true;
+        });
+        await away.fill('#model-search', 'zzzzzz');
+        await away.waitForTimeout(40);
+        await away.locator('.directory-dates [data-what] a')[end]().click();
+        await away.waitForTimeout(300);
+        const landed = await away.evaluate((name) => {
+          const text = [...document.querySelectorAll('.model-row .model-name-text')].find(
+            (el) => el.textContent.trim() === name,
+          );
+          const { top, bottom } = text.getBoundingClientRect();
+          return { shown: !text.closest('.model-row').hidden, inView: top >= 0 && bottom <= innerHeight && bottom > 0 };
+        }, name);
+        if (!landed.shown || !landed.inView)
+          wrong.push(`at ${width}px the ${end} date does not land on ${name}: ${JSON.stringify(landed)}`);
+        await away.close();
+      }
 
     // On a phone each model is a card, and there are far too many to lay out
     // at once: a card out of sight has to be left undrawn, or the page stops
@@ -1746,12 +1873,21 @@ async function auditPage(file) {
         ['released', (m) => m.released],
         ['does', (m) => m.does.join('; ')],
         ['parameters', (m) => String(count(m) ?? '')],
+        ['status', (m) => m.status],
+        ['ends', (m) => m.ends ?? ''],
+        ['priceChange', (m) => m.priceChange ?? ''],
       ])
         if (!same(column(name), models.map(value))) wrong.push(`the CSV has the wrong ${name}`);
+    if (!same(fields.slice(-2), ['ends', 'priceChange']))
+      wrong.push(`the CSV ends with ${fields.slice(-2).join(', ')}`);
     const parsed = data.startsWith('{') ? JSON.parse(data).models : [];
     if (
       parsed.length !== models.length ||
-      parsed.some((m, i) => m.parameters !== count(models[i]) || Object.keys(models[i]).some((k) => !(k in m)))
+      parsed.some(
+        (m, i) =>
+          m.parameters !== count(models[i]) ||
+          Object.keys(models[i]).some((k) => JSON.stringify(m[k]) !== JSON.stringify(models[i][k])),
+      )
     )
       wrong.push(`the JSON is not the ${models.length} models`);
 

@@ -13,9 +13,11 @@
     "audit:quick": "node scripts/audit.mjs --quick",
     "perf": "node scripts/perf.mjs",
     "links": "node scripts/links.mjs",
+    "models:diff": "node scripts/models-diff.mjs",
+    "test": "node --test test/*.test.mjs",
     "format": "prettier --write .",
     "lint": "eslint .",
-    "check:quick": "prettier --check . --log-level warn && eslint . && node scripts/contrast.mjs && npm run --silent build",
+    "check:quick": "prettier --check . --log-level warn && eslint . && node scripts/contrast.mjs && npm run --silent test && npm run --silent build",
     "check": "npm run --silent check:quick && node scripts/install.mjs && node scripts/search.mjs && node scripts/editions.mjs && node scripts/reading-paths.mjs && node scripts/look.mjs && node scripts/audit.mjs",
     "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "visibility": "node scripts/visibility.mjs"

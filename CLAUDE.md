@@ -276,6 +276,20 @@ was written on 19 September 2026 from what the code does at that date.
   vendor publishes a model card, that is the source in preference to a
   pricing page: it says what the model is and where it fails, and it does not
   change when prices do.
+- **The directory says what is about to close.** A hosted model can carry
+  `ends`, the date its maker gives for the end of its service, and a model whose
+  price names a date carries it as `priceChange`. `/models/` lists both, soonest
+  first, headed by the checked day and left open, as the author chose from
+  pictures on 24 December 2026. The rows quote a price whole, since some name the
+  old price's last day and some the new one's first. Each date has to be in the
+  notes or the price in words, so the two cannot disagree. The build reads no
+  clock: when `checked` moves forward it stops once, with every model whose end
+  has passed and is not retired and every price whose date has passed. `test/`
+  holds the rules, `directory` in the audit holds the list, its links and every
+  row's status, and `--mutate dates` and `--mutate modelstatus` prove it.
+- **The size guide names current models.** The three examples on the Skills page
+  have to be in the directory, chat, be current and have no parameter count, or
+  the build stops, naming each fault.
 - **The directory says how old it is, and that nobody checked it.** Every
   entry was written from the drafter's knowledge, not from a provider's
   documentation, and it is incomplete at the newest end, since that knowledge
@@ -432,6 +446,24 @@ A gate that is found red is fixed before anything else lands. `perf` prints
 figures for the before-and-after in a report; nothing holds them yet, so a
 slowdown is only caught by reading them.
 
+## What is not held
+
+Written on 24 December 2026, from what the code does at 60ce815.
+
+- **Unit tests cover little.** They begin with the model directory's rules,
+  in `test/`. Everything else rests on the build's own throws and the audit.
+- **No type checking, no fuzzer, no mutation tool.** `--mutate` in the audit
+  puts one known defect in by hand; nothing counts what survives.
+- **Whether a claim is true.** `links` holds that a source answers, not that
+  it says what the guide says. Only the author has reviewed the prose, and
+  nobody has checked most of the model directory.
+- **A date written only in a model's notes** is not seen by the build.
+- **Speed.** `perf` prints figures and holds none of them.
+- **The figures in this file** are behind the site: it counts 43 pages where
+  there are more than a hundred. The audit's own report is the one to trust.
+- **Only a person can check** the pictures from `look`, a real screen reader,
+  and a real phone.
+
 ## Keeping the model directory up to date
 
 The author asks now and then for new models to be looked for. These are the
@@ -463,6 +495,15 @@ context, price and cutoff can be left out where nobody has looked. Prefer the
 model card as the source where one exists.
 A model that its lab leads with also needs `"flagship": true`.
 
+Every hosted model with an announced end needs `ends`, and a price that names a
+date still to come needs `priceChange`; the build asks for the second and cannot
+know about the first. Update a date's words and its field together. "Deprecated"
+alone is not retired, unless the maker says elsewhere that it means switched off,
+as Upstage does. An open model is retired only where its maker withdrew the
+weights, not because a page refused. The 165 entries looked up on 24 December
+2026 are in `plans/status-and-dates-evidence.md`, with what was not settled.
+`npm run models:diff -- <revision>` sets the file beside an earlier one.
+
 Two sessions widened the directory on 24 December 2026 and were joined the same
 day. Where both had a model, the entry kept is the one whose facts had been
 checked against its source a second time; 33 models came from the other alone.
@@ -475,7 +516,9 @@ first.
 
     npm run dev            build, then the site at http://127.0.0.1:5190
     npm run build          the guide as an ordinary website in dist/site
-    npm run check:quick    formatting, lint, contrast, build (the pre-commit hook)
+    npm run check:quick    formatting, lint, contrast, unit tests, build (the pre-commit hook)
+    npm test               the unit tests, in test/
+    npm run models:diff    the model directory beside an earlier revision of itself; a report, not a gate
     npm run check          check:quick, look and the full audit; slow, and run by hand now and then, not on every change
     npm run contrast       every colour pair in tokens.mjs against 7:1 and 3:1; --all prints them all
     npm run audit          the accessibility audit; report in test-results/audit-report.md
@@ -488,7 +531,7 @@ The audit takes `--only axe,measure,targets,reflow,spacing,keyboard,headings,cor
 `--pages practical-ai/1-ai-chat/index.html,...`, `--jobs 4` for how many pages it audits at once, `--all` to audit pages it would skip, and `--mutate <name>`, which puts a known defect
 into every page (`contrast`, `focus`, `targets`, `measure`, `widths`,
 `reflow`, `spacing`, `sizes`, `phonesize`, `panels`, `headings`, `corners`, `grids`, `twelve`, `numerals`,
-`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `timeline`, `crowd`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
+`spy`, `spybold`, `spydim`, `spyjump`, `pastfocus`, `focustext`, `modulelabel`, `modulecards`, `models`, `timeline`, `crowd`, `modelrows`, `modelpanels`, `modelfacts`, `modelnames`, `providers`, `dates`, `modelstatus`, `learning`, `pagerchain`, `cominglink`, `name`, `calc`, `hues`, `decor`) to
 prove the check that should catch it still does.
 A page that passed is skipped until its built file, the audit, the harness,
 the runtime, the packages, the introduction, the list of pages or the flags
@@ -598,6 +641,11 @@ wanted again.
   trusts the file, since a tool will write it: an unknown field, an unknown
   capability, a missing value, a duplicate name or open weights without a
   licence all stop the build. `src/directory.mjs` draws it.
+- `src/dates.mjs` is dates as text, a year, a month or a day: what each covers,
+  how it is said, and which a piece of prose names. It never uses `Date`.
+- `test/` holds the unit tests, run by Node's own runner. `directory-with.mjs`
+  there gives the smallest model file that builds.
+- `scripts/models-diff.mjs` compares two revisions of `models.json`.
 - `src/timeline.mjs` draws the directory's pictures as HTML, with no library.
   There are several hundred, one for each mix of view, ability, year and
   scale, so the build draws the three a page opens with and the page draws the
@@ -780,7 +828,8 @@ touched (`npm run audit -- --pages …`), with the full check left to the
 author's occasional run; the pages touched looked at with `look`,
 `look-parts` and `tile`; `perf` before and after, for a change that could
 move it; and a publish only after
-all of that. There are no unit tests, no type checking and no fuzzer yet,
+all of that. Unit tests cover the model directory's rules and little else, and
+there is no type checking and no fuzzer yet,
 so those parts of the nine points have nothing to run until they are added.
 Type-aware linting would need the code in TypeScript, or `checkJs` with
 types written as comments.
@@ -850,6 +899,17 @@ come from Google Fonts, so the checks need the network. The site keeps a reader'
 `how-frontier-llms-work/reading-settings/v1`, which keeps the guide's first
 name on purpose, since a new key would lose every reader's saved choices; a
 test that needs a setting chooses it through the panel.
+
+## How a change lands
+
+The rules are the guardrails kit's, under _Landing a change_. This project's
+answers, agreed on 24 December 2026:
+
+- **Merge style:** a merge commit.
+- **What an agent may do without asking:** nothing. Committing, pushing,
+  opening a PR, merging and tagging are each asked for.
+- **Stale:** a branch or a worktree is stale after 30 days.
+- **Plans** are kept in `plans/`, each with a state line under its title.
 
 ## Commits
 

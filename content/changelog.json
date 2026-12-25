@@ -4,6 +4,16 @@
     "changes": [
       {
         "page": "Models",
+        "title": "See which models are about to close",
+        "text": "The directory lists the dates makers have announced: when a model will stop being served, and when its price will change. Claude also checked 165 entries again on their makers’ pages, and 19 now say something different about whether the model is current."
+      },
+      {
+        "page": "Skills",
+        "title": "Newer examples in the size guide",
+        "text": "The small, medium and large examples are now Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6."
+      },
+      {
+        "page": "Models",
         "title": "See the models on a timeline",
         "text": "The directory now opens on a picture. See how models have grown, when each ability arrived, and how often each lab replaces its flagship. The list is still there, and the filters work on every view."
       },

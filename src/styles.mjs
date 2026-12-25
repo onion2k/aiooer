@@ -455,6 +455,14 @@ ol.prose-list{list-style-type:decimal;padding-left:1.9em}
 .model-view .table-wrap{content-visibility:auto;contain-intrinsic-height:auto 45000px}
 .directory-notes{--start:1;--span:12;margin-top:3em}
 .directory-notes p{max-width:var(--measure);margin:0.8em 0 0}
+.directory-dates{--start:1;--span:12;margin-top:3em}
+.directory-dates > p{max-width:var(--measure);margin:0.8em 0 0}
+.dated{list-style:none;margin:1.2em 0 0;padding:0;border-top:var(--bw) solid var(--edge)}
+.dated > li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:0.2em 1.5em;padding:0.7em 0;border-bottom:1px solid var(--edge)}
+.dated time{font-weight:800}
+.dated ul{list-style:none;margin:0;padding:0;max-width:var(--measure)}
+.dated ul li + li{margin-top:0.35em}
+@container page (width < 44em){.dated > li{grid-template-columns:minmax(0,1fr)}}
 .tl-heading{font-family:var(--font-display);font-weight:900;font-size:1.7em;line-height:1.1;letter-spacing:-0.02em;margin:0}
 .tl-sub{font-family:var(--font-display);font-weight:800;font-size:1.15em;line-height:1.2;margin:1.8em 0 0}
 .tl-intro{margin-top:0.7em;row-gap:0.6em}

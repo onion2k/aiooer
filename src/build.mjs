@@ -12,7 +12,7 @@
 import { createHash } from 'node:crypto';
 import { compilePaths } from './reading-paths.mjs';
 import { searchIndex } from './search.mjs';
-import { readSkill, skillGuide, sizeGuide } from './skills.mjs';
+import { readSkill, skillGuide, sizeGuide, sizeGuideFaults } from './skills.mjs';
 import { checkPublication } from './check-publication.mjs';
 import { askGuide, reference, site, editions } from './editions.mjs';
 import { metadata, discovery } from './discovery.mjs';
@@ -39,7 +39,7 @@ import { DIAGRAMS } from './diagrams.mjs';
 import { expand } from './template.mjs';
 import { CONTENT_DIR, STATIC_SITE as OUT, ROOT } from './paths.mjs';
 import * as rule from './calculator.mjs';
-import { downloads, drawingSource } from './timeline.mjs';
+import { downloads, drawingSource, parameters } from './timeline.mjs';
 
 const READER = path.join(ROOT, 'src', 'reader.js');
 
@@ -85,10 +85,8 @@ for (const m of models) {
 }
 if (Object.values(previews).some((entries) => Object.keys(entries).length)) throw Error('Unused section preview');
 const catalogue = parseModels(CONTENT_DIR);
-for (const { model } of sizeGuide.examples) {
-  if (!catalogue.models.some((m) => m.name === model && m.does.includes('chat')))
-    throw Error('Review model size example: ' + model);
-}
+const sizeFaults = sizeGuideFaults(sizeGuide.examples, catalogue.models, parameters);
+if (sizeFaults.length) throw Error('Review the model size examples in src/skills.mjs: ' + sizeFaults.join('; '));
 const learning = parseLearning(CONTENT_DIR);
 
 // Every diagram in the course must have a drawing, and every drawing a diagram.

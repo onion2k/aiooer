@@ -187,17 +187,17 @@ export const sizeGuide = {
   examples: [
     {
       tier: 'Small',
-      model: 'Claude Haiku 4.5',
+      model: 'Claude Haiku 5.5',
       text: 'Start with a fast, inexpensive model for a tightly defined job. You have an approved list of changes. Put each one into a sentence a player will understand. The facts are in front of you and you can check each sentence against its source.',
     },
     {
       tier: 'Medium',
-      model: 'Claude Sonnet 5.5',
+      model: 'Claude Sonnet 5.6',
       text: 'Try a general-purpose model when you need to weigh several sources. You have tickets, a release record and a draft. Work out which claims the evidence supports. One ticket says “done” but the change is still with the testers.',
     },
     {
       tier: 'Large',
-      model: 'Claude Opus 5.5',
+      model: 'Claude Opus 5.6',
       text: 'Try a stronger reasoning model when one conclusion changes the next. The website and two versions of the app use the same service. Tuesday’s change to the service was reversed on Wednesday. Work out which players still have the fix and how to check each answer.',
     },
   ],
@@ -205,6 +205,23 @@ export const sizeGuide = {
     'The examples come from one family so you can compare like with like. The Models directory lists no parameter count for any of these three. The labels describe which jobs we’d try with each model. For a creative skill, the recommendation applies to the assistant directing the work. You’ll still need a tool that can make the asset.',
   test: 'Try a case where you know the answer. If the assistant misses the reversal, first check that it could see Wednesday’s release record. A larger model can’t read a record you left out. If it had the evidence, try the same case one size up. Keep the least expensive option that passes your checks once you include the time you spend correcting it. We haven’t benchmarked these skills.',
 };
+
+// What is wrong with the guide's examples, all of it at once. A model is passed
+// by its successor without anyone thinking of this page, and the guide would go
+// on recommending it. It also tells readers that none of the three has a
+// published parameter count, so that is held here too.
+export function sizeGuideFaults(examples, models, parameters) {
+  return examples.flatMap(({ model }) => {
+    const m = models.find((x) => x.name === model);
+    if (!m) return [`${model} is not in the directory`];
+    return [
+      !m.does.includes('chat') && `${model} does not chat`,
+      m.status !== 'current' && `${model} is ${m.status}, not current`,
+      parameters(m.size) && `${model} has a parameter count, and the guide says it has none`,
+    ].filter(Boolean);
+  });
+}
+
 export function skillByline(g) {
   const m = g.metadata;
   return [m.category + ' skill', 'v' + m.version, m.author, m.language].join(' · ');

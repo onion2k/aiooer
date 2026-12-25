@@ -2,7 +2,8 @@
   "checked": "2026-12-24",
   "about": [
     "A directory of the AI models released since 2019 that a reader could get hold of: the ones rented from a provider, and the ones whose weights can be downloaded and run. Search it, or filter by what a model does. Models that were only ever described in a paper are left out.",
-    "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. Claude gathered most of these entries in December 2026. When 48 of them, picked at random, were checked against their sources, 9 had a mistake that mattered. Those were corrected, but expect others, and follow the source before relying on anything. In the pictures, a model dated only by its year sits in the middle of that year."
+    "Every entry carries a link to where its facts came from, and says whether the model is current, has been passed by a successor, or has been switched off. Claude gathered most of these entries in December 2026. When 48 of them, picked at random, were checked against their sources, 9 had a mistake that mattered. Those were corrected, but expect others, and follow the source before relying on anything. In the pictures, a model dated only by its year sits in the middle of that year.",
+    "On 24 December 2026 Claude looked up 165 of these entries again on their makers’ own pages: the ones two drafts had disagreed about, the ones marked as switched off on thin evidence, and the ones with a date to come. A status changed only where a page settled it. An open model whose download page refuses access is no longer called switched off for that alone, and its notes say so."
   ],
   "views": {
     "size": {
@@ -25,6 +26,10 @@
       "title": "Every model",
       "about": "Newest first. Open a row for its notes, its price, its licence and where the facts came from."
     }
+  },
+  "dates": {
+    "title": "Dates makers had announced by {checked}",
+    "about": "When a maker says its model will stop being served, or its price will change. Nothing here has been checked since that day."
   },
   "models": [
     {
@@ -227,7 +232,8 @@
       "price": "$2 / $8 per million tokens",
       "cutoff": "June 2024",
       "notes": "An API-only successor to GPT-4o, described by OpenAI as its strongest non-reasoning model, with better instruction following and tool calling. It raised the window to about a million tokens. It has gone from ChatGPT, and OpenAI shuts it down in the API on 14 January 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4.1"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.1",
+      "ends": "2027-01-14"
     },
     {
       "name": "GPT-4o",
@@ -248,7 +254,8 @@
       "cutoff": "October 2023",
       "notes": "The model that made speech in and speech out ordinary, and brought native multimodal handling to the GPT-4 line. It was withdrawn from ChatGPT in April 2026, and its last API snapshots shut down on 14 January 2027.",
       "source": "https://developers.openai.com/api/docs/models/gpt-4o",
-      "flagship": true
+      "flagship": true,
+      "ends": "2027-01-14"
     },
     {
       "name": "Whisper large-v3",
@@ -1129,12 +1136,12 @@
       "does": [
         "chat"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "2K tokens",
       "price": "Free to run",
       "cutoff": "Not published",
       "licence": "CC-BY-NC-4.0",
-      "notes": "Trained on 106 billion tokens of open-access scientific text for citation prediction, scientific question answering and molecular property prediction. Meta withdrew the public demo after three days because the model produced confident, fluent and entirely invented scientific claims. It is the standard example of why fluency in a specialist register is not the same as being right.",
+      "notes": "Trained on 106 billion tokens of open-access scientific text for citation prediction, scientific question answering and molecular property prediction. Meta withdrew the public demo after three days because the model produced confident, fluent and entirely invented scientific claims. It is the standard example of why fluency in a specialist register is not the same as being right. The weights can still be downloaded, and Meta has since moved to its Llama models.",
       "source": "https://github.com/paperswithcode/galai/blob/main/docs/model_card.md"
     },
     {
@@ -1912,10 +1919,11 @@
       ],
       "status": "current",
       "context": "1.05M tokens, up to 128K output",
-      "price": "$1 / $5 per million tokens from 17 May 2027, with a lower introductory rate until then",
+      "price": "$0.50 / $2.50 per million tokens until 17 May 2027, then $1 / $5",
       "cutoff": "August 2026",
       "notes": "Microsoft's larger coding model, announced at Ignite on 17 November 2026 and generally available in GitHub Copilot. Microsoft claims 98% of GPT-6.1 Sol's performance at 40% of the cost, a figure that rests on an introductory price. Its model card gives two different counts of active parameters, 77 billion in the body and 80 billion in the summary. Figures here come from third-party summaries of that card, as Microsoft's site could not be fetched.",
-      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=2"
+      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=2",
+      "priceChange": "2027-05-17"
     },
     {
       "name": "MAI-Code-2-Flash",
@@ -1932,7 +1940,8 @@
       "price": "$0.05 / $0.25 per million tokens until 17 May 2027, then $0.10 / $0.50",
       "cutoff": "Not published",
       "notes": "The small, fast sibling of MAI-Code-2 and the successor to MAI-Code-1.1-Flash, announced at Ignite on 17 November 2026. It is generally available in GitHub Copilot and in a limited preview in Microsoft Foundry. Figures here come from third-party summaries of the model card it shares with MAI-Code-2, as Microsoft's site could not be fetched.",
-      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=2"
+      "source": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf?v=2",
+      "priceChange": "2027-05-17"
     },
     {
       "name": "MAI-Cyber-2-Flash",
@@ -2144,7 +2153,8 @@
       "price": "$0.15 / $0.60 per million tokens",
       "cutoff": "October 2023",
       "notes": "The small, low-priced version of GPT-4o for focused tasks. It reads images as well as text and can be fine-tuned. It is deprecated and shuts down on 14 January 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+      "ends": "2027-01-14"
     },
     {
       "name": "GPT-4.5",
@@ -2183,7 +2193,8 @@
       "price": "$0.40 / $1.60 per million tokens",
       "cutoff": "June 2024",
       "notes": "The mid-sized member of the GPT-4.1 family, for instruction following and tool calling with a window of about a million tokens and no separate reasoning step. It is deprecated and shuts down on 14 January 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+      "ends": "2027-01-14"
     },
     {
       "name": "GPT-4.1 nano",
@@ -2595,7 +2606,8 @@
       "price": "$1.75 / $14 per million tokens",
       "cutoff": "August 2025",
       "notes": "A coding model for agentic software work in Codex and similar tools, with adjustable reasoning effort. It is deprecated, with shutdown set for 1 April 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.3-codex",
+      "ends": "2027-04-01"
     },
     {
       "name": "GPT-5.1",
@@ -2616,7 +2628,8 @@
       "cutoff": "September 2024",
       "notes": "The first revision of GPT-5, for coding and agent tasks, with reasoning effort that can be turned off for quick replies. It is deprecated and due to shut down on 1 April 2027.",
       "source": "https://developers.openai.com/api/docs/models/gpt-5.1",
-      "flagship": true
+      "flagship": true,
+      "ends": "2027-04-01"
     },
     {
       "name": "GPT-5.2",
@@ -2736,7 +2749,8 @@
       "price": "$0.20 / $1.25 per million tokens",
       "cutoff": "August 2025",
       "notes": "The cheapest model of the GPT-5.4 generation, for classification, data extraction, ranking and subagents. It is deprecated, with shutdown set for 1 April 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-nano",
+      "ends": "2027-04-01"
     },
     {
       "name": "GPT-5.5",
@@ -3240,7 +3254,8 @@
       "cutoff": "May 2025",
       "notes": "An Opus model priced at a third of the earlier Opus models, with a setting for how much effort to spend. It is deprecated, and retires on 22 January 2027.",
       "source": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
-      "flagship": true
+      "flagship": true,
+      "ends": "2027-01-22"
     },
     {
       "name": "Claude Opus 4.6",
@@ -3961,10 +3976,10 @@
         "vision",
         "audio"
       ],
-      "status": "current",
+      "status": "superseded",
       "price": "Free to run",
       "licence": "Apache-2.0",
-      "notes": "A very large open-weight mixture-of-experts model that takes text, images and audio and replies in text. It is meant for developers building agents, coding tools and chat applications.",
+      "notes": "A very large open-weight mixture-of-experts model that takes text, images and audio and replies in text. It is meant for developers building agents, coding tools and chat applications. Inkling 2 Small followed it in November 2026.",
       "source": "https://huggingface.co/thinkingmachines/Inkling"
     },
     {
@@ -4897,8 +4912,7 @@
       "does": [
         "chat"
       ],
-      "status": "retired",
-      "price": "Was free to run",
+      "status": "superseded",
       "licence": "Commercial use allowed (licence not named)",
       "notes": "An instruction-following model based on Pythia, tuned on instruction data written by Databricks staff and offered for commercial as well as research use. Databricks has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm"
@@ -4913,9 +4927,8 @@
         "chat",
         "code"
       ],
-      "status": "retired",
+      "status": "current",
       "context": "32K tokens",
-      "price": "Was free to run",
       "licence": "Databricks Open Model License",
       "notes": "Databricks' own open mixture-of-experts model, released in base and instruction-tuned forms. It comes under the Databricks Open Model License, which has conditions worth reading. Databricks has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm"
@@ -5111,8 +5124,7 @@
         "chat",
         "reasoning"
       ],
-      "status": "retired",
-      "price": "Was free to run",
+      "status": "superseded",
       "licence": "MIT",
       "notes": "Perplexity's version of DeepSeek-R1, further trained to answer on topics the original censored. Perplexity removed it from its own API on 1 August 2025. Perplexity has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.deeplearning.ai/the-batch/perplexity-launches-uncensored-version-of-deepseek-r1-ai-model"
@@ -5297,7 +5309,8 @@
       "status": "superseded",
       "price": "$0.50 / $2.50 per million tokens to 31 December 2026, then $3 / $15",
       "notes": "A larger coding model from Cognition, further trained from Moonshot's Kimi K3 and offered in Devin products. SWE-2.1 followed it.",
-      "source": "https://cognition.com/blog/swe-2"
+      "source": "https://cognition.com/blog/swe-2",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "SWE-2 Flash",
@@ -5331,7 +5344,8 @@
       "status": "current",
       "price": "$0.50 / $2.50 per million tokens to 30 January 2027, then $2 / $10",
       "notes": "An upgrade to SWE-2, again trained with reinforcement learning on Moonshot's Kimi K3, for long software tasks in Cognition's own products.",
-      "source": "https://cognition.com/blog/swe-2-1"
+      "source": "https://cognition.com/blog/swe-2-1",
+      "priceChange": "2027-01-30"
     },
     {
       "name": "AFM (2024)",
@@ -6059,8 +6073,9 @@
       "status": "superseded",
       "context": "1M tokens, up to 64K output",
       "price": "$0.25 / $1.50 per million tokens, audio input $0.50",
-      "notes": "The low-cost model of the Gemini 3.1 generation, for high-volume agent steps and simple data extraction. Gemini 3.5 Flash-Lite replaces it, and it shuts down in May 2027.",
-      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite"
+      "notes": "The low-cost model of the Gemini 3.1 generation, for high-volume agent steps and simple data extraction. Gemini 3.5 Flash-Lite replaces it, and it shuts down on 7 May 2027.",
+      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite",
+      "ends": "2027-05-07"
     },
     {
       "name": "Gemini 3.5 Flash",
@@ -6077,10 +6092,10 @@
         "audio",
         "video"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "1M tokens, up to 64K output",
-      "price": "No longer sold",
-      "notes": "A Flash model aimed at coding and agent work. Google has deprecated it, and requests naming it are now answered by Gemini 3.6 Flash.",
+      "price": "$1.50 / $9 per million tokens",
+      "notes": "A Flash model aimed at coding and agent work. Google has deprecated it in the Gemini API, where requests naming it are answered by Gemini 3.6 Flash, but still serves it on its cloud platform.",
       "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash"
     },
     {
@@ -6122,10 +6137,11 @@
       ],
       "status": "superseded",
       "context": "1M tokens, up to 64K output",
-      "price": "$0.75 / $3.75 per million tokens until the end of 2026, then $1.50 / $7.50",
+      "price": "$0.75 / $3.75 per million tokens until 31 December 2026, then $1.50 / $7.50",
       "cutoff": "March 2026",
       "notes": "A Flash model for code, agents and spatial reasoning. It is still available for production use, though Google points newer work to Gemini 3.8 Flash.",
-      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash"
+      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "Gemini 3.7 Flash",
@@ -6165,10 +6181,11 @@
       ],
       "status": "superseded",
       "context": "1M tokens, up to 64K output",
-      "price": "$0.75 / $3.75 per million tokens until the end of 2026, then $1.50 / $7.50",
+      "price": "$0.75 / $3.75 per million tokens until 31 December 2026, then $1.50 / $7.50",
       "cutoff": "March 2026",
       "notes": "The newest Gemini 3 Flash model, built for long software engineering tasks, autonomous agents and complex business work.",
-      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
+      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "Gemini 4 Argon",
@@ -6367,9 +6384,10 @@
       ],
       "status": "current",
       "context": "131K tokens, up to 64K output",
-      "price": "$1 / $5 per million tokens until the end of 2026, then $2 / $10",
+      "price": "$1 / $5 per million tokens until 31 December 2026, then $2 / $10",
       "notes": "Google's newest embodied reasoning model, based on Gemini 3.5 Flash, with better spatial, temporal and physical reasoning for robots. It is offered as a preview.",
-      "source": "https://deepmind.google/models/model-cards/gemini-robotics-er-2/"
+      "source": "https://deepmind.google/models/model-cards/gemini-robotics-er-2/",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "Gemini 3 Deep Think",
@@ -14765,7 +14783,8 @@
       ],
       "status": "superseded",
       "notes": "A Gemini API text embedding model, shut down there on 14 January 2026. Google Cloud's Vertex AI lists its own retirement date as 1 April 2027.",
-      "source": "https://aistudio.google.com/docs/deprecations"
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "ends": "2027-04-01"
     },
     {
       "name": "text-embedding-005",
@@ -14778,7 +14797,8 @@
       ],
       "status": "superseded",
       "notes": "A text embedding model on Google's Vertex AI, released in November 2024 and now listed with a retirement date of 1 April 2027.",
-      "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
+      "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+      "ends": "2027-04-01"
     },
     {
       "name": "multimodalembedding@001",
@@ -14793,7 +14813,8 @@
       ],
       "status": "superseded",
       "notes": "Google Cloud's multimodal embedding model on Vertex AI, dating from February 2024 and listed with a retirement date of 1 April 2027.",
-      "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
+      "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+      "ends": "2027-04-01"
     },
     {
       "name": "gemini-embedding-001",
@@ -14808,7 +14829,8 @@
       "context": "2K tokens",
       "price": "$0.15 per million tokens",
       "notes": "Google's text embedding model under the Gemini name. A shutdown date in May 2028 is announced, with Gemini Embedding 2 as the replacement.",
-      "source": "https://aistudio.google.com/docs/deprecations"
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "ends": "2028-05"
     },
     {
       "name": "Gemini Embedding 2",
@@ -17775,7 +17797,8 @@
       ],
       "status": "superseded",
       "notes": "A Codestral release for completing code and filling in the middle of files, presented as part of a coding stack with Codestral Embed and Devstral. Mistral retires it on 31 December 2026.",
-      "source": "https://mistral.ai/news/codestral-25-08"
+      "source": "https://mistral.ai/news/codestral-25-08",
+      "ends": "2026-12-31"
     },
     {
       "name": "Mistral Medium 3.1",
@@ -19768,7 +19791,8 @@
       "price": "$0.10 / $0.40 per million tokens",
       "cutoff": "February 2026",
       "notes": "A compact Upstage model for agent use, with reasoning and tool calling in English, Korean and Japanese. Solar Mini 4.5 followed it, and Upstage withdraws this version on 30 December 2026.",
-      "source": "https://console.upstage.ai/docs/models/history"
+      "source": "https://console.upstage.ai/docs/models/history",
+      "ends": "2026-12-30"
     },
     {
       "name": "Solar Decide",
@@ -20642,7 +20666,8 @@
       "status": "current",
       "price": "Underlying model rate; $5 / $25 per million tokens from 5 January 2027",
       "notes": "An orchestration system offered as a single model: it hands parts of a task to a pool of other models and combines the work, for demanding agent tasks.",
-      "source": "https://sakana.ai/fugu-release/"
+      "source": "https://sakana.ai/fugu-release/",
+      "priceChange": "2027-01-05"
     },
     {
       "name": "Sakana Fugu Ultra",
@@ -21980,8 +22005,7 @@
         "chat",
         "code"
       ],
-      "status": "retired",
-      "price": "Was free to run",
+      "status": "superseded",
       "licence": "Apache-2.0",
       "notes": "A transformer trained from scratch on a trillion tokens of text and code by MosaicML, open for commercial use. MosaicML has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.databricks.com/blog/mpt-7b"
@@ -21996,9 +22020,8 @@
         "chat",
         "code"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "8K tokens",
-      "price": "Was free to run",
       "licence": "Apache-2.0",
       "notes": "The larger model in MosaicML's Foundation Series of open models, trained with an 8k context length and published after MPT-7B. MosaicML has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.databricks.com/blog/mpt-30b"
@@ -22613,7 +22636,8 @@
       "context": "128K tokens",
       "price": "$0.25 / $0.75 per million tokens",
       "notes": "A reasoning diffusion language model from Inception, built for speed in agent loops and other real-time products. Inception's API closes after 28 December 2026.",
-      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-2"
+      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-2",
+      "ends": "2026-12-28"
     },
     {
       "name": "Mercury 2.5",
@@ -22631,7 +22655,8 @@
       "context": "260K tokens",
       "price": "$0.20 / $0.75 per million tokens",
       "notes": "A step up in quality over Mercury 2 with the same low-latency, low-cost serving, from Inception. Inception's API closes after 28 December 2026.",
-      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-2-5"
+      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-2-5",
+      "ends": "2026-12-28"
     },
     {
       "name": "Mercury 3",
@@ -22649,7 +22674,8 @@
       "context": "1M tokens",
       "price": "$0.20 / $0.70 per million tokens",
       "notes": "Inception's largest diffusion model at its release, more than 40 times the size of Mercury 1, with tool calling and structured outputs. Inception's API closes after 28 December 2026.",
-      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-3"
+      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
+      "ends": "2026-12-28"
     },
     {
       "name": "Mercury Voice",
@@ -22666,7 +22692,8 @@
       "context": "128K tokens",
       "price": "$0.40 / $1.50 per million tokens",
       "notes": "A diffusion language model tuned to power voice agents: it reasons, calls tools and follows long system prompts. Inception's API closes after 28 December 2026.",
-      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-voice"
+      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-voice",
+      "ends": "2026-12-28"
     },
     {
       "name": "Mercury Edit 2",
@@ -22681,7 +22708,8 @@
       "context": "32K tokens",
       "price": "$0.25 / $0.75 per million tokens",
       "notes": "A diffusion model for next-edit prediction, which uses a programmer's recent edits and codebase context to suggest what comes next. Inception's API closes after 28 December 2026.",
-      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-edit-2"
+      "source": "https://www.inceptionlabs.ai/blog/introducing-mercury-edit-2",
+      "ends": "2026-12-28"
     },
     {
       "name": "Mercury Decide",
@@ -22695,7 +22723,8 @@
       "status": "current",
       "price": "$0.04 per million input tokens",
       "notes": "Inception's decision model for classification, scoring and extraction from text, JSON or images, sold on input tokens. Inception's API closes after 28 December 2026.",
-      "source": "https://docs.inceptionlabs.ai/get-started/models"
+      "source": "https://docs.inceptionlabs.ai/get-started/models",
+      "ends": "2026-12-28"
     },
     {
       "name": "Reka Edge",
@@ -22730,7 +22759,8 @@
       "context": "64K tokens per request, 32K per question",
       "price": "$0.042 per million input tokens, output free; half price until 31 December 2026",
       "notes": "TypeSafe AI's decision model, the first of what it calls System One models: it answers typed questions about what it is given, with a probability for each answer, and writes no prose. Anyone can sign up and pay by use. It also reads images, which TypeSafe says is not yet ready for production.",
-      "source": "https://docs.typesafe.ai/models"
+      "source": "https://docs.typesafe.ai/models",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "Tev1 4B",
@@ -23067,7 +23097,7 @@
       "context": "Not applicable",
       "price": "Free to run",
       "licence": "MIT",
-      "notes": "A smaller copy of Whisper large-v3 distilled from it for English, running about six times faster while staying within one percent word error rate on long recordings. It was the third and last of the English series.",
+      "notes": "A smaller copy of Whisper large-v3 distilled from it for English, running about six times faster while staying within one percent word error rate on long recordings. Version 3.5 followed it.",
       "source": "https://huggingface.co/distil-whisper/distil-large-v3"
     },
     {
@@ -23980,11 +24010,11 @@
       "does": [
         "audio"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "Not applicable",
       "price": "Free to run",
       "licence": "MIT",
-      "notes": "Resemble AI’s open voice-cloning model, later given a multilingual version that works across many languages. Every file it generates carries an inaudible watermark.",
+      "notes": "Resemble AI’s open voice-cloning model, later given a multilingual version that works across many languages. Every file it generates carries an inaudible watermark. Resemble AI stopped maintaining the family in August 2026 and points to a later multilingual version.",
       "source": "https://huggingface.co/ResembleAI/chatterbox"
     },
     {
@@ -24044,11 +24074,11 @@
       "does": [
         "audio"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "Not applicable",
       "price": "Free to run",
       "licence": "Fish Audio Research License",
-      "notes": "Speech in more than 80 languages with tags in the text that change prosody and emotion at that point. It was trained on over 10 million hours and ships with fine-tuning and streaming code.",
+      "notes": "Speech in more than 80 languages with tags in the text that change prosody and emotion at that point. It was trained on over 10 million hours and ships with fine-tuning and streaming code. Fish Audio now counts it as an earlier generation and recommends its hosted S3 Pro.",
       "source": "https://huggingface.co/fishaudio/s2-pro"
     },
     {
@@ -25656,8 +25686,9 @@
       "context": "16K tokens",
       "price": "$3 audio in, $5 text out per million tokens",
       "cutoff": "2024-06",
-      "notes": "The smaller, cheaper GPT-4o transcription model, which OpenAI at one point recommended over the larger one for the best results. It is deprecated, with shutdown in February 2027.",
-      "source": "https://developers.openai.com/api/docs/changelog.md"
+      "notes": "The smaller, cheaper GPT-4o transcription model, which OpenAI at one point recommended over the larger one for the best results. It is deprecated, with shutdown on 26 February 2027.",
+      "source": "https://developers.openai.com/api/docs/changelog.md",
+      "ends": "2027-02-26"
     },
     {
       "name": "GPT-4o mini TTS",
@@ -25761,8 +25792,9 @@
       "context": "128K tokens",
       "price": "$4 / $24 text and $32 / $64 audio per million tokens, input / output",
       "cutoff": "2024-09",
-      "notes": "A speech-to-speech model that can reason, with adjustable effort, and uses tools more reliably in complex voice work. It shuts down in June 2027 in favour of 2.1.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-realtime-2.md"
+      "notes": "A speech-to-speech model that can reason, with adjustable effort, and uses tools more reliably in complex voice work. It shuts down on 1 June 2027 in favour of 2.1.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-realtime-2.md",
+      "ends": "2027-06-01"
     },
     {
       "name": "GPT-Realtime-2.1",
@@ -25844,8 +25876,9 @@
       "context": "Not applicable",
       "price": "$0.05 per minute",
       "cutoff": "2025-07",
-      "notes": "A full-duplex voice model that listens and speaks at the same time and hands reasoning and tool use to a backend agent. It is deprecated and shuts down in June 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-live-1.md"
+      "notes": "A full-duplex voice model that listens and speaks at the same time and hands reasoning and tool use to a backend agent. It is deprecated and shuts down on 1 June 2027.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-live-1.md",
+      "ends": "2027-06-01"
     },
     {
       "name": "GPT-Live-1.2",
@@ -26035,9 +26068,10 @@
       ],
       "status": "current",
       "context": "8K tokens",
-      "price": "$0.50 text in, $9 audio out per million tokens until the end of 2026, then $1 and $18",
+      "price": "$0.50 text in, $9 audio out per million tokens until 31 December 2026, then $1 and $18",
       "notes": "Google’s flagship text-to-speech model for creative work, aimed at high voice quality, nuanced acting, regional dialects and long recordings with several turns.",
-      "source": "https://deepmind.google/models/model-cards/gemini-3-8-audio/"
+      "source": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "Gemini 3.5 Transcribe",
@@ -26262,7 +26296,7 @@
       "does": [
         "audio"
       ],
-      "status": "superseded",
+      "status": "current",
       "context": "Not applicable",
       "price": "$0.04 per 1,000 characters",
       "notes": "Speech with very low delay, around 75 milliseconds, in 32 languages, meant for conversational agents. It costs less per character and has somewhat less quality and emotional depth.",
@@ -26341,7 +26375,8 @@
       "status": "superseded",
       "context": "Not applicable",
       "notes": "ElevenLabs’ first music model, which makes studio-grade music from a natural-language prompt in any style. It is now deprecated and due to be removed on 31 January 2027.",
-      "source": "https://elevenlabs.io/docs/changelog/2025/8/11"
+      "source": "https://elevenlabs.io/docs/changelog/2025/8/11",
+      "ends": "2027-01-31"
     },
     {
       "name": "Eleven Music v2",
@@ -26621,8 +26656,9 @@
       ],
       "status": "superseded",
       "context": "Not applicable",
-      "notes": "A speech-to-text model for recorded audio with switching between 18 languages, speaker labels and prompting with background about the recording. It is deprecated, with retirement planned for 2027.",
-      "source": "https://www.assemblyai.com/blog/universal-3-5-pro"
+      "notes": "A speech-to-text model for recorded audio with switching between 18 languages, speaker labels and prompting with background about the recording. It is deprecated, with retirement tentatively set for 1 March 2027.",
+      "source": "https://www.assemblyai.com/blog/universal-3-5-pro",
+      "ends": "2027-03-01"
     },
     {
       "name": "AssemblyAI-STT-3.7",
@@ -27290,9 +27326,10 @@
       ],
       "status": "current",
       "context": "Not applicable",
-      "price": "$0.54 per hour until the end of 2026",
+      "price": "$0.54 per hour until 31 December 2026",
       "notes": "Microsoft’s live transcription model, with low delay in 60 languages and continuous automatic detection of which language is being spoken.",
-      "source": "https://news.microsoft.com/source/latam/company-news-es/nuestro-primer-modelo-de-transcripcion-de-streaming-debuta-en-el-numero-1-en-analisis-artificial/"
+      "source": "https://news.microsoft.com/source/latam/company-news-es/nuestro-primer-modelo-de-transcripcion-de-streaming-debuta-en-el-numero-1-en-analisis-artificial/",
+      "priceChange": "2026-12-31"
     },
     {
       "name": "Soniox v5",
@@ -28100,9 +28137,8 @@
       "does": [
         "images"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "Not applicable",
-      "price": "Was free to run",
       "licence": "CreativeML Open RAIL++-M",
       "notes": "The second generation, with a new OpenCLIP text encoder, a 768 pixel version, and companion models for inpainting, depth guidance and fourfold upscaling. Copies are kept by others on Hugging Face. Stability AI has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://stability.ai/news-updates/stable-diffusion-v2-release"
@@ -28116,9 +28152,8 @@
       "does": [
         "images"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "Not applicable",
-      "price": "Was free to run",
       "licence": "CreativeML Open RAIL++-M",
       "notes": "A fine-tune of 2.0 with a less severe content filter on its training data, which improved anatomy and the range of styles. A community copy describes itself as a mirror of the deprecated repository. Stability AI has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://stability.ai/news-updates/stablediffusion2-1-release7-dec-2022"
@@ -28266,7 +28301,7 @@
       "context": "Not applicable",
       "price": "Free to run",
       "licence": "Apache-2.0",
-      "notes": "A later update of Qwen's open editing model, following the September 2509 version that added editing from several pictures at once, with further work on keeping people and objects consistent. Qwen-Image 2.1 has since folded editing into its general model.",
+      "notes": "A later update of Qwen's open editing model, following the 2509 version, from September 2025, that added editing from several pictures at once, with further work on keeping people and objects consistent. Qwen-Image 2.1 has since folded editing into its general model.",
       "source": "https://github.com/QwenLM/Qwen-Image"
     },
     {
@@ -28671,11 +28706,11 @@
       "does": [
         "images"
       ],
-      "status": "current",
+      "status": "superseded",
       "context": "Not applicable",
       "price": "Free to run",
       "licence": "Playground v2.5 Community",
-      "notes": "An update to Playground v2 aimed at richer colour and contrast, better results at shapes other than square, and more natural faces. It works at 1024 pixels.",
+      "notes": "An update to Playground v2 aimed at richer colour and contrast, better results at shapes other than square, and more natural faces. It works at 1024 pixels. Playground v3, a hosted model, followed it.",
       "source": "https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic"
     },
     {
@@ -29617,9 +29652,8 @@
       "does": [
         "images"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "Not applicable",
-      "price": "Was free to run",
       "licence": "Bria licence, commercial use paid",
       "notes": "A compact text to image model trained wholly on licensed pictures, which Bria says avoids the copyright risks of scraped data. Commercial use needs a paid licence, and FIBO followed it. Bria AI has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.prnewswire.com/il/news-releases/bria-launches-open-source-text-to-image-ai-model-that-matches-industry-leading-performance-at-one-third-the-size-302492468.html"
@@ -30701,9 +30735,8 @@
       "does": [
         "images"
       ],
-      "status": "retired",
+      "status": "current",
       "context": "Not applicable",
-      "price": "Was free to run",
       "licence": "MIT",
       "notes": "A compact text to image model built to show that very detailed captions let a model be trained with far less computing, released with Base and four step Turbo forms. Microsoft's code page offers it for research only. Microsoft's Hugging Face addresses for it refused access when checked on 24 December 2026.",
       "source": "https://github.com/microsoft/Lens"
@@ -30718,9 +30751,8 @@
         "images",
         "vision"
       ],
-      "status": "retired",
+      "status": "current",
       "context": "Not applicable",
-      "price": "Was free to run",
       "licence": "MIT",
       "notes": "Microsoft's small family for generating and editing pictures, with base, further tuned and four step versions of each, designed to be cheap enough to train and run on modest hardware. Microsoft's Hugging Face addresses for it refused access when checked on 24 December 2026.",
       "source": "https://github.com/microsoft/Mage"
@@ -30786,8 +30818,9 @@
       "status": "superseded",
       "context": "Not applicable",
       "price": "$8 / $30 per million tokens (image input and output)",
-      "notes": "An OpenAI model for image generation and editing that takes flexible image sizes and detailed input images. OpenAI has marked it deprecated, with removal due in February 2027.",
-      "source": "https://developers.openai.com/api/docs/models/gpt-image-2"
+      "notes": "An OpenAI model for image generation and editing that takes flexible image sizes and detailed input images. OpenAI has marked it deprecated, with removal due on 10 February 2027.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-image-2",
+      "ends": "2027-02-10"
     },
     {
       "name": "Imagen 2",
@@ -30879,7 +30912,8 @@
       "context": "Not applicable",
       "price": "$0.039 per image",
       "notes": "Gemini 2.5 Flash Image, a Google model for generating and editing pictures through the Gemini API. It is deprecated, with shutdown due on 15 March 2027.",
-      "source": "https://aistudio.google.com/docs/deprecations"
+      "source": "https://aistudio.google.com/docs/deprecations",
+      "ends": "2027-03-15"
     },
     {
       "name": "Nano Banana 2",
@@ -33002,7 +33036,7 @@
       "does": [
         "video"
       ],
-      "status": "superseded",
+      "status": "current",
       "context": "Not applicable",
       "price": "Free to run",
       "licence": "Apache-2.0",
@@ -33034,9 +33068,8 @@
       "does": [
         "video"
       ],
-      "status": "retired",
+      "status": "superseded",
       "context": "Not applicable",
-      "price": "Was free to run",
       "licence": "Apache-2.0",
       "notes": "A text to video model from Genmo with a 10 billion parameter diffusion transformer, released under Apache 2.0 in October 2024 as a preview that makes 480p video. Genmo has since closed its own download pages, which refused access on 24 December 2026.",
       "source": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video"
@@ -35139,7 +35172,8 @@
       "context": "Not applicable",
       "price": "1,500 credits ($1.20) for a world",
       "notes": "A World Labs world model that makes persistent 3D worlds from text, pictures, video or rough layouts, which can be edited and exported. Marble closes on 8 January 2027.",
-      "source": "https://worldlabs.ai/blog/marble-world-model"
+      "source": "https://worldlabs.ai/blog/marble-world-model",
+      "ends": "2027-01-08"
     },
     {
       "name": "Marble 1.1",
@@ -35155,7 +35189,8 @@
       "context": "Not applicable",
       "price": "1,500 credits a world, about $1.20",
       "notes": "An update to Marble released beside a larger Plus model. World Labs has said that Marble and its API will be discontinued on 8 January 2027.",
-      "source": "https://docs.worldlabs.ai/marble/release-notes.md"
+      "source": "https://docs.worldlabs.ai/marble/release-notes.md",
+      "ends": "2027-01-08"
     },
     {
       "name": "GWM Avatars",
@@ -36123,7 +36158,8 @@
       "context": "Not applicable",
       "price": "20 credits a mesh, 30 textured",
       "notes": "A generation of Meshy's 3D model previewed in September 2025 and launched in January 2026. Meshy 7 followed, and the API retires meshy-6 on 28 January 2027.",
-      "source": "https://app.cinevva.com/guides/ai-3d-model-generation-timeline-2026"
+      "source": "https://app.cinevva.com/guides/ai-3d-model-generation-timeline-2026",
+      "ends": "2027-01-28"
     },
     {
       "name": "Meshy 6 Lite",

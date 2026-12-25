@@ -4,10 +4,11 @@ import { directory as skillDirectory, selection, review } from './external-workf
 import { slugify } from './content.mjs';
 import { readSkill, skillByline, sizeGuide, chatHelp, installIntro, installCheck } from './skills.mjs';
 import { readingRoutes, guideCards, guideFeature, homeIntro, paths, skillIntro, skillHelp } from './navigation.mjs';
+import { dateWords } from './dates.mjs';
 import { DIAGRAMS } from './diagrams.mjs';
 import { PAGE_FILES, smartPlain, longDate } from './inline.mjs';
 import { delivery } from './calculator.mjs';
-import { ACCESS, CAPABILITIES, STATUS, modelFacts, modelId } from './models.mjs';
+import { ACCESS, CAPABILITIES, STATUS, comingDates, datesTitle, dateSays, modelFacts, modelId } from './models.mjs';
 
 export const site = 'https://ai.ooer.com/';
 export const reference = readSkill('consult-ai-field-guide');
@@ -115,6 +116,24 @@ export function block(b) {
   }
 }
 
+// The dates makers have announced, as the page lists them. The links are whole
+// addresses, since this edition is read away from the site.
+function datesList(data) {
+  const rows = data.models ? comingDates(data) : [];
+  if (!rows.length) return [];
+  return [
+    join([
+      '## ' + datesTitle(data),
+      data.dates.about,
+      list(
+        rows.map(
+          (r) => `${dateWords(r.on)} — [${r.model.name}](${site}models/#${modelId(r.model.name)}), ${dateSays(r)}`,
+        ),
+      ),
+    ]),
+  ];
+}
+
 function directory(data) {
   const entries = data.models
     ? data.models.map((m) =>
@@ -136,7 +155,7 @@ function directory(data) {
           ),
         ]),
       );
-  return join([...data.about, ...entries]);
+  return join([...data.about, ...datesList(data), ...entries]);
 }
 
 const selectionNote = join([

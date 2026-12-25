@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { slugify } from './content.mjs';
+import { dateWords, datesIn, isDate, namesDate, period } from './dates.mjs';
 
 // What a model can do, and the icon that stands for it. The label is the
 // words beside the icon, because an icon never says anything on its own here.
@@ -56,6 +57,7 @@ export const modelId = (name) => `entry-${slugify(name.replace(/\+/g, ' plus '))
 // the maker does not say, the file says so itself.
 export const modelFacts = (m) =>
   [
+    ['End of service', m.ends && dateWords(m.ends)],
     ['Context', m.context],
     ['Price', m.price],
     ['Cutoff', m.cutoff],
@@ -63,7 +65,13 @@ export const modelFacts = (m) =>
   ].filter(([, v]) => v);
 
 const REQUIRED = ['name', 'provider', 'access', 'size', 'released', 'does', 'notes', 'status', 'source'];
-const ALLOWED = [...REQUIRED, 'licence', 'context', 'price', 'cutoff', 'flagship'];
+const ALLOWED = [...REQUIRED, 'licence', 'context', 'price', 'cutoff', 'flagship', 'ends', 'priceChange'];
+
+// The words of the list of dates, for the page and its Markdown edition alike.
+// A price is quoted whole, since some name the last day of the old price and
+// some the first of the new, and a summary would have to guess which.
+export const datesTitle = (dir) => dir.dates.title.replace('{checked}', dateWords(dir.checked));
+export const dateSays = (row) => (row.what === 'ends' ? 'end of service' : `price: ${row.model.price}`);
 
 // The ways of looking at the directory, in the order the page offers them.
 // The words for each are in models.json, under "views", with the rest of what
@@ -74,10 +82,81 @@ export const VIEWS = ['size', 'ability', 'lab', 'list'];
 // Nothing here pretends to a day, because most providers do not give one.
 const RELEASED = /^\d{4}(-\d{2})?$/;
 const CHECKED = /^\d{4}-\d{2}-\d{2}$/;
+const TOP = ['checked', 'about', 'views', 'dates', 'models'];
+
+// What is wrong with the dates a maker has announced for a model: the end of
+// its service, and the date its price names. Both are held to the words a
+// reader is shown, so that the typed date and the prose cannot part company.
+function dateFault(m, checked) {
+  if (m.ends !== undefined) {
+    if (!isDate(m.ends)) return `has an "ends" of "${m.ends}", which is not a year, a month or a day`;
+    if (m.access === 'open') return 'has open weights, which have no service to end';
+    if (period(m.ends).last < period(m.released).first) return `ends "${m.ends}", before it was released`;
+    if (!namesDate(m.notes, m.ends)) return `ends "${m.ends}", but its notes do not say "${dateWords(m.ends)}"`;
+    if (m.status === 'retired' && period(m.ends).first > checked)
+      return `is retired, but its end on ${dateWords(m.ends)} was still to come on the checked day`;
+  }
+  if (m.priceChange !== undefined) {
+    if (!isDate(m.priceChange) || m.priceChange.length === 4)
+      return `has a "priceChange" of "${m.priceChange}", which is not a month or a day`;
+    if (m.status === 'retired') return 'is retired, so it has no price left for a priceChange';
+    if (!m.price) return 'has a priceChange and no price';
+    if (!namesDate(m.price, m.priceChange))
+      return `has a priceChange of "${m.priceChange}", but its price does not say "${dateWords(m.priceChange)}"`;
+  } else if (m.status !== 'retired') {
+    // A price that is about to be wrong looks like any other until its date is
+    // typed. One that only says when it was last cut is not about to change.
+    const coming = datesIn(m.price ?? '').find((d) => period(d).last >= checked);
+    if (coming) return `has a price that names ${dateWords(coming)}, so it needs a priceChange`;
+  }
+  // A price is the first thing a reader acts on, so it has to agree with the
+  // status about whether the model can still be bought.
+  if (m.price === 'No longer sold' && m.status !== 'retired') return 'is "No longer sold" but not retired';
+  if (m.access === 'hosted' && m.status === 'retired' && m.price && !/^(No longer sold$|Was )/.test(m.price))
+    return `is retired, so its price should be "No longer sold" or start with "Was"`;
+  return null;
+}
+
+// What has passed by the checked day and the file has not caught up with. No
+// clock is read: moving "checked" on is what brings these out, and they are
+// given all at once because they come in batches.
+function overdue(models, checked) {
+  const passed = (d) => d !== undefined && period(d).last < checked;
+  return models.flatMap((m) => [
+    ...(passed(m.ends) && m.status !== 'retired'
+      ? [`"${m.name}" ended on ${dateWords(m.ends)} and is not marked retired`]
+      : []),
+    ...(passed(m.priceChange) ? [`"${m.name}" has a price that changed on ${dateWords(m.priceChange)}`] : []),
+  ]);
+}
+
+// The dates makers have announced for models still served, soonest first. A
+// month or a year sorts by the last day it covers, since nothing is over until
+// that day is, and after a day that falls on it, which says more.
+export const comingDates = (dir) =>
+  dir.models
+    .filter((m) => m.status !== 'retired')
+    .flatMap((model) => [
+      ...(model.ends ? [{ on: model.ends, what: 'ends', model }] : []),
+      ...(model.priceChange ? [{ on: model.priceChange, what: 'price', model }] : []),
+    ])
+    .sort(
+      (a, b) =>
+        period(a.on).last.localeCompare(period(b.on).last) ||
+        b.on.length - a.on.length ||
+        a.model.name.localeCompare(b.model.name) ||
+        a.what.localeCompare(b.what),
+    );
 
 export function parseModels(dir) {
   const file = path.join(dir, 'models.json');
-  const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return checkModels(JSON.parse(fs.readFileSync(file, 'utf8')));
+}
+
+// Everything the directory holds the file to, apart from reading it, so that a
+// test can hand it a file of two models that never touches a disk.
+export function checkModels(raw) {
+  for (const key of Object.keys(raw)) if (!TOP.includes(key)) throw new Error(`models.json has an unknown "${key}"`);
   if (!CHECKED.test(raw.checked ?? '')) throw new Error('models.json needs a "checked" date, as 2026-09-20');
   if (!Array.isArray(raw.models) || !raw.models.length) throw new Error('models.json has no models');
   // What the page says about itself, in the author's words and not the code's,
@@ -92,6 +171,14 @@ export function parseModels(dir) {
     for (const field of ['choice', 'title', 'about'])
       if (typeof raw.views?.[key]?.[field] !== 'string' || !raw.views[key][field].trim())
         throw new Error(`models.json has no "${field}" for the view "${key}"`);
+
+  for (const field of ['title', 'about'])
+    if (typeof raw.dates?.[field] !== 'string' || !raw.dates[field].trim())
+      throw new Error(`models.json has no "${field}" under "dates"`);
+  // The list is only true of the day it was checked, so its title has to say
+  // the day, and has to take it from the one place the day is kept.
+  if (!raw.dates.title.includes('{checked}'))
+    throw new Error('models.json needs {checked} in the title under "dates", where the checked day goes');
 
   const seen = new Set();
   const ids = new Map();
@@ -134,8 +221,13 @@ export function parseModels(dir) {
     // A claim about somebody else's product needs somewhere a reader can go
     // and check it, which is the whole difference between this and hearsay.
     if (!/^https:\/\/[^\s"]+$/.test(m.source)) throw new Error(`${where} has no source to check it against`);
+    const fault = dateFault(m, raw.checked);
+    if (fault) throw new Error(`${where} ${fault}`);
     return { ...m, does: [...m.does] };
   });
+
+  const late = overdue(models, raw.checked);
+  if (late.length) throw new Error(`models.json is behind its checked date:\n  ${late.join('\n  ')}`);
 
   // Newest first, since a directory of models is read for what is new. Ties
   // fall back to the name so a build is byte-for-byte repeatable.
@@ -144,5 +236,14 @@ export function parseModels(dir) {
   const providers = [...new Set(models.map((m) => m.provider))].sort();
   const statuses = Object.keys(STATUS).filter((k) => models.some((m) => m.status === k));
   const capabilities = Object.keys(CAPABILITIES).filter((k) => models.some((m) => m.does.includes(k)));
-  return { checked: raw.checked, about: raw.about, views: raw.views, models, providers, capabilities, statuses };
+  return {
+    checked: raw.checked,
+    about: raw.about,
+    views: raw.views,
+    dates: raw.dates,
+    models,
+    providers,
+    capabilities,
+    statuses,
+  };
 }

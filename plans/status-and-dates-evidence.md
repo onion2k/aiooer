@@ -1,0 +1,198 @@
+# Status and dates: the evidence
+
+What was found for each of the 165 entries looked up on 24 December 2026, for
+[the plan](status-and-dates.md). Agents read the makers’ pages; about 25 rows
+were then read again in a browser, and none was contradicted. What a page said
+is given in a few words, some of them the reading tool’s summary.
+
+Status changed on 19. Confirmed as they stood: 116. Left as it was, because the page did not settle it or this session read it differently: 30.
+
+## Changed
+
+- Allegro: superseded to current
+- Bria 3.2: retired to superseded
+- Chatterbox: current to superseded
+- DBRX: retired to current
+- Dolly 2.0: retired to superseded
+- Eleven Flash v2.5: superseded to current
+- Fish Audio S2 Pro: current to superseded
+- GALACTICA: retired to superseded
+- Gemini 3.5 Flash: retired to superseded
+- Inkling: current to superseded
+- Lens: retired to current
+- MPT-30B: retired to superseded
+- MPT-7B: retired to superseded
+- Mage-Flow: retired to current
+- Mochi 1: retired to superseded
+- Playground v2.5: current to superseded
+- R1-1776: retired to superseded
+- Stable Diffusion 2.0: retired to superseded
+- Stable Diffusion 2.1: retired to superseded
+
+## Every entry
+
+- **Allegro:** superseded to current. Page: <https://huggingface.co/rhymes-ai>. Found: Org lists no newer text-to-video model beyond Allegro variants
+- **Alpaca 7B:** superseded, unchanged. Page: <https://huggingface.co/tatsu-lab/alpaca-7b-wdiff>. Found: "This repo hosts the weight diff for Stanford Alpaca-7B" _Not settled, so left as it was._
+- **Amazon Titan Image Generator G1:** retired, unchanged. Page: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-amazon.html>. Found: No Titan image model is listed; no v1 end date found _Not settled, so left as it was._
+- **Arcana v3:** retired, unchanged. Page: <https://docs.rime.ai/docs/changelog.md>. Found: Arcana retired from the Rime cloud API.
+- **Audio Flamingo 3:** superseded, unchanged. Page: <https://huggingface.co/nvidia/audio-flamingo-3>. Found: Card names no successor; weights downloadable, non-commercial research only _Kept superseded: Audio Flamingo Next, of April 2026, is already in the directory._
+- **AudioLDM 2:** current, unchanged. Page: <https://github.com/haoheliu/AudioLDM2>. Found: No successor named on the repository or model card (summary)
+- **Bria 3.2:** retired to superseded. Page: <https://docs.bria.ai/image-generation-overview>. Found: Image generation now runs on Fibo 2
+- **Chatterbox:** current to superseded. Page: <https://github.com/resemble-ai/chatterbox>. Found: As of August 2026, Chatterbox is retired research and is no longer maintained.
+- **Claude Opus 4.5:** superseded, unchanged; ends 2027-01-22. Page: <https://platform.claude.com/docs/en/about-claude/model-deprecations>. Found: "January 22, 2027 | claude-opus-4-5-20251101"
+- **Claude Sonnet 4.5:** retired, unchanged. Page: <https://platform.claude.com/docs/en/about-claude/model-deprecations>. Found: "available as a deprecated model on Amazon Bedrock (bedrock-runtime)" _Kept retired: Anthropic has switched it off, and what remains is on Amazon’s platform._
+- **Codestral 25.01:** retired, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Codestral 25.01 | Nov 6, 2025 | Nov 30, 2025 | Codestral
+- **Codestral 25.08:** superseded, unchanged; ends 2026-12-31. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Codestral 25.08 | Nov 30, 2026 | Dec 31, 2026 _Not settled, so left as it was._
+- **Cohere Embed 4:** superseded, unchanged. Page: <https://docs.cohere.com/docs/models>. Found: embed-v5.0-pro: Our most capable embedding model
+- **Cohere Transcribe:** superseded, unchanged. Page: <https://huggingface.co/CohereLabs/cohere-transcribe-03-2026>. Found: both outperform this model across our benchmarks
+- **DALL·E 2:** retired, unchanged. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Past deprecations: May 12, 2026, dall-e-2
+- **DBRX:** retired to current. Page: <https://huggingface.co/databricks/dbrx-instruct>. Found: Page refused: HTTP 401 Unauthorized _Changed by the agreed rule: no notice of withdrawal, and nothing followed it. The weakest of the changes._
+- **DeepSeek-OCR:** superseded, unchanged. Page: <https://github.com/deepseek-ai/DeepSeek-OCR>. Found: We present DeepSeek-OCR2.
+- **Devstral Medium:** retired, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Devstral Medium 1.0 (25.07) | Feb 27, 2026 | May 31, 2026
+- **DiffRhythm:** superseded, unchanged. Page: <https://github.com/ASLP-lab/DiffRhythm2>. Found: next-generation open-sourced music generation framework that advances the original DiffRhythm
+- **Distil-Whisper large-v3:** superseded, unchanged. Page: <https://huggingface.co/distil-whisper/distil-large-v3>. Found: A newer version of this model is available: distil-whisper/distil-large-v3.5
+- **Dolly 2.0:** retired to superseded. Page: <https://huggingface.co/databricks/dolly-v2-12b>. Found: Page refused: HTTP 401 Unauthorized
+- **dots.llm1:** superseded, unchanged. Page: <https://huggingface.co/dots-studio/dots3-note-prev>. Found: the first open-weight model in the dots3 family
+- **dots.ocr:** superseded, unchanged. Page: <https://github.com/rednote-hilab/dots.ocr>. Found: We have rebranded dots.ocr-1.5 as [dots.mocr]
+- **Eleven Flash v2.5:** superseded to current. Page: <https://elevenlabs.io/docs/overview/models>. Found: Flash v2.5: "Our fast, affordable speech synthesis model."
+- **Eleven Multilingual v2:** superseded, unchanged. Page: <https://elevenlabs.io/docs/overview/models>. Found: "a previous generation emotionally-aware speech synthesis model"
+- **Eleven Music:** superseded, unchanged; ends 2027-01-31. Page: <https://elevenlabs.io/docs/overview/models>. Found: "deprecated and will be removed on January 31, 2027"
+- **EmbeddingGemma:** superseded, unchanged. Page: <https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/>. Found: 4x larger than EmbeddingGemma 1
+- **ERNIE 4.5:** retired, unchanged. Page: <https://cloud.baidu.com/doc/qianfan/s/zmh4stou3>. Found: ERNIE-4.5-Turbo-128K | 2026-10-29 | DeepSeek-V4.1-Flash
+- **ERNIE 5.0:** retired, unchanged. Page: <https://cloud.baidu.com/doc/qianfan/s/zmh4stou3>. Found: 2026-09-24 | ERNIE-5.0 | 2026-10-29 | DeepSeek-V4.1-Flash
+- **Fish Audio S2 Pro:** current to superseded. Page: <https://docs.fish.audio/developer-guide/models-pricing/models-overview>. Found: Previous-generation S2 model
+- **FLUX.1 \[pro\]:** retired, unchanged. Page: <https://docs.bfl.ai/release-notes>. Found: Flux Pro 1.0 endpoints ... "are officially deprecated" _Kept: “deprecated, now in effect”, which does not say whether it still answers._
+- **GALACTICA:** retired to superseded. Page: <https://huggingface.co/facebook/galactica-120b>. Found: "models are made available under a non-commercial CC BY-NC 4.0 license" _Changed: the weights still download, so it is not retired. Meta names no successor, and later released Llama._
+- **Gemini 2.5 Pro:** retired, unchanged. Page: <https://aistudio.google.com/docs/changelog>. Found: API requests to gemini-2.5-pro automatically route to
+- **Gemini 3.1 Flash-Lite:** superseded, unchanged; ends 2027-05-07. Page: <https://aistudio.google.com/docs/deprecations>. Found: "gemini-3.1-flash-lite" (deprecated) | "May 7, 2027" | "gemini-3.5-flash-lite"
+- **Gemini 3.5 Flash:** retired to superseded. Page: <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions>. Found: gemini-3.5-flash | May 19, 2026 | May 19, 2027 or later
+- **Gemini 3.6 Flash:** superseded, unchanged; price change 2026-12-31. Page: <https://aistudio.google.com/docs/models/gemini-3.6-flash>. Found: previous-generation Flash model that remains available for production use
+- **Gemini 3.8 Flash:** superseded, unchanged; price change 2026-12-31. Page: <https://aistudio.google.com/docs/models>. Found: A previous-generation Flash model
+- **Gemini 3.8 Flash TTS:** current, unchanged; price change 2026-12-31. Page: <https://aistudio.google.com/docs/pricing>. Found: $9.00 (audio) through December 31, 2026. $18.00 (audio) starting January 1, 2027.
+- **Gemini Robotics-ER 2:** current, unchanged; price change 2026-12-31. Page: <https://aistudio.google.com/docs/pricing>. Found: $1.00 through Dec 31, 2026; $2.00 from Jan 1, 2027 (input, as extracted)
+- **gemini-embedding-001:** superseded, unchanged; ends 2028-05. Page: <https://aistudio.google.com/docs/deprecations>. Found: "gemini-embedding-001" | "May 14, 2028" | "gemini-embedding-2" _Google’s two pages give 14 and 20 May 2028, so only the month is typed._
+- **Genie 3:** superseded, unchanged. Page: <https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/>. Found: remains available in Project Genie's model picker
+- **GLM-4.6V:** current, unchanged. Page: <https://docs.z.ai/guides/overview/pricing>. Found: GLM-4.6V priced at $0.3 / $0.9, with no deprecation note.
+- **GPT Image 2:** superseded, unchanged; ends 2027-02-10. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Feb 10, 2027, gpt-image-2
+- **GPT-3.5 Turbo:** retired, unchanged. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Past deprecations: Oct 23, 2026, gpt-3.5-turbo
+- **GPT-4:** retired, unchanged. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Past deprecations: Oct 23, 2026, gpt-4-0613, gpt-4
+- **GPT-4 Turbo:** retired, unchanged. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Past deprecations: Oct 23, 2026, gpt-4-turbo
+- **GPT-4.1:** superseded, unchanged; ends 2027-01-14. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Jan 14, 2027, gpt-4.1, replacement gpt-6-luna
+- **GPT-4.1 mini:** superseded, unchanged; ends 2027-01-14. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Jan 14, 2027, gpt-4.1-mini, replacement gpt-6-luna
+- **GPT-4o:** superseded, unchanged; ends 2027-01-14. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Jan 14, 2027, gpt-4o, replacement gpt-6-luna
+- **GPT-4o mini:** superseded, unchanged; ends 2027-01-14. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Jan 14, 2027, gpt-4o-mini, replacement gpt-6-luna
+- **GPT-4o mini Transcribe:** superseded, unchanged; ends 2027-02-26. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Feb 26, 2027, gpt-4o-mini-transcribe
+- **GPT-5:** retired, unchanged. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Past deprecations: Dec 11, 2026, gpt-5, gpt-5-2025-08-07
+- **GPT-5.1:** superseded, unchanged; ends 2027-04-01. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Apr 1, 2027, gpt-5.1
+- **GPT-5.3-Codex:** superseded, unchanged; ends 2027-04-01. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Apr 1, 2027, gpt-5.3-codex
+- **GPT-5.4 nano:** superseded, unchanged; ends 2027-04-01. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Apr 1, 2027, gpt-5.4-nano
+- **GPT-Live-1:** superseded, unchanged; ends 2027-06-01. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Jun 1, 2027, gpt-live-1
+- **GPT-Realtime-2:** superseded, unchanged; ends 2027-06-01. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Upcoming: Jun 1, 2027, gpt-realtime-2
+- **GPT-SW3:** retired, unchanged. Page: <https://www.ai.se/en/project/gpt-sw3>. Found: "the model is no longer available for open download" _Not settled, so left as it was._
+- **Grok 3:** retired, unchanged. Page: <https://docs.grok.com/developers/migration/may-15-retirement>. Found: Retired from the xAI API "May 15, 2026 at 12:00 PM PT."
+- **Grok-1.5:** superseded, unchanged. Page: <https://spacexsi.com/news/grok-2>. Found: "a significant step forward from our previous model Grok-1.5."
+- **Grok-2:** superseded, unchanged. Page: <https://huggingface.co/xai-org/grok-2>. Found: Weights of "Grok 2, a model trained and used at xAI in 2024"
+- **Hailuo 2.3:** superseded, unchanged. Page: <https://platform.minimax.io/docs/guides/models-intro>. Found: Listed under "Legacy Models"
+- **HiDream-I1:** superseded, unchanged. Page: <https://huggingface.co/HiDream-ai/HiDream-O1-Image>. Found: HiDream-I1-Full appears only as a benchmark baseline
+- **Hunyuan 2.0:** retired, unchanged. Page: <https://cloud.tencent.com/announce/detail/2301>. Found: 将于北京时间 2026 年 6 月 22 日 00:00 起正式停止服务
+- **Hunyuan-T1:** retired, unchanged. Page: <https://cloud.tencent.com/announce/detail/2301>. Found: 将于北京时间 2026 年 6 月 22 日 00:00 起正式停止服务
+- **HY-World 2.0:** current, unchanged. Page: <https://github.com/Tencent-Hunyuan/HY-World-2.0>. Found: Update HY World 2.1! Try our product. _Kept current: 2.1 is a product to try, with no weights found._
+- **Hy3:** superseded, unchanged. Page: <https://docs.cloudbase.net/en/ai/announcement/hunyuan-legacy-models-offline>. Found: hy3 offline 00:00, December 30, 2026; replacement hy4-flash
+- **HyperCLOVA:** retired, unchanged. Page: <https://www.navercorp.com/en/media/pressReleasesDetail?seq=31086>. Found: "HyperCLOVA X," a hyperscale AI platform ... will be launched in July _Not settled, so left as it was._
+- **Ideogram 1.0:** retired, unchanged. Page: <https://docs.ideogram.ai/using-ideogram/generation-settings/available-models>. Found: Ideogram 1.0 is retired
+- **Imagen 2:** retired, unchanged. Page: <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions>. Found: imagegeneration@006 | March 27, 2024 | June 30, 2026 (under Retired models)
+- **IndicTrans2:** superseded, unchanged. Page: <https://huggingface.co/spaces/ai4bharat/IndicTrans3-beta/blob/main/app.py>. Found: "Latest SOTA translation model from AI4Bharat" (of IndicTrans3-Beta) _Not settled, so left as it was._
+- **Inflection-1:** superseded, unchanged. Page: <https://inflection.ai/inflection-2>. Found: Fetch returned HTTP 404; other Inflection post addresses also 404. _Not settled, so left as it was._
+- **Inkling:** current to superseded. Page: <https://tinker-docs.thinkingmachines.ai/changelog/>. Found: Compared to our first generation, Inkling 2 Small is stronger
+- **INTELLECT-3:** superseded, unchanged. Page: <https://huggingface.co/PrimeIntellect/INTELLECT-3.1>. Found: a continued training of INTELLECT-3
+- **Inworld TTS-1:** retired, unchanged. Page: <https://docs.inworld.ai/tts/tts-models>. Found: inworld-tts-1 and inworld-tts-1-max were discontinued on June 15, 2026.
+- **Jev:** current, unchanged; price change 2026-12-31. Page: <https://docs.typesafe.ai/models>. Found: 50% off Jev 1.16 API usage through December 31, 2026 (UTC).
+- **Jurassic-1:** retired, unchanged. Page: <https://www.ai21.com/blog/introducing-j2/>. Found: "our previous generation models" _Kept: the page dates from 2023 and cannot say what is served today._
+- **Jurassic-2:** retired, unchanged. Page: <https://docs.ai21.com/docs/jamba-foundation-models>. Found: Lists only Jamba deprecations; Jurassic is not mentioned. _Not settled, so left as it was._
+- **K2 Think:** superseded, unchanged. Page: <https://huggingface.co/LLM360/K2-Think-V2>. Found: resolving the 'alignment tax' of previous K2 Think releases
+- **Kimi Linear:** current, unchanged. Page: <https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct>. Found: Card names no successor; weights downloadable (summary)
+- **Lens:** retired to current. Page: <https://github.com/microsoft/Lens>. Found: Maker's GitHub offers weights on Hugging Face; HF page refused (401); no withdrawal notice
+- **LFM:** retired, unchanged. Page: <https://www.liquid.ai/blog/liquid-foundation-models-our-first-series-of-generative-ai-models>. Found: This generation of LFMS is deprecated. Checkout our new one _Kept: “deprecated”, with nothing to say it is still served._
+- **Mage-Flow:** retired to current. Page: <https://github.com/microsoft/Mage>. Found: Weights released on Hugging Face 2026-07-22; HF page refused (401); no withdrawal notice
+- **Magistral Medium:** retired, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Magistral Medium 1.0 (25.06) | Oct 31, 2025 | Nov 30, 2025
+- **MAI-Code-2:** current, unchanged; price change 2027-05-17. Page: <https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing>. Found: promotional pricing of $0.50 per 1M input tokens ... until May 17, 2027 _Price rewritten to give the introductory rate, which the page states._
+- **MAI-Code-2-Flash:** current, unchanged; price change 2027-05-17. Page: <https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing>. Found: promotional pricing of $0.05 per 1M input tokens ... until May 17, 2027
+- **MAI-Transcribe-2-Streaming:** current, unchanged; price change 2026-12-31. Page: <https://microsoft.ai/news/our-first-streaming-transcription-model/>. Found: introductory price ... through the end of the year _Price confirmed as “the end of the year”, on a page of October 2026; the day is ours._
+- **Marble:** superseded, unchanged; ends 2027-01-08. Page: <https://docs.worldlabs.ai/>. Found: Marble will be discontinued on January 8, 2027. _Not settled, so left as it was._
+- **Marble 1.1:** superseded, unchanged; ends 2027-01-08. Page: <https://docs.worldlabs.ai/>. Found: Marble will be discontinued on January 8, 2027. _Not settled, so left as it was._
+- **Mercury 2:** superseded, unchanged; ends 2026-12-28. Page: <https://docs.inceptionlabs.ai/support/wind-down>. Found: The Mercury API "remains fully available through December 28, 2026."
+- **Mercury 2.5:** superseded, unchanged; ends 2026-12-28. Page: <https://docs.inceptionlabs.ai/support/wind-down>. Found: The Mercury API "remains fully available through December 28, 2026."
+- **Mercury 3:** current, unchanged; ends 2026-12-28. Page: <https://docs.inceptionlabs.ai/support/wind-down>. Found: The Mercury API "remains fully available through December 28, 2026."
+- **Mercury Coder:** retired, unchanged. Page: <https://www.inceptionlabs.ai/blog/introducing-mercury-3>. Found: "more than 40x larger than Mercury 1." _Kept: it is gone from the maker’s lists, and nothing says it is still served._
+- **Mercury Decide:** current, unchanged; ends 2026-12-28. Page: <https://docs.inceptionlabs.ai/support/wind-down>. Found: The Mercury API "remains fully available through December 28, 2026."
+- **Mercury Edit 2:** current, unchanged; ends 2026-12-28. Page: <https://docs.inceptionlabs.ai/support/wind-down>. Found: The Mercury API "remains fully available through December 28, 2026."
+- **Mercury Voice:** current, unchanged; ends 2026-12-28. Page: <https://docs.inceptionlabs.ai/support/wind-down>. Found: The Mercury API "remains fully available through December 28, 2026."
+- **Meshy 6:** superseded, unchanged; ends 2027-01-28. Page: <https://docs.meshy.ai/en/api/deprecations>. Found: meshy-6 retires on January 28, 2027
+- **MetaVoice-1B:** current, unchanged. Page: <https://huggingface.co/metavoiceio>. Found: Organisation lists one model: metavoice-1B-v0.1, Apache-2.0
+- **MiMo-V2-Omni:** retired, unchanged. Page: <https://mimo.mi.com/docs/en-US/updates/deprecate>. Found: mimo-v2-omni expiry "2026.6.30 00:00 (UTC+8)"
+- **MiMo-V2-Pro:** retired, unchanged. Page: <https://mimo.mi.com/docs/en-US/updates/deprecate>. Found: mimo-v2-pro expiry "2026.6.30 00:00 (UTC+8)"
+- **MiniMax Music 2.0:** retired, unchanged. Page: <https://platform.minimax.io/docs/guides/pricing-paygo>. Found: Music-2.0 (Retired)
+- **MiniMax Music 2.5:** retired, unchanged. Page: <https://platform.minimax.io/docs/guides/pricing-paygo>. Found: Music-2.5 (Retired)
+- **MiniMax-M3:** superseded, unchanged. Page: <https://huggingface.co/MiniMaxAI/MiniMax-M3>. Found: A newer version of this model is available: MiniMaxAI/MiniMax-M3.1-Flash
+- **Mistral Medium 3:** retired, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Mistral Medium 3 (25.05) | May 22, 2026 | Aug 31, 2026
+- **Mistral Medium 3.1:** retired, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Mistral Medium 3.1 (25.08) | May 22, 2026 | Aug 31, 2026
+- **Mistral Saba:** retired, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Mistral Saba (25.02) | Jun 10, 2025 | Sep 30, 2025
+- **Mistral Small 4:** current, unchanged. Page: <https://docs.mistral.ai/getting-started/models/models_overview/>. Found: Mistral Small 4 is listed among current featured models
+- **MMS:** current, unchanged. Page: <https://arxiv.org/html/2511.09690v1>. Found: our 7B-LLM outperforms MMS on all evaluation sets _Kept current: the later model covers recognition alone._
+- **Mochi 1:** retired to superseded. Page: <https://huggingface.co/genmo/mochi-1-preview>. Found: Page refused: HTTP 401 Unauthorized
+- **Moonshine:** superseded, unchanged. Page: <https://moonshine-voice.readthedocs.io/en/latest/models/available-models/>. Found: what each language with a streaming model now selects by default
+- **MOSS-TTSD:** superseded, unchanged. Page: <https://github.com/OpenMOSS/MOSS-TTSD>. Found: MOSS-TTSD v1.0 is officially released!
+- **MPT-30B:** retired to superseded. Page: <https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm>. Found: "our previous-generation MPT models"; huggingface.co/mosaicml/mpt-30b refused with 401.
+- **MPT-7B:** retired to superseded. Page: <https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm>. Found: "our previous-generation MPT models"; huggingface.co/mosaicml/mpt-7b refused with 401.
+- **multimodalembedding@001:** superseded, unchanged; ends 2027-04-01. Page: <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions>. Found: multimodalembedding@001 | February 12, 2024 | April 1, 2027
+- **Nano Banana:** superseded, unchanged; ends 2027-03-15. Page: <https://aistudio.google.com/docs/deprecations>. Found: "gemini-2.5-flash-image" | "March 15, 2027" | "gemini-3.1-flash-lite-image"
+- **Nemotron 3 Super:** current, unchanged. Page: <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16>. Found: backbone is initialized from Nemotron 3 Super Base _Kept current: no page says the later vision model replaces it._
+- **Nova Premier:** retired, unchanged. Page: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-premier.html>. Found: Search excerpt: "Model EOL date: September 14, 2026"
+- **Nova Sonic:** retired, unchanged. Page: <https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html>. Found: "EOL date: September 14, 2026" under models that reached EOL
+- **o3:** retired, unchanged. Page: <https://developers.openai.com/api/docs/deprecations>. Found: Past deprecations: Dec 11, 2026, o3, o3-2025-04-16
+- **Palmyra Large:** superseded, unchanged. Page: <https://huggingface.co/Writer/palmyra-large>. Found: we recommend using our latest and greatest models
+- **Palmyra X4:** retired, unchanged. Page: <https://dev.writer.com/home/models>. Found: Palmyra X6, X5, and X4 are available via API. _Kept: as Palmyra X5._
+- **Palmyra X5:** retired, unchanged. Page: <https://dev.writer.com/home/models>. Found: Palmyra X6, X5, and X4 are available via API. _Kept: the page lists it with a price, but was last worded before its 14 December deprecation._
+- **Pika 1.0:** retired, unchanged. Page: <https://pika.art/faq>. Found: FAQ and pricing pages do not mention Pika 1.0 _Not settled, so left as it was._
+- **Pika 1.5:** retired, unchanged. Page: <https://pika.art/faq>. Found: FAQ lists Pika 2.5 and others; does not mention 1.5 _Not settled, so left as it was._
+- **PixVerse V6:** superseded, unchanged. Page: <https://pixverse.ai/en/blog/pixverse-unveils-v7>. Found: V7 is the latest in the V series (summary)
+- **Playground v2.5:** current to superseded. Page: <https://playgroundai.com/design/whats-new>. Found: Playground for Design launched, powered by Playground v3
+- **Qwen2.5-Max:** retired, unchanged. Page: <https://www.alibabacloud.com/help/en/model-studio/model-depreciation>. Found: Retired models: qwen-max-2025-01-25 (Beijing and Singapore only), May 13, 2026
+- **Qwen3-Max:** retired, unchanged. Page: <https://www.alibabacloud.com/help/en/model-studio/model-depreciation>. Found: Retired models, October 10, 2026: qwen3-max
+- **Qwen3.6-Max-Preview:** retired, unchanged. Page: <https://www.alibabacloud.com/help/en/model-studio/model-depreciation>. Found: Retired models, October 10, 2026: qwen3.6-max-preview
+- **Qwen3.8-Max:** superseded, unchanged. Page: <https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max>. Found: Qwen4-Max outperforms its predecessor, Qwen3.8-Max, overall
+- **R1-1776:** retired to superseded. Page: <https://docs.perplexity.ai/docs/resources/changelog>. Found: "as of August 1, 2025, R1-1776 will be removed"; Hugging Face page returned 401
+- **Reka Core:** retired, unchanged. Page: <https://developer.reka.ai/models>. Found: reka-core does not appear; no deprecation stated (summary of page) _Not settled, so left as it was._
+- **Reka Flash 3:** superseded, unchanged. Page: <https://reka.ai/news/reka-flash-3-1-and-reka-quant>. Found: an improved version of Reka Flash 3
+- **Reve Image 1.0:** retired, unchanged. Page: <https://help.reve.com/hc/en-us/articles/53569023228180-Downloading-Your-Reve-Assets>. Found: after September 27th, 2026, creating new images and videos unavailable
+- **Riffusion:** superseded, unchanged. Page: <https://github.com/riffusion/riffusion>. Found: "This project is no longer actively maintained." _Not settled, so left as it was._
+- **Ring-2.5-1T:** superseded, unchanged. Page: <https://huggingface.co/inclusionAI/Ring-2.6-1T>. Found: "If you are interested in the previous version"
+- **Runway Aleph:** retired, unchanged. Page: <https://docs.dev.runwayml.com/api-details/api_changelog/>. Found: "are no longer available on Runway Dev"
+- **Runway Gen-2:** retired, unchanged. Page: <https://help.runwayml.com/hc/en-us/articles/41072248471187-Gen-2-Deprecation>. Found: Search excerpt: completely deprecated and unavailable to all users since May 11th
+- **Runway Gen-3 Alpha:** retired, unchanged. Page: <https://help.runwayml.com/hc/en-us/articles/30266515017875-Creating-with-Gen-3-Alpha-and-Gen-3-Alpha-Turbo>. Found: Search excerpt: "Gen-3 Alpha was retired on July 8, 2026"
+- **Runway Gen-3 Alpha Turbo:** retired, unchanged. Page: <https://docs.dev.runwayml.com/api-details/api_changelog/>. Found: "are no longer available on Runway Dev"
+- **Sakana Fugu:** current, unchanged; price change 2027-01-05. Page: <https://console.sakana.ai/pricing>. Found: From Jan 5, 2027, 10:00 JST (01:00 UTC) _Confirmed for context under 272K; above that the page gives $7 / $35._
+- **SAM 3:** superseded, unchanged. Page: <https://github.com/facebookresearch/sam3>. Found: SAM 3.1 Object Multiplex is released
+- **Sana:** superseded, unchanged. Page: <https://github.com/NVlabs/Sana>. Found: SANA 1.5 and SANA-Sprint listed as separate releases; no deprecation statement _Not settled, so left as it was._
+- **Sarvam 105B:** superseded, unchanged. Page: <https://www.sarvam.ai/blogs/sarvam-105b-1711>. Found: a new open-weight checkpoint of Sarvam 105B _Kept superseded: the 1711 version of November 2026 is already in the directory._
+- **Scribe v1:** retired, unchanged. Page: <https://elevenlabs.io/docs/changelog/2026/6/8>. Found: "deprecated and will be removed on July 9, 2026"
+- **Scribe v2:** superseded, unchanged. Page: <https://elevenlabs.io/docs/overview/models>. Found: "our previous state-of-the-art speech recognition model, succeeded by" Scribe v3
+- **Seedance 1.5 pro:** retired, unchanged. Page: <https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-deprecation-notice>. Found: Deactivation Date: November 11, 2026
+- **Seedance 2.5:** superseded, unchanged. Page: <https://dreamina.capcut.com/seedance/seedance-2-6>. Found: Compared with Seedance 2.5, it improves complex prompt adherence
+- **Seedream 5.0 Pro:** superseded, unchanged. Page: <https://seed.bytedance.com/en/>. Found: More Realistic Images, More Stable Editing Across 100 Rounds
+- **Solar Mini 4:** superseded, unchanged; ends 2026-12-30. Page: <https://console.upstage.ai/docs/models/history>. Found: will be fully deprecated on December 30, 2026 (KST)
+- **Solar Pro 2:** retired, unchanged. Page: <https://console.upstage.ai/docs/models/history>. Found: solar-pro2-251215 | Deprecated October 30, 2026 _Kept retired: on the same page Upstage says requests to a deprecated version return an error._
+- **Solar Pro 3:** retired, unchanged. Page: <https://console.upstage.ai/docs/models/history>. Found: solar-pro3-260323 | Deprecated October 30, 2026. Upgrade to solar-pro-4 _Kept retired: as Solar Pro 2._
+- **Stable Diffusion 2.0:** retired to superseded. Page: <https://huggingface.co/stabilityai/stable-diffusion-2>. Found: Page refused: HTTP 401 Unauthorized
+- **Stable Diffusion 2.1:** retired to superseded. Page: <https://stability.ai/news-updates/stable-diffusion-xl-beta-available-for-api-customers-and-dreamstudio-users>. Found: its predecessor Stable Diffusion 2.1
+- **Stable Diffusion 3 Large:** retired, unchanged. Page: <https://docs.stability.ai/release-notes>. Found: deprecating the Stable Diffusion 3.0 APIs and automatically upgrading
+- **Suno v4.5+:** retired, unchanged. Page: <https://help.suno.com/en/articles/13924481>. Found: All models prior to v6 have been retired
+- **SWE-2:** superseded, unchanged; price change 2026-12-31. Page: <https://docs.devin.ai/desktop/models>. Found: "$0.50/1M input, $2.50/1M output... through December 31, 2026"
+- **SWE-2.1:** current, unchanged; price change 2027-01-30. Page: <https://docs.devin.ai/desktop/models>. Found: "$0.50/1M input, $2.50/1M output... through January 30, 2027"
+- **T-pro 2.0:** superseded, unchanged. Page: <https://huggingface.co/t-tech/models?search=T-pro>. Found: t-tech/T-pro-it-2.1: Dec 23, 2025
+- **text-embedding-004:** superseded, unchanged; ends 2027-04-01. Page: <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions>. Found: text-embedding-004 | May 14, 2024 | April 1, 2027
+- **text-embedding-005:** superseded, unchanged; ends 2027-04-01. Page: <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions>. Found: text-embedding-005 | November 18, 2024 | April 1, 2027
+- **Universal-1:** retired, unchanged. Page: <https://changelog.assemblyai.com/introducing-universal-2/amp/>. Found: Universal-2 builds upon our previous model Universal-1 _Kept: nothing on the maker’s page says whether it is still served._
+- **Universal-3.5 Pro:** superseded, unchanged; ends 2027-03-01. Page: <https://www.assemblyai.com/docs/deprecations>. Found: universal-3-5-pro | Deprecated | November 17, 2026 | March 1, 2027 _The maker calls the date tentative, and the notes say so._
+- **V-JEPA 2:** superseded, unchanged. Page: <https://github.com/facebookresearch/vjepa2>. Found: improves the training recipe to focus on learning high-quality and temporally consistent dense features
+- **WizardLM-2:** retired, unchanged. Page: <https://huggingface.co/WizardLM/activity/posts>. Found: removed the weights because they missed a required toxicity test

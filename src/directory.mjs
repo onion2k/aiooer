@@ -7,9 +7,20 @@
 // What src/reader.js adds is the searching and filtering, which are a
 // convenience over a list that is already complete.
 
+import { dateWords } from './dates.mjs';
 import { esc, longDate, longMonth, smartPlain } from './inline.mjs';
 import { ICONS, shareIcons } from './icons.mjs';
-import { CAPABILITIES, ACCESS, STATUS, VIEWS, modelFacts, modelId } from './models.mjs';
+import {
+  CAPABILITIES,
+  ACCESS,
+  STATUS,
+  VIEWS,
+  comingDates,
+  datesTitle,
+  dateSays,
+  modelFacts,
+  modelId,
+} from './models.mjs';
 import { drawable, parameters, pictures, yearsOf } from './timeline.mjs';
 
 const cap = (key) => ICONS[`cap${key === '3d' ? '3d' : key[0].toUpperCase() + key.slice(1)}`];
@@ -206,6 +217,26 @@ const notes = (dir) =>
         .join('')}</section>`
     : '';
 
+// The dates makers have announced, each with the models it falls on. It stays
+// open, as the author chose, and each model leads to its row in the list.
+function dates(dir) {
+  const rows = comingDates(dir);
+  if (!rows.length) return '';
+  const days = [...new Set(rows.map((r) => r.on))].map((on) => {
+    const said = rows
+      .filter((r) => r.on === on)
+      .map(
+        (r) =>
+          `<li data-what="${r.what}"><a href="#${modelId(r.model.name)}">${esc(r.model.name)}</a>, ${esc(dateSays(r))}</li>`,
+      )
+      .join('');
+    return `<li data-on="${on}"><time datetime="${on}">${dateWords(on)}</time><ul role="list">${said}</ul></li>`;
+  });
+  return `<section class="directory-dates" aria-labelledby="directory-dates"><h2 class="tl-heading" id="directory-dates">${esc(
+    datesTitle(dir),
+  )}</h2><p>${esc(smartPlain(dir.dates.about))}</p><ol class="dated" role="list">${days.join('')}</ol></section>`;
+}
+
 // Which model a mark is, said in words, and a slider that walks through them
 // in the order they came out. The slider is what makes a picture of several
 // hundred marks one stop on the keyboard rather than several hundred, and it
@@ -232,6 +263,6 @@ export function directory(dir) {
       (key) => key !== 'list',
     )
       .map((view) => section(view, picture(models, { view })))
-      .join('')}${readout}</div>${notes(dir)}${section('list', list)}`,
+      .join('')}${readout}</div>${notes(dir)}${dates(dir)}${section('list', list)}`,
   );
 }

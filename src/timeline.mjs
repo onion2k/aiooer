@@ -834,7 +834,7 @@ export function drawingSource(dir) {
 // the count of parameters the picture of sizes puts it at, which is worked out
 // from the words its size is given in.
 const FIELDS =
-  'name provider released parameters size access does status flagship licence context price cutoff notes source'.split(
+  'name provider released parameters size access does status flagship licence context price cutoff notes source ends priceChange'.split(
     ' ',
   );
 
